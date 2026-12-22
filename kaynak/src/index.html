@@ -103,5 +103,6 @@ details{border-top:1px solid var(--c)}details:last-of-type{border-bottom:1px sol
 </div>
 <div id="tost" role="status"></div>
 <div id="acilis"><b>Model Üretme</b><span>Atölye hazırlanıyor</span></div>
+<script>addEventListener('error',function(e){var a=document.querySelector('#acilis span');if(a)a.textContent=/WebGL/i.test(e.message||'')?'Bu cihazda 3B grafik desteği kapalı. Tarayıcını güncelleyip yeniden dene.':'Uygulama açılamadı. Bağlantını kontrol edip sayfayı yenile.'},true)</script>
 <!--KOD-->
 </body></html>

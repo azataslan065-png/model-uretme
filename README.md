@@ -9,4 +9,4 @@ Metinden, görselden ve çizimden 3B model atölyesi. Tamamen ücretsiz kaynakla
 
 ## Lisanslar
 İnsan verisi MakeHuman (CC0). İskelet, animasyon ve hazır modeller Mesh2Motion (CC0). Three.js ve meshoptimizer (MIT).
-Bulut: TRELLIS.2 (MIT), Hunyuan3D-2mv (Tencent topluluk lisansı; AB, Birleşik Krallık ve Güney Kore hariç), FLUX.2 klein 4B (Apache 2.0).
+Serbest tasarım Claude ile yapılır; üçüncü taraf üretim servisi kullanılmaz.

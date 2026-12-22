@@ -8,6 +8,7 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 - [x] 5. APK projesi
 - [x] 6a. Test sürümü depoya yüklendi
 - [ ] 6b. Pages açılacak, Uygulama Merkezi'nde testi açılacak (AZAT)
+- [x] 6c. APK test derlemesi başarılı, şifreli imza anahtarı oluştu
 - [ ] 7. Gerçek bulutla dene (Hugging Face anahtarı gerekir)
 - [ ] 8. Onaydan sonra kök + APK
 ## Notlar / kararlar

@@ -4,3 +4,4 @@ android/.gradle/
 kaynak/node_modules/
 kaynak/dist/
 kaynak/out/
+__pycache__/

@@ -16,7 +16,9 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 - [x] 7e. Nesneye özel eklem ve hareketler; canlılar için modelin eklemlerinden hesaplanan yürüyüşler (`canli.js`); insan kliplerinde eğim ve el düzeltmesi (`hareket.js`)
 - [x] 7f. Dörtgen FBX/OBJ, LOD 0-3, Godot 4.8 projesi (Blender ve Godot 4.8 ile açılıp doğrulandı)
 - [x] 10a. Hesapsız, sınırsız üretim: fotoğraftan 3B motoru (TripoSR int8, MIT) tarayıcıda çalışır; `motor.js`, `yerel3b.js`. Sahte motorla sınandı (`tools/mot.mjs`)
-- [ ] 10b. AZAT telefonunda gerçek motoru denesin (485 MB; çalışma süresi ve bellek bilinmiyor)
+- [x] 10b. İlk telefon denemesi (23.12 02:28): motor indi ve yüklendi, işlemciyle hesapta Chrome sekmesi bellekten kapandı
+- [x] 10b2. `onnxbol.js`: dikkat hesabı 8 parçaya bölünüyor (sentetik ölçümde ek bellek 850 -> 184 MB, sonuç aynı); ekran kartı bilgisi ve kapanma izi eklendi
+- [ ] 10b3. AZAT yeniden denesin. Yine kapanırsa: yerel (native) motorlu APK; bunun için test APK'sı kuralına istisna onayı gerekir
 - [ ] 10c. Çalışırsa: yazıdan görsel üreten açık motor (yaklaşık 2,3 GB) ve arka plan silme eklenip yazı -> görsel -> 3B tamamlansın
 - [ ] 9. Onaydan sonra kök ve APK güncellensin (köktekinde eski bulut bölümü duruyor)
 - [x] 8. Onayla kök sürüm ve APK (2026-12-22)

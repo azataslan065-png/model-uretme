@@ -3,8 +3,8 @@ from onnx import helper as h,TensorProto as T,numpy_helper as nh
 c=(2*np.arange(64)+1)/64-1
 t=np.zeros((1,3,40,64,64),np.float32)
 for p in range(3): t[0,p,0]=c[None,:]; t[0,p,1]=c[:,None]
-pad=np.random.rand(3_000_000).astype(np.float32)
-g=h.make_graph([h.make_node('ReduceMean',['image'],['m'],keepdims=0),h.make_node('Mul',['m','z'],['a']),h.make_node('ReduceMean',['pad'],['pm'],keepdims=0),h.make_node('Mul',['pm','z'],['b']),h.make_node('Add',['a','b'],['s']),h.make_node('Add',['tp','s'],['triplane'])],'g',[h.make_tensor_value_info('image',T.FLOAT,[1,3,512,512])],[h.make_tensor_value_info('triplane',T.FLOAT,[1,3,40,64,64])],[nh.from_array(t,'tp'),nh.from_array(np.float32(0),'z'),nh.from_array(pad,'pad')])
+pad=np.random.rand(3_000_000).astype(np.float32);qv=np.random.rand(1,16,3072,64).astype(np.float32)*.1
+g=h.make_graph([h.make_node('ReduceMean',['image'],['m'],keepdims=0),h.make_node('Mul',['m','z'],['a']),h.make_node('ReduceMean',['pad'],['pm'],keepdims=0),h.make_node('Mul',['pm','z'],['b']),h.make_node('Transpose',['qv'],['kt'],perm=[0,1,3,2]),h.make_node('MatMul',['qv','kt'],['mm']),h.make_node('Softmax',['mm'],['sm'],axis=-1),h.make_node('MatMul',['sm','qv'],['av']),h.make_node('ReduceMean',['av'],['avm'],keepdims=0),h.make_node('Mul',['avm','z'],['avz']),h.make_node('Add',['a','avz'],['a2']),h.make_node('Add',['a2','b'],['s']),h.make_node('Add',['tp','s'],['triplane'])],'g',[h.make_tensor_value_info('image',T.FLOAT,[1,3,512,512])],[h.make_tensor_value_info('triplane',T.FLOAT,[1,3,40,64,64])],[nh.from_array(t,'tp'),nh.from_array(np.float32(0),'z'),nh.from_array(pad,'pad'),nh.from_array(qv,'qv')])
 m=h.make_model(g,opset_imports=[h.make_opsetid('',17)],ir_version=8)
 onnx.save(m,'/root/app/out/mot/triplane_q8.onnx',save_as_external_data=True,location='triplane_q8.onnx.data',size_threshold=1024)
 # x=f0(xy.u) y=f1(xy.v) z=f81(yz.v) ; gövde + önde-üstte burun ; sol (+y) yanda küçük çıkıntı

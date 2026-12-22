@@ -844,12 +844,8 @@ export async function uretRecete(
         return x;
       });
     k.E.forEach((e, i) => e.ust >= 0 && B[e.ust].add(B[i]));
-    const N = k.E.map((e, i) => B[i].name),
-      es = new Map(k.E.map((e, i) => [e.ad, i]));
-    const kl = Object.values(k.K).map((c) => ({
-      ...c,
-      kanal: c.kanal.map((h) => ({ ...h, k: N[es.get(h.k)] })),
-    }));
+    const N = k.E.map((e, i) => B[i].name);
+    const kl = Object.values(k.K).map((c) => ({ ...c, kanal: c.kanal.map((h) => ({ ...h, k: N[h.k] })) }));
     for (const h of (Array.isArray(r.hareketler) ? r.hareketler : []).slice(0, 16)) {
       const kn = [];
       for (const c of (h.kanallar || h.kanal || []).slice(0, 40))

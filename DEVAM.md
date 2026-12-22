@@ -15,12 +15,16 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 - [x] 7d. Araştır (web araması) → tasarla → dört yönden incele → yama akışı; motorun boşluk/gömülme denetimi
 - [x] 7e. Nesneye özel eklem ve hareketler; canlılar için modelin eklemlerinden hesaplanan yürüyüşler (`canli.js`); insan kliplerinde eğim ve el düzeltmesi (`hareket.js`)
 - [x] 7f. Dörtgen FBX/OBJ, LOD 0-3, Godot 4.8 projesi (Blender ve Godot 4.8 ile açılıp doğrulandı)
+- [x] 10a. Hesapsız, sınırsız üretim: fotoğraftan 3B motoru (TripoSR int8, MIT) tarayıcıda çalışır; `motor.js`, `yerel3b.js`. Sahte motorla sınandı (`tools/mot.mjs`)
+- [ ] 10b. AZAT telefonunda gerçek motoru denesin (485 MB; çalışma süresi ve bellek bilinmiyor)
+- [ ] 10c. Çalışırsa: yazıdan görsel üreten açık motor (yaklaşık 2,3 GB) ve arka plan silme eklenip yazı -> görsel -> 3B tamamlansın
 - [ ] 9. Onaydan sonra kök ve APK güncellensin (köktekinde eski bulut bölümü duruyor)
 - [x] 8. Onayla kök sürüm ve APK (2026-12-22)
 ## Notlar / kararlar
 - Hazır hayvan ve eşya modelleri kaldırıldı (AZAT istedi); canlıları Claude tasarlar.
 - AZAT'a tek başına HTML gönderme: Claude'a bağlanamıyor, yanlış sürümü denemesine yol açtı.
-- Üçüncü taraf motor YOK. Üretim Claude + kendi motorumuz. Sabit listeyle sınırlı olmayacak; her nesne, her ölçü.
+- 23.12: AZAT isteği netleşti: üretim, açık kaynak motorların uygulamanın içinde çalışan kopyasıyla, hesapsız ve sınırsız olmalı. Dış SERVİS yok; model dosyası bir kez iner, hesap telefonda yapılır. Claude sayfası ek seçenek olarak durur.
+- Önceki karar: üretim Claude + kendi motorumuz. Sabit listeyle sınırlı olmayacak; her nesne, her ölçü.
 - Claude çağrısı yalnızca claude.ai içindeki sayfada çalışır; Pages/APK sürümü hazır üreticileri kullanır ve o sayfaya bağlantı verir.
 - Claude sayfası `dist/claude/index.html`; deneme `node tools/cl.mjs`.
 - Tamamen ücretsiz; yalnızca AZAT kullanacak.

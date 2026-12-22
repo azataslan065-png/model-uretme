@@ -190,7 +190,7 @@ export class Kit {
     f();
     this.bone = ust;
     const c = (this.K[klip] ||= { ad: klip, sure: o.sure || 1.2, dongu: o.dongu !== false, kanal: [] });
-    c.kanal.push({ k: "e" + i, tip: o.tip || "don", eksen, aci: o.aci ?? 360, tur: o.tur || 1 });
+    c.kanal.push({ k: i, tip: o.tip || "don", eksen, aci: o.aci ?? 360, tur: o.tur || 1 });
   }
   ayna(ad, g, m = new THREE.Matrix4(), o) {
     this.add(ad, g, m, o);

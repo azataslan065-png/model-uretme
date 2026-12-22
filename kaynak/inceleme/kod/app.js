@@ -20,6 +20,7 @@ import {
   oturt,
 } from "./recete.js";
 import { Kit } from "./kit.js";
+import { motorVar, indi, motorSil, fotodan3b } from "./yerel3b.js";
 import * as MS from "./mesh.js";
 import { exportModel, FMT } from "./export.js";
 import { parseHuman, insanP, anaAd, insanAd } from "./parse.js";
@@ -391,8 +392,16 @@ function oyna(n) {
   mixer = new THREE.AnimationMixer(st.model);
   act = mixer.clipAction(c);
   const tek = c.userData.tek || /^(Die|Sit|Stand|Pick Up|Jump|Fall|Take Off|Land)$/.test(n);
-  act.setLoop(tek ? THREE.LoopPingPong : THREE.LoopRepeat);
-  if (tek) act.setLoop(THREE.LoopRepeat);
+  const gidis = st.model.userData.rig === "ozel" && tek;
+  act.setLoop(
+    gidis ? THREE.LoopPingPong : tek ? THREE.LoopOnce : THREE.LoopRepeat,
+    tek && !gidis ? 1 : Infinity,
+  );
+  act.clampWhenFinished = true;
+  mixer.addEventListener("finished", () => {
+    oynIk();
+    dirty = 3;
+  });
   act.play();
   st.clip = n;
   $("#oynat").hidden = false;
@@ -780,6 +789,28 @@ const kucukB = async (f, S = 1400) => {
 };
 const KISI =
   "Görselde gerçek bir kişi varsa kimliğini çıkarma, yalnızca duruşunu ve kıyafetini genel bir figüre aktar.";
+async function uretMotor() {
+  await calis(async (sig) => {
+    durdur();
+    const t0 = performance.now(),
+      g = await fotodan3b(
+        st.gor.on,
+        {
+          N: { low: 96, medium: 128, high: 160, ultra: 192, film: 224 }[st.kalite],
+          ucgen: { low: 6000, medium: 14000, high: 26000, ultra: 50000, film: 80000 }[st.kalite],
+          tex: st.kalite === "low" ? 512 : /ultra|film/.test(st.kalite) ? 2048 : 1024,
+          sig,
+        },
+        (m, v) => is(m, v, 1),
+      );
+    st.kaynak = null;
+    koy(g, "Fotoğraftan", { ort: true });
+    olcuUygula();
+    st.motor = `Telefonda üretildi: ${Math.round((performance.now() - t0) / 1000)} sn (${g.userData.motor.gpu ? "ekran kartı" : "işlemci"}; ${g.userData.motor.sure.map((x) => (x / 1000).toFixed(1)).join(" + ")})`;
+    await kaydet();
+    st.sekme = "duzen";
+  }, true);
+}
 async function uretGorsel() {
   const l = [
     ["on", "önden"],
@@ -1230,10 +1261,12 @@ const olcuAlan = () =>
         })
       : "";
 const yokNot = () =>
-  `<p class="not">${CLAUDE_URL ? `<b>Burada yalnızca insan, araç, ağaç, bitki, kaya ve dağ üretilir.</b> İnternette araştırıp her nesneyi tasarlayan sürüm Claude içindeki sayfadır. Orada ürettiğini GLB olarak kaydedip burada açabilirsin.</p><a class="iki" style="display:block;text-align:center;text-decoration:none;color:inherit;margin-top:9px" href="${CLAUDE_URL}" target="_blank" rel="noopener">Claude sayfasını aç</a>` : "Serbest tasarım bu görünümde kapalı.</p>"}`;
+  `<p class="not">${CLAUDE_URL ? `<b>Burada yazıdan yalnızca insan, araç, ağaç, bitki, kaya ve dağ üretilir${motorVar() ? "; fotoğraftan her nesne" : ""}.</b> İnternette araştırıp her nesneyi tasarlayan sürüm Claude içindeki sayfadır. Orada ürettiğini GLB olarak kaydedip burada açabilirsin.</p><a class="iki" style="display:block;text-align:center;text-decoration:none;color:inherit;margin-top:9px" href="${CLAUDE_URL}" target="_blank" rel="noopener">Claude sayfasını aç</a>` : "Serbest tasarım bu görünümde kapalı.</p>"}`;
 function cUret() {
   const bol =
-      (claude_ ? "" : `<div class="uyari">${claudeB ? "Claude'a bağlanılıyor…" : yokNot()}</div>`) +
+      (claude_ || (st.mod === "gorsel" && !claudeB && motorVar())
+        ? ""
+        : `<div class="uyari">${claudeB ? "Claude'a bağlanılıyor…" : yokNot()}</div>`) +
       `<div class="bol">${[
         ["metin", "Metin"],
         ["gorsel", "Görsel"],
@@ -1265,6 +1298,30 @@ function cUret() {
       g();
     };
     bag({ ur: uretMetin });
+  } else if (!claude_ && st.mod === "gorsel" && motorVar()) {
+    I.innerHTML =
+      bol +
+      `<div class="yer bir"><label class="${st.gor.on ? "dolu" : ""}">${st.gor.on ? `<img src="${(st.gor.on.u ||= URL.createObjectURL(st.gor.on))}" alt="">` : ""}<span>${st.gor.on ? "Değiştir" : "Fotoğraf seç"}</span><input type="file" accept="image/*" data-y="on"></label></div>${kalSec()}${olcuAlan()}<div class="yap">${hata()}<button class="ana" id="ur"${st.gor.on ? "" : " disabled"}>3B modele çevir</button></div><p class="not" style="margin-top:0" id="mt"></p>`;
+    I.querySelector(".yer input").onchange = (e) => {
+      if (e.target.files[0]) {
+        st.gor.on = e.target.files[0];
+        ciz();
+      }
+    };
+    bag({ ur: uretMotor });
+    indi().then((v) => {
+      const m = I.querySelector("#mt");
+      if (!m) return;
+      m.innerHTML = v
+        ? 'Motor telefonunda hazır. Hesap ve sınır yok, fotoğraf telefondan çıkmaz. <button id="msil" style="text-decoration:underline;padding:6px 0">Motoru sil</button>'
+        : "İlk kullanımda motor bir kez iner (485 MB, Wi-Fi önerilir). Sonrasında hesap, internet ve sınır yok; fotoğraf telefondan çıkmaz. Tek nesne, sade arka plan en iyi sonucu verir.";
+      const b = m.querySelector("#msil");
+      if (b)
+        b.onclick = async () => {
+          await motorSil();
+          ciz();
+        };
+    });
   } else if (!claude_)
     I.innerHTML =
       bol +
@@ -1587,7 +1644,7 @@ function cDuzenGenel() {
     hz1 = rc?.parcalar?.length === 1 && rc.parcalar[0].s === "hazir" ? rc.parcalar[0] : null,
     HG = hz1 && HAZIR[hz1.ad],
     hp = HG && varsayilan(hz1.ad, hz1.p);
-  I.innerHTML = `${rc && claude_ ? `<h2>Ne değişsin?</h2><textarea id="dg" placeholder="Örnek: kapıyı kırmızı yap, iki pencere daha ekle" aria-label="Değişiklik isteği">${esc(st.degMetin || "")}</textarea><div class="sira" style="margin-top:9px"><button class="iki" id="iyi">Kontrol et, geliştir</button><button class="ana" id="deg">Değiştir</button></div>${st.geriR?.length ? '<button class="iki" style="margin-top:9px;background:none" id="onc">Önceki tasarıma dön</button>' : ""}${hata()}` : ""}${st.kaynak?.length ? `<details><summary>Araştırılan kaynaklar</summary><div class="kyn">${st.kaynak.map((k) => `<a href="${esc(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.title)}</a>`).join("")}</div></details>` : ""}
+  I.innerHTML = `${o.userData.motor && st.motor ? `<p class="not" style="margin:0 0 12px">${esc(st.motor)}</p>` : ""}${rc && claude_ ? `<h2>Ne değişsin?</h2><textarea id="dg" placeholder="Örnek: kapıyı kırmızı yap, iki pencere daha ekle" aria-label="Değişiklik isteği">${esc(st.degMetin || "")}</textarea><div class="sira" style="margin-top:9px"><button class="iki" id="iyi">Kontrol et, geliştir</button><button class="ana" id="deg">Değiştir</button></div>${st.geriR?.length ? '<button class="iki" style="margin-top:9px;background:none" id="onc">Önceki tasarıma dön</button>' : ""}${hata()}` : ""}${st.kaynak?.length ? `<details><summary>Araştırılan kaynaklar</summary><div class="kyn">${st.kaynak.map((k) => `<a href="${esc(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.title)}</a>`).join("")}</div></details>` : ""}
   ${
     HG
       ? `<h2>${HG.ad} ayarları</h2>${HG.tip ? sec("h.tip", HG.tip[0], hp.tip, HG.tip[1]) : ""}${Object.entries(
@@ -1703,7 +1760,9 @@ function cDuzenGenel() {
     },
     iyi: () => degistir(st.degMetin?.trim() || "", true),
     onc: () => {
-      const e = st.geriR.pop();
+      if (st.busy) return;
+      const e = st.geriR?.pop();
+      if (!e) return;
       calis(async () => {
         await receteAc(e.r, { ort: false, olcek: e.ol, ad: e.ad });
         await kaydet(false);
@@ -2113,9 +2172,13 @@ function yuz() {
       k.parent.updateWorldMatrix(true, false);
       const pw = k.parent.getWorldQuaternion(new THREE.Quaternion()),
         hq = b("head").getWorldQuaternion(new THREE.Quaternion()),
-        r = hq
-          .clone()
-          .multiply((yuz.h ||= b("head").userData.restW?.clone().invert() || hq.clone().invert()));
+        r = hq.clone().multiply(
+          (() => {
+            const q = new THREE.Quaternion();
+            for (let x = b("head"); x?.isBone; x = x.parent) q.premultiply(x.userData.restQ || x.quaternion);
+            return q.invert();
+          })(),
+        );
       q.setFromEuler(E.set(x, y, 0));
       const w = r.clone().multiply(q).multiply(r.clone().invert());
       k.quaternion.copy(pw.clone().invert().multiply(w).multiply(pw)).multiply(k.userData.restQ);
@@ -2316,7 +2379,10 @@ $("#bOrt").onclick = () => {
 };
 $("#bOyn").onclick = () => {
   if (act) {
-    act.paused = !act.paused;
+    if (act.loop === THREE.LoopOnce && act.paused && act.time >= act.getClip().duration - 0.02) {
+      act.reset();
+      act.play();
+    } else act.paused = !act.paused;
     oynIk();
   }
 };

@@ -1,0 +1,6 @@
+android/app/build/
+android/build/
+android/.gradle/
+kaynak/node_modules/
+kaynak/dist/
+kaynak/out/

@@ -1,0 +1,6 @@
+import{open}from'./run.mjs';const x=await open();await x.p.evaluate(()=>init());
+const grab=async(n,a)=>{await x.p.evaluate(a=>shot(...a),a);const u=await x.p.evaluate(()=>R.domElement.toDataURL('image/jpeg',.9));(await import('fs')).writeFileSync(`/root/app/out/${n}.jpg`,Buffer.from(u.split(',')[1],'base64'))};
+const P=JSON.parse(process.argv[2]||'{}');console.log(JSON.stringify(await x.p.evaluate(p=>make(p),P)));const h=(P.height||178)/178;await grab('a1',[450,800,[.6,1.1*h,4.1],[0,.9*h,0],30]);await grab('a2',[640,800,[.12,1.66*h,.62],[0,1.635*h,.05],26]);await grab('a3',[500,800,[-.75,1.68*h,-.05],[0,1.64*h,.05],30]);await x.p.evaluate(c=>pose(...c),JSON.parse(process.argv[3]||'["Walk",0.3]'));await grab('a4',[450,800,[1.8,1.1,3.9],[0,.88,0],30]);
+await x.done();
+
+import{execSync}from'child_process';execSync(`python3 -c "from PIL import Image\na=[Image.open(f'/root/app/out/a{i}.jpg') for i in(1,2,3,4)]\nW=sum(i.width for i in a);o=Image.new('RGB',(W,800));x=0\nfor i in a:\n o.paste(i,(x,0));x+=i.width\no.save('/root/app/out/${process.argv[4]||'a'}.jpg')"`);

@@ -1,0 +1,11 @@
+import{open}from'./run.mjs';const x=await open('/dist/index.html',{width:390,height:800},{hasTouch:true,isMobile:true,deviceScaleFactor:1.5});const p=x.p;
+await p.route('**/test-kapisi.js',r=>r.fulfill({body:'',contentType:'text/javascript'}));await p.reload();
+await p.waitForFunction(()=>window.__y?.st.model&&!__y.st.busy,null,{timeout:120000});await p.waitForTimeout(900);await p.screenshot({path:'out/u1.png'});
+await p.fill('#met','45 yaşında kel sakallı güçlü adam, siyah deri ceket');await p.waitForTimeout(100);await p.click('#ur');await p.waitForTimeout(500);await p.waitForFunction(()=>!__y.st.busy,null,{timeout:120000});await p.waitForTimeout(900);
+await p.click('.sek[data-s=duzen]');await p.waitForTimeout(400);await p.screenshot({path:'out/u2.png'});
+await p.click('.sek[data-s=hareket]');await p.click('[data-a="Dance"]');await p.waitForTimeout(1500);await p.screenshot({path:'out/u3.png'});
+await p.click('.sek[data-s=aktar]');await p.waitForTimeout(500);await p.screenshot({path:'out/u4.png'});
+await p.click('.sek[data-s=kitap]');await p.waitForTimeout(700);await p.screenshot({path:'out/u5.png'});
+await p.click('.sek[data-s=uret]');await p.click('[data-m=gorsel]');await p.waitForTimeout(300);await p.screenshot({path:'out/u6.png'});await p.click('[data-m=cizim]');await p.waitForTimeout(300);await p.screenshot({path:'out/u7.png'});
+await p.evaluate(()=>__y.st.sekme='duzen');await p.click('.sek[data-s=kitap]');await p.click('[data-h=kopek]');await p.waitForTimeout(600);await p.waitForFunction(()=>!__y.st.busy);await p.click('[data-a="Walk"]');await p.click('#bKemik');await p.waitForTimeout(700);await p.screenshot({path:'out/u8.png'});
+await x.done();

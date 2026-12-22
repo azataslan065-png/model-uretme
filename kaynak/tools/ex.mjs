@@ -1,0 +1,4 @@
+import{open}from'./run.mjs';import fs from'fs';const x=await open('/dist/index.html',{width:390,height:800},{});const p=x.p;await p.route('**/test-kapisi.js',r=>r.fulfill({body:'',contentType:'text/javascript'}));await p.reload();
+await p.waitForFunction(()=>window.__y?.st.model&&!__y.st.busy,null,{timeout:120000});await p.evaluate(()=>{const c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){window.__ad=this.download;c.call(this)}});fs.mkdirSync('out/ex',{recursive:true});
+for(const f of(process.argv[2]||'glb,gltf,fbx,obj,stl,usdz,usd').split(',')){const[d]=await Promise.all([p.waitForEvent('download',{timeout:120000}),p.evaluate(f=>__y.aktar(f),f)]);const n='out/ex/m_'+f+'.'+({obj:'zip',usd:'zip'}[f]||f);await d.saveAs(n);console.log(await p.evaluate(()=>__ad),f,d.suggestedFilename(),fs.statSync(n).size>>10,'KB')}
+await x.done();

@@ -1,0 +1,3 @@
+import{open}from'./run.mjs';import fs from'fs';const x=await open();await x.p.evaluate(()=>init());await x.p.evaluate(p=>make(p),JSON.parse(process.argv[2]||'{}'));
+for(const k of['map','normalMap'])fs.writeFileSync(`out/tex_${k}.jpg`,Buffer.from((await x.p.evaluate(k=>{const c=G.userData.mats.skin[k].image;const d=document.createElement('canvas');d.width=d.height=900;d.getContext('2d').drawImage(c,0,0,900,900);return d.toDataURL('image/jpeg',.9)},k)).split(',')[1],'base64'));
+console.log(await x.p.evaluate(()=>{const g=G.children.find(c=>c.name==='Govde').geometry;return Object.keys(g.attributes)}));await x.done();

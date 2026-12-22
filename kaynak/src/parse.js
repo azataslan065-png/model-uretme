@@ -4,10 +4,14 @@ const COL={siyah:'#1b1b1d',beyaz:'#ece9e2',kırmızı:'#a02a2a',mavi:'#2c5590',l
 const HC={siyah:'#14100e',kumral:'#6b4526',sarı:'#c19a5b',sarışın:'#c19a5b',kahverengi:'#3b2415',kızıl:'#7a3216',beyaz:'#dedbd5',gri:'#8e8d8b',kır:'#8e8d8b',esmer:'#19120e'};
 const EC={mavi:'#4f7fa8',yeşil:'#4a6b4f',ela:'#7a6436',kahverengi:'#4b2d17',siyah:'#1f130c',gri:'#7f8a90'};
 const col=(t,re,M)=>{const k=Object.keys(M).join('|');const m=t.match(new RegExp(`(${k})\\s+(?:renkli\\s+|bir\\s+)?(?:${re})`));return m&&M[m[1]]};
-export const LIBW={kedi:/\bkedi/,kopek:/\bköpe[kğ](?!.*balı)/,tilki:/\btilki/,at:/\b(at|atı|aygır|kısrak)\b/,panda:/\bpanda/,kartal:/\b(kartal|şahin|doğan)\b/,marti:/\bmartı/,kopekbaligi:/köpek\s?balı/,balina:/\bbalina/,trex:/(t-?rex|tiranozor|tyranno)/,ejderha:/\bejder/,orumcek:/\börümce/,yilan:/\byılan/,kilic:/\bkılı[cç]/,balta:/\bbalta/,kalkan:/\bkalkan/,cekic:/\bçeki[cç]/,mizrak:/\bmızra/,kurek:/\bküre[kğ]/,tabanca:/\btabanca/,tufek:/\bpompalı|\btüfe[kğ]/,roket:/\broketatar/};
-const HUM=/\b(insan|adam|erkek|kadın|kız|çocuk|oğlan|genç|yaşlı|dede|nine|sporcu|futbolcu|güreşçi|doktor|öğretmen|işçi|karakter|kişi|delikanlı|teyze|amca)/;
-const CLOUD=/(robot|zırh|şövalye|büyücü|elf|ork|astronot|uzaylı|zombi|kral|asker|savaşçı|polis|süper|cyborg|heykel|kask|motosiklet|araba|gemi|uçak)/;
-export function suggest(text){const t=' '+text.toLocaleLowerCase('tr')+' ';if(!t.trim())return null;if(!CLOUD.test(t)&&HUM.test(t))return{motor:'cihaz',type:'human'};for(const k in LIBW)if(LIBW[k].test(t)&&t.trim().split(/\s+/).length<=3)return{motor:'cihaz',type:'lib',id:k};return{motor:'bulut'}}
+// Claude'un verdiği insan özellikleri
+const SEC={sac:['hair','kisa kivircik uzun kut atkuyrugu kazinmis kel'],sakal:['beard','yok kirli kisa uzun keci biyik'],ust:['top','tisort uzunkol kazak kapuson atlet ceket forma'],ustKumas:['topM','pamuk kot orgu deri yun teknik takim cizgili duz'],alt:['bottom','kot sort etek uzunetek tayt'],altKumas:['bottomM','pamuk kot orgu deri yun teknik takim cizgili duz'],ayakkabi:['shoe','spor bot yalin']},RNK={sacRenk:'hairC',goz:'eye',ustRenk:'topC',altRenk:'bottomC',ayakkabiRenk:'shoeC'},SAY={yas:['age',10,90],boy:['height',120,215],kilo:['weight',-1,1],kas:['muscle',-1,1],ten:['skin',0,1],cil:['freck',0,1]};
+export function insanP(o){const p=parseHuman(`${Number.isFinite(+o.yas)?(+o.yas|0)+' yaşında ':''}${o.cins==='kadin'?'kadın':'erkek'}. ${o.tarif||''}`);for(const k in SAY){const v=+o[k],[n,a,b]=SAY[k];if(o[k]!=null&&Number.isFinite(v))p[n]=Math.max(a,Math.min(b,v))}for(const k in SEC)if(SEC[k][1].split(' ').includes(o[k]))p[SEC[k][0]]=o[k];for(const k in RNK)if(/^#[0-9a-f]{6}$/i.test(o[k]||''))p[RNK[k]]=o[k];if(p.age<18){p.weight=Math.min(.5,p.weight);p.beard='yok'}return p}
+// Türkçede asıl nesne tamlamanın sonundadır: "çocuk bisikleti" bir bisiklettir
+const SON=/^(modeli?|modelini|3d|3b|üret|yap|çiz|tasarla|oluştur|istiyorum|olsun|lütfen|bana|bir|resmi)$/;
+const EK=/^(insan|adam|erkek|kadın|kız|çocuk|oğlan|genç|dede|nine|sporcu|futbolcu|güreşçi|delikanlı|teyze|amca|yaşlı|kişi)$/;
+export const anaAd=t=>{const w=t.toLocaleLowerCase('tr').split(/[,.;\n]/)[0].replace(/[^\p{L}\p{N}\s-]/gu,' ').trim().split(/\s+/).filter(Boolean);while(w.length>1&&SON.test(w[w.length-1]))w.pop();return{son:w[w.length-1]||'',iki:w.slice(-2).join(' '),ve:/\s(ve|ile)\s|\+/.test(t.toLocaleLowerCase('tr'))}};
+export const insanAd=a=>!a.ve&&EK.test(a.son);
 export function parseHuman(text){
   const t=' '+text.toLocaleLowerCase('tr')+' ',p=structuredClone(DEF),has=r=>r.test(t);p.seed=1+Math.random()*9999|0;
   if(has(/kadın|\bkız|teyze|nine|hanım/)){p.sex=0;p.hair='uzun';p.height=166;p.hairC='#3b2415';p.lipK=.8;p.brow=.65;p.muscle=-.05}

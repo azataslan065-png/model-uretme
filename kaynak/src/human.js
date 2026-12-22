@@ -65,7 +65,7 @@ const sst=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*
 const ezT=(b,sl,slv)=>(x,y,z,a)=>a>=0?sl*sst(slv*.2,slv,a):b*sst(.40,.10,y)+.004;
 const ezB=(th,cf)=>(x,y,z)=>th*sst(.10,-.05,y)*(1-sst(-.2,-.4,y))+cf*sst(-.2,-.5,y);
 const TOPD={tisort:{slv:.66,hem:.018,th:.007,lo:.35,ez:ezT(.012,.012,.66)},uzunkol:{slv:1.93,hem:.018,th:.007,lo:.25,ez:ezT(.01,.004,1.9)},kazak:{slv:1.95,hem:.018,th:.011,lo:.4,ez:ezT(.012,.005,1.9)},kapuson:{slv:1.95,hem:.018,th:.015,lo:.5,ez:ezT(.014,.007,1.9)},atlet:{slv:.02,hem:.018,th:.006,lo:.15,neck:.55,ez:ezT(.007,0,1)},ceket:{slv:1.96,hem:.018,th:.018,lo:.45,neck:.6,ez:ezT(.014,.006,1.9)},forma:{slv:.72,hem:.018,th:.008,lo:.45,ez:ezT(.018,.018,.72)}};
-const BOTD={kot:{len:-.745,waist:.10,th:.0035,lo:.3,ez:ezB(.005,.013)},sort:{len:-.30,waist:.10,th:.0035,lo:.4,ez:ezB(.018,.02)},tayt:{len:-.725,waist:.10,th:.0022,lo:0},etek:{skirt:-.26,waist:.10,th:.004,lo:.1},uzunetek:{skirt:-.66,waist:.10,th:.004,lo:.1}};
+const BOTD={kot:{len:-.745,waist:.10,th:.0035,lo:.3,ez:ezB(.005,.013)},sort:{len:-.30,waist:.10,th:.0035,lo:.4,ez:ezB(.011,.012)},tayt:{len:-.725,waist:.10,th:.0022,lo:0},etek:{skirt:-.26,waist:.10,th:.004,lo:.1},uzunetek:{skirt:-.66,waist:.10,th:.004,lo:.1}};
 // ---- parça topolojisi (önbellekli)
 const topo=new Map();
 function part(key,group,sel,L,hem){

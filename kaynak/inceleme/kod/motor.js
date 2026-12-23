@@ -1,6 +1,6 @@
 // Telefonda çalışan fotoğraf -> 3B motoru (TripoSR, MIT). Ayrı iş parçacığında çalışır.
 import * as ort from "./ort/ort.webgpu.min.mjs";
-import { bol } from "./onnxbol.js";
+import { bol, oku } from "./onnxbol.js";
 ort.env.wasm.wasmPaths = new URL("./ort/", import.meta.url).href;
 const CEK =
   +(/[?&]c=(\d)/.exec(location.search) || [])[1] || 0
@@ -86,10 +86,24 @@ async function dosya(ad, bas, pay) {
   await k.getFileHandle(ad + ".tamam", { create: true });
   return new Uint8Array(await (await h.getFile()).arrayBuffer());
 }
+// inen ağ dosyası kesik ya da bozuksa silip bir kez yeniden indir
+async function saglam(ad, bas, pay) {
+  const d = await dosya(ad, bas, pay);
+  try {
+    if (oku(d).some((x) => x.f === 7)) return d;
+  } catch {}
+  const k = await (await navigator.storage.getDirectory()).getDirectoryHandle("motor");
+  for (const a of [ad + ".tamam", ad]) await k.removeEntry(a).catch(() => {});
+  const y = await dosya(ad, bas, pay);
+  try {
+    if (oku(y).some((x) => x.f === 7)) return y;
+  } catch {}
+  throw new Hata("Motor dosyası bozuk indi. Bağlantını kontrol edip yeniden dene.");
+}
 async function yukle(islemci = false) {
   if (S) return;
-  const d = await dosya("decoder.onnx", 0, 0.005),
-    g0 = await dosya("triplane_q8.onnx", 0.005, 0.005);
+  const d = await saglam("decoder.onnx", 0, 0.005),
+    g0 = await saglam("triplane_q8.onnx", 0.005, 0.005);
   let g = g0;
   try {
     const r = bol(g0, 8);

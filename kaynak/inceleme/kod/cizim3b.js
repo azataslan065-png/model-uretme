@@ -200,9 +200,27 @@ export function oku(kn, { foto = false, G = 250 } = {}) {
   }
   let M = en.ic;
   for (let i = 0; i < A; i++) if (D[i]) M[i] = 0;
-  const cizgiler = NK.reduce((a, v) => a + v, 0);
+  let dolu = 0;
+  for (let y = 2; y < H - 2; y++)
+    for (let q = 2; q < W - 2; q++) {
+      const i = y * W + q;
+      if (!M[i]) continue;
+      if (K[i]) {
+        dolu++;
+        continue;
+      }
+      if (NK[i]) continue;
+      let u = 0;
+      for (let b = -2; b < 3 && !u; b++)
+        for (let a = -2; a < 3; a++)
+          if (NK[i + b * W + a]) {
+            u = 1;
+            break;
+          }
+      if (!u) dolu++;
+    }
   if (en.say < 30) throw { kul: "Çizim bulunamadı. Nesnenin dış çizgisini kapalı bir şekil olarak çiz." };
-  const ince = cizgiler > en.say * 0.8;
+  const ince = dolu < en.say * 0.12;
   if (ince) M = genis(M, W, H, 1);
   // çok küçük lekeleri at
   {
@@ -228,6 +246,8 @@ export function oku(kn, { foto = false, G = 250 } = {}) {
     }
     for (const l of L2) if (l.length < Math.max(8, enb * 0.004)) for (const i of l) M[i] = 0;
   }
+  if (M.reduce((a, v) => a + v, 0) < 12 || (dolu < 12 && !NK.some((v) => v)))
+    throw { kul: "Çizimde dolu alan kalmamış. Delik boyasını azalt ya da nesnenin dış çizgisini çiz." };
   // iç çizgi: dış kenardan içeride kalan mürekkep
   const du = uzak(
       M.map((v) => (v ? 0 : 1)),
@@ -389,6 +409,7 @@ function ag(X, Y, Z, f) {
       }
   return [V, T];
 }
+const TAVAN = 5e6;
 // biçim: 'sis' (yumuşak hacim) | 'duz' (levha) | 'don' (eksen çevresinde)
 export async function cizimden(
   kn,
@@ -450,6 +471,35 @@ export async function cizimden(
       }
     }
     cx = cx / n - ox;
+    // yarısı çizilmişse eksen düz kenardır: satır uçları bir yanda hizalı, öbür yanda değişken
+    const uc = [];
+    for (let y = 0; y < Y; y++) {
+      let a = -1,
+        b = -1;
+      for (let x = 0; x < X; x++)
+        if (S(M, x, y)) {
+          if (a < 0) a = x;
+          b = x;
+        }
+      if (a >= 0) uc.push([a, b]);
+    }
+    const ort = (q) => uc.reduce((t, u) => t + u[q], 0) / uc.length,
+      sap = (q) => {
+        const m = ort(q);
+        return Math.sqrt(uc.reduce((t, u) => t + (u[q] - m) ** 2, 0) / uc.length);
+      },
+      sa = sap(0),
+      sb = sap(1),
+      gen = Math.max(...uc.map((u) => u[1])) - Math.min(...uc.map((u) => u[0])) + 1;
+    let yan = 0;
+    if (o.ince) {
+      const u0 =
+          [...uc.slice(0, 3), ...uc.slice(-3)].reduce((t, u) => t + (u[0] + u[1]) / 2, 0) / Math.min(6, uc.length * 2),
+        m = (ort(0) + ort(1)) / 2;
+      if (gen > 12 && Math.abs(u0 - m) > gen * 0.12) yan = u0 < m ? 1 : -1;
+    } else if (sb > gen * 0.05 && sa < Math.min(sb * 0.3, gen * 0.05)) yan = 1;
+    else if (sa > gen * 0.05 && sb < Math.min(sa * 0.3, gen * 0.05)) yan = -1;
+    if (yan) cx = yan > 0 ? Math.min(...uc.map((u) => u[0])) - 0.5 : Math.max(...uc.map((u) => u[1])) + 0.5;
     const R = new Float32Array(Y).fill(-1);
     for (let y = 0; y < Y; y++) {
       let a = 0,
@@ -460,7 +510,7 @@ export async function cizimden(
           if (d > 0) a = Math.max(a, d + 0.5);
           else b = Math.max(b, 0.5 - d);
         }
-      R[y] = a || b ? (a && b ? (a + b) / 2 : Math.max(a, b)) : -1.5;
+      R[y] = a || b ? (a && b && !yan ? (a + b) / 2 : Math.max(a, b)) : -1.5;
     }
     {
       // kenarı çizimin kendi çözünürlüğünde ölç: ızgara basamakları halka yapmasın
@@ -484,7 +534,7 @@ export async function cizimden(
           if (a < 0) continue;
           const l = (cT - a) * k,
             r = (b + 1 - cT) * k;
-          t += l > 1 && r > 1 ? (l + r) / 2 : Math.max(l, r);
+          t += l > 1 && r > 1 && !yan ? (l + r) / 2 : Math.max(l, r);
           n++;
         }
         if (n && Math.abs(t / n - R[y]) < 2.5) R[y] = t / n;
@@ -507,7 +557,7 @@ export async function cizimden(
     Z = Math.ceil(rm) * 2 + 7;
     zc = (Z - 1) / 2;
     f = (x, y, z) => (R2[y] <= 0 ? -1 : R2[y] - Math.hypot(x - cx, z - zc));
-    o.don = { cx, X2: Math.ceil(rm) * 2 + 7 };
+    o.don = { cx, yan, X2: Math.ceil(rm) * 2 + 7 };
   } else if (bicim === "duz") {
     const D = Math.max(2, (kalin * 0.42 + 0.03) * Math.min(X, Y) * 0.5),
       pah = Math.min(3, D * 0.4);
@@ -542,7 +592,14 @@ export async function cizimden(
     zc = (Z - 1) / 2;
     f = (x, y, z) => S(qs, x, y) - (z - zc) * (z - zc);
   }
-  if (X * Y * Z > 9e6) throw { kul: "Çizim çok büyük. Biraz daha küçük çiz." };
+  // telefon belleği için hücre tavanı: aşılırsa daha seyrek ızgarayla yeniden
+  const hucre = (o.don ? o.don.X2 : X) * Y * Z;
+  if (hucre > TAVAN && G > 70)
+    return cizimden(
+      kn,
+      { bicim, kalin, ana, cizgi, foto, ucgen, G: Math.max(70, Math.floor(G * Math.cbrt(TAVAN / hucre) * 0.97)) },
+      is,
+    );
   is("Yüzey kuruluyor", 0.55);
   await new Promise((r) => setTimeout(r, 20));
   let kx = 0,
@@ -613,7 +670,8 @@ export async function cizimden(
       ar = z < -0.01;
     for (let j = i; j < i + 3; j++) {
       let gx = P.getX(j) + ox,
-        gy = -P.getY(j) + oy; // silüet kenarında bir tık içeri bak
+        gy = -P.getY(j) + oy;
+      if (o.don?.yan) gx = kay + ox + o.don.yan * Math.abs(gx - ox - kay); // silüet kenarında bir tık içeri bak
       const cxx = cl(Math.round(gx), 1, W - 2),
         cyy = cl(Math.round(gy), 1, H - 2);
       if (du[cyy * W + cxx] < 2.2) {
@@ -646,7 +704,7 @@ export async function cizimden(
   t.anisotropy = 8;
   g.computeBoundingBox();
   const b = g.boundingBox,
-    s = 1 / Math.max(b.max.x - b.min.x, b.max.y - b.min.y);
+    s = 1 / Math.max(1e-6, b.max.x - b.min.x, b.max.y - b.min.y);
   g.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2);
   g.scale(s, s, s);
   const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: t, roughness: 0.62, metalness: 0 }));

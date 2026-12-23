@@ -215,7 +215,7 @@ export function resmet(c, { ops = D.ops, altlik = false, haric = null } = {}) {
 }
 function hatirla(c, ops, an) {
   const e =
-    ON.length < 7 ? { c: Object.assign(document.createElement("canvas"), { width: CW, height: CH }) } : ON.shift();
+    ON.length < 4 ? { c: Object.assign(document.createElement("canvas"), { width: CW, height: CH }) } : ON.shift();
   e.c.getContext("2d").drawImage(c, 0, 0);
   Object.assign(e, { ops, an, foto: D.foto });
   ON.push(e);
@@ -678,6 +678,10 @@ export function ac({ kapanis, tost, fotoSec }) {
   }
   k.querySelectorAll("header [data-b]").forEach((b) => (b.onclick = () => dugme(b.dataset.b)));
   // --- dokunma ---
+  const kisKur = () => {
+    const [a, b] = [...P.values()];
+    kis = { d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z, tx, ty };
+  };
   const iptal = () => {
     if (is && is.t !== "bitti") {
       is = null;
@@ -691,8 +695,7 @@ export function ac({ kapanis, tost, fotoSec }) {
     P.set(e.pointerId, { x: e.clientX, y: e.clientY, kalem: e.pointerType === "pen" });
     if (P.size === 2) {
       iptal();
-      const [a, b] = [...P.values()];
-      kis = { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z, tx, ty };
+      kisKur();
       is = null;
       return;
     }
@@ -859,17 +862,14 @@ export function ac({ kapanis, tost, fotoSec }) {
   const bitir = (e) => {
     if (!P.delete(e.pointerId)) return;
     if (kis) {
-      if (P.size < 2) {
-        kis = null;
-        P.forEach((v, i) => P.set(i, { ...v, ol: 1 }));
-      }
+      P.size < 2 ? (kis = null) : kisKur();
       is = null;
       return;
     }
     const i = is;
     is = null;
     if (!i || i.t === "bitti") return;
-    if (e.type === "pointercancel") {
+    if (e.type !== "pointerup") {
       bas();
       return;
     }
@@ -901,7 +901,7 @@ export function ac({ kapanis, tost, fotoSec }) {
       secDegis(d, d);
     }
   };
-  M.onpointerup = M.onpointercancel = bitir;
+  M.onpointerup = M.onpointercancel = M.onlostpointercapture = bitir;
   M.onwheel = (e) => {
     e.preventDefault();
     const b = M.getBoundingClientRect(),
@@ -936,6 +936,7 @@ export function ac({ kapanis, tost, fotoSec }) {
       ro.disconnect();
       k.remove();
       sakla();
+      ON.length = 0;
       kapanis();
     },
     kapat = () => {

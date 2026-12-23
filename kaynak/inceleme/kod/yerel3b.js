@@ -90,7 +90,9 @@ export async function motorSil() {
   } catch {}
 }
 // arka planı siler: saydam görsel varsa dokunmaz, yoksa küçük motor (U²-Net), olmazsa renk benzerliği
+let kesW = null;
 export async function arkaSil(blob) {
+  kesW?.terminate();
   const b = await createImageBitmap(blob),
     k = Math.min(1, 1280 / Math.max(b.width, b.height)),
     c = document.createElement("canvas");
@@ -120,7 +122,7 @@ export async function arkaSil(blob) {
   for (let i = 0; i < 102400; i++) for (let j = 0; j < 3; j++) g[j * 102400 + i] = (d[i * 4 + j] / mx - O[j]) / S[j];
   let m = null;
   try {
-    const w = new Worker(adres(), { type: "module" });
+    const w = (kesW = new Worker(adres(), { type: "module" }));
     try {
       m = (
         await new Promise((ok, no) => {
@@ -138,6 +140,7 @@ export async function arkaSil(blob) {
       ).d;
     } finally {
       w.terminate();
+      if (kesW === w) kesW = null;
     }
   } catch (e) {
     console.warn("kes", e);

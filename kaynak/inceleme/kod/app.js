@@ -498,6 +498,8 @@ async function glb(buf) {
 // ---------- dıştan model ----------
 async function disModel(blob, ad) {
   const o = await glb(await blob.arrayBuffer());
+  if (!MS.meshes(o.scene).some((m) => m.geometry.attributes.position?.count > 2))
+    throw { kul: "Bu dosyada 3B yüzey yok, açılacak model bulunamadı." };
   const g = new THREE.Group();
   g.add(o.scene);
   const b = new THREE.Box3().setFromObject(g),
@@ -673,6 +675,19 @@ async function denetim(r) {
   return d.bosta?.length && oturt(r, d) ? o() : d;
 }
 async function receteAc(r, { ort = true, olcek = 1, ad } = {}) {
+  if (r.on) {
+    const u = r.on,
+      { on: _, ...y } = r;
+    const es = Math.max(...u) / Math.min(...u) < 1.001;
+    await receteAc(y, { ort: false, olcek: olcek * (es ? u[0] : 1), ad });
+    if (!es) {
+      olcekle(st.model, ...u, 0);
+      st.model.userData.degisti = 1;
+    }
+    if (ort) ortala();
+    bilgi();
+    return;
+  }
   ad = ad || String(r.ad || "Tasarım").slice(0, 40);
   if (r.insan) {
     const p = insanP(r.insan);
@@ -746,6 +761,34 @@ async function tasarla(istek, gorsel = []) {
   }, true);
 }
 const istekMetin = () => [st.metin.trim(), st.kat && `(tür: ${st.kat.ad})`].filter(Boolean).join(" ");
+// yazıdaki ölçü: alışılmış aralıktaysa tasarım o ölçüyle kurulur, değilse ya da aile kullanmıyorsa sonuç ölçeklenir
+async function olcuyeUydur(r, metin) {
+  const o = olcuBul(metin),
+    v = [o.en, o.boy, o.der];
+  if (!v.some((x) => x > 0)) return r;
+  const olc = async (q) => {
+      const g = await uretRecete({ ...q, canli: null, hareketler: [] }, { kalite: "low", tex: 64 }),
+        b = kutu(g).getSize(new THREE.Vector3()).toArray();
+      MS.meshes(g).forEach((m) => m.geometry.dispose());
+      return b;
+    },
+    yal = tasarlaYerel(metin, r.aile, true),
+    b0 = await olc(yal),
+    uc = v.some((x, i) => x > 0 && (x / b0[i] < 0.55 || x / b0[i] > 1.9)),
+    q = uc ? yal : r,
+    b = uc ? b0 : await olc(r),
+    k = v.map((x, i) => (x > 0 ? x / b[i] : 0)),
+    t = k.filter(Boolean);
+  if (t.every((x) => x > 0.86 && x < 1.16)) return r;
+  const u =
+    t.length === 1
+      ? [t[0], t[0], t[0]]
+      : (() => {
+          const g = t.reduce((a, x) => a * x, 1) ** (1 / t.length);
+          return k.map((x) => x || g);
+        })();
+  return { ...q, on: u };
+}
 const yerel = () => {
   const h = st.metin.trim() || st.kat?.ad || "";
   if (!h) return null;
@@ -761,7 +804,7 @@ async function uretMetin() {
   await calis(async () => {
     if (m.type === "tas") {
       is("Tasarım kuruluyor", 0.3);
-      await receteAc(m.r);
+      await receteAc(await olcuyeUydur(m.r, st.metin));
       olcuUygula();
     } else if (m.type === "gen") {
       is("Model kuruluyor", 0.3);
@@ -2829,6 +2872,10 @@ const dosya = (f) => {
   if (!f) return;
   if (/image\//.test(f.type)) {
     st.sekme = "uret";
+    if (!claude_) {
+      fotoSec(f);
+      return;
+    }
     st.mod = "gorsel";
     const y = ["on", "arka", "sol", "sag"].find((k) => !st.gor[k]) || "on";
     st.gor[y] = f;
@@ -3017,6 +3064,7 @@ R.domElement.addEventListener("webglcontextlost", (e) => {
   }
 })();
 window.__y = {
+  parseHuman,
   ciz_: () => uretCizimYerel(),
   prcBasla,
   tasarlaYerel,

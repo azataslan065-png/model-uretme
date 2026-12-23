@@ -1,7 +1,7 @@
 // ONNX grafiğindeki dikkat (attention) hesabını sorgu ekseninde parçalara böler: tepe bellek parça sayısı kadar düşer, sonuç aynıdır.
 const td = new TextDecoder(),
   te = new TextEncoder();
-function oku(b) {
+export function oku(b) {
   const L = [];
   let p = 0;
   const vi = () => {
@@ -24,6 +24,7 @@ function oku(b) {
     if (w === 0) v = vi();
     else if (w === 2) {
       const n = Number(vi());
+      if (!(n >= 0 && p + n <= b.length)) throw new Error("onnx eksik");
       d = b.subarray(p, p + n);
       p += n;
     } else if (w === 5) p += 4;

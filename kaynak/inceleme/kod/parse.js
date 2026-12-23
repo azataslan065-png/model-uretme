@@ -133,7 +133,8 @@ export function parseHuman(text) {
     if (!p.sex) p.hair = "kut";
   } else if (p.age > 50) p.hairC = "#6e6a66";
   if ((m = t.match(/(\d{3})\s*cm/))) p.height = Math.max(120, Math.min(215, +m[1]));
-  else if ((m = t.match(/(\d)[.,](\d{2})/))) p.height = Math.max(120, Math.min(215, +m[1] * 100 + +m[2]));
+  else if ((m = t.match(/(?<!\d)([12])[.,](\d{2})(?!\d|\s*(?:kg|kilo|yaş|lira|tl))/)))
+    p.height = Math.max(120, Math.min(215, +m[1] * 100 + +m[2]));
   else if (has(/uzun boylu/)) p.height += 12;
   else if (has(/kısa boylu/)) p.height -= 12;
   if (has(/şişman|kilolu|obez|tombul/)) {

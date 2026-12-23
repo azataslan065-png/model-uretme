@@ -2904,12 +2904,12 @@ export function bul(t) {
     );
   return kalan.length ? null : en.a;
 }
-export function tasarlaYerel(t, aile) {
+export function tasarlaYerel(t, aile, olcusuz) {
   const a = aile ? A.find((x) => x.ad === aile) : bul(t);
   if (!a) return null;
   const k = kucuk(t),
     o = olcuBul(k),
-    q = { t: k, r: renkBul(k), m: malBul(k), ...o };
+    q = { t: k, r: renkBul(k), m: malBul(k), ...(olcusuz ? {} : o) };
   const r = a.f(q),
     M = {},
     kul = new Set();

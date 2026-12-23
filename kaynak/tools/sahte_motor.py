@@ -24,3 +24,14 @@ g=h.make_graph(N,'d',[h.make_tensor_value_info('features',T.FLOAT,['N',120])],[h
 m=h.make_model(g,opset_imports=[h.make_opsetid('',17)],ir_version=8);onnx.checker.check_model(m);onnx.save(m,'/root/app/out/mot/decoder.onnx')
 from PIL import Image,ImageDraw
 i=Image.new('RGB',(900,700),(235,235,230));d=ImageDraw.Draw(i);d.ellipse((250,200,650,560),fill=(180,40,30));d.rectangle((420,120,480,240),fill=(20,60,140));i.save('/root/app/out/mot/foto.jpg')
+# aynı kameradan görüntü: çizgili, saydam zeminli
+n=900;T_=np.tan(np.radians(20));yy,xx=np.mgrid[0:n,0:n];sx=(xx+.5)/n*2-1;sy=1-(yy+.5)/n*2
+dv=np.stack([-np.ones_like(sx),sx*T_,sy*T_],-1);o_=np.array([1.9,0,0])/.87;dv=dv/.87
+def val(p):
+    e=lambda c,r:1-(((p-np.array(c))/np.array(r))**2).sum(-1)
+    return np.maximum(np.maximum(e((0,0,-.1),(.6,.3,.3)),e((.5,0,.3),(.15,.12,.2))),e((0,.35,0),(.1,.12,.1)))
+hit=np.full((n,n),-1.);P=np.zeros((n,n,3))
+for t in np.linspace(.9,2.9,700):
+    p=o_+dv*t;v=val(p);k=(hit<0)&(v>0);hit[k]=t;P[k]=p[k]
+m=hit>0;st=(np.floor(P[...,2]*14)%2==0);im=np.zeros((n,n,4),np.uint8);im[m]=[200,40,30,255];im[m&st]=[20,200,40,255];Image.fromarray(im).save('/root/app/out/mot/foto.png')
+import skimage,os;Image.open(os.path.join(os.path.dirname(skimage.__file__),'data/coffee.png')).convert('RGB').save('/root/app/out/mot/fincan.jpg')

@@ -18,8 +18,10 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 - [x] 10a. Hesapsız, sınırsız üretim: fotoğraftan 3B motoru (TripoSR int8, MIT) tarayıcıda çalışır; `motor.js`, `yerel3b.js`. Sahte motorla sınandı (`tools/mot.mjs`)
 - [x] 10b. İlk telefon denemesi (23.12 02:28): motor indi ve yüklendi, işlemciyle hesapta Chrome sekmesi bellekten kapandı
 - [x] 10b2. `onnxbol.js`: dikkat hesabı 8 parçaya bölünüyor (sentetik ölçümde ek bellek 850 -> 184 MB, sonuç aynı); ekran kartı bilgisi ve kapanma izi eklendi
-- [ ] 10b3. AZAT yeniden denesin. Yine kapanırsa: yerel (native) motorlu APK; bunun için test APK'sı kuralına istisna onayı gerekir
-- [ ] 10c. Çalışırsa: yazıdan görsel üreten açık motor (yaklaşık 2,3 GB) ve arka plan silme eklenip yazı -> görsel -> 3B tamamlansın
+- [x] 10b3. TELEFONDA ÇALIŞTI (23.12 02:51, ayakkabı): 202 sn, tek çekirdek, 44 adım bölündü; ekran kartını tarayıcı vermiyor
+- [x] 10b4. Arka plan silme (U²-Net p, 4,5 MB), çok çekirdek (`yalitim.js`), fotoğraf ayrıntısının modele aktarımı, doku dikişleri giderildi
+- [x] 10c. Yazıdan her nesne: Vikipedi/Vikiveri/Commons'tan özgür lisanslı fotoğraf bul -> seç -> 3B (`ara.js`). 2,3 GB'lık resim motoruna gerek kalmadı
+- [ ] 10d. AZAT telefonda denesin: süre, arama sonuçlarının kalitesi
 - [ ] 9. Onaydan sonra kök ve APK güncellensin (köktekinde eski bulut bölümü duruyor)
 - [x] 8. Onayla kök sürüm ve APK (2026-12-22)
 ## Notlar / kararlar

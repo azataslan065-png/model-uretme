@@ -35,7 +35,7 @@ if is_.get('foto'):
     if is_.get('coz'):yaz('decoder.onnx',open('/tmp/decoder.onnx','rb').read())
     S=ort.InferenceSession('/tmp/triplane_q8.onnx')
     for ad,u in is_['foto'].items():
-        im=kes(Image.open(io.BytesIO(al(u))));b=io.BytesIO();im.save(b,'WEBP',quality=88);yaz(ad+'.webp',b.getvalue())
+        time.sleep(2);im=kes(Image.open(io.BytesIO(al(u))));b=io.BytesIO();im.save(b,'WEBP',quality=88);yaz(ad+'.webp',b.getvalue())
         a=np.asarray(im);ys,xs=np.where(a[...,3]>100);im=im.crop((xs.min(),ys.min(),xs.max()+1,ys.max()+1));k=512*.85/max(im.size);im=im.resize((max(1,round(im.width*k)),max(1,round(im.height*k))),Image.LANCZOS)
         c=Image.new('RGBA',(512,512));c.paste(im,((512-im.width)//2,(512-im.height)//2));q=np.asarray(c).astype('f4')/255;A=q[...,3:];t=(q[...,:3]*A+.5*(1-A)).transpose(2,0,1)[None].astype('f4')
         t0=time.time();r=S.run(['triplane'],{'image':t})[0];print('SURE',ad,time.time()-t0,r.shape);yaz(ad+'.tp',r.astype('f2').tobytes())

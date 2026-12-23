@@ -1,7 +1,11 @@
-{"ara":[
-{"ad":"spw","q":"filetype:bitmap intitle:\"2018 Volkswagen Golf Sportwagen\"","n":10},
-{"ad":"rear","q":"filetype:bitmap intitle:\"Volkswagen Golf\" intitle:rear","n":10},
-{"ad":"trex","q":"filetype:bitmap Tyrannosaurus figure toy","n":10},
-{"ad":"trex2","q":"filetype:bitmap Tyrannosaurus life-size model","n":10},
-{"ad":"kopek","q":"filetype:bitmap intitle:dog intitle:side standing \"white background\"","n":8},
-{"ad":"ayak","q":"filetype:bitmap intitle:sneaker OR intitle:shoe \"white background\"","n":8}]}
+{
+ "coz": 1,
+ "foto": {
+  "golfA": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/2018_Volkswagen_Golf_Sportwagen_S_TSI_4Motion%2C_Front_Right%2C_11-21-2021.jpg/960px-2018_Volkswagen_Golf_Sportwagen_S_TSI_4Motion%2C_Front_Right%2C_11-21-2021.jpg",
+  "golfB": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/2018_Volkswagen_Golf_Sportwagen_S_TSI_4Motion%2C_Rear_Right%2C_11-21-2021.jpg/960px-2018_Volkswagen_Golf_Sportwagen_S_TSI_4Motion%2C_Rear_Right%2C_11-21-2021.jpg",
+  "koyuA": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/2018_Volkswagen_Golf_Sportwagen_TSI_4Motion%2C_Front_Left%2C_11-21-2021.jpg/960px-2018_Volkswagen_Golf_Sportwagen_TSI_4Motion%2C_Front_Left%2C_11-21-2021.jpg",
+  "koyuB": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/2018_Volkswagen_Golf_Sportwagen_TSI_4Motion%2C_Rear_Right%2C_11-21-2021.jpg/960px-2018_Volkswagen_Golf_Sportwagen_TSI_4Motion%2C_Rear_Right%2C_11-21-2021.jpg",
+  "trex": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Tyrannosaurus-Rex-model.jpg/960px-Tyrannosaurus-Rex-model.jpg",
+  "gold": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2018_Volkswagen_Golf_R-Line_TSi_EVO_S-A_1.5_Rear.jpg/960px-2018_Volkswagen_Golf_R-Line_TSi_EVO_S-A_1.5_Rear.jpg"
+ }
+}

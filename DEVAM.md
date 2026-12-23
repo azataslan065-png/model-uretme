@@ -24,6 +24,7 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 - [x] 10d. Telefonda denendi (23.12): ayakkabı 98 sn, yazıdan gramofon 100 sn, 4 çekirdek. Bağcık bölgesinde baklava biçimli beyaz benek kaldı
 - [x] 10e. `benek.js`: bozuk ızgara hücrelerinin benekleri siliniyor; renk her üçgende 15 noktada soruluyor (doku adımı kısalsın diye)
 - [x] 10f. Ayakkabı telefonda yeniden denendi: beyaz benekler gitti. Kayıtlı model açılınca süre satırı ve fotoğraf kaynağı artık korunuyor
+- [x] 10g. Gemini 2. ve 3. dosya (15 bulgu) `tools/gem2.mjs` ile canlandırıldı. Gerçek ve düzeltildi: OBJ normalsiz dış GLB, LOD/sadeleştirme 2 üçgenli ağ, 4096x1 doku; önlem: duzelt kemik listesi, buildSkeleton, makeClip, godot klip listesi; kullanılmayan `project` silindi. Geçersiz: autoSkin sınırı, aoMap, FBX klip, repair indeks, mpu, malzemesiz ağ
 - [ ] 11a. KÖK (web): `node build.mjs kok` artık motoru da içeriyor; AZAT onaylayınca dist + ort köke kopyalanır
 - [ ] 11b. APK: Android WebView çok çekirdek (SharedArrayBuffer) vermiyor, motor tek çekirdekte kalır. ÖNCE yerel motor (onnxruntime-android) eklenmeli; Ana.java/build.gradle ort/, .mjs, .wasm, .onnx dosyalarını da tanımıyor
 - [ ] 9. Onaydan sonra kök ve APK güncellensin (köktekinde eski bulut bölümü duruyor)

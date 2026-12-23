@@ -1,9 +1,14 @@
 # Fotoğraf motorunu GitHub makinesinde özgür lisanslı Wikimedia fotoğraflarıyla çalıştırıp ara sonucu günlüğe yazar (geliştirme aracı)
-import io,os,base64,json,urllib.request,urllib.parse,time
+import io,os,base64,json,urllib.request,urllib.parse,urllib.error,time
 import numpy as np,onnxruntime as ort
 from PIL import Image
 UA={'User-Agent':'ModelUretme-lab/1.0 (github.com/azataslan065-png/model-uretme)'}
-def al(u):return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=180).read()
+def al(u):
+    for d in range(7):
+        try:return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=180).read()
+        except urllib.error.HTTPError as e:
+            if e.code not in(429,503) or d==6:raise
+            time.sleep(min(90,15*2**d))
 def yaz(ad,b):
     if os.environ.get('LAB_DIR'):open(os.environ['LAB_DIR']+'/'+ad,'wb').write(b);print('yazıldı',ad,len(b));return
     s=base64.b64encode(b).decode()
@@ -33,6 +38,7 @@ for q in is_.get('ara',[]):
     except Exception as e:print('ARAHATA',q,e)
 # denetim: her seferinde başka, önceden denenmemiş fotoğraf (sıra çalışma numarasından gelir)
 for q in is_.get('taze',[]):
+    time.sleep(is_.get('ara_sn',0))
     try:
         for p in ara(q['q'],12)[q.get('atla',0):]:
             i=p['imageinfo'][0]

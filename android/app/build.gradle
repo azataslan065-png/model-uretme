@@ -58,4 +58,5 @@ android {
 dependencies {
     implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.28.0'
     implementation 'org.godotengine:godot:4.8.0.stable'
+    implementation 'androidx.fragment:fragment:1.8.5'
 }

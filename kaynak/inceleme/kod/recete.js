@@ -1,23 +1,6 @@
 // Claude'un yazdığı tasarım tarifini (JSON) 3B modele çeviren motor
 import * as THREE from "three";
-import {
-  Kit,
-  V,
-  T,
-  mix,
-  cl,
-  rng,
-  kutu,
-  torna,
-  sil,
-  kure,
-  simit,
-  cek,
-  kirik,
-  yuzey,
-  kart,
-  yaprakDoku,
-} from "./kit.js";
+import { Kit, V, T, mix, cl, rng, kutu, torna, sil, kure, simit, cek, kirik, yuzey, kart, yaprakDoku } from "./kit.js";
 import { ARAC } from "./g_arac.js";
 import { DOGA, kayaGeo } from "./g_doga.js";
 import { guessJoints, isaretle, autoSkin, storeRest } from "./rig.js";
@@ -40,11 +23,7 @@ export function varsayilan(id, o = {}) {
 }
 const say = (x, d = 0) => (Number.isFinite(+x) && x !== null && x !== "" ? +x : d),
   uc = (a, d = [0, 0, 0]) =>
-    Array.isArray(a)
-      ? [say(a[0], d[0]), say(a[1], d[1]), say(a[2], d[2])]
-      : typeof a === "number"
-        ? [a, a, a]
-        : d,
+    Array.isArray(a) ? [say(a[0], d[0]), say(a[1], d[1]), say(a[2], d[2])] : typeof a === "number" ? [a, a, a] : d,
   poz = (x) => Math.max(1e-4, Math.abs(say(x, 0.1)));
 const nokta = (l, n) =>
   (Array.isArray(l) ? l : [])
@@ -454,8 +433,7 @@ function eklemBul(k, ek, ad, ekk, M) {
   if (ekk && p && p.clone().applyMatrix4(M).distanceTo(p) < ek.boy * 0.002) ekk = "";
   const key = ad + "|" + ekk;
   if (ek.ej.has(key)) return ek.ej.get(key).i;
-  const ust =
-    t?.ust && t.ust !== ad && (ek.der = (ek.der || 0) + 1) < 12 ? eklemBul(k, ek, String(t.ust), ekk, M) : 0;
+  const ust = t?.ust && t.ust !== ad && (ek.der = (ek.der || 0) + 1) < 12 ? eklemBul(k, ek, String(t.ust), ekk, M) : 0;
   ek.der = 0;
   const i = k.E.length;
   k.E.push({
@@ -594,10 +572,7 @@ function parca(k, q, ek, dr = 0) {
           break;
         }
         case "simit":
-          k.add(
-            m,
-            simit(poz(q.R ?? 0.5), poz(q.r ?? 0.1), k.n(56, 20), k.n(18, 8), cl(say(q.aci, 360), 1, 360) * D),
-          );
+          k.add(m, simit(poz(q.R ?? 0.5), poz(q.r ?? 0.1), k.n(56, 20), k.n(18, 8), cl(say(q.aci, 360), 1, 360) * D));
           break;
         case "loft":
           loft(k, q, m);
@@ -608,12 +583,7 @@ function parca(k, q, ek, dr = 0) {
         case "kaya":
           k.add(
             m,
-            kayaGeo(
-              uc(q.b, [1, 1, 1]).map(poz),
-              cl(say(q.puruz, 1), 0, 2),
-              say(q.tohum, ek.n),
-              Math.min(1, k.q * 0.6),
-            ),
+            kayaGeo(uc(q.b, [1, 1, 1]).map(poz), cl(say(q.puruz, 1), 0, 2), say(q.tohum, ek.n), Math.min(1, k.q * 0.6)),
           );
           break;
         case "yaprak":
@@ -808,8 +778,8 @@ export async function uretRecete(
       va = new Set(Object.keys(r.isaret || {}).concat(r.canli === "ejderha" ? kn : []));
     for (const x of ["kanat_1_l", "kulak_l", "hortum_1"])
       if (va.has(x))
-        (x[1] === "a" ? kn : x[0] === "k" ? ["kulak_uc_l"] : ["hortum_2", "hortum_3", "hortum_uc"]).forEach(
-          (y) => va.add(y),
+        (x[1] === "a" ? kn : x[0] === "k" ? ["kulak_uc_l"] : ["hortum_2", "hortum_3", "hortum_uc"]).forEach((y) =>
+          va.add(y),
         );
     const J = guessJoints(rg, G, va),
       M = {};
@@ -904,8 +874,7 @@ function denetle(log, L) {
   const P = new Map();
   for (const [pi, , g] of log) {
     let p = P.get(pi);
-    if (!p)
-      P.set(pi, (p = { pi, i: +pi.split(":")[0], y: /:y$/.test(pi), g: [], bb: new THREE.Box3(), n: 0 }));
+    if (!p) P.set(pi, (p = { pi, i: +pi.split(":")[0], y: /:y$/.test(pi), g: [], bb: new THREE.Box3(), n: 0 }));
     p.g.push(g);
     g.computeBoundingBox();
     p.bb.union(g.boundingBox);
@@ -1076,9 +1045,7 @@ export const raporMetni = (r, d) => {
     f = (x) => +x.toFixed(3);
   return (
     [
-      ...d.bosta
-        .slice(0, 25)
-        .map((x) => `${ad(x.i)} gövdeye değmiyor; en yakın yüzey [${x.d.map(f)}] m ötede.`),
+      ...d.bosta.slice(0, 25).map((x) => `${ad(x.i)} gövdeye değmiyor; en yakın yüzey [${x.d.map(f)}] m ötede.`),
       ...d.gomulu
         .slice(0, 25)
         .map((x) => `${ad(x.i)} yüzeyinin %${Math.round(x.f * 100)}'i ${ad(x.kim)} içinde gömülü.`),
@@ -1087,11 +1054,7 @@ export const raporMetni = (r, d) => {
 };
 export const numarali = (r) => {
   const { parcalar, ...b } = r;
-  return (
-    JSON.stringify(b) +
-    "\nPARÇALAR:\n" +
-    (parcalar || []).map((p, i) => `#${i} ${JSON.stringify(p)}`).join("\n")
-  );
+  return JSON.stringify(b) + "\nPARÇALAR:\n" + (parcalar || []).map((p, i) => `#${i} ${JSON.stringify(p)}`).join("\n");
 };
 // yalnızca değişen parçaları uygula
 export function yama(r, y) {

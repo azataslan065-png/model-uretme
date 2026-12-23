@@ -114,8 +114,7 @@ export class Kit {
   // ad: malzeme anahtarı; g: geometri; m: yerleşim
   add(ad, g, m, o = {}) {
     g = g.index ? g.toNonIndexed() : g.clone();
-    for (const k of Object.keys(g.attributes))
-      if (!["position", "normal", "uv"].includes(k)) g.deleteAttribute(k);
+    for (const k of Object.keys(g.attributes)) if (!["position", "normal", "uv"].includes(k)) g.deleteAttribute(k);
     if (!g.attributes.normal) g.computeVertexNormals();
     const d = this.def?.[ad];
     if (!o.uv) {
@@ -209,10 +208,7 @@ export class Kit {
         g.deleteAttribute("skinIndex");
         g.deleteAttribute("skinWeight");
       }
-      const m = new (hr ? THREE.SkinnedMesh : THREE.Mesh)(
-        g,
-        await malzeme(ad, def[ad] || ["duz", "#999999"], this),
-      );
+      const m = new (hr ? THREE.SkinnedMesh : THREE.Mesh)(g, await malzeme(ad, def[ad] || ["duz", "#999999"], this));
       m.name = ad;
       G.add(m);
     }
@@ -246,8 +242,7 @@ export async function malzeme(ad, [tur, c1 = "#cccccc", c2 = "#666666", x = {}],
     });
   else if (tur === "mat") m = new THREE.MeshStandardMaterial({ color: c1, roughness: 0.8, metalness: 0 });
   else if (tur === "krom") m = new THREE.MeshStandardMaterial({ color: c1, roughness: 0.12, metalness: 1 });
-  else if (tur === "celik")
-    m = new THREE.MeshStandardMaterial({ color: c1, roughness: 0.38, metalness: 0.9 });
+  else if (tur === "celik") m = new THREE.MeshStandardMaterial({ color: c1, roughness: 0.38, metalness: 0.9 });
   else if (tur === "cam")
     m = new THREE.MeshPhysicalMaterial({
       color: c1,
@@ -262,12 +257,7 @@ export async function malzeme(ad, [tur, c1 = "#cccccc", c2 = "#666666", x = {}],
   else if (tur === "koyucam")
     m = new THREE.MeshPhysicalMaterial({ color: c1, roughness: 0.06, metalness: 0.4, clearcoat: 1 });
   else if (tur === "isik")
-    m = new THREE.MeshStandardMaterial({
-      color: c1,
-      emissive: c1,
-      emissiveIntensity: x.e ?? 1.1,
-      roughness: 0.25,
-    });
+    m = new THREE.MeshStandardMaterial({ color: c1, emissive: c1, emissiveIntensity: x.e ?? 1.1, roughness: 0.25 });
   else if (tur === "doku") {
     m = new THREE.MeshStandardMaterial({
       map: x.map,
@@ -332,8 +322,7 @@ export function kirik(g, co = 0.6) {
     B = V(0, 0, 0),
     C = V(0, 0, 0),
     k = new Map(),
-    key = (i) =>
-      Math.round(p.getX(i) * 1e5) + "," + Math.round(p.getY(i) * 1e5) + "," + Math.round(p.getZ(i) * 1e5);
+    key = (i) => Math.round(p.getX(i) * 1e5) + "," + Math.round(p.getY(i) * 1e5) + "," + Math.round(p.getZ(i) * 1e5);
   for (let i = 0; i < n; i += 3) {
     A.fromBufferAttribute(p, i);
     B.fromBufferAttribute(p, i + 1).sub(A);
@@ -407,8 +396,7 @@ export function yuzey(k, nu, nv, f, sinif, o = {}) {
   for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) P.push(f(i / nu, j / nv, i, j));
   if (o.ters === undefined) {
     const c =
-      o.mer ||
-      P.reduce((a, p) => [a[0] + p[0] / P.length, a[1] + p[1] / P.length, a[2] + p[2] / P.length], [0, 0, 0]);
+      o.mer || P.reduce((a, p) => [a[0] + p[0] / P.length, a[1] + p[1] / P.length, a[2] + p[2] / P.length], [0, 0, 0]);
     let s = 0;
     for (let i = 0; i < nu; i++)
       for (let j = 0; j < nv; j++) {
@@ -435,8 +423,7 @@ export function yuzey(k, nu, nv, f, sinif, o = {}) {
         d = id(i, j + 1),
         q = o.ters ? [a, d, c, a, c, b] : [a, b, c, a, c, d];
       all.push(...q);
-      const s =
-        typeof sinif === "function" ? sinif((i + 0.5) / nu, (j + 0.5) / nv, P[a], P[c], P[b], P[d]) : sinif;
+      const s = typeof sinif === "function" ? sinif((i + 0.5) / nu, (j + 0.5) / nv, P[a], P[c], P[b], P[d]) : sinif;
       if (s) (by[s] ||= []).push(...q);
     }
   const N = P.map(() => V(0, 0, 0)),
@@ -476,13 +463,8 @@ export function yuzey(k, nu, nv, f, sinif, o = {}) {
   }
 }
 // kanat: kök/uç veter, açıklık, ok açısı, diyedral, kalınlık (x yönünde uzanır, veter z)
-export function kanat(
-  k,
-  ad,
-  { c0, c1, b, ok = 0, di = 0, t = 0.12, m, ayna = true, nu = 10, ns = 14, dik = false },
-) {
-  const pr = (x) =>
-    5 * t * (0.2969 * Math.sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4);
+export function kanat(k, ad, { c0, c1, b, ok = 0, di = 0, t = 0.12, m, ayna = true, nu = 10, ns = 14, dik = false }) {
+  const pr = (x) => 5 * t * (0.2969 * Math.sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4);
   const f = (u, v) => {
     const e = u > 0.94 ? Math.sqrt(Math.max(0, 1 - ((u - 0.94) / 0.06) ** 2)) : 1,
       c = mix(c0, c1, u) * (0.55 + 0.45 * e),

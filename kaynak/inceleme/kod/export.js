@@ -29,11 +29,7 @@ const png = (t) =>
       c.height = i.height;
       c.getContext("2d").drawImage(i, 0, 0);
     }
-    c.toBlob(
-      (b) => b.arrayBuffer().then((a) => r(new Uint8Array(a))),
-      jp(t) ? "image/jpeg" : "image/png",
-      0.92,
-    );
+    c.toBlob((b) => b.arrayBuffer().then((a) => r(new Uint8Array(a))), jp(t) ? "image/jpeg" : "image/png", 0.92);
   });
 const jp = (t) => t.userData?.mimeType === "image/jpeg",
   ext = (t) => (jp(t) ? "jpg" : "png");
@@ -58,7 +54,10 @@ function bakeStatic(o, flipV) {
       G.deleteAttribute("skinIndex");
       G.deleteAttribute("skinWeight");
       smoothN(G);
-    } else G.applyMatrix4(m.matrixWorld);
+    } else {
+      G.applyMatrix4(m.matrixWorld);
+      if (!G.attributes.normal) smoothN(G);
+    }
     if (flipV && G.attributes.uv) {
       const M = [].concat(m.material)[0];
       if (M.map?.flipY === false || !M.map) {
@@ -150,12 +149,7 @@ export function dortgen(ix, p) {
         B = X(b),
         C = X(c),
         D = X(d),
-        w = Math.max(
-          Math.abs(cos(C, B, A)),
-          Math.abs(cos(A, C, D)),
-          Math.abs(cos(D, A, B)),
-          Math.abs(cos(B, D, C)),
-        );
+        w = Math.max(Math.abs(cos(C, B, A)), Math.abs(cos(A, C, D)), Math.abs(cos(D, A, B)), Math.abs(cos(B, D, C)));
       if (w < 0.86) ad.push([w + (1 - n) * 2, t, u, c, a, d, b]);
     }
   ad.sort((x, y) => x[0] - y[0]);
@@ -192,7 +186,7 @@ function objYaz(s) {
   }
   return L.join("\n");
 }
-export async function exportModel(o, fmt, clips, { name = "model", mm = 150 } = {}) {
+export async function exportModel(o, fmt, clips = [], { name = "model", mm = 150 } = {}) {
   const skel = o.userData.skeleton;
   const safe = name.replace(/[^\p{L}\p{N}_-]+/gu, "_");
   if (fmt === "glb" || fmt === "gltf") {
@@ -265,10 +259,7 @@ export async function exportModel(o, fmt, clips, { name = "model", mm = 150 } = 
   }
   if (fmt === "fbx") {
     if (skel) resetPose(skel.bones[0]);
-    return [
-      safe + ".fbx",
-      new Blob([await fbx(o, skel ? clips : [], safe)], { type: "application/octet-stream" }),
-    ];
+    return [safe + ".fbx", new Blob([await fbx(o, skel ? clips : [], safe)], { type: "application/octet-stream" })];
   }
   if (fmt === "stl") {
     let N = Math.max(180, Math.min(420, Math.round(mm * 2))),
@@ -347,10 +338,7 @@ export async function exportModel(o, fmt, clips, { name = "model", mm = 150 } = 
     }
     const r = await new USDZExporter().parseAsync(s, { maxTextureSize: 2048 });
     if (fmt === "usdz") return [safe + ".usdz", new Blob([r], { type: "model/vnd.usdz+zip" })];
-    return [
-      safe + "_usd.zip",
-      new Blob([zipSync(unzipSync(new Uint8Array(r)))], { type: "application/zip" }),
-    ];
+    return [safe + "_usd.zip", new Blob([zipSync(unzipSync(new Uint8Array(r)))], { type: "application/zip" })];
   }
 }
 // ---------- İkili FBX 7.4 ----------
@@ -517,11 +505,7 @@ async function fbx(o, clips, name) {
       const a = nid();
       push(
         "NodeAttribute",
-        N(
-          "NodeAttribute",
-          [L(a), nmc(b.name, "NodeAttribute"), S("LimbNode")],
-          [N("TypeFlags", [S("Skeleton")])],
-        ),
+        N("NodeAttribute", [L(a), nmc(b.name, "NodeAttribute"), S("LimbNode")], [N("TypeFlags", [S("Skeleton")])]),
       );
       push(
         "Model",
@@ -706,8 +690,7 @@ async function fbx(o, clips, name) {
               a = d.data,
               lut = [c.r, c.g, c.b].map((k) => {
                 const l = new Uint8ClampedArray(256);
-                for (let i = 0; i < 256; i++)
-                  l[i] = Math.pow(Math.min(1, Math.pow(i / 255, 2.2) * k), 1 / 2.2) * 255;
+                for (let i = 0; i < 256; i++) l[i] = Math.pow(Math.min(1, Math.pow(i / 255, 2.2) * k), 1 / 2.2) * 255;
                 return l;
               });
             for (let i = 0; i < a.length; i += 4) {
@@ -981,10 +964,7 @@ async function fbx(o, clips, name) {
           "Document",
           [L(nid()), S("Sahne"), S("Scene")],
           [
-            P7(
-              ["SourceObject", "object", "", ""],
-              ["ActiveAnimStackName", "KString", "", "", takes[0]?.[0] || ""],
-            ),
+            P7(["SourceObject", "object", "", ""], ["ActiveAnimStackName", "KString", "", "", takes[0]?.[0] || ""]),
             N("RootNode", [L(0)]),
           ],
         ),
@@ -1029,9 +1009,7 @@ async function fbx(o, clips, name) {
   }
   w.u8(new Uint8Array(13));
   w.u8(
-    new Uint8Array([
-      0xfa, 0xbc, 0xab, 0x09, 0xd0, 0xc8, 0xd4, 0x66, 0xb1, 0x76, 0xfb, 0x83, 0x1c, 0xf7, 0x26, 0x7e,
-    ]),
+    new Uint8Array([0xfa, 0xbc, 0xab, 0x09, 0xd0, 0xc8, 0xd4, 0x66, 0xb1, 0x76, 0xfb, 0x83, 0x1c, 0xf7, 0x26, 0x7e]),
   );
   w.u8(new Uint8Array(4));
   let pad = 16 - (w.n % 16) || 16;
@@ -1041,9 +1019,7 @@ async function fbx(o, clips, name) {
   w.u8(vr);
   w.u8(new Uint8Array(120));
   w.u8(
-    new Uint8Array([
-      0xf8, 0x5a, 0x8c, 0x6a, 0xde, 0xf5, 0xd9, 0x7e, 0xec, 0xe9, 0x0c, 0xe3, 0x75, 0x8f, 0x29, 0x0b,
-    ]),
+    new Uint8Array([0xf8, 0x5a, 0x8c, 0x6a, 0xde, 0xf5, 0xd9, 0x7e, 0xec, 0xe9, 0x0c, 0xe3, 0x75, 0x8f, 0x29, 0x0b]),
   );
   return w.out();
 }

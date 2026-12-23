@@ -83,8 +83,7 @@ export function olcum(o, bones) {
     l.sort((a, b) => a - b);
     return l[Math.min(l.length - 1, (l.length * q) | 0)];
   };
-  for (const s of ["thigh", "calf", "upperarm", "lowerarm"])
-    R[s] = [0, 1, 2].map((i) => p(H[s + i], 0.8, 0.06));
+  for (const s of ["thigh", "calf", "upperarm", "lowerarm"]) R[s] = [0, 1, 2].map((i) => p(H[s + i], 0.8, 0.06));
   R.gx = p(gx, 0.93, 0.16);
   R.gz0 = p(gz, 0.05, -0.11);
   R.gz1 = p(gz, 0.95, 0.11);
@@ -100,10 +99,8 @@ export function duzelt(clip, ad, bones, M) {
       "spine_02",
       "spine_03",
       "neck_01",
-      "thigh_l",
-      "upperarm_l",
-      "lowerarm_l",
-      "hand_l",
+      "head",
+      ...["thigh", "calf", "foot", "upperarm", "lowerarm", "hand"].flatMap((x) => [x + "_l", x + "_r"]),
     ];
   if (need.some((x) => !ix.has(x))) return clip;
   const tq = {},
@@ -352,13 +349,7 @@ export function duzelt(clip, ad, bones, M) {
       const E2 = S.clone().addScaledVector(yon, x).addScaledVector(pol, y);
       don(u, new Q().setFromUnitVectors(E.sub(S).normalize(), E2.clone().sub(S).normalize()));
       fk();
-      don(
-        e,
-        new Q().setFromUnitVectors(
-          wp[h].clone().sub(wp[e]).normalize(),
-          hedef.clone().sub(wp[e]).normalize(),
-        ),
-      );
+      don(e, new Q().setFromUnitVectors(wp[h].clone().sub(wp[e]).normalize(), hedef.clone().sub(wp[e]).normalize()));
       fk();
       L[h].copy(wq[e].clone().invert().multiply(hq));
       fk();
@@ -407,9 +398,7 @@ export function nesneKlibi(c, bones, hs = [1, 1, 1]) {
         v = [];
       for (let i = 0; i < n; i++) {
         const u = i / (n - 1),
-          e = c.dongu
-            ? (1 - Math.cos(u * 2 * Math.PI * (h.tur || 1) + (h.faz || 0))) / 2
-            : u * u * (3 - 2 * u);
+          e = c.dongu ? (1 - Math.cos(u * 2 * Math.PI * (h.tur || 1) + (h.faz || 0))) / 2 : u * u * (3 - 2 * u);
         t.push(u * S);
         v.push(r.x + h.yol[0] * hs[0] * e, r.y + h.yol[1] * hs[1] * e, r.z + h.yol[2] * hs[2] * e);
       }
@@ -419,9 +408,7 @@ export function nesneKlibi(c, bones, hs = [1, 1, 1]) {
     const A = new V(...h.eksen).normalize(),
       ac = ((h.aci || 360) * Math.PI) / 180,
       n =
-        h.tip === "salla" || !c.dongu
-          ? 25
-          : Math.max(9, Math.ceil((Math.abs(ac) * (h.tur || 1)) / (Math.PI / 4)) + 1),
+        h.tip === "salla" || !c.dongu ? 25 : Math.max(9, Math.ceil((Math.abs(ac) * (h.tur || 1)) / (Math.PI / 4)) + 1),
       t = [],
       v = [],
       q = new Q();

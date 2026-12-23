@@ -88,13 +88,11 @@ export function ccApply(p, A, K, smooth = true) {
   for (let f = 0; f < nF; f++)
     for (let k = 0; k < K; k++)
       R[oF + f * K + k] =
-        (A[Q[f * 4] * K + k] + A[Q[f * 4 + 1] * K + k] + A[Q[f * 4 + 2] * K + k] + A[Q[f * 4 + 3] * K + k]) /
-        4;
+        (A[Q[f * 4] * K + k] + A[Q[f * 4 + 1] * K + k] + A[Q[f * 4 + 2] * K + k] + A[Q[f * 4 + 3] * K + k]) / 4;
   for (let e = 0; e < nE; e++)
     for (let k = 0; k < K; k++) {
       const m = (A[ea[e] * K + k] + A[eb[e] * K + k]) / 2;
-      R[oE + e * K + k] =
-        smooth && f1[e] >= 0 ? (m * 2 + R[oF + f0[e] * K + k] + R[oF + f1[e] * K + k]) / 4 : m;
+      R[oE + e * K + k] = smooth && f1[e] >= 0 ? (m * 2 + R[oF + f0[e] * K + k] + R[oF + f1[e] * K + k]) / 4 : m;
     }
   if (!smooth) {
     R.set(A.subarray(0, nV * K));
@@ -158,8 +156,7 @@ export function ccUV(p, U) {
   for (let f = 0; f < nF; f++)
     for (let k = 0; k < 2; k++)
       R[q + f * 2 + k] =
-        (U[T[f * 4] * 2 + k] + U[T[f * 4 + 1] * 2 + k] + U[T[f * 4 + 2] * 2 + k] + U[T[f * 4 + 3] * 2 + k]) /
-        4;
+        (U[T[f * 4] * 2 + k] + U[T[f * 4 + 1] * 2 + k] + U[T[f * 4 + 2] * 2 + k] + U[T[f * 4 + 3] * 2 + k]) / 4;
   return R;
 }
 export function ccWeights(p, I, W) {
@@ -188,8 +185,7 @@ export function ccWeights(p, I, W) {
     }
   };
   for (let e = 0; e < p.nE; e++) mix(p.nV + e, [p.ea[e], p.eb[e]]);
-  for (let f = 0; f < p.nF; f++)
-    mix(p.nV + p.nE + f, [p.Q[f * 4], p.Q[f * 4 + 1], p.Q[f * 4 + 2], p.Q[f * 4 + 3]]);
+  for (let f = 0; f < p.nF; f++) mix(p.nV + p.nE + f, [p.Q[f * 4], p.Q[f * 4 + 1], p.Q[f * 4 + 2], p.Q[f * 4 + 3]]);
   return [oi, ow];
 }
 export function qNormals(Q, P, n) {

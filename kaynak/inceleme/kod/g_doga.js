@@ -106,12 +106,7 @@ function agac(k, p) {
         new THREE.SphereGeometry(H * 0.017, 12, 9),
         T(t.x + Math.cos(i) * H * 0.028, t.y - H * 0.025, t.z + Math.sin(i) * H * 0.028),
       );
-    def.Yaprak = [
-      "doku",
-      "#ffffff",
-      0,
-      { map: yaprakDoku("palmiye", p.yaprak, p.yaprak2, k.seed), a: 0.4, cift: 1 },
-    ];
+    def.Yaprak = ["doku", "#ffffff", 0, { map: yaprakDoku("palmiye", p.yaprak, p.yaprak2, k.seed), a: 0.4, cift: 1 }];
   } else if (p.tip === "cam") {
     dal(k, [V(0, 0, 0), V(r.s(0.01) * H, H * 0.5, 0), V(0, H * 0.98, 0)], H * 0.026, H * 0.003);
     const n = k.n(26 * p.yap, 10);
@@ -124,12 +119,7 @@ function agac(k, p) {
         const a = (j / m) * 2 * PI + i * 1.7 + r.s(0.2),
           L = R * r.r(0.85, 1.12);
         if (t < 0.6)
-          dal(
-            k,
-            [V(0, y, 0), V(Math.cos(a) * L * 0.6, y - L * 0.1, Math.sin(a) * L * 0.6)],
-            H * 0.004,
-            H * 0.0015,
-          );
+          dal(k, [V(0, y, 0), V(Math.cos(a) * L * 0.6, y - L * 0.1, Math.sin(a) * L * 0.6)], H * 0.004, H * 0.0015);
         for (const q of [-0.42, 0, 0.42])
           k.add(
             "Yaprak",
@@ -141,12 +131,7 @@ function agac(k, p) {
           );
       }
     }
-    def.Yaprak = [
-      "doku",
-      "#ffffff",
-      0,
-      { map: yaprakDoku("igne", p.yaprak, p.yaprak2, k.seed), a: 0.35, cift: 1 },
-    ];
+    def.Yaprak = ["doku", "#ffffff", 0, { map: yaprakDoku("igne", p.yaprak, p.yaprak2, k.seed), a: 0.35, cift: 1 }];
   } else {
     const uc = [];
     const kok = (o, d, L, rr, sv) => {
@@ -203,11 +188,7 @@ function agac(k, p) {
         "doku",
         "#ffffff",
         0,
-        {
-          map: yaprakDoku(p.tip === "cicekli" ? "cicek" : "genis", p.yaprak, p.yaprak2, k.seed),
-          a: 0.4,
-          cift: 1,
-        },
+        { map: yaprakDoku(p.tip === "cicekli" ? "cicek" : "genis", p.yaprak, p.yaprak2, k.seed), a: 0.4, cift: 1 },
       ];
     }
   }
@@ -280,10 +261,7 @@ function bitki(k, p) {
             a = (j / 12) * 2 * PI,
             q = c.getPointAt(u),
             f = Math.min(n, Math.round(u * n)),
-            d = fr.normals[f]
-              .clone()
-              .multiplyScalar(Math.cos(a))
-              .addScaledVector(fr.binormals[f], Math.sin(a));
+            d = fr.normals[f].clone().multiplyScalar(Math.cos(a)).addScaledVector(fr.binormals[f], Math.sin(a));
           q.addScaledVector(d, R * 1.08);
           for (let s = 0; s < 3; s++) {
             const g = new THREE.ConeGeometry(B * 0.0016, B * 0.028, 3);
@@ -295,11 +273,7 @@ function bitki(k, p) {
             k.add(
               "Diken",
               g,
-              new THREE.Matrix4().compose(
-                q,
-                new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), w),
-                V(1, 1, 1),
-              ),
+              new THREE.Matrix4().compose(q, new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), w), V(1, 1, 1)),
             );
           }
         }
@@ -346,16 +320,10 @@ function bitki(k, p) {
               k.add(
                 "Tac",
                 kart(B * 0.055, B * 0.085 * (1 - c * 0.2), -0.5),
-                T(0, c * B * 0.008, 0, 0, (j / 9) * 2 * PI + c * 0.3, 0).multiply(
-                  T(0, 0, 0, 1.25 - c * 0.3, 0, 0),
-                ),
+                T(0, c * B * 0.008, 0, 0, (j / 9) * 2 * PI + c * 0.3, 0).multiply(T(0, 0, 0, 1.25 - c * 0.3, 0, 0)),
                 { uv: true },
               );
-          k.add(
-            "Orta",
-            new THREE.SphereGeometry(B * 0.022, 16, 10),
-            T(0, B * 0.012, 0, 0, 0, 0, [1, 0.6, 1]),
-          );
+          k.add("Orta", new THREE.SphereGeometry(B * 0.022, 16, 10), T(0, B * 0.012, 0, 0, 0, 0, [1, 0.6, 1]));
         });
         for (let j = 0; j < 2; j++)
           k.add(
@@ -405,11 +373,7 @@ export function kayaGeo(b, pz, sd, q = 1) {
   return g;
 }
 const kaya = (k, p) => {
-  k.add(
-    "Kaya",
-    kayaGeo([p.en, p.en * p.yuk, p.en * 0.85], p.puruz, k.seed, k.q),
-    T(0, p.en * p.yuk * 0.42, 0),
-  );
+  k.add("Kaya", kayaGeo([p.en, p.en * p.yuk, p.en * 0.85], p.puruz, k.seed, k.q), T(0, p.en * p.yuk * 0.42, 0));
   for (let i = 0; i < p.adet - 1; i++) {
     const s = p.en * k.r.r(0.15, 0.45),
       a = k.r() * 6.3;
@@ -439,9 +403,7 @@ function dag(k, p) {
     }
     return Math.max(
       0,
-      s * Math.pow(Math.max(0, 1 - d * 0.98), 1.15) * 1.25 +
-        0.28 * Math.pow(Math.max(0, 1 - d * 1.3), 1.3) -
-        0.035,
+      s * Math.pow(Math.max(0, 1 - d * 0.98), 1.15) * 1.25 + 0.28 * Math.pow(Math.max(0, 1 - d * 1.3), 1.3) - 0.035,
     );
   };
   const S = 1024,

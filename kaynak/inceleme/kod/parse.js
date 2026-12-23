@@ -168,10 +168,7 @@ export function parseHuman(text) {
   else if (has(/küt saç|kısa (\S+ )?saçlı kadın/)) p.hair = "kut";
   else if (has(/kısa (\S+ )?saç/)) p.hair = p.sex ? "kisa" : "kut";
   const hc =
-    col(t, "saç", HC) ||
-    (has(/sarışın/) && HC.sarışın) ||
-    (has(/kumral/) && HC.kumral) ||
-    (has(/kızıl/) && HC.kızıl);
+    col(t, "saç", HC) || (has(/sarışın/) && HC.sarışın) || (has(/kumral/) && HC.kumral) || (has(/kızıl/) && HC.kızıl);
   if (hc) p.hairC = hc;
   const ec = col(t, "göz", EC);
   if (ec) p.eye = ec;
@@ -214,11 +211,7 @@ export function parseHuman(text) {
     p.shoeC2 = "#1d1a18";
   }
   if (has(/yalın ?ayak/)) p.shoe = "yalin";
-  const tc = col(
-    t,
-    "tişört|kazak|ceket|mont|gömlek|sweat|kapüşon|forma|atlet|uzun kollu|deri|kot ceket",
-    COL,
-  );
+  const tc = col(t, "tişört|kazak|ceket|mont|gömlek|sweat|kapüşon|forma|atlet|uzun kollu|deri|kot ceket", COL);
   if (tc) p.topC = tc;
   const bc = col(t, "pantolon|şort|etek|tayt|kot", COL);
   if (bc) p.bottomC = bc;

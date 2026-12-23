@@ -5,9 +5,7 @@ export async function loadPack(bytes) {
   if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
     if (typeof DecompressionStream !== "undefined")
       bytes = new Uint8Array(
-        await new Response(
-          new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")),
-        ).arrayBuffer(),
+        await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(),
       );
     else {
       const { gunzipSync } = await import("fflate");

@@ -8,19 +8,10 @@ import { MeshoptDecoder } from "meshoptimizer";
 import { loadPack, PK } from "./pack.js";
 import * as H from "./human.js";
 import * as RG from "./rig.js";
-import {
-  uretRecete,
-  varsayilan,
-  HAZIR,
-  kurtar,
-  YONERGE,
-  yama,
-  numarali,
-  raporMetni,
-  oturt,
-} from "./recete.js";
+import { uretRecete, varsayilan, HAZIR, kurtar, YONERGE, yama, numarali, raporMetni, oturt } from "./recete.js";
 import { Kit } from "./kit.js";
-import { motorVar, indi, motorSil, fotodan3b } from "./yerel3b.js";
+import { motorVar, indi, motorSil, fotodan3b, sonIz, bilgiMetni, arkaSil, yalit } from "./yerel3b.js";
+import { fotoAra, fotoAl } from "./ara.js";
 import * as MS from "./mesh.js";
 import { exportModel, FMT } from "./export.js";
 import { parseHuman, insanP, anaAd, insanAd } from "./parse.js";
@@ -248,8 +239,7 @@ const kutu = (o) => {
   for (const m of MS.meshes(o)) {
     const p = m.geometry.attributes.position,
       s = Math.max(1, (p.count / 4000) | 0);
-    for (let i = 0; i < p.count; i += s)
-      b.expandByPoint(v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld));
+    for (let i = 0; i < p.count; i += s) b.expandByPoint(v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld));
   }
   return b;
 };
@@ -368,8 +358,7 @@ function bilgi() {
   }
   let t = 0;
   for (const m of MS.meshes(st.model))
-    if (!m.userData.tel)
-      t += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3;
+    if (!m.userData.tel) t += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3;
   $("#bilgi").innerHTML = `${esc(st.ad)}<br>${say(Math.round(t))} üçgen`;
 }
 function durdur() {
@@ -393,10 +382,7 @@ function oyna(n) {
   act = mixer.clipAction(c);
   const tek = c.userData.tek || /^(Die|Sit|Stand|Pick Up|Jump|Fall|Take Off|Land)$/.test(n);
   const gidis = st.model.userData.rig === "ozel" && tek;
-  act.setLoop(
-    gidis ? THREE.LoopPingPong : tek ? THREE.LoopOnce : THREE.LoopRepeat,
-    tek && !gidis ? 1 : Infinity,
-  );
+  act.setLoop(gidis ? THREE.LoopPingPong : tek ? THREE.LoopOnce : THREE.LoopRepeat, tek && !gidis ? 1 : Infinity);
   act.clampWhenFinished = true;
   mixer.addEventListener("finished", () => {
     oynIk();
@@ -446,7 +432,8 @@ async function calis(f, ip) {
   } catch (e) {
     if (e.name !== "AbortError" && !abort?.signal.aborted) {
       console.error(e);
-      st.hata = e.kul || hataAd(e);
+      st.hata =
+        (e.kul || hataAd(e)) + (e.bilgi ? ` (${[bilgiMetni(e.bilgi), e.ayr].filter(Boolean).join(" · ")})` : "");
     } else tost("Üretim durduruldu");
   } finally {
     uyku?.release?.().catch(() => {});
@@ -517,6 +504,7 @@ async function disModel(blob, ad) {
   n.name = ad;
   for (const m of MS.meshes(g)) {
     const q = m.geometry.clone().applyMatrix4(m.matrixWorld);
+    if (!q.attributes.normal) q.computeVertexNormals();
     const x = new THREE.Mesh(q, m.material);
     x.name = m.name || "Model";
     n.add(x);
@@ -559,8 +547,7 @@ function hataAd(e) {
   if (e?.code === "rate_limited" && e.reason === "usage_limit")
     return "Claude kullanım hakkın doldu. Hakkın yenilenince yeniden dene.";
   return (
-    HK[e?.code] ||
-    (e?.name === "QuotaExceededError" ? "Telefon hafızası dolu." : "İşlem tamamlanamadı. Yeniden dene.")
+    HK[e?.code] || (e?.name === "QuotaExceededError" ? "Telefon hafızası dolu." : "İşlem tamamlanamadı. Yeniden dene.")
   );
 }
 const ADET = { low: "25-45", medium: "45-90", high: "70-150", ultra: "100-190", film: "120-220" };
@@ -605,10 +592,7 @@ async function arastir(istek, sig) {
   }
 }
 // 2) tasarla ya da yama iste
-async function sor(
-  istek,
-  { gorsel = [], sig, canli = true, once = null, baslik = "Claude tasarlıyor" } = {},
-) {
+async function sor(istek, { gorsel = [], sig, canli = true, once = null, baslik = "Claude tasarlıyor" } = {}) {
   const t = [
     YONERGE(),
     once
@@ -789,24 +773,69 @@ const kucukB = async (f, S = 1400) => {
 };
 const KISI =
   "Görselde gerçek bir kişi varsa kimliğini çıkarma, yalnızca duruşunu ve kıyafetini genel bir figüre aktar.";
+// fotoğraf seçilince arka planı hemen sil ve sonucu göster
+async function fotoSec(b, ad, kay) {
+  st.gor.on = b;
+  st.fotoAd = ad || "";
+  st.fotoKay = kay || null;
+  st.kesik = null;
+  st.kesikU = null;
+  st.kesiyor = 1;
+  st.hata = null;
+  st.mod = "gorsel";
+  ciz();
+  I.scrollTop = 0;
+  const no = (st.kesNo = (st.kesNo || 0) + 1);
+  try {
+    const r = await arkaSil(b);
+    if (no !== st.kesNo) return;
+    const u = await new Promise((q) => r.c.toBlob(q, "image/png"));
+    st.kesik = r.c;
+    st.kesikU = URL.createObjectURL(u);
+  } catch (e) {
+    console.warn(e);
+    if (no === st.kesNo) st.hata = "Bu görsel açılamadı. JPG ya da PNG dene.";
+  }
+  if (no === st.kesNo) {
+    st.kesiyor = 0;
+    if (st.sekme === "uret") ciz();
+  }
+}
+async function fotoAraBas() {
+  const t = st.metin.trim();
+  if (!t) return;
+  await calis(async () => {
+    is("İnternette fotoğraf aranıyor", null);
+    const r = await fotoAra(t);
+    st.bul = { t, ...r };
+    if (!r.l.length)
+      throw {
+        kul: `"${t}" için uygun fotoğraf bulunamadı. Daha kısa ve genel bir ad yaz ya da kendi fotoğrafını kullan.`,
+      };
+  });
+  I.querySelector("#bul")?.scrollIntoView({ block: "start" });
+}
 async function uretMotor() {
   await calis(async (sig) => {
     durdur();
     const t0 = performance.now(),
       g = await fotodan3b(
-        st.gor.on,
+        st.ham ? st.ham : st.kesik || st.gor.on,
         {
           N: { low: 96, medium: 128, high: 160, ultra: 192, film: 224 }[st.kalite],
           ucgen: { low: 6000, medium: 14000, high: 26000, ultra: 50000, film: 80000 }[st.kalite],
-          tex: st.kalite === "low" ? 512 : /ultra|film/.test(st.kalite) ? 2048 : 1024,
+          tex: /low|medium/.test(st.kalite) ? 1024 : 2048,
           sig,
         },
         (m, v) => is(m, v, 1),
       );
     st.kaynak = null;
-    koy(g, "Fotoğraftan", { ort: true });
+    koy(g, st.fotoAd ? kisalt(st.fotoAd) : "Fotoğraftan", { ort: true });
+    st.kaynak = st.fotoKay
+      ? [{ url: st.fotoKay.say, title: [st.fotoKay.ad, st.fotoKay.yap, st.fotoKay.lis].filter(Boolean).join(" · ") }]
+      : null;
     olcuUygula();
-    st.motor = `Telefonda üretildi: ${Math.round((performance.now() - t0) / 1000)} sn (${g.userData.motor.gpu ? "ekran kartı" : "işlemci"}; ${g.userData.motor.sure.map((x) => (x / 1000).toFixed(1)).join(" + ")})`;
+    st.motor = `Telefonda üretildi: ${Math.round((performance.now() - t0) / 1000)} sn (${g.userData.motor.gpu ? "ekran kartı" : "işlemci"}; ${g.userData.motor.sure.map((x) => (x / 1000).toFixed(1)).join(" + ")} · doku ${g.userData.motor.son.map((x) => (x / 1000).toFixed(1)).join(" + ")}). ${bilgiMetni(g.userData.motor.bilgi)} · fotoğraf uyumu %${Math.round(g.userData.motor.uyum * 100)}${g.userData.motor.foto ? "" : " (ayrıntı aktarılmadı)"}${g.userData.motor.benek ? ` · ${g.userData.motor.benek} benek silindi` : ""}`;
     await kaydet();
     st.sekme = "duzen";
   }, true);
@@ -1063,6 +1092,10 @@ async function kaydet(yeni = true) {
       const [, b] = await temiz(() => exportModel(st.model, "glb", [], { name: st.ad }));
       if (c) oyna(c);
       r.glb = b;
+      if (u.motor) {
+        r.motor = st.motor;
+        r.kaynak = st.kaynak;
+      }
       r.rig = u.skeleton ? u.rig : null;
       if (u.rig === "ozel") {
         r.klipler = u.klipler;
@@ -1102,6 +1135,10 @@ async function ac(id) {
       });
       o.userData = r.rig && sk ? { rig: r.rig, skeleton: sk, bulut: 1 } : { bulut: 1 };
       if (r.klipler) Object.assign(o.userData, { klipler: r.klipler, hs: r.hs });
+      if (r.motor) {
+        o.userData.motor = {};
+        st.motor = r.motor;
+      }
       if (sk) {
         let k = sk.bones[0];
         while (k.parent?.isBone) k = k.parent;
@@ -1127,18 +1164,14 @@ async function indir(ad, b) {
   if (window.ModelDosya) {
     const id = ModelDosya.basla(ad, b.type || "application/octet-stream");
     if (!id)
-      throw Object.assign(new Error("kayit"), {
-        kul: "Dosya telefona kaydedilemedi. Depolama alanını kontrol et.",
-      });
+      throw Object.assign(new Error("kayit"), { kul: "Dosya telefona kaydedilemedi. Depolama alanını kontrol et." });
     const P = 768 * 1024;
     for (let i = 0; i < b.size; i += P) {
       const u = new Uint8Array(await b.slice(i, i + P).arrayBuffer());
       let s = "";
       for (let k = 0; k < u.length; k += 8192) s += String.fromCharCode.apply(null, u.subarray(k, k + 8192));
       if (!ModelDosya.ekle(id, btoa(s)))
-        throw Object.assign(new Error("kayit"), {
-          kul: "Dosya telefona kaydedilemedi. Depolama alanını kontrol et.",
-        });
+        throw Object.assign(new Error("kayit"), { kul: "Dosya telefona kaydedilemedi. Depolama alanını kontrol et." });
     }
     ModelDosya.bitir(id);
     return;
@@ -1158,8 +1191,7 @@ async function aktar(f) {
     const c = st.clip;
     durdur();
     const u = st.model.userData,
-      clips =
-        u.skeleton && st.animler !== false ? RG.clipNames(u).map((n) => RG.modelKlibi(st.model, n)) : [];
+      clips = u.skeleton && st.animler !== false ? RG.clipNames(u).map((n) => RG.modelKlibi(st.model, n)) : [];
     if (c && /^(stl|obj|usd)/.test(f) && st.pozla) {
       oyna(c);
       act.time = (st.pozT || 0) * act.getClip().duration;
@@ -1195,8 +1227,7 @@ const SEK = [
   ],
 ];
 $("nav").innerHTML = SEK.map(
-  ([k, a, p]) =>
-    `<button class="sek" role="tab" data-s="${k}"><svg viewBox="0 0 24 24">${p}</svg>${a}</button>`,
+  ([k, a, p]) => `<button class="sek" role="tab" data-s="${k}"><svg viewBox="0 0 24 24">${p}</svg>${a}</button>`,
 ).join("");
 $("nav").onclick = (e) => {
   const b = e.target.closest(".sek");
@@ -1255,40 +1286,54 @@ const olcuAlan = () =>
       .join("")}</div></details>`,
   gucSec = () =>
     claude_
-      ? sec("guc", "Tasarım", st.guc, {
-          tam: "Ayrıntılı: araştır, tasarla, denetle",
-          hizli: "Hızlı: doğrudan tasarla",
-        })
+      ? sec("guc", "Tasarım", st.guc, { tam: "Ayrıntılı: araştır, tasarla, denetle", hizli: "Hızlı: doğrudan tasarla" })
       : "";
 const yokNot = () =>
-  `<p class="not">${CLAUDE_URL ? `<b>Burada yazıdan yalnızca insan, araç, ağaç, bitki, kaya ve dağ üretilir${motorVar() ? "; fotoğraftan her nesne" : ""}.</b> İnternette araştırıp her nesneyi tasarlayan sürüm Claude içindeki sayfadır. Orada ürettiğini GLB olarak kaydedip burada açabilirsin.</p><a class="iki" style="display:block;text-align:center;text-decoration:none;color:inherit;margin-top:9px" href="${CLAUDE_URL}" target="_blank" rel="noopener">Claude sayfasını aç</a>` : "Serbest tasarım bu görünümde kapalı.</p>"}`;
+  `<p class="not">${CLAUDE_URL ? `${motorVar() ? "<b>Kapısı açılan, parçaları oynayan modeller</b> için Claude içindeki sayfayı kullan." : "<b>Burada yalnızca insan, araç, ağaç, bitki, kaya ve dağ üretilir.</b> Her nesneyi tasarlayan sürüm Claude içindeki sayfadır."} Orada ürettiğini GLB olarak kaydedip burada açabilirsin.</p><a class="iki" style="display:block;text-align:center;text-decoration:none;color:inherit;margin-top:9px" href="${CLAUDE_URL}" target="_blank" rel="noopener">Claude sayfasını aç</a>` : "Serbest tasarım bu görünümde kapalı.</p>"}`;
 function cUret() {
-  const bol =
-      (claude_ || (st.mod === "gorsel" && !claudeB && motorVar())
+  const uyr =
+      claude_ || (st.mod === "gorsel" && !claudeB && motorVar())
         ? ""
-        : `<div class="uyari">${claudeB ? "Claude'a bağlanılıyor…" : yokNot()}</div>`) +
-      `<div class="bol">${[
-        ["metin", "Metin"],
-        ["gorsel", "Görsel"],
-        ["cizim", "Çizim"],
-      ]
-        .map(([k, a]) => `<button data-m="${k}" aria-pressed="${st.mod === k}">${a}</button>`)
-        .join("")}</div>`,
+        : `<div class="uyari" style="margin:12px 0 0">${claudeB ? "Claude'a bağlanılıyor…" : yokNot()}</div>`,
+    bol = `<div class="bol">${[
+      ["metin", "Metin"],
+      ["gorsel", "Görsel"],
+      ["cizim", "Çizim"],
+    ]
+      .map(([k, a]) => `<button data-m="${k}" aria-pressed="${st.mod === k}">${a}</button>`)
+      .join("")}</div>`,
     cip = `<div class="cip">${KAT.map((k, i) => `<button data-c="${i}" aria-pressed="${st.kat === k}">${k.ad}</button>`).join("")}</div>`;
   if (st.mod === "metin") {
     I.innerHTML =
       bol +
-      `<textarea id="met" placeholder="${claude_ ? "Ne istersen yaz. Örnek: 40 cm boyunda, pirinç ayaklı eski bir gramofon" : "Örnek: kırmızı spor araba, 45 yaşında sakallı adam, çam ağacı"}" aria-label="Model tarifi">${esc(st.metin)}</textarea><div style="height:10px"></div>${cip}${gucSec()}${kalSec()}${olcuAlan()}<div class="yap">${hata()}<button class="ana" id="ur"></button></div><div id="mn"></div>`;
+      `<textarea id="met" placeholder="${claude_ ? "Ne istersen yaz. Örnek: 40 cm boyunda, pirinç ayaklı eski bir gramofon" : "Örnek: kırmızı spor araba, 45 yaşında sakallı adam, çam ağacı"}" aria-label="Model tarifi">${esc(st.metin)}</textarea>${claude_ || claudeB ? "" : `<p class="not" style="margin:7px 0 0">${motorVar() ? 'Ne istersen yaz. İnsan, araç, ağaç, bitki, kaya ve dağ anında kurulur; diğerleri fotoğraftan çıkarılır. <button id="gg" style="text-decoration:underline;color:var(--v);font-weight:600;padding:6px 0">Kendi fotoğrafını kullan</button>' : "Yazıdan: insan, araç, ağaç, bitki, kaya, dağ."}</p>`}<div style="height:10px"></div>${cip}${gucSec()}${kalSec()}${olcuAlan()}<div class="yap">${hata()}<button class="ana" id="ur"></button></div><div id="mn"></div>${!claude_ && st.bul?.l?.length ? `<h2 id="bul">"${esc(st.bul.t)}" fotoğrafları</h2><p class="not" style="margin:0 0 9px">Nesnenin tamamı görünen, tek nesneli olanı seç.</p><div class="izg">${st.bul.l.map((r, i) => `<button class="kart" data-f3="${i}"><img src="${esc(r.k)}" alt="${esc(r.ad)}" loading="lazy" crossorigin="anonymous"><span>${esc(r.lis || r.ad)}</span></button>`).join("")}</div>` : ""}${uyr}`;
+    I.querySelectorAll("[data-f3]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          const r = st.bul.l[+b.dataset.f3];
+          calis(async () => {
+            is("Fotoğraf alınıyor", null);
+            const c = await fotoAl(r);
+            fotoSec(c, st.bul.t, r);
+          });
+        }),
+    );
     const g = () => {
       const m = claude_ ? 1 : yerel(),
         d = st.metin.trim() || st.kat,
         b = I.querySelector("#ur");
-      b.textContent = claude_ ? "Tasarla" : "Üret";
-      b.disabled = st.busy || !d || !m;
+      const ar = !claude_ && !m && motorVar() && !!st.metin.trim();
+      b.textContent = claude_ ? "Tasarla" : ar ? "Fotoğraf ara" : "Üret";
+      b.disabled = st.busy || !d || (!m && !ar);
+      b.dataset.ar = ar ? 1 : "";
       I.querySelector("#mn").innerHTML = claude_
         ? '<p class="not" style="margin-top:0">Claude nesneyi önce internette araştırır, parça parça tasarlar, sonra sonucu inceleyip hataları düzeltir. Kendi Claude kullanım hakkından düşer, başka ücreti yoktur.</p>'
         : d && !m
-          ? '<p class="hata" style="margin-top:0">Bu nesne burada üretilemez, çünkü bu sayfa Claude&#39;a bağlı değil.</p>'
+          ? motorVar()
+            ? st.metin.trim()
+              ? '<p class="not" style="margin-top:0">Bu nesnenin özgür lisanslı fotoğraflarını internette bulurum. Birini seçersin, telefonun 3B modele çevirir.</p>'
+              : ""
+            : '<p class="hata" style="margin-top:0">Bu nesne burada yazıdan üretilemiyor. Claude sayfasını aç.</p>'
           : "";
     };
     g();
@@ -1297,16 +1342,19 @@ function cUret() {
       st.metin = t.value;
       g();
     };
-    bag({ ur: uretMetin });
+    bag({
+      ur: () => (I.querySelector("#ur").dataset.ar ? fotoAraBas() : uretMetin()),
+      gg: () => {
+        st.mod = "gorsel";
+        ciz();
+      },
+    });
   } else if (!claude_ && st.mod === "gorsel" && motorVar()) {
     I.innerHTML =
       bol +
-      `<div class="yer bir"><label class="${st.gor.on ? "dolu" : ""}">${st.gor.on ? `<img src="${(st.gor.on.u ||= URL.createObjectURL(st.gor.on))}" alt="">` : ""}<span>${st.gor.on ? "Değiştir" : "Fotoğraf seç"}</span><input type="file" accept="image/*" data-y="on"></label></div>${kalSec()}${olcuAlan()}<div class="yap">${hata()}<button class="ana" id="ur"${st.gor.on ? "" : " disabled"}>3B modele çevir</button></div><p class="not" style="margin-top:0" id="mt"></p>`;
+      `${sonIz && !st.busy ? `<p class="hata" style="margin:0 0 12px">Son denemede sayfa şu adımda kapandı: ${esc(sonIz)}</p>` : ""}<div class="yer bir"><label class="${st.gor.on ? "dolu" : ""}">${st.gor.on ? `<img class="${st.kesikU ? "kesik" : ""}" src="${st.kesikU || (st.gor.on.u ||= URL.createObjectURL(st.gor.on))}" alt="Seçilen fotoğraf">` : ""}<span>${st.kesiyor ? "Arka plan siliniyor…" : st.gor.on ? "Değiştir" : "Fotoğraf seç"}</span><input type="file" accept="image/*" data-y="on"></label></div>${kalSec()}${olcuAlan()}<div class="yap">${hata()}<button class="ana" id="ur"${st.gor.on && !st.kesiyor ? "" : " disabled"}>3B modele çevir</button></div><p class="not" style="margin-top:0" id="mt"></p>`;
     I.querySelector(".yer input").onchange = (e) => {
-      if (e.target.files[0]) {
-        st.gor.on = e.target.files[0];
-        ciz();
-      }
+      if (e.target.files[0]) fotoSec(e.target.files[0]);
     };
     bag({ ur: uretMotor });
     indi().then((v) => {
@@ -1314,7 +1362,7 @@ function cUret() {
       if (!m) return;
       m.innerHTML = v
         ? 'Motor telefonunda hazır. Hesap ve sınır yok, fotoğraf telefondan çıkmaz. <button id="msil" style="text-decoration:underline;padding:6px 0">Motoru sil</button>'
-        : "İlk kullanımda motor bir kez iner (485 MB, Wi-Fi önerilir). Sonrasında hesap, internet ve sınır yok; fotoğraf telefondan çıkmaz. Tek nesne, sade arka plan en iyi sonucu verir.";
+        : "İlk kullanımda motor bir kez iner (485 MB, Wi-Fi önerilir). Sonrasında hesap, internet ve sınır yok; fotoğraf telefondan çıkmaz. Nesnenin tamamı görünen, tek nesneli fotoğraf en iyi sonucu verir.";
       const b = m.querySelector("#msil");
       if (b)
         b.onclick = async () => {
@@ -1325,7 +1373,8 @@ function cUret() {
   } else if (!claude_)
     I.innerHTML =
       bol +
-      `<h2>${st.mod === "gorsel" ? "Görselden" : "Çizimden"} üretim</h2><p class="not" style="margin:0">Bu özellik yalnızca Claude sayfasında çalışır.</p>`;
+      `<h2>${st.mod === "gorsel" ? "Görselden" : "Çizimden"} üretim</h2><p class="not" style="margin:0">Bu özellik yalnızca Claude sayfasında çalışır.</p>` +
+      uyr;
   else if (st.mod === "gorsel") {
     const n = Object.values(st.gor).filter(Boolean).length;
     I.innerHTML =
@@ -1509,10 +1558,7 @@ function cDuzen() {
       renk("eye", "Göz rengi", p.eye) + G["Göz"].join("") + kay("brow", "Kaş sıklığı", p.brow, 0, 1, 0.05),
     ) +
     D("Kulak", G.Kulak.join("")) +
-    D(
-      "Dudak",
-      renk("lip", "Dudak rengi", p.lip) + kay("lipK", "Renk gücü", p.lipK, 0, 1, 0.05) + G.Dudak.join(""),
-    ) +
+    D("Dudak", renk("lip", "Dudak rengi", p.lip) + kay("lipK", "Renk gücü", p.lipK, 0, 1, 0.05) + G.Dudak.join("")) +
     D(
       "Saç ve sakal",
       sec("hair", "Saç", p.hair, H.HAIRS) +
@@ -1651,9 +1697,7 @@ function cDuzenGenel() {
           HG.s || {},
         )
           .map(([k, q]) =>
-            kay("h." + k, q.l, hp[k], q.a, q.b, q.s, (v) =>
-              q.f ? q.f(v) : q.s >= 1 ? v : "%" + Math.round(v * 100),
-            ),
+            kay("h." + k, q.l, hp[k], q.a, q.b, q.s, (v) => (q.f ? q.f(v) : q.s >= 1 ? v : "%" + Math.round(v * 100))),
           )
           .join("")}${Object.entries(HG.b || {})
           .map(
@@ -1725,9 +1769,7 @@ function cDuzenGenel() {
       calis(async () => {
         is("Model kuruluyor", 0.3);
         const rp = o.userData.rp;
-        koy(await uretRecete({ ...rc, parcalar: [{ ...hz1, p: hp }] }, rp, (m, v) => is(m, v)), st.ad, {
-          ort: false,
-        });
+        koy(await uretRecete({ ...rc, parcalar: [{ ...hz1, p: hp }] }, rp, (m, v) => is(m, v)), st.ad, { ort: false });
         await kaydet(false);
       });
     I.querySelectorAll('[data-k^="h."]').forEach((x) => {
@@ -1738,8 +1780,7 @@ function cDuzenGenel() {
           x.previousElementSibling.textContent = q.f ? q.f(v) : q.s >= 1 ? v : "%" + Math.round(v * 100);
         };
       x.onchange = () => {
-        hp[x.dataset.k.slice(2)] =
-          x.type === "checkbox" ? x.checked : x.type === "range" ? +x.value : x.value;
+        hp[x.dataset.k.slice(2)] = x.type === "checkbox" ? x.checked : x.type === "range" ? +x.value : x.value;
         uy();
       };
     });
@@ -2022,8 +2063,7 @@ function tasi(n, d, ay = true) {
   go(T.names.indexOf(n), false);
   const a = ayna(n);
   if (ay && st.sim && st.rigJ[n]) {
-    const b =
-      a !== n ? a : /_r$/.test(n) ? n.slice(0, -1) + "l" : /_R$/.test(n) ? n.slice(0, -1) + "L" : null;
+    const b = a !== n ? a : /_r$/.test(n) ? n.slice(0, -1) + "l" : /_R$/.test(n) ? n.slice(0, -1) + "L" : null;
     if (b && st.rigJ[b]) tasi(b, new THREE.Vector3(-d.x, d.y, d.z), false);
   }
   // zinciri işaretler arasında yeniden dağıt (omurga)
@@ -2120,9 +2160,7 @@ function cHareket() {
   I.innerHTML = `<h2>${u.rig === "ozel" ? "Hareketler" : `${say(kemikler().length)} kemikli iskelet hazır`}</h2><div class="anim"><button data-a="" aria-pressed="${!st.clip}">Duruş</button>${RG.clipNames(
     u,
   )
-    .map(
-      (n) => `<button data-a="${esc(n)}" aria-pressed="${st.clip === n}">${esc(RG.CLIPTR[n] || n)}</button>`,
-    )
+    .map((n) => `<button data-a="${esc(n)}" aria-pressed="${st.clip === n}">${esc(RG.CLIPTR[n] || n)}</button>`)
     .join(
       "",
     )}</div>${u.params ? `<h2>Yüz kemikleri</h2>${kay("jaw", "Çene açıklığı", st.jaw || 0, 0, 1, 0.02)}${kay("eyx", "Bakış sağ / sol", st.eyx || 0, -1, 1, 0.02)}${kay("eyy", "Bakış yukarı / aşağı", st.eyy || 0, -1, 1, 0.02)}` : ""}${u.joints ? '<button class="iki" style="margin-top:12px" id="yk">Eklemleri yeniden yerleştir</button>' : ""}${u.rig === "ozel" ? hrk : ""}${hata()}`;
@@ -2224,7 +2262,7 @@ async function cKitap() {
   } catch {}
   if (st.sekme !== "kitap") return;
   I.innerHTML = `<h2>Kaydettiklerin</h2>${l.length ? `<div class="izg">${l.map((m) => `<div class="kart" role="button" tabindex="0" data-i="${m.id}"><img src="${m.kucuk}" alt=""><span>${esc(m.ad)}</span><button class="sil" data-x="${m.id}" aria-label="${esc(m.ad)} modelini sil"><i>×</i></button></div>`).join("")}</div>` : '<p class="not">Ürettiğin modeller kendiliğinden buraya kaydedilir.</p>'}<label class="iki" style="display:block;text-align:center;margin-top:12px;cursor:pointer">GLB dosyası aç<input type="file" id="yuk" accept=".glb,.gltf,model/gltf-binary" hidden></label>
-  <h2>Görünüm</h2><div class="bol"><button data-tm="koyu" aria-pressed="${document.documentElement.dataset.tema === "koyu"}">Karanlık</button><button data-tm="acik" aria-pressed="${document.documentElement.dataset.tema === "acik"}">Açık</button></div><p class="not">İnsan verisi: MakeHuman (CC0). İskelet ve canlı animasyonları: Mesh2Motion (CC0). Diğer her şey Claude'un kendi üretimidir.</p>`;
+  <h2>Görünüm</h2><div class="bol"><button data-tm="koyu" aria-pressed="${document.documentElement.dataset.tema === "koyu"}">Karanlık</button><button data-tm="acik" aria-pressed="${document.documentElement.dataset.tema === "acik"}">Açık</button></div><p class="not">İnsan verisi: MakeHuman (CC0). İskelet ve canlı animasyonları: Mesh2Motion (CC0). Fotoğraftan 3B: TripoSR (MIT). Arka plan: U²-Net (Apache 2.0). Fotoğraf arama: Wikimedia Commons. Diğer üreticileri Claude yazdı.</p>`;
   I.querySelectorAll("[data-i]").forEach((k) => {
     k.onclick = (e) => {
       if (!e.target.closest(".sil")) ac(+k.dataset.i);
@@ -2427,6 +2465,7 @@ R.domElement.addEventListener("webglcontextlost", (e) => {
     localStorage.removeItem(DEPO + ".hf");
   } catch {}
   claudeAra();
+  yalit();
   try {
     await loadPack(await window.MODEL_VERI());
   } catch (e) {

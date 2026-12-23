@@ -1,14 +1,26 @@
 // Telefonda çalışan fotoğraf -> 3B motoru (TripoSR, MIT). Ayrı iş parçacığında çalışır.
 import * as ort from "./ort/ort.webgpu.min.mjs";
+import { bol } from "./onnxbol.js";
 ort.env.wasm.wasmPaths = new URL("./ort/", import.meta.url).href;
-ort.env.wasm.numThreads = 1;
+const CEK =
+  +(/[?&]c=(\d)/.exec(location.search) || [])[1] || 0
+    ? +/[?&]c=(\d)/.exec(location.search)[1]
+    : self.crossOriginIsolated && !/tek=1/.test(location.search)
+      ? Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) >> 1 || 1))
+      : 1;
+ort.env.wasm.numThreads = CEK;
 ort.env.logLevel = "error";
 let kaynak = "",
   S = null,
   D = null,
   uc = null,
   gpu = false;
-const de = (m, v) => postMessage({ t: "is", m, v });
+const kisa = (e) =>
+  String(e?.message || e)
+    .replace(/\s+/g, " ")
+    .slice(0, 160);
+const bilgi = { kart: "", bolunen: 0, not: "", cek: CEK };
+const de = (m, v) => postMessage({ t: "is", m, v, b: bilgi });
 class Hata extends Error {
   constructor(kul) {
     super(kul);
@@ -74,32 +86,108 @@ async function dosya(ad, bas, pay) {
   await k.getFileHandle(ad + ".tamam", { create: true });
   return new Uint8Array(await (await h.getFile()).arrayBuffer());
 }
-async function yukle() {
+async function yukle(islemci = false) {
   if (S) return;
   const d = await dosya("decoder.onnx", 0, 0.005),
-    g = await dosya("triplane_q8.onnx", 0.005, 0.005),
-    v = await dosya("triplane_q8.onnx.data", 0.01, 0.44);
-  const ad = await navigator.gpu?.requestAdapter?.({ powerPreference: "high-performance" }).catch(() => null);
-  gpu = !!ad;
-  de(gpu ? "Motor başlatılıyor" : "Ekran kartı kullanılamıyor, işlemciyle deneniyor (yavaş)", 0.47);
-  D = await ort.InferenceSession.create(d, { executionProviders: ["wasm"] });
-  const ac = (ep) =>
-    ort.InferenceSession.create(g, {
-      executionProviders: ep,
-      externalData: [{ path: "triplane_q8.onnx.data", data: v }],
-      graphOptimizationLevel: "all",
-    });
+    g0 = await dosya("triplane_q8.onnx", 0.005, 0.005);
+  let g = g0;
+  try {
+    const r = bol(g0, 8);
+    g = r.b;
+    bilgi.bolunen = r.n;
+    if (!r.n)
+      bilgi.not =
+        "bölünemedi " +
+        Object.entries(r.is)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 8)
+          .map((x) => x.join(":"))
+          .join(" ");
+  } catch (e) {
+    bilgi.not = "bölme hatası " + kisa(e);
+  }
+  let v = await dosya("triplane_q8.onnx.data", 0.01, 0.44);
+  gpu = false;
+  if (!islemci) {
+    if (!navigator.gpu) bilgi.kart = "tarayıcı desteklemiyor";
+    else
+      try {
+        const a =
+          (await navigator.gpu.requestAdapter({ powerPreference: "high-performance" })) ||
+          (await navigator.gpu.requestAdapter());
+        if (a) {
+          gpu = true;
+          const q = a.info || {};
+          bilgi.kart = [q.vendor, q.architecture].filter(Boolean).join(" ") || "var";
+        } else bilgi.kart = "tarayıcı vermedi";
+      } catch (e) {
+        bilgi.kart = kisa(e);
+      }
+  }
+  de(gpu ? "Motor başlatılıyor (ekran kartı)" : "Motor başlatılıyor (işlemci)", 0.47);
+  D ||= await ort.InferenceSession.create(d, { executionProviders: ["wasm"] });
+  const kur = (ep, g) =>
+      ort.InferenceSession.create(g, {
+        executionProviders: ep,
+        externalData: [{ path: "triplane_q8.onnx.data", data: v }],
+        graphOptimizationLevel: "all",
+        enableCpuMemArena: false,
+        enableMemPattern: false,
+      }),
+    ac = async (ep) => {
+      try {
+        return await kur(ep, g);
+      } catch (e) {
+        if (g === g0 || /alloc|memory/i.test(e.message)) throw e;
+        bilgi.not = "bölünmüş hâli açılmadı: " + kisa(e);
+        bilgi.bolunen = 0;
+        g = g0;
+        return kur(ep, g);
+      }
+    };
   try {
     S = await ac(gpu ? ["webgpu", "wasm"] : ["wasm"]);
   } catch (e) {
-    console.warn("webgpu", e);
-    if (!gpu) throw new Hata("Telefonun belleği bu motora yetmedi. Açık uygulamaları kapatıp yeniden dene.");
+    console.warn("motor", e);
+    if (!gpu) {
+      bilgi.not = kisa(e);
+      throw new Hata("Motor bu tarayıcıda başlatılamadı. Açık uygulamaları kapatıp yeniden dene.");
+    }
+    bilgi.kart += " başlamadı: " + kisa(e);
     gpu = false;
+    de("Motor başlatılıyor (işlemci)", 0.47);
     try {
       S = await ac(["wasm"]);
-    } catch {
-      throw new Hata("Telefonun belleği bu motora yetmedi. Açık uygulamaları kapatıp yeniden dene.");
+    } catch (e) {
+      bilgi.not = kisa(e);
+      throw new Hata("Motor bu tarayıcıda başlatılamadı. Açık uygulamaları kapatıp yeniden dene.");
     }
+  } finally {
+    v = null;
+  }
+}
+async function hesapla(g) {
+  const calis = async () => {
+    const r = await S.run({ image: new ort.Tensor("float32", g.slice(), [1, 3, 512, 512]) }),
+      a = await r.triplane.getData();
+    r.triplane.dispose?.();
+    for (let i = 0; i < a.length; i += 997) if (!Number.isFinite(a[i])) throw new Error("geçersiz sonuç");
+    return a;
+  };
+  const m = "Fotoğraf inceleniyor (işlemciyle 2-10 dakika sürebilir, sayfayı açık tut)";
+  de(gpu ? "Fotoğraf inceleniyor" : m, 0.52);
+  if (!gpu) return calis();
+  try {
+    return await calis();
+  } catch (e) {
+    bilgi.kart += " hesapta durdu: " + kisa(e);
+    try {
+      await S.release();
+    } catch {}
+    S = null;
+    await yukle(true);
+    de(m, 0.52);
+    return calis();
   }
 }
 // üç düzlemden özellik okuma: grid_sample, bilinear, align_corners=false, dışı sıfır
@@ -206,9 +294,7 @@ async function yuzey(N) {
         } else F[i] = ga(X, Y, Z);
       }
   if (id.length) {
-    const v = lg(
-      await coz(Float32Array.from(pt), "density", (v) => de("Ayrıntılar işleniyor", 0.68 + 0.14 * v)),
-    );
+    const v = lg(await coz(Float32Array.from(pt), "density", (v) => de("Ayrıntılar işleniyor", 0.68 + 0.14 * v)));
     for (let i = 0; i < id.length; i++) F[id[i]] = v[i];
   }
   for (let z = 0; z < M; z++)
@@ -305,18 +391,21 @@ async function yuzey(N) {
 onmessage = async ({ data: m }) => {
   try {
     kaynak = m.kaynak || kaynak;
-    if (m.t === "uret") {
+    if (m.t === "kes") {
+      const b = new Uint8Array(await (await fetch(new URL("./ort/u2netp.onnx", import.meta.url))).arrayBuffer()),
+        k = await ort.InferenceSession.create(b, { executionProviders: ["wasm"] }),
+        r = await k.run({ [k.inputNames[0]]: new ort.Tensor("float32", m.g, [1, 3, 320, 320]) }),
+        d = Float32Array.from(r[k.outputNames[0]].data.subarray(0, 102400));
+      postMessage({ t: "kes", d }, [d.buffer]);
+    } else if (m.t === "uret") {
       const t0 = performance.now();
       await yukle();
       const t1 = performance.now();
-      de(gpu ? "Fotoğraf inceleniyor" : "Fotoğraf inceleniyor (işlemciyle birkaç dakika sürebilir)", 0.52);
-      const r = await S.run({ image: new ort.Tensor("float32", m.g, [1, 3, 512, 512]) });
-      uc = await r.triplane.getData();
-      r.triplane.dispose?.();
+      uc = await hesapla(m.g);
       const t2 = performance.now();
       const y = await yuzey(m.N || 160);
       const t3 = performance.now();
-      postMessage({ t: "ag", ...y, gpu, sure: [t1 - t0, t2 - t1, t3 - t2].map(Math.round) }, [
+      postMessage({ t: "ag", ...y, gpu, bilgi, sure: [t1 - t0, t2 - t1, t3 - t2].map(Math.round) }, [
         y.P.buffer,
         y.I.buffer,
       ]);
@@ -333,7 +422,8 @@ onmessage = async ({ data: m }) => {
         (/memory|alloc|lost|OOM/i.test(e.message)
           ? "Telefonun belleği yetmedi. Açık uygulamaları kapatıp yeniden dene."
           : "Motor bu telefonda çalışmadı."),
-      ayr: String(e.message || e).slice(0, 300),
+      bilgi,
+      ayr: e.kul ? "" : kisa(e),
     });
   }
 };

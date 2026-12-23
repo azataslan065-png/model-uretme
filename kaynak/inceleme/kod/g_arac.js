@@ -310,9 +310,7 @@ function otomobil(k, p) {
         yb = om(z) + dy + 0.004,
         yt = Math.max(yb + 0.002, tv(z) + dy),
         h = yt - yb,
-        wr =
-          wS(z) *
-          (1 - ((0.2 * h) / 0.45) * (p.tip === "minibus" ? 0.45 : 1) * Math.min(1, 0.45 / Math.max(0.3, h)));
+        wr = wS(z) * (1 - ((0.2 * h) / 0.45) * (p.tip === "minibus" ? 0.45 : 1) * Math.min(1, 0.45 / Math.max(0.3, h)));
       if (v < yan) {
         const t = v / yan;
         return [mix(wS(z), wr, Math.pow(t, 1.35)), yb + h * 0.9 * t, z * kL];
@@ -336,8 +334,7 @@ function otomobil(k, p) {
         if (t < 0.05 || t > 0.9) return "Govde";
         if (p.kapali && z < S.kap[1]) return "Govde";
         if (
-          z <
-            tz0 + (p.tip === "minibus" || p.tip === "suv" || p.tip === "hatchback" ? 0.24 : 0.3) + t * 0.1 ||
+          z < tz0 + (p.tip === "minibus" || p.tip === "suv" || p.tip === "hatchback" ? 0.24 : 0.3) + t * 0.1 ||
           z > tz1 - 0.1
         )
           return z > tz1 - 0.1 ? "Siyah" : "Govde";
@@ -398,21 +395,9 @@ function otomobil(k, p) {
       { ayna: true, ters: true },
     );
     const m = T(hw - 0.135, yw, t * kL);
-    teker(k, {
-      r: S.r,
-      w: p.tip === "spor" ? 0.27 : 0.225,
-      j: p.tip === "spor" ? 0.74 : 0.67,
-      kol: p.kol,
-      m,
-    });
+    teker(k, { r: S.r, w: p.tip === "spor" ? 0.27 : 0.225, j: p.tip === "spor" ? 0.74 : 0.67, kol: p.kol, m });
     k.it(new THREE.Matrix4().makeScale(-1, 1, 1), () =>
-      teker(k, {
-        r: S.r,
-        w: p.tip === "spor" ? 0.27 : 0.225,
-        j: p.tip === "spor" ? 0.74 : 0.67,
-        kol: p.kol,
-        m,
-      }),
+      teker(k, { r: S.r, w: p.tip === "spor" ? 0.27 : 0.225, j: p.tip === "spor" ? 0.74 : 0.67, kol: p.kol, m }),
     );
   }
   // kapı çizgileri, kollar
@@ -467,12 +452,7 @@ function otomobil(k, p) {
   );
   k.ayna(
     "Siyah",
-    cubuk(
-      [wS(zk) - 0.03, om(zk) + dy + 0.02, zk * kL],
-      [wS(zk) + 0.06, om(zk) + dy + 0.08, zk * kL],
-      0.014,
-      8,
-    ),
+    cubuk([wS(zk) - 0.03, om(zk) + dy + 0.02, zk * kL], [wS(zk) + 0.06, om(zk) + dy + 0.08, zk * kL], 0.014, 8),
   );
   k.ayna(
     "Krom",
@@ -663,11 +643,7 @@ function agir(k, p) {
     for (const s of [-1, 1])
       for (let i = 0; i < n; i++) {
         const w = (L - 2.0) / n;
-        k.add(
-          "Cam",
-          kutu(0.02, wh, w - 0.07, 0.008),
-          T(s * (hw + 0.002), wy + wh / 2, -L / 2 + 0.6 + w * (i + 0.5)),
-        );
+        k.add("Cam", kutu(0.02, wh, w - 0.07, 0.008), T(s * (hw + 0.002), wy + wh / 2, -L / 2 + 0.6 + w * (i + 0.5)));
       }
     k.add("Cam", kutu(W - 0.28, 1.35, 0.03, 0.012), T(0, 1.98, L / 2 - 0.085, -0.105, 0, 0));
     k.add("Cam", kutu(W - 0.4, 0.8, 0.03, 0.01), T(0, 2.2, -L / 2 - 0.004));
@@ -699,8 +675,7 @@ function agir(k, p) {
       k.add("Siyah", kutu(0.03, 1.95, 0.035, 0), T(hw + 0.01, 1.42, z));
     }
     k.add("Serit", kutu(W + 0.012, 0.16, L - 1.2, 0.004), T(0, 1.16, -0.1));
-    for (let i = 0; i < 3; i++)
-      k.add("Siyah", kutu(1.5, 0.16, 1.3, 0.05), T(0, H + 0.05, -L / 2 + 2.2 + i * 3));
+    for (let i = 0; i < 3; i++) k.add("Siyah", kutu(1.5, 0.16, 1.3, 0.05), T(0, H + 0.05, -L / 2 + 2.2 + i * 3));
     k.add("Siyah", kutu(W - 0.3, 0.5, L - 0.8, 0), T(0, 0.55, 0));
     t2(hw, z1);
     t2(hw, z2, 1);
@@ -813,25 +788,14 @@ function agir(k, p) {
         k.add("Kasa", kutu(2.5, 2.6, ln, 0.03), T(0, 2.35, zc));
         const m = Math.round(ln / 0.5);
         for (let i = 0; i <= m; i++)
-          k.ayna(
-            "Kasa",
-            kutu(0.03, 2.5, 0.09, 0.012),
-            T(1.262, 2.35, zc - ln / 2 + 0.08 + (i * (ln - 0.16)) / m),
-          );
+          k.ayna("Kasa", kutu(0.03, 2.5, 0.09, 0.012), T(1.262, 2.35, zc - ln / 2 + 0.08 + (i * (ln - 0.16)) / m));
         for (const s of [-1, 1]) {
-          k.add(
-            "Celik",
-            cubuk([s * 0.3, 1.15, zc - ln / 2 - 0.03], [s * 0.3, 3.55, zc - ln / 2 - 0.03], 0.02, 8),
-          );
-          k.add(
-            "Celik",
-            cubuk([s * 0.8, 1.15, zc - ln / 2 - 0.03], [s * 0.8, 3.55, zc - ln / 2 - 0.03], 0.02, 8),
-          );
+          k.add("Celik", cubuk([s * 0.3, 1.15, zc - ln / 2 - 0.03], [s * 0.3, 3.55, zc - ln / 2 - 0.03], 0.02, 8));
+          k.add("Celik", cubuk([s * 0.8, 1.15, zc - ln / 2 - 0.03], [s * 0.8, 3.55, zc - ln / 2 - 0.03], 0.02, 8));
         }
         k.add("Siyah", kutu(2.4, 0.1, ln, 0.01), T(0, 1.0, zc));
       }
-      for (const s of [-1, 1])
-        k.add("Stop", kutu(0.34, 0.12, 0.04, 0.01), T(s * 0.95, 0.88, zc - ln / 2 - 0.05));
+      for (const s of [-1, 1]) k.add("Stop", kutu(0.34, 0.12, 0.04, 0.01), T(s * 0.95, 0.88, zc - ln / 2 - 0.05));
     };
     if (p.tip === "tir") {
       t2(hw, cz + 0.1);
@@ -983,10 +947,7 @@ function ikiteker(k, p) {
         );
         k.add("Krom", sil(0.03, 0.03, 0.1, 14), T(0, bb.y, bb.z, 0, 0, PI / 2));
         for (const s of [-1, 1]) {
-          k.add(
-            "Celik",
-            cubuk([s * 0.065, bb.y, bb.z], [s * 0.075, bb.y - s * 0.12, bb.z + s * 0.12], 0.009, 10),
-          );
+          k.add("Celik", cubuk([s * 0.065, bb.y, bb.z], [s * 0.075, bb.y - s * 0.12, bb.z + s * 0.12], 0.009, 10));
           k.add("Siyah", kutu(0.09, 0.02, 0.07, 0.006), T(s * 0.12, bb.y - s * 0.12, bb.z + s * 0.12));
         }
       },
@@ -1382,9 +1343,7 @@ function ucak(k, p) {
         k.add("Celik", cubuk([x, -1.2, z], [x, -h + r, z], 0.1, 14));
         k.add("Krom", cubuk([x, -1.9, z], [x, -h + r, z], 0.065, 14));
         for (const s of [-1, 1])
-          k.it(T(x + s * w, -h + r, z, 0, s < 0 ? PI : 0, 0), () =>
-            teker(k, { r, w: w * 1.1, j: 0.5, tur: "kamyon" }),
-          );
+          k.it(T(x + s * w, -h + r, z, 0, s < 0 ? PI : 0, 0), () => teker(k, { r, w: w * 1.1, j: 0.5, tur: "kamyon" }));
       };
       ay(0, L * 0.36, 4.0, 0.42, 0.24);
       for (const s of [-1, 1]) {
@@ -1584,16 +1543,7 @@ function ucak(k, p) {
     (u, v) => ((v > 0.42 && v < 0.58) || Math.abs(u - 0.5) < 0.05 || v < 0.05 || v > 0.95 ? "Govde" : "Cam"),
     { mer: [0, 0.3, 0.1] },
   );
-  kanat(k, "Govde", {
-    c0: 1.6,
-    c1: 1.15,
-    b: 4.9 * p.kan,
-    ok: 0.15,
-    di: 0.12,
-    t: 0.14,
-    m: T(0, 1.04, 0.75),
-    nu: 14,
-  });
+  kanat(k, "Govde", { c0: 1.6, c1: 1.15, b: 4.9 * p.kan, ok: 0.15, di: 0.12, t: 0.14, m: T(0, 1.04, 0.75), nu: 14 });
   k.ayna("Renk", kutu(0.7, 0.17, 1.2, 0.05), T(4.55 * p.kan, 1.14, 0.55));
   for (const s of [-1, 1]) k.add("Celik", cubuk([s * 0.5, -0.3, 0.6], [s * 2.5, 1.02, 0.65], 0.035, 10));
   kanat(k, "Govde", { c0: 1.1, c1: 0.7, b: 1.7, ok: 0.25, t: 0.1, m: T(0, 0.45, -L / 2 + 0.8) });
@@ -1639,9 +1589,7 @@ function ucak(k, p) {
   k.ayna("Siyah", kutu(0.2, 0.18, 0.05, 0.03), T(0.3, 0.12, L / 2 - 0.5));
   for (const s of [-1, 1]) {
     k.add("Celik", cubuk([s * 0.35, -0.5, 0.5], [s * 1.15, -1.05, 0.45], 0.04, 12));
-    k.it(T(s * 1.2, -1.05, 0.45, 0, s < 0 ? PI : 0, 0), () =>
-      teker(k, { r: 0.26, w: 0.15, j: 0.45, tur: "kamyon" }),
-    );
+    k.it(T(s * 1.2, -1.05, 0.45, 0, s < 0 ? PI : 0, 0), () => teker(k, { r: 0.26, w: 0.15, j: 0.45, tur: "kamyon" }));
   }
   k.add("Celik", cubuk([0, -0.45, 2.6 * p.boy], [0, -1.05, 2.75 * p.boy], 0.035, 10));
   k.it(T(0, -1.09, 2.75 * p.boy), () => teker(k, { r: 0.21, w: 0.12, j: 0.45, tur: "kamyon" }));
@@ -1716,15 +1664,7 @@ function helikopter(k, p) {
     (u) => (u > 0.62 && u < 0.74 ? "Renk" : "Govde"),
   );
   kanat(k, "Govde", { c0: 1.1, c1: 0.6, b: 1.35, ok: 0.95, t: 0.1, dik: true, m: T(0, 0.55, -5.75 * s) });
-  kanat(k, "Renk", {
-    c0: 0.8,
-    c1: 0.4,
-    b: 0.7,
-    ok: 0.4,
-    t: 0.1,
-    dik: true,
-    m: T(0, 0.5, -5.8 * s, PI * 0, 0, PI),
-  });
+  kanat(k, "Renk", { c0: 0.8, c1: 0.4, b: 0.7, ok: 0.4, t: 0.1, dik: true, m: T(0, 0.5, -5.8 * s, PI * 0, 0, PI) });
   kanat(k, "Govde", { c0: 0.5, c1: 0.4, b: 0.95, ok: 0.1, t: 0.1, m: T(0, 0.55, -4.9 * s) });
   k.add(
     "Govde",
@@ -1767,11 +1707,7 @@ function helikopter(k, p) {
             (u, v) => {
               const a = v * 2 * PI,
                 x = mix(0.5, 5.1 * p.pervane, u);
-              return [
-                x,
-                Math.sin(a) * 0.018 - 0.09 * u * u,
-                Math.cos(a) * 0.15 + (Math.cos(a) > 0 ? 0.02 : 0),
-              ];
+              return [x, Math.sin(a) * 0.018 - 0.09 * u * u, Math.cos(a) * 0.15 + (Math.cos(a) > 0 ? 0.02 : 0)];
             },
             (u) => (u > 0.94 ? "Uc" : "Siyah"),
           );
@@ -1944,8 +1880,7 @@ function gemi(k, p) {
       const m = CR[r.i(5)];
       k.add(m, kutu(2.4, 2.55, 11.8, 0.04, 1), T(x, yy + 1.3, z));
       for (let i = 0; i < 8; i++)
-        for (const q of [-1, 1])
-          k.add(m, kutu(0.06, 2.3, 0.35, 0), T(x + q * 1.21, yy + 1.3, z - 5.1 + i * 1.46));
+        for (const q of [-1, 1]) k.add(m, kutu(0.06, 2.3, 0.35, 0), T(x + q * 1.21, yy + 1.3, z - 5.1 + i * 1.46));
       for (const q of [-1, 1]) k.add("Celik", kutu(0.05, 2.3, 0.05, 0), T(x + q * 0.4, yy + 1.3, z - 5.93));
     };
     for (let b = 0; b < Math.floor(5 * s + 0.4); b++) {
@@ -1960,11 +1895,7 @@ function gemi(k, p) {
     for (let i = 0; i < 5; i++) {
       k.add("Ust", kutu(14.5 - i * 0.9, 2.8, 11 - i * 0.8, 0.15), T(0, y + 1.4 + i * 2.85, zb));
       for (let q = 0; q < 9; q++)
-        k.add(
-          "Pencere",
-          kutu(0.75, 0.8, 0.08, 0.02),
-          T((q - 4) * 1.4, y + 1.7 + i * 2.85, zb + 5.52 - i * 0.4),
-        );
+        k.add("Pencere", kutu(0.75, 0.8, 0.08, 0.02), T((q - 4) * 1.4, y + 1.7 + i * 2.85, zb + 5.52 - i * 0.4));
       for (const sd of [-1, 1])
         for (let q = 0; q < 5; q++)
           k.add(
@@ -2072,11 +2003,7 @@ function gemi(k, p) {
         "Krom",
         cubuk(
           [0, y + 0.75, -3.0 * s],
-          [
-            Math.cos(i * 1.257) * 0.42,
-            y + 0.75 + Math.sin(i * 1.257) * 0.41,
-            -3.0 * s - Math.sin(i * 1.257) * 0.1,
-          ],
+          [Math.cos(i * 1.257) * 0.42, y + 0.75 + Math.sin(i * 1.257) * 0.41, -3.0 * s - Math.sin(i * 1.257) * 0.1],
           0.009,
           6,
         ),
@@ -2116,8 +2043,7 @@ function gemi(k, p) {
     k.add("Pencere", kutu(7.6, 0.9, 0.1, 0.02), T(0, y + 6.4, 15.03 * s));
     blk(9, 3.2, 11 * s, -10 * s, y + 4);
     blk(4, 7, 3.6, 6 * s, y + 7.4, 0.13);
-    for (let i = 0; i < 3; i++)
-      k.add("Celik", kutu(5.5 - i * 1.3, 0.18, 0.3, 0.03), T(0, y + 10 + i * 2, 6 * s));
+    for (let i = 0; i < 3; i++) k.add("Celik", kutu(5.5 - i * 1.3, 0.18, 0.3, 0.03), T(0, y + 10 + i * 2, 6 * s));
     k.add("Celik", cubuk([0, y + 14, 6 * s], [0, y + 21, 6 * s], 0.12, 10));
     for (let i = 0; i < 4; i++)
       k.add(
@@ -2159,11 +2085,7 @@ function gemi(k, p) {
     if (p.yuk > 2) kule(-31 * s, y + 0.1, PI);
     for (let i = 0; i < 4; i++)
       for (let j = 0; j < 2; j++)
-        k.add(
-          "Panel",
-          kutu(1.3, 0.12, 1.3, 0.03),
-          T(-2.3 + i * 1.55, g.gy(19 * s) + 0.08, (18 + j * 1.6) * s),
-        );
+        k.add("Panel", kutu(1.3, 0.12, 1.3, 0.03), T(-2.3 + i * 1.55, g.gy(19 * s) + 0.08, (18 + j * 1.6) * s));
     k.add("Guverte", kutu(11, 0.06, 16 * s, 0.0), T(0, y + 0.06, -33 * s));
     k.add("Beyaz", simit(3.6, 0.14, k.n(48), 4), T(0, y + 0.1, -37 * s, PI / 2, 0, 0, [1, 1, 0.15]));
     for (const q of [-1, 1])
@@ -2199,8 +2121,7 @@ function gemi(k, p) {
     k.add("Serit", kutu(2.4, 0.1, 2.85, 0.04), T(0, y + 2.0, zc + 0.08));
     for (const x of [-0.58, 0, 0.58]) k.add("Cam", kutu(0.48, 0.62, 0.04, 0.015), T(x, y + 1.42, zc + 1.155));
     for (const q of [-1, 1])
-      for (const z of [-0.5, 0.4])
-        k.add("Cam", kutu(0.04, 0.58, 0.62, 0.015), T(q * 1.005, y + 1.42, zc + z));
+      for (const z of [-0.5, 0.4]) k.add("Cam", kutu(0.04, 0.58, 0.62, 0.015), T(q * 1.005, y + 1.42, zc + z));
     k.add("Guverte", kutu(0.75, 1.55, 0.05, 0.01), T(0, y + 0.82, zc - 1.16));
     k.add("Celik", cubuk([0, y + 2, zc - 0.3], [0, y + 5.2, zc - 0.45], 0.065, 12));
     k.add("Celik", cubuk([0, y + 2.6, zc - 0.4], [0, y + 3.7, zc - 3.2], 0.04, 10));
@@ -2210,8 +2131,7 @@ function gemi(k, p) {
     const kas = (x, z, a) =>
       k.it(T(x, y, z, 0, a, 0), () => {
         for (let i = 0; i < 4; i++)
-          for (const q of [-1, 1])
-            k.add("Guverte", kutu(0.75, 0.07, 0.02, 0), T(0, 0.06 + i * 0.095, q * 0.24));
+          for (const q of [-1, 1]) k.add("Guverte", kutu(0.75, 0.07, 0.02, 0), T(0, 0.06 + i * 0.095, q * 0.24));
         for (const q of [-1, 1]) k.add("Guverte", kutu(0.02, 0.36, 0.48, 0), T(q * 0.37, 0.2, 0));
       });
     kas(0.75, 0.9 * s, 0.2);
@@ -2219,22 +2139,14 @@ function gemi(k, p) {
     kas(-0.8, 1.2 * s, 0.05);
     const r = k.r;
     for (let i = 0; i < 3; i++)
-      k.add(
-        "Ag",
-        simit(0.42 - 0.05 * i, 0.09, k.n(26), 10),
-        T(-0.75, y + 0.1 + i * 0.13, 2.6 * s, PI / 2, 0, r()),
-      );
+      k.add("Ag", simit(0.42 - 0.05 * i, 0.09, k.n(26), 10), T(-0.75, y + 0.1 + i * 0.13, 2.6 * s, PI / 2, 0, r()));
     k.add("Celik", sil(0.2, 0.2, 1.0, 20, 0.02), T(0, y + 0.5, 3.1 * s, 0, 0, PI / 2));
     for (const q of [-1, 1]) {
       k.add("Celik", kutu(0.08, 0.65, 0.3, 0.02), T(q * 0.55, y + 0.3, 3.1 * s));
       k.add("Turuncu", simit(0.27, 0.07, 26, 12), T(q * 1.03, y + 1.0, zc - 0.75, 0, PI / 2, 0));
       for (let i = 0; i < 4; i++) {
         const z = (-3.4 + i * 2.1) * s;
-        k.add(
-          "Lastik",
-          simit(0.24, 0.085, 24, 12),
-          T(q * (g.yari(z) + 0.02), g.guv(z) - 0.48, z, 0, PI / 2, 0),
-        );
+        k.add("Lastik", simit(0.24, 0.085, 24, 12), T(q * (g.yari(z) + 0.02), g.guv(z) - 0.48, z, 0, PI / 2, 0));
       }
       k.add(
         "Serit",
@@ -2264,12 +2176,7 @@ function gemi(k, p) {
   }
   return {
     ...ORT,
-    Govde: [
-      p.tip === "balikci" ? "eskimetal" : p.tip === "savas" ? "duz" : "duz",
-      p.govde,
-      "#7a4a30",
-      { r: 0.45 },
-    ],
+    Govde: [p.tip === "balikci" ? "eskimetal" : p.tip === "savas" ? "duz" : "duz", p.govde, "#7a4a30", { r: 0.45 }],
     Karina: ["duz", p.karina, 0, { r: 0.6 }],
     Serit: ["duz", p.serit, 0, { r: 0.45 }],
     Ust: ["duz", "#efeeea", 0, { r: 0.45 }],
@@ -2663,11 +2570,7 @@ function tren(k, p) {
             yT = hiz ? mix(1.25, H, Math.pow(e, 0.95)) : H - 0.25 * bz * bz,
             yb = hiz ? 0.55 + 0.12 * bz : 0.85;
           const f = bz >= 0.9995 ? 0.0 : 1;
-          return [
-            ((a * W) / 2) * (hiz ? w : w) * (f || 0.05),
-            mix(yb, yT, (b * (f || 0.05) + 1) / 2),
-            zc + z,
-          ];
+          return [((a * W) / 2) * (hiz ? w : w) * (f || 0.05), mix(yb, yT, (b * (f || 0.05) + 1) / 2), zc + z];
         },
         (u, v, a, c) => {
           const y = (a[1] + c[1]) / 2,
@@ -2677,8 +2580,7 @@ function tren(k, p) {
             const bz = bas ? (z - (Lk / 2 - 7.5)) / 7.5 : son ? (-z - (Lk / 2 - 7.5)) / 7.5 : -1;
             if (bz > 0.36 && bz < 0.62 && y > 1.9 && x < W * 0.36) return "Cam";
             if (bz > 0.86 && y < 1.25 && y > 1.0 && x > 0.35) return "Far";
-            if (y > 1.95 && y < 2.75 && bz < 0.12)
-              return Math.abs(((z + 50) % 2.1) - 1.05) < 0.78 ? "Cam" : "Serit";
+            if (y > 1.95 && y < 2.75 && bz < 0.12) return Math.abs(((z + 50) % 2.1) - 1.05) < 0.78 ? "Cam" : "Serit";
             if (y < 1.05) return "Alt";
             return y < 1.35 ? "Serit" : "Govde";
           }
@@ -2689,11 +2591,7 @@ function tren(k, p) {
       );
       if (!hiz) {
         for (const zz of [Lk / 2 + 0.001, -Lk / 2 - 0.001])
-          k.add(
-            "Govde",
-            kutu(W * 0.985, H - 0.95, 0.05, 0.02),
-            T(0, (H + 0.85) / 2, zc + zz * (zz > 0 ? 0.998 : 1)),
-          );
+          k.add("Govde", kutu(W * 0.985, H - 0.95, 0.05, 0.02), T(0, (H + 0.85) / 2, zc + zz * (zz > 0 ? 0.998 : 1)));
         if (bas) {
           for (const s of [-1, 1]) {
             k.add("Cam", kutu(1.05, 0.75, 0.05, 0.03), T(s * 0.66, 2.95, zc + Lk / 2 + 0.02));
@@ -2872,8 +2770,7 @@ function tank(k, p) {
       const a = -PI / 2 - (i / 10) * PI * 0.95;
       ek(-3.05 + Math.cos(a) * 0.4, 0.82 + Math.sin(a) * 0.4);
     }
-    for (let i = 1; i < 20; i++)
-      ek(mix(-3.05, 3.02, i / 20), 1.215 - 0.03 * Math.sin((i / 20) * PI * 4) ** 2);
+    for (let i = 1; i < 20; i++) ek(mix(-3.05, 3.02, i / 20), 1.215 - 0.03 * Math.sin((i / 20) * PI * 4) ** 2);
     for (let i = 0; i <= 10; i++) {
       const a = (PI / 2) * 0.97 - (i / 10) * PI * 0.9;
       ek(3.02 + Math.cos(a) * 0.37, 0.86 + Math.sin(a) * 0.37);
@@ -3075,14 +2972,7 @@ export const ARAC = {
     f: (k, p) => (KASA[p.tip] ? otomobil(k, p) : agir(k, p)),
     tip: [
       "Kasa",
-      {
-        sedan: "Sedan",
-        hatchback: "Hatchback",
-        suv: "SUV",
-        spor: "Spor",
-        pikap: "Pikap",
-        minibus: "Minibüs",
-      },
+      { sedan: "Sedan", hatchback: "Hatchback", suv: "SUV", spor: "Spor", pikap: "Pikap", minibus: "Minibüs" },
       "sedan",
     ],
     s: {
@@ -3118,11 +3008,7 @@ export const ARAC = {
   helikopter: {
     ad: "Helikopter",
     f: helikopter,
-    s: {
-      boy: yz("Boy", 0.8, 1.3),
-      pal: sy("Pala sayısı", 2, 6, 1, 4),
-      pervane: sy("Pervane çapı", 0.7, 1.3, 0.02, 1),
-    },
+    s: { boy: yz("Boy", 0.8, 1.3), pal: sy("Pala sayısı", 2, 6, 1, 4), pervane: sy("Pervane çapı", 0.7, 1.3, 0.02, 1) },
     c: { govde: ["Gövde rengi", "#b5261e"], renk: ["İkinci renk", "#ece9e2"] },
   },
   gemi: {
@@ -3134,11 +3020,7 @@ export const ARAC = {
       "balikci",
     ],
     s: { boy: yz("Uzunluk", 0.8, 1.3), yuk: sy("Yük / donanım", 1, 5, 1, 4) },
-    c: {
-      govde: ["Gövde rengi", "#2f6187"],
-      karina: ["Su altı rengi", "#7c2a22"],
-      serit: ["Şerit rengi", "#ece7da"],
-    },
+    c: { govde: ["Gövde rengi", "#2f6187"], karina: ["Su altı rengi", "#7c2a22"], serit: ["Şerit rengi", "#ece7da"] },
   },
   tren: {
     ad: "Tren",

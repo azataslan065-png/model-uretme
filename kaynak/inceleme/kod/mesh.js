@@ -22,8 +22,7 @@ function weld(g) {
   }
   return [r, n];
 }
-const tri = (g) =>
-  g.index ? g.index.array : Uint32Array.from({ length: g.attributes.position.count }, (_, i) => i);
+const tri = (g) => (g.index ? g.index.array : Uint32Array.from({ length: g.attributes.position.count }, (_, i) => i));
 function edges(g) {
   const [r, n] = weld(g),
     ix = tri(g),
@@ -127,7 +126,7 @@ export async function simplify(m, ratio) {
     ix,
     P,
     3,
-    Math.max(12, Math.floor((ix.length * ratio) / 3) * 3),
+    Math.min(ix.length, Math.max(12, Math.floor((ix.length * ratio) / 3) * 3)),
     0.05,
     [],
   );
@@ -167,7 +166,7 @@ export function resizeTex(o, S) {
         if (!done.has(t)) {
           const c = document.createElement("canvas");
           c.width = S;
-          c.height = Math.round((S * t.image.height) / w);
+          c.height = Math.max(1, Math.round((S * t.image.height) / w));
           c.getContext("2d").drawImage(t.image, 0, 0, c.width, c.height);
           const n = new THREE.CanvasTexture(c);
           for (const q of ["flipY", "colorSpace", "wrapS", "wrapT", "anisotropy", "channel"]) n[q] = t[q];
@@ -203,9 +202,7 @@ export async function cutout(blob, S = 1024) {
     for (let j = 0; j < H; j++) st.push(j * W, j * W + W - 1);
     const co = [0, W - 1, (H - 1) * W, H * W - 1].map((i) => [p[i * 4], p[i * 4 + 1], p[i * 4 + 2]]);
     const ok = (i) =>
-      co.some(
-        (q) => Math.abs(p[i * 4] - q[0]) + Math.abs(p[i * 4 + 1] - q[1]) + Math.abs(p[i * 4 + 2] - q[2]) < 54,
-      );
+      co.some((q) => Math.abs(p[i * 4] - q[0]) + Math.abs(p[i * 4 + 1] - q[1]) + Math.abs(p[i * 4 + 2] - q[2]) < 54);
     while (st.length) {
       const i = st.pop();
       if (seen[i] || !ok(i)) continue;
@@ -239,92 +236,6 @@ export async function cutout(blob, S = 1024) {
   }
   return { canvas: c, box: [a, f, e, g] };
 }
-// fotoğrafları modele yansıt (dokusuz çoklu görünüş modeli için)
-export async function project(o, views) {
-  const S = 1024,
-    at = document.createElement("canvas");
-  at.width = at.height = S * 2;
-  const x = at.getContext("2d");
-  const V = [
-    ["on", [0, 0, 1]],
-    ["arka", [0, 0, -1]],
-    ["sol", [1, 0, 0]],
-    ["sag", [-1, 0, 0]],
-  ].filter((v) => views[v[0]]);
-  let r = 0,
-    g = 0,
-    b = 0,
-    n = 0;
-  const cell = {};
-  for (let i = 0; i < V.length; i++) {
-    const u = await cutout(views[V[i][0]]);
-    const [a, c, e, d] = u.box,
-      cx = (i % 2) * S,
-      cy = (i >> 1) * S;
-    cell[V[i][0]] = [cx, cy];
-    const q = u.canvas.getContext("2d").getImageData(a, c, Math.max(1, e - a), Math.max(1, d - c)).data;
-    for (let k = 0; k < q.length; k += 4 * 37)
-      if (q[k + 3] > 200) {
-        r += q[k];
-        g += q[k + 1];
-        b += q[k + 2];
-        n++;
-      }
-    x.fillStyle = n ? `rgb(${(r / n) | 0},${(g / n) | 0},${(b / n) | 0})` : "#888";
-    x.fillRect(cx, cy, S, S);
-    for (const m of [10, 6, 3, 0])
-      x.drawImage(u.canvas, a, c, e - a, d - c, cx + 4 - m, cy + 4 - m, S - 8 + 2 * m, S - 8 + 2 * m);
-  }
-  const bb = new THREE.Box3().setFromObject(o),
-    sz = bb.getSize(new THREE.Vector3()),
-    t = new THREE.CanvasTexture(at);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.flipY = false;
-  t.anisotropy = 8;
-  const mat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.7, metalness: 0 });
-  mat.name = "Yansitma";
-  for (const m of meshes(o)) {
-    m.updateWorldMatrix(true, false);
-    const sm = m.geometry.clone().applyMatrix4(m.matrixWorld);
-    sm.computeVertexNormals();
-    const G = sm.toNonIndexed(),
-      p = G.attributes.position,
-      N = G.attributes.normal,
-      uv = new Float32Array(p.count * 2);
-    for (let i = 0; i < p.count; i += 3) {
-      const nx = N.getX(i) + N.getX(i + 1) + N.getX(i + 2),
-        nz = N.getZ(i) + N.getZ(i + 1) + N.getZ(i + 2);
-      let best = null,
-        bs = -9;
-      for (const [k, d] of V) {
-        const s = nx * d[0] + nz * d[2];
-        if (s > bs) {
-          bs = s;
-          best = k;
-        }
-      }
-      const [cx, cy] = cell[best];
-      for (let j = i; j < i + 3; j++) {
-        const X = (p.getX(j) - bb.min.x) / sz.x,
-          Y = (p.getY(j) - bb.min.y) / sz.y,
-          Z = (p.getZ(j) - bb.min.z) / sz.z;
-        const u = { on: X, arka: 1 - X, sol: 1 - Z, sag: Z }[best];
-        uv[j * 2] = (cx + 6 + u * (S - 12)) / (2 * S);
-        uv[j * 2 + 1] = (cy + 6 + (1 - Y) * (S - 12)) / (2 * S);
-      }
-    }
-    G.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
-    m.geometry = mergeVertices(G, 1e-6);
-    m.material = mat;
-    m.position.set(0, 0, 0);
-    m.quaternion.identity();
-    m.scale.set(1, 1, 1);
-    if (m.parent) {
-      m.parent.updateWorldMatrix(true, false);
-      m.geometry.applyMatrix4(m.parent.matrixWorld.clone().invert());
-    }
-  }
-}
 // 3B baskı için tek parça, su geçirmez kabuk (hacim taraması + yüzey ağı)
 export async function solid(o, N = 300, prog = () => {}) {
   o.updateMatrixWorld(true);
@@ -357,10 +268,7 @@ export async function solid(o, N = 300, prog = () => {}) {
         .applyMatrix4(m.matrixWorld)
         .sub(o0)
         .divideScalar(h);
-      const q = Math.min(
-        400,
-        Math.ceil(Math.max(A.distanceTo(B), B.distanceTo(C), A.distanceTo(C)) * 1.3) + 1,
-      );
+      const q = Math.min(400, Math.ceil(Math.max(A.distanceTo(B), B.distanceTo(C), A.distanceTo(C)) * 1.3) + 1);
       for (let s = 0; s <= q; s++)
         for (let t = 0; t <= q - s; t++) {
           const u = s / q,

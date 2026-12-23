@@ -82,8 +82,9 @@ export function buildSkeleton(r, names, J, extra = true) {
       if (k < 0) continue;
       const b = new THREE.Bone();
       b.name = n;
-      const pi = bones.findIndex((x) => x.name === p),
-        pw = new THREE.Matrix4();
+      const pi = bones.findIndex((x) => x.name === p);
+      if (pi < 0) continue;
+      const pw = new THREE.Matrix4();
       bones[0].updateMatrixWorld(true);
       pw.copy(bones[pi].matrixWorld).invert();
       b.position.set(J[k * 3], J[k * 3 + 1], J[k * 3 + 2]).applyMatrix4(pw);
@@ -186,7 +187,7 @@ export function makeClip(r, name, bones) {
     T = template(r),
     by = new Map(bones.map((b) => [b.name, b]));
   const times = new Float32Array(c.n);
-  for (let i = 0; i < c.n; i++) times[i] = (c.d * i) / (c.n - 1);
+  for (let i = 0; i < c.n; i++) times[i] = (c.d * i) / Math.max(1, c.n - 1);
   const tr = [];
   c.q.forEach((bi, k) => {
     const n = R.b[bi][0],
@@ -210,8 +211,7 @@ export function makeClip(r, name, bones) {
       s = wp / hT;
     const v = new Float32Array(c.n * 3);
     for (let i = 0; i < c.n; i++)
-      for (let d = 0; d < 3; d++)
-        v[i * 3 + d] = rest.getComponent(d) + (pp[(k * c.n + i) * 3 + d] - t0[d]) * s;
+      for (let d = 0; d < 3; d++) v[i * 3 + d] = rest.getComponent(d) + (pp[(k * c.n + i) * 3 + d] - t0[d]) * s;
     tr.push(new THREE.VectorKeyframeTrack(b.name + ".position", times, v));
   });
   const cl = new THREE.AnimationClip(name.replace(" ", ""), c.d, tr);
@@ -274,18 +274,7 @@ export const MARK = {
     "arka_diz_l",
     "arka_topuk_l",
   ],
-  kus: [
-    "bas",
-    "gaga",
-    "govde",
-    "kuyruk_uc",
-    "kanat_1_l",
-    "kanat_2_l",
-    "kanat_uc_l",
-    "but_l",
-    "bilek_l",
-    "pence_l",
-  ],
+  kus: ["bas", "gaga", "govde", "kuyruk_uc", "kanat_1_l", "kanat_2_l", "kanat_uc_l", "but_l", "bilek_l", "pence_l"],
   dino: ["burun", "bas", "gogus", "kalca", "kuyruk_uc", "but_l", "diz_l", "topuk_l", "kol_l"],
   balik: ["burun", "bas", "govde", "kuyruk_2", "kuyruk_uc", "yuzgec_l", "yuzgec_uc_l"],
   yilan: ["burun", "s1", "s7", "s14"],
@@ -574,21 +563,14 @@ export async function autoSkin(obj, r, J, progress = () => {}) {
       A.fromBufferAttribute(p, a).applyMatrix4(m.matrixWorld).sub(o).divideScalar(h);
       B.fromBufferAttribute(p, b).applyMatrix4(m.matrixWorld).sub(o).divideScalar(h);
       C.fromBufferAttribute(p, c).applyMatrix4(m.matrixWorld).sub(o).divideScalar(h);
-      const q = Math.min(
-        200,
-        Math.ceil(Math.max(A.distanceTo(B), B.distanceTo(C), A.distanceTo(C)) * 1.25) + 1,
-      );
+      const q = Math.min(200, Math.ceil(Math.max(A.distanceTo(B), B.distanceTo(C), A.distanceTo(C)) * 1.25) + 1);
       for (let s = 0; s <= q; s++)
         for (let t = 0; t <= q - s; t++) {
           const u = s / q,
             w = t / q,
             z = 1 - u - w;
           g[
-            id(
-              (A.x * z + B.x * u + C.x * w) | 0,
-              (A.y * z + B.y * u + C.y * w) | 0,
-              (A.z * z + B.z * u + C.z * w) | 0,
-            )
+            id((A.x * z + B.x * u + C.x * w) | 0, (A.y * z + B.y * u + C.y * w) | 0, (A.z * z + B.z * u + C.z * w) | 0)
           ] = 1;
         }
     }
@@ -620,14 +602,11 @@ export async function autoSkin(obj, r, J, progress = () => {}) {
   const D = [],
     q = new Int32Array(n);
   const cell = (p) =>
-    [(p.x - o.x) / h, (p.y - o.y) / h, (p.z - o.z) / h].map((x, k) =>
-      Math.max(1, Math.min(dim[k] - 2, x | 0)),
-    );
+    [(p.x - o.x) / h, (p.y - o.y) / h, (p.z - o.z) / h].map((x, k) => Math.max(1, Math.min(dim[k] - 2, x | 0)));
   const dirs = [];
   for (let x = -1; x <= 1; x++)
     for (let y = -1; y <= 1; y++)
-      for (let z = -1; z <= 1; z++)
-        if (x || y || z) dirs.push([x + dim[0] * (y + dim[1] * z), Math.hypot(x, y, z)]);
+      for (let z = -1; z <= 1; z++) if (x || y || z) dirs.push([x + dim[0] * (y + dim[1] * z), Math.hypot(x, y, z)]);
   for (let k = 0; k < bi.length; k++) {
     const i = bi[k];
     const d = new Float32Array(n).fill(1e6),
@@ -716,7 +695,7 @@ export async function autoSkin(obj, r, J, progress = () => {}) {
               1e-4,
           ]);
       }
-      if (!cs.length) cs.push([id(Math.round(fx), Math.round(fy), Math.round(fz)), 1]);
+      if (!cs.length) cs.push([id(...cell(v)), 1]);
       let b = [];
       for (let k = 0; k < bi.length; k++) {
         let s = 0,
@@ -769,8 +748,7 @@ function smooth(geo) {
     key = new Map(),
     rep = new Uint32Array(c);
   for (let i = 0; i < c; i++) {
-    const k =
-      Math.round(p.getX(i) * 2e4) + "_" + Math.round(p.getY(i) * 2e4) + "_" + Math.round(p.getZ(i) * 2e4);
+    const k = Math.round(p.getX(i) * 2e4) + "_" + Math.round(p.getY(i) * 2e4) + "_" + Math.round(p.getZ(i) * 2e4);
     let r = key.get(k);
     if (r === undefined) key.set(k, (r = i));
     rep[i] = r;

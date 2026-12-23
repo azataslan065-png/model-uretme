@@ -148,9 +148,7 @@ export function shape(p) {
         m = p.sex,
         a = Math.max(10, Math.min(90, p.age));
       const ag =
-        a <= 25
-          ? { child: 1 - (a - 10) / 15, young: (a - 10) / 15 }
-          : { young: 1 - (a - 25) / 65, old: (a - 25) / 65 };
+        a <= 25 ? { child: 1 - (a - 10) / 15, young: (a - 10) / 15 } : { young: 1 - (a - 25) / 65, old: (a - 25) / 65 };
       const ax = (v) => ({ min: Math.max(0, -v), avg: 1 - Math.abs(v), max: Math.max(0, v) }),
         mu = ax(p.muscle),
         we = ax(p.weight);
@@ -163,8 +161,7 @@ export function shape(p) {
             if (ag[k] > 0) {
               for (const i in mu)
                 if (mu[i] > 0)
-                  for (const j in we)
-                    if (we[j] > 0) addMorph(P, `u_${s}_${k}_${i}_${j}`, sw * ag[k] * mu[i] * we[j]);
+                  for (const j in we) if (we[j] > 0) addMorph(P, `u_${s}_${k}_${i}_${j}`, sw * ag[k] * mu[i] * we[j]);
               if (h) addMorph(P, `h_${s}_${k}_${h < 0 ? "min" : "max"}`, sw * ag[k] * Math.abs(h));
             }
       // kaynak veride kilo ve kas aralığı dar: ortalamadan farkı büyüt
@@ -275,10 +272,7 @@ function feats() {
     isA = PK.bones.map((b) => /^(upperarm|lowerarm|hand|thumb|index|middle|ring|pinky)_/.test(b));
   const pr = (p, a, b) => {
     const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
-    return (
-      ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1] + (p[2] - a[2]) * d[2]) /
-      (d[0] ** 2 + d[1] ** 2 + d[2] ** 2)
-    );
+    return ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1] + (p[2] - a[2]) * d[2]) / (d[0] ** 2 + d[1] ** 2 + d[2] ** 2);
   };
   for (let i = 0; i < nv; i++) {
     let w = 0;
@@ -310,10 +304,8 @@ const sst = (a, b, x) => {
   const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
-const ezT = (b, sl, slv) => (x, y, z, a) =>
-  a >= 0 ? sl * sst(slv * 0.2, slv, a) : b * sst(0.4, 0.1, y) + 0.004;
-const ezB = (th, cf) => (x, y, z) =>
-  th * sst(0.1, -0.05, y) * (1 - sst(-0.2, -0.4, y)) + cf * sst(-0.2, -0.5, y);
+const ezT = (b, sl, slv) => (x, y, z, a) => (a >= 0 ? sl * sst(slv * 0.2, slv, a) : b * sst(0.4, 0.1, y) + 0.004);
+const ezB = (th, cf) => (x, y, z) => th * sst(0.1, -0.05, y) * (1 - sst(-0.2, -0.4, y)) + cf * sst(-0.2, -0.5, y);
 const TOPD = {
   tisort: { slv: 0.66, hem: 0.018, th: 0.007, lo: 0.35, ez: ezT(0.012, 0.012, 0.66) },
   uzunkol: { slv: 1.93, hem: 0.018, th: 0.007, lo: 0.25, ez: ezT(0.01, 0.004, 1.9) },
@@ -829,18 +821,10 @@ function hairGeo(p, P, bodyN) {
         d = nd.map((x) => x / L);
         const l = nd.len;
         q = q.map((x, k) => x + d[k] * l);
-        const e = [
-            (q[0] - C[0]) / (Rd[0] * 1.035),
-            (q[1] - C[1]) / (Rd[1] * 1.035),
-            (q[2] - C[2]) / (Rd[2] * 1.035),
-          ],
+        const e = [(q[0] - C[0]) / (Rd[0] * 1.035), (q[1] - C[1]) / (Rd[1] * 1.035), (q[2] - C[2]) / (Rd[2] * 1.035)],
           m = Math.hypot(...e);
         if (hair && m < 1 && m > 0.1)
-          q = [
-            C[0] + (e[0] / m) * Rd[0] * 1.035,
-            C[1] + (e[1] / m) * Rd[1] * 1.035,
-            C[2] + (e[2] / m) * Rd[2] * 1.035,
-          ];
+          q = [C[0] + (e[0] / m) * Rd[0] * 1.035, C[1] + (e[1] / m) * Rd[1] * 1.035, C[2] + (e[2] / m) * Rd[2] * 1.035];
       }
       const g = [(q[0] - C[0]) / Rd[0] ** 2, (q[1] - C[1]) / Rd[1] ** 2, (q[2] - C[2]) / Rd[2] ** 2];
       if (q[1] < C[1]) g[1] *= 0.15;
@@ -901,19 +885,10 @@ function hairGeo(p, P, bodyN) {
           for (let k = 0; k < 3; k++) on[k] /= gl;
           let v;
           if (st.dir === "back")
-            v = [
-              q[0] * 2 + j[0],
-              -0.45 - front * 0.1 + j[1] * 0.6 + (1 - top) * -0.5,
-              -0.9 * top - 0.25 + j[2],
-            ];
+            v = [q[0] * 2 + j[0], -0.45 - front * 0.1 + j[1] * 0.6 + (1 - top) * -0.5, -0.9 * top - 0.25 + j[2]];
           else if (st.dir === "side")
-            v = [
-              1.1 * top + (1 - top) * side * 0.1 + j[0],
-              -0.55 + j[1] - (1 - top) * 0.7,
-              -0.35 + j[2] * 0.7,
-            ];
-          else if (st.dir === "up")
-            v = [j[0] * 1.3 + on[0] * 0.5, top > 0.35 ? 1 : -0.5, -0.25 + j[2] + on[2] * 0.3];
+            v = [1.1 * top + (1 - top) * side * 0.1 + j[0], -0.55 + j[1] - (1 - top) * 0.7, -0.35 + j[2] * 0.7];
+          else if (st.dir === "up") v = [j[0] * 1.3 + on[0] * 0.5, top > 0.35 ? 1 : -0.5, -0.25 + j[2] + on[2] * 0.3];
           else if (st.dir === "curl")
             v = [
               on[0] + Math.sin(t * 9 + ph) * 0.95,
@@ -923,8 +898,7 @@ function hairGeo(p, P, bodyN) {
           else if (st.dir === "tail") v = [tail[0] - q[0], tail[1] - q[1], tail[2] - q[2]].map((x) => x * 12);
           else {
             const part = o[0] >= 0 ? 1 : -1;
-            const yuz =
-              q[2] > C[2] + Rd[2] * 0.15 && Math.abs(q[0]) < Rd[0] * 1.04 && q[1] < C[1] + Rd[1] * 0.55;
+            const yuz = q[2] > C[2] + Rd[2] * 0.15 && Math.abs(q[0]) < Rd[0] * 1.04 && q[1] < C[1] + Rd[1] * 0.55;
             const crown = t < 0.45 ? 1 : 0;
             v = [
               t < 0.18 ? part * (1.0 * top + 0.02) : j[0] * 0.18 - q[0] * (t > 0.45 ? 2.2 : 0),
@@ -1050,8 +1024,7 @@ function hairGeo(p, P, bodyN) {
           const t = (Math.abs(b[0]) - 0.0125) / 0.042,
             cy = 0.7445 + 0.0058 * Math.sin(Math.max(0, t) * 2.6) - 0.005 * t * t,
             e = Math.abs(b[1] - cy) / (0.0036 * (1 - 0.62 * t));
-          if (t < 0 || t > 1 || e > 1 || r() > (1.15 - e * e * 0.8) * p.brow * (t < 0.12 ? 0.3 + t * 5 : 1))
-            return;
+          if (t < 0 || t > 1 || e > 1 || r() > (1.15 - e * e * 0.8) * p.brow * (t < 0.12 ? 0.3 + t * 5 : 1)) return;
           spike(
             o,
             N,
@@ -1099,10 +1072,7 @@ function lashGeo(P) {
     o = { p: [], i: [] },
     r = rnd(3);
   for (let f = 0; f < F.length; f += 4) {
-    const q = [0, 1, 2, 3].map((c) => ({
-      v: U[T[f + c] * 2 + 1],
-      p: [0, 1, 2].map((k) => P[F[f + c] * 3 + k]),
-    }));
+    const q = [0, 1, 2, 3].map((c) => ({ v: U[T[f + c] * 2 + 1], p: [0, 1, 2].map((k) => P[F[f + c] * 3 + k]) }));
     const up = (q[0].v + q[2].v) / 2 < 0.95;
     let A = [q[0], q[1]],
       B = [q[3], q[2]];
@@ -1441,8 +1411,7 @@ async function materials(p, meshes, { fast, prev, progress }) {
   const sc = skinColor(p.skin);
   progress("Cilt dokusu pişiriliyor", 0.5);
   const bg =
-    { yok: 0, kirli: 0.42, kisa: 0.5, uzun: 0.6, biyik: 0, keci: 0.08 }[p.beard] *
-    (p.sex > 0.4 && p.age > 17 ? 1 : 0);
+    { yok: 0, kirli: 0.42, kisa: 0.5, uzun: 0.6, biyik: 0, keci: 0.08 }[p.beard] * (p.sex > 0.4 && p.age > 17 ? 1 : 0);
   const hsc = {
     kel: 0,
     kazinmis: 0.72,
@@ -1477,12 +1446,7 @@ async function materials(p, meshes, { fast, prev, progress }) {
         seed: p.seed,
       },
     },
-    {
-      specularIntensity: 0.75,
-      sheen: 0.15,
-      sheenRoughness: 0.5,
-      sheenColor: new THREE.Color(0.5, 0.2, 0.12),
-    },
+    { specularIntensity: 0.75, sheen: 0.15, sheenRoughness: 0.5, sheenColor: new THREE.Color(0.5, 0.2, 0.12) },
   );
   progress("Kumaş dokuları pişiriliyor", 0.72);
   const gs = Math.min(p.tex, 4096);
@@ -1493,13 +1457,7 @@ async function materials(p, meshes, { fast, prev, progress }) {
       size: gs,
       mpu: 1.25,
       height: true,
-      u: {
-        c1: srgb(p.topC),
-        c2: srgb(p.topC2),
-        kind: MATS[p.topM],
-        seed: p.seed,
-        wear: p.top === "atlet" ? 0.6 : 1,
-      },
+      u: { c1: srgb(p.topC), c2: srgb(p.topC2), kind: MATS[p.topM], seed: p.seed, wear: p.top === "atlet" ? 0.6 : 1 },
     },
     { side: THREE.DoubleSide },
   );
@@ -1545,17 +1503,13 @@ async function materials(p, meshes, { fast, prev, progress }) {
   });
   eye.name = "Goz";
   M.eye = eye;
-  M.teeth = Object.assign(
-    new THREE.MeshPhysicalMaterial({ color: "#e9e0cf", roughness: 0.25, clearcoat: 0.5 }),
-    { name: "Dis" },
-  );
-  M.tongue = Object.assign(new THREE.MeshStandardMaterial({ color: "#9c4a46", roughness: 0.45 }), {
-    name: "Dil",
+  M.teeth = Object.assign(new THREE.MeshPhysicalMaterial({ color: "#e9e0cf", roughness: 0.25, clearcoat: 0.5 }), {
+    name: "Dis",
   });
-  M.lash = Object.assign(
-    new THREE.MeshStandardMaterial({ color: "#0d0907", roughness: 0.8, side: THREE.DoubleSide }),
-    { name: "Kirpik" },
-  );
+  M.tongue = Object.assign(new THREE.MeshStandardMaterial({ color: "#9c4a46", roughness: 0.45 }), { name: "Dil" });
+  M.lash = Object.assign(new THREE.MeshStandardMaterial({ color: "#0d0907", roughness: 0.8, side: THREE.DoubleSide }), {
+    name: "Kirpik",
+  });
   M.brow = Object.assign(
     new THREE.MeshStandardMaterial({
       color: new THREE.Color(p.hairC).multiplyScalar(0.8),

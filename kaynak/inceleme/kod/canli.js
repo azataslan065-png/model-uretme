@@ -90,13 +90,7 @@ const S = {
   ],
   yilan: [
     ["Kok", ""],
-    ...Array.from({ length: 14 }, (_, i) => [
-      "s" + (i + 1),
-      i ? "s" + i : "Kok",
-      0,
-      0.5,
-      0.42 - (0.92 * i) / 13,
-    ]),
+    ...Array.from({ length: 14 }, (_, i) => ["s" + (i + 1), i ? "s" + i : "Kok", 0, 0.5, 0.42 - (0.92 * i) / 13]),
     ["bas", "s1", 0, 0.5, 0.45],
     ["burun", "bas", 0, 0.5, 0.5],
   ],
@@ -174,8 +168,7 @@ const kuyS = (o, t, a, f = 1, n = 5) => {
   return o;
 };
 const hort = (o, t, a, b = 0) => {
-  for (let i = 1; i <= 3; i++)
-    o["hortum_" + i] = [a * sn(t, -i * 0.12) + b, a * 0.5 * sn(t, 0.3 - i * 0.1), 0];
+  for (let i = 1; i <= 3; i++) o["hortum_" + i] = [a * sn(t, -i * 0.12) + b, a * 0.5 * sn(t, 0.3 - i * 0.1), 0];
   return o;
 };
 const cift = (o, n, e) => {
@@ -309,11 +302,11 @@ const C = {
       1,
       (t) => ({
         ...cift(
-          cift(
-            cift(kuyS({ boyun: [0.05 * sn(t), 0, 0] }, t, 0.1), "kanat_1", [0, 0, 0.62 * sn(t)]),
-            "kanat_2",
-            [0, 0, 0.42 * sn(t, -0.12)],
-          ),
+          cift(cift(kuyS({ boyun: [0.05 * sn(t), 0, 0] }, t, 0.1), "kanat_1", [0, 0, 0.62 * sn(t)]), "kanat_2", [
+            0,
+            0,
+            0.42 * sn(t, -0.12),
+          ]),
           "kanat_3",
           [0, 0, 0.35 * sn(t, -0.22)],
         ),
@@ -583,11 +576,7 @@ const C = {
         const k = Math.sin(PI * Math.min(1, t * 1.4)),
           o = { bas: [0.3 * k, 0, 0] };
         for (let i = 1; i <= 14; i++)
-          o["s" + i] = [
-            i === 1 ? -0.75 * k : i < 5 ? 0.25 * k : 0,
-            0.16 * Math.sin(i * 0.9) * (1 + 0.8 * k),
-            0,
-          ];
+          o["s" + i] = [i === 1 ? -0.75 * k : i < 5 ? 0.25 * k : 0, 0.16 * Math.sin(i * 0.9) * (1 + 0.8 * k), 0];
         return o;
       },
     ],

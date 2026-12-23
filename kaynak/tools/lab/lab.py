@@ -5,10 +5,11 @@ from PIL import Image
 UA={'User-Agent':'ModelUretme-lab/1.0 (github.com/azataslan065-png/model-uretme)'}
 def al(u):return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=180).read()
 def yaz(ad,b):
+    if os.environ.get('LAB_DIR'):open(os.environ['LAB_DIR']+'/'+ad,'wb').write(b);print('yazıldı',ad,len(b));return
     s=base64.b64encode(b).decode()
     for i in range(0,len(s),30000):print(f'LAB {ad} {i//30000} {s[i:i+30000]}',flush=True)
 K='https://huggingface.co/cgb/triposr-onnx-webgpu/resolve/main/'
-is_=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/is.json'))
+is_=json.load(open(os.environ.get('LAB_IS') or os.path.dirname(os.path.abspath(__file__))+'/is.json'))
 kesS=ort.InferenceSession('test/ort/u2netp.onnx')
 def kes(im):
     im=im.convert('RGBA');im.thumbnail((1000,1000));a=np.asarray(im)
@@ -30,6 +31,16 @@ for q in is_.get('ara',[]):
             print('ARA',q['ad'],p['index'],'|',p['title'],'|',i['thumburl'])
             im=Image.open(io.BytesIO(al(i['thumburl']))).convert('RGB');im.thumbnail((q.get('s',260),)*2);b=io.BytesIO();im.save(b,'JPEG',quality=70);yaz('ara_'+q['ad']+'_'+str(p['index'])+'.jpg',b.getvalue());time.sleep(1)
     except Exception as e:print('ARAHATA',q,e)
+# denetim: her seferinde başka, önceden denenmemiş fotoğraf (sıra çalışma numarasından gelir)
+for q in is_.get('taze',[]):
+    try:
+        for p in ara(q['q'],12)[q.get('atla',0):]:
+            i=p['imageinfo'][0]
+            if i['mime']!='image/jpeg':continue
+            time.sleep(1);a=np.asarray(kes(Image.open(io.BytesIO(al(i['thumburl'])))))[...,3]>100
+            if not .1<a.mean()<.8 or a[0].mean()>.3 or a[-1].mean()>.5:continue
+            is_.setdefault('foto',{})[q['ad']]=i['thumburl'];print('TAZE',q['ad'],p['title'],i['thumburl']);break
+    except Exception as e:print('TAZEHATA',q,e)
 if is_.get('foto'):
     for f in['triplane_q8.onnx','triplane_q8.onnx.data','decoder.onnx']:open('/tmp/'+f,'wb').write(al(K+f))
     if is_.get('coz'):yaz('decoder.onnx',open('/tmp/decoder.onnx','rb').read())

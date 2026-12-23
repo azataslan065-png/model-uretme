@@ -1,0 +1,50 @@
+# Gemini denetçisi: teste yeni sürüm gelince bağımsız sınama yapar, raporu "denetim" dalına yazar. Yayın yapmaz, köke dokunmaz.
+name: Gemini denetim
+on:
+  push: { branches: [main], paths: ['test/**', 'GOREV.md'] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: denetim, cancel-in-progress: true }
+jobs:
+  denetim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Fotograflar ve motor
+        run: |
+          pip install -q onnxruntime numpy pillow; mkdir -p /tmp/lab /tmp/c
+          python kaynak/tools/denetim/set.py ${{ github.run_number }} /tmp/set.json
+          LAB_DIR=/tmp/lab LAB_IS=/tmp/set.json python kaynak/tools/lab/lab.py; rm -f /tmp/lab/ara_*; ls -la /tmp/lab
+      - name: Yayindaki test surumunu sina
+        run: |
+          cd kaynak; npm ci --ignore-scripts >/dev/null 2>&1 || npm i --ignore-scripts >/dev/null; cp -r ../test dist; mkdir -p out; echo '<!doctype html>' > out/t.html
+          export APP=$PWD; set +e
+          for f in /tmp/lab/*.tp; do a=$(basename $f .tp); KN=1 timeout 200 node tools/tur.mjs $a >> /tmp/c/1_tanima_ve_hareket.txt 2>&1 || echo "$a: ÇALIŞMADI" >> /tmp/c/1_tanima_ve_hareket.txt; timeout 200 node tools/lab.mjs $a > /tmp/l.txt 2>&1 || echo "$a: 8 yön görüntüsü üretilemedi" >> /tmp/c/2_hatalar.txt; grep HATA /tmp/l.txt >> /tmp/c/2_hatalar.txt; done
+          sed -i "s/\['golfA','heli4','kopek5','insan4','balik1'\]/['golfA','heli6','kopek3','insan4']/; s/a==='kopek5'/a==='kopek3'/g" tools/akis.mjs
+          timeout 900 node tools/akis.mjs > /tmp/c/3_kaydet_ac_tur_degistir_disa_aktar.txt 2>&1
+          timeout 600 node tools/oyn.mjs golfA kopek3 > /tmp/c/4_godot.txt 2>&1
+          sed -i '/404 (Not Found)/d' /tmp/c/*.txt; tail -n 40 /tmp/c/*.txt | cut -c1-260
+          pip install -q pillow; python tools/denetim/levha.py /tmp/lab $PWD /tmp/c
+          python -c "
+          from PIL import Image
+          import os
+          S=Image.new('RGB',(1200,866));k=0
+          for n in('golfA','kopek3'):
+            for j in(0,1):
+              f=f'out/oyn/{n}_{j}.png'
+              if os.path.exists(f):S.paste(Image.open(f).convert('RGB').resize((300,650)),(k*300,30))
+              k+=1
+          S.save('/tmp/c/levha/z_godot_oyna_bolumu.jpg',quality=82)"
+      - name: Gemini
+        env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
+        run: python kaynak/tools/denetim/denetim.py /tmp/c /tmp/r
+      - name: Raporu kaydet
+        run: |
+          cat /tmp/r/SON.md >> $GITHUB_STEP_SUMMARY; S=$(git rev-parse --short HEAD); D=$(TZ=Europe/Istanbul date +%Y%m%d-%H%M)-$S
+          git config user.name gemini-denetim; git config user.email actions@github.com
+          git fetch -q origin denetim && git worktree add -q /tmp/w FETCH_HEAD || { git worktree add -q --detach /tmp/w; cd /tmp/w; git checkout -q --orphan denetim; git rm -rqf .; }
+          cd /tmp/w; mkdir -p $D; cp /tmp/r/* /tmp/c/levha/*.jpg /tmp/c/*.txt $D/; cp /tmp/r/SON.md README.md; git add -A; git commit -qm "Denetim $D"; git push -q origin HEAD:refs/heads/denetim

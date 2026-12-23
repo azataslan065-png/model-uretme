@@ -31,7 +31,7 @@ export function yerlestir(P,tur,ip={}){const r=incele(P),{H,D,O}=r,V=H.L.map(H.y
   if(pu<0){u=[-u[0],-u[1]];uc.forEach(q=>q.s=-q.s)}
   // modeli baş +z'ye bakacak biçimde çevir: x sol, z ön
   const M=E.m,cev=p=>[(p[0]-M[0])*u[1]-(p[2]-M[1])*u[0],p[1]-y0,(p[0]-M[0])*u[0]+(p[2]-M[1])*u[1]],VV=V.map(cev),T=uc.map(q=>({...q,p:cev(q.p),y:yol(H,D,O,q.i).map(a=>[...cev(a),a[3],a[4]])}));
-  const J={},not=[];let zm=-1e9,zn=1e9;for(const p of VV){if(p[2]>zm)zm=p[2];if(p[2]<zn)zn=p[2]}
+  const J={},not=[];let kafa_=null;let zm=-1e9,zn=1e9;for(const p of VV){if(p[2]>zm)zm=p[2];if(p[2]<zn)zn=p[2]}
   // z diliminde (yalnız gövde) orta ve kalınlık
   const dil=(z,e=en*.03,alt=0)=>{let a=-1e9,b=1e9,x=0,n=0,k=0,c=0;VV.forEach((p,i)=>{if(Math.abs(p[2]-z)<e&&p[1]>=alt){n++;x+=p[0];if(p[1]>a)a=p[1];if(p[1]<b)b=p[1];const t=H.T[H.L[i]]*H.h;if(t>k){k=t;c=p}}});return n?{ust:a,alt:b,x:x/n,k,c,n}:null};
   // yol üzerinde verilen yükseklikteki nokta (uçtan yukarı)
@@ -41,7 +41,11 @@ export function yerlestir(P,tur,ip={}){const r=incele(P),{H,D,O}=r,V=H.L.map(H.y
   const tek=(l,e)=>{const R=[];for(const q of l)if(R.every(w=>Math.hypot(w.p[0]-q.p[0],w.p[2]-q.p[2])>e))R.push(q);return R};
   const kuyruk=(n,kok,ucp,Y)=>{const L=[];for(let i=0;i<n;i++)L.push(i/(n-1));L.forEach((t,i)=>{const nm=i===n-1?'kuyruk_uc':'kuyruk_'+(i+1);let p=kr(kok,ucp,.08+.92*t);if(Y){const q=Y.filter(a=>a[2]<kok[2]);if(q.length>3)p=i===n-1?ucp:kr(q[Math.min(q.length-1,Math.round((1-t)*(q.length-1)))].slice(0,3),p,t<.15?.6:0)}J[nm]=p})};
   const basKur=(ucu,tab,kn)=>{ // kafa: boyundan sonraki hacim; burun: kafanın boyundan en uzak ucu
-    const Y=ucu.y,d0=ucu.y[0][4],dk=d0-uz(ucu.p,tab)*kn,L=[];H.L.forEach((i,j)=>{if(D[i]>=dk&&uz(VV[j],ucu.p)<uz(ucu.p,tab)*(kn+.25))L.push(VV[j])});if(L.length<8)return null;const c=[0,1,2].map(q=>L.reduce((a,p)=>a+p[q],0)/L.length);let e=-1,b=ucu.p;const f=[c[0]-tab[0],0,c[2]-tab[2]],fl=Math.hypot(f[0],f[2])||1;for(const p of L){const dx=p[0]-c[0],dz=p[2]-c[2],v=Math.hypot(dx,dz)+.35*(dx*f[0]+dz*f[2])/fl-Math.max(0,p[1]-c[1])*1.2;if(v>e){e=v;b=p}}return{c,b,n:L.length}};
+    const Y=ucu.y,d0=ucu.y[0][4],dk=d0-uz(ucu.p,tab)*kn,L=[];H.L.forEach((i,j)=>{if(D[i]>=dk&&uz(VV[j],ucu.p)<uz(ucu.p,tab)*(kn+.25))L.push(VV[j])});if(L.length<8)return null;const c=[0,1,2].map(q=>L.reduce((a,p)=>a+p[q],0)/L.length);let e=-1,b=ucu.p;const f=[c[0]-tab[0],0,c[2]-tab[2]],fl=Math.hypot(f[0],f[2])||1;for(const p of L){const dx=p[0]-c[0],dz=p[2]-c[2],v=Math.hypot(dx,dz)+.35*(dx*f[0]+dz*f[2])/fl-Math.max(0,p[1]-c[1])*1.2;if(v>e){e=v;b=p}}
+    // baş kendi içinde simetriktir: gerçek bakış yönü, başı en iyi ikiye bölen düşey düzlemdedir (gövdeden bağımsız dönmüş baş)
+    const kl=new Set(),an=p=>Math.round(p[0]/H.h)+'_'+Math.round(p[1]/H.h)+'_'+Math.round(p[2]/H.h),R0=Math.max(3*H.h,Math.sqrt(L.reduce((a,p)=>a+(p[0]-c[0])**2+(p[2]-c[2])**2,0)/L.length)*2.1),K=L.filter(p=>Math.hypot(p[0]-c[0],p[2]-c[2])<R0);for(const p of K)kl.add(an(p));const bd=Math.atan2(b[0]-c[0],b[2]-c[2]),pu=t=>{const nx=Math.cos(t),nz=-Math.sin(t);let e=0;for(const o of[-1.5,-.75,0,.75,1.5]){let k=0;for(let i=0;i<K.length;i+=2){const p=K[i],d=2*((p[0]-c[0])*nx+(p[2]-c[2])*nz-o*H.h);if(kl.has(an([p[0]-d*nx,p[1],p[2]-d*nz])))k++}if(k>e)e=k}return e/(K.length/2)};let et=bd,ep=pu(bd)+.05;for(let q=-90;q<=90;q+=6){const t=bd+q*Math.PI/180,v=pu(t)-Math.abs(q)/90*.06;if(v>ep){ep=v;et=t}}
+    if(et!==bd){const f=[Math.sin(et),Math.cos(et)];let g=-1e9;for(const p of L){const v=(p[0]-c[0])*f[0]+(p[2]-c[2])*f[1]-Math.abs((p[0]-c[0])*f[1]-(p[2]-c[2])*f[0])*.8-Math.max(0,p[1]-c[1])*.8;if(v>g){g=v;b=p}}}
+    kafa_={c,r:Math.sqrt(L.reduce((a,p)=>a+(p[0]-c[0])**2+(p[1]-c[1])**2+(p[2]-c[2])**2,0)/L.length)*1.25};return{c,b,n:L.length,don:Math.round((et-bd)*57.3)}};
   if(tur==='dort'){
     const yer_=T.filter(q=>q.yk<.16);let on=null;const bz=q=>yk(q.y,Hy*.36)[2];
     const arkaUc=T.filter(q=>q.yk>=.16&&q.p[2]<zn+(zm-zn)*.22).sort((a,b)=>a.p[2]-b.p[2])[0];
@@ -76,7 +80,7 @@ export function yerlestir(P,tur,ip={}){const r=incele(P),{H,D,O}=r,V=H.L.map(H.y
   }else if(tur==='yilan'){
     // en uzak iki uç arasındaki orta çizgi
     const A=uzaklik(H,[H.L[0]]);let i=H.L[0];for(const q of H.L)if(A.D[q]<1e8&&A.D[q]>A.D[i])i=q;const B=uzaklik(H,[i],1.5);let j=i;for(const q of H.L)if(B.D[q]<1e8&&B.D[q]>B.D[j])j=q;let Y=yol(H,B.D,B.O,j).map(a=>cev(a));const kal=p=>{let k=0;H.L.forEach((q,n)=>{if(uz(VV[n],p)<en*.07&&H.T[q]>k)k=H.T[q]});return k};if(kal(Y[0])<kal(Y[Y.length-1]))Y=Y.reverse();J.burun=Y[0];J.bas=boy(Y,.03);for(let k=0;k<14;k++)J['s'+(k+1)]=boy(Y,.06+.94*k/13)}
-  const on=[u[0],u[1]];return{on,orta:M,y0,J,not,oran:E.oran,puan:+pu.toFixed(1),r,VV,ters:p=>[p[0]*u[1]+p[2]*u[0]+M[0],p[1]+y0,-p[0]*u[0]+p[2]*u[1]+M[1]],cev}}
+  const on=[u[0],u[1]];return{kafa:kafa_,on,orta:M,y0,J,not,oran:E.oran,puan:+pu.toFixed(1),r,VV,ters:p=>[p[0]*u[1]+p[2]*u[0]+M[0],p[1]+y0,-p[0]*u[0]+p[2]*u[1]+M[1]],cev}}
 // ---- iskelete göre ayna ---- her noktayı bağlı olduğu kemiğin karşı eşine taşır; duruş eğri olsa da sol bacak sağ bacağa, başın bir yanı öbür yanına düşer
 const cp=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nk=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],br=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)},es=n=>/_l$/.test(n)?n.slice(0,-1)+'r':/_r$/.test(n)?n.slice(0,-1)+'l':n;
 export function aynaTablo(R,S,P,N){const{J,r:{H},VV,cev,ters,on}=R,seg=[],bs=J.bas&&(J.burun||J.gaga),yn=bs?br([(J.burun||J.gaga)[0]-J.bas[0],0,(J.burun||J.gaga)[2]-J.bas[2]]):[0,0,1],basYan=br(cp([0,1,0],yn)),yan=[1,0,0];

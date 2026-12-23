@@ -1,6 +1,6 @@
 // İskelet, hazır animasyonlar ve otomatik ağırlık
 import * as THREE from 'three';
-import {PK} from './pack.js';import {sablon,CR,klipAdlari,canliKlip} from './canli.js';import {duzelt,olcum,nesneKlibi} from './hareket.js';import {agirlik} from './iskelet.js';
+import {PK} from './pack.js';import {sablon,CR,klipAdlari,canliKlip} from './canli.js';import {duzelt,olcum,nesneKlibi} from './hareket.js';import {agirlik} from './iskelet.js';import {HK,kutupVeri,ayarla,ayarVar} from './kutuphane.js';
 const V=THREE.Vector3,Qn=THREE.Quaternion;
 export function template(r,v){if(CR.includes(r))return sablon(r,v);const R=PK.rigs[r];if(R._w)return R._w;const W=[];R.b.forEach(([n,p,t,q,s],i)=>{const m=new THREE.Matrix4().compose(new V(...t),new Qn(...q),new V(...s));W.push(p<0?m:W[p].clone().multiply(m))});
   const pos=W.map(m=>new V().setFromMatrixPosition(m)),rot=W.map(m=>{const q=new Qn();m.decompose(new V(),q,new V());return q});return R._w={pos,rot,names:R.b.map(b=>b[0]),par:R.b.map(b=>b[1])}}
@@ -18,9 +18,21 @@ export function buildSkeleton(r,names,J,extra=true){
   const skeleton=new THREE.Skeleton(bones);bones[0].updateMatrixWorld(true);skeleton.calculateInverses();return{root:bones[0],skeleton,bones}}
 export const CLIPTR={Idle:'Bekleme',Walk:'Yürüme',Run:'Koşu',Sprint:'Depar',Jump:'Zıplama',Fall:'Düşme',Sit:'Oturma',Stand:'Kalkma',Attack:'Saldırı',Block:'Blok',Die:'Ölme',Dance:'Dans',Wave:'El sallama',Turn:'Dönme','Pick Up':'Yerden alma',Push:'İtme',Pull:'Çekme',SitIdle:'Oturarak bekleme',Kick:'Tekme',Sword:'Kılıç',Clap:'Alkış',Victory:'Zafer',Talk:'Konuşma',Crouch:'Çömelerek yürüme',Trot:'Tırıs',Sleep:'Uyku',Play:'Oyun',Flap:'Kanat çırpma',Glide:'Süzülme',Hop:'Sekme','Take Off':'Havalanma',Land:'Konma',Swim:'Yüzme',Roar:'Kükreme',Tail:'Kuyruk',Fly:'Uçma',Move:'Sürünme'};
 // u: modelin userData'sı ya da iskelet türü
-export const clipNames=u=>{const r=typeof u==='string'?u:u.rig;return r==='ozel'?(u.klipler||[]).map(k=>k.ad):CR.includes(r)?klipAdlari(r,u.skeleton?.bones.map(b=>b.name)):Object.keys(PK.rigs[r]?.c||{})};
-const kl=new WeakMap();
-export function modelKlibi(o,name){const u=o.userData,b=u.skeleton.bones;if(u.rig==='ozel')return nesneKlibi(u.klipler.find(k=>k.ad===name),b,u.hs);let C=kl.get(u.skeleton);if(!C||C.say!==u.surum)kl.set(u.skeleton,C={say:u.surum});if(C[name])return C[name];if(CR.includes(u.rig)){resetPose(b[0]);b[0].updateMatrixWorld(true);return C[name]=canliKlip(u.rig,name,b)}let c=makeClip(u.rig,name,b);if(u.rig==='human'){resetPose(b[0]);b[0].updateMatrixWorld(true);try{C.olc||=olcum(o,b);c=duzelt(c,name,b,C.olc)}catch(e){console.warn('klip',e)}}return C[name]=c}
+export const temelKlip=u=>{const r=typeof u==='string'?u:u.rig;return r==='ozel'?(u.klipler||[]).map(k=>k.ad):CR.includes(r)?klipAdlari(r,u.skeleton?.bones.map(b=>b.name)):Object.keys(PK.rigs[r]?.c||{})};
+// modelin kendi hareketleri + kütüphaneden eklenenler ('@' ile başlar)
+export const clipNames=u=>[...temelKlip(u),...(typeof u==='string'?[]:(u.ek||[]).filter(n=>HK.k.has(n.slice(1))))];
+export const klipAd=(u,n)=>n[0]==='@'?HK.k.get(n.slice(1))?.a||n:CLIPTR[n]||n;
+export const rigTur=u=>u.rig==='human'?'human':u.rig;
+const kl=new WeakMap(),dosyaAd=a=>a.replace(/[çğıöşüÇĞİÖŞÜ]/g,c=>'cgiosuCGIOSU'['çğıöşüÇĞİÖŞÜ'.indexOf(c)]).replace(/[^\w-]+/g,'_').replace(/^_+|_+$/g,'')||'Hareket';
+function kutupKlip(o,id){const u=o.userData,b=u.skeleton.bones,e=kutupVeri(id);if(!e)throw new Error('hareket yok '+id);resetPose(b[0]);b[0].updateMatrixWorld(true);const times=Float32Array.from({length:e.n},(_,i)=>e.d*i/(e.n-1)),by=new Map(b.map(x=>[x.name,x])),ad=e.kemik||HK.kemik[e.r],tr=[];
+ if(e.r==='human'){const T=template('human');ad.forEach((n,k)=>{const v=e.Q[k];if(v&&by.has(n))tr.push(v.length>4?new THREE.QuaternionKeyframeTrack(n+'.quaternion',times,v):new THREE.QuaternionKeyframeTrack(n+'.quaternion',[0,e.d],[...v,...v]))});const p=by.get('pelvis');if(e.P&&p){const pw=p.parent.getWorldQuaternion(new Qn()).invert(),r=p.userData.rest||p.position,h=p.userData.restY||1,v=new Float32Array(e.n*3),d=new V();for(let i=0;i<e.n;i++)d.fromArray(e.P,i*3).multiplyScalar(h).applyQuaternion(pw).add(r).toArray(v,i*3);tr.push(new THREE.VectorKeyframeTrack('pelvis.position',times,v))}
+  const c=new THREE.AnimationClip(dosyaAd(e.a),e.d,tr);c.userData={tr:e.a,tek:!e.l};return c}
+ // canlı: kemik başına, üstüne göre dünya eksenli dönüş
+ b.forEach(x=>{x.userData.rq||=x.getWorldQuaternion(new Qn())});ad.forEach((n,k)=>{const v=e.Q[k],x=by.get(n);if(!v||!x)return;const pw=x.parent?.isBone?x.parent.userData.rq:new Qn(),ip=pw.clone().invert(),q0=x.userData.restQ||x.quaternion,m=v.length/4,w=new Float32Array(m*4),q=new Qn();for(let i=0;i<m;i++){q.fromArray(v,i*4);ip.clone().multiply(q).multiply(pw).multiply(q0).toArray(w,i*4)}tr.push(m>1?new THREE.QuaternionKeyframeTrack(n+'.quaternion',times,w):new THREE.QuaternionKeyframeTrack(n+'.quaternion',[0,e.d],[...w,...w]))});
+ if(e.P){const k=b[0],r=k.userData.rest||k.position,g=by.get('kalca')||by.get('govde'),h=(g?.userData.restY||.5)*({kus:.4,balik:.35}[e.r]||1)*(e.i==='dino-death'?.55:1),v=new Float32Array(e.n*3);for(let i=0;i<e.n;i++)for(let j=0;j<3;j++)v[i*3+j]=r.getComponent(j)+e.P[i*3+j]*h;tr.push(new THREE.VectorKeyframeTrack(k.name+'.position',times,v))}
+ const c=new THREE.AnimationClip(dosyaAd(e.a),e.d,tr);c.userData={tr:e.a,tek:!e.l};return c}
+export function modelKlibi(o,name,ay){const a=ay===undefined?o.userData.ayar?.[name]:ay,c=hamKlip(o,name);return ayarVar(a)?ayarla(c,o.userData.skeleton.bones,a):c}
+function hamKlip(o,name){const u=o.userData,b=u.skeleton.bones;if(u.rig==='ozel')return nesneKlibi(u.klipler.find(k=>k.ad===name),b,u.hs);let C=kl.get(u.skeleton);if(!C||C.say!==u.surum)kl.set(u.skeleton,C={say:u.surum});if(C[name])return C[name];if(name[0]==='@'){let c=kutupKlip(o,name.slice(1));if(u.rig==='human'){resetPose(b[0]);b[0].updateMatrixWorld(true);try{C.olc||=olcum(o,b);const l=!c.userData.tek;c=duzelt(c,name,b,C.olc,l)}catch(e){console.warn('klip',e)}}return C[name]=c}if(CR.includes(u.rig)){resetPose(b[0]);b[0].updateMatrixWorld(true);return C[name]=canliKlip(u.rig,name,b)}let c=makeClip(u.rig,name,b);if(u.rig==='human'){resetPose(b[0]);b[0].updateMatrixWorld(true);try{C.olc||=olcum(o,b);c=duzelt(c,name,b,C.olc)}catch(e){console.warn('klip',e)}}return C[name]=c}
 // yalnızca hedef sahnede bulunan kemikler için klip üretir
 export function makeClip(r,name,bones){
   const R=PK.rigs[r],c=R.c[name],q=PK.get(`cq_${r}_${name}`),pp=PK.get(`cp_${r}_${name}`),T=template(r),by=new Map(bones.map(b=>[b.name,b]));

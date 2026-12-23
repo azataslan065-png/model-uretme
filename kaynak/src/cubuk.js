@@ -1,0 +1,19 @@
+// İstemeden kaymayan ayar çubuğu ve açılır kapanır başlıklar
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+export const cik=x=>x.closest('.kay').querySelector('output');
+// car: ekranda yazan sayı = değer × car; v0: sıfırlanınca dönülecek değer
+export const kay=(k,ad,v,a,b,s,f,{car,v0}={})=>{const c=car??(b<=3?100:1);return`<div class="kay"><span id="ka-${esc(k)}">${ad}</span><button class="kd" aria-label="${esc(ad)}: sayı gir"><output>${f?f(v):Math.round(v*100)}</output></button><button class="ke" data-ad="-1" aria-label="${esc(ad)} azalt">−</button><div class="kr"><input type="range" aria-labelledby="ka-${esc(k)}" data-k="${esc(k)}" data-car="${c}"${v0===undefined?'':` data-v0="${v0}"`} min="${a}" max="${b}" step="${s}" value="${v}"></div><button class="ke" data-ad="1" aria-label="${esc(ad)} artır">+</button></div>`};
+const at=(x,t)=>x.dispatchEvent(new Event(t,{bubbles:true}));
+const koy=(x,v)=>{const s=+x.step||.01,a=+x.min,b=+x.max;v=Math.max(a,Math.min(b,a+Math.round((v-a)/s)*s));v=+v.toFixed(4);if(v===+x.value)return false;x.value=v;at(x,'input');return true};
+export function cubukKur(I){let g=null,bek=null;
+ const bit=(iptal)=>{if(!g)return;const q=g;g=null;q.kr.classList.remove('s');if(q.ak){if(iptal)koy(q.x,q.v0);at(q.x,'change')}};
+ I.addEventListener('pointerdown',e=>{const kr=e.target.closest('.kr');if(!kr||e.button)return;const x=kr.querySelector('input');if(x.disabled)return;g={x,kr,id:e.pointerId,X:e.clientX,Y:e.clientY,v0:+x.value,ak:false};});
+ // karar ilk harekette verilir: dikeyse parmak kalkana kadar çubuk kilitli
+ I.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.X,dy=e.clientY-g.Y;if(!g.ak){if(Math.abs(dy)>7&&Math.abs(dy)>Math.abs(dx)*.6){g=null;return}if(Math.abs(dx)<14)return;g.ak=true;g.X=e.clientX;g.kr.classList.add('s');try{g.kr.setPointerCapture(e.pointerId)}catch{}return}const x=g.x,w=x.clientWidth-24;koy(x,g.v0+(e.clientX-g.X)/w*(x.max-x.min))});
+ I.addEventListener('pointerup',()=>bit());I.addEventListener('pointercancel',()=>bit(true));
+ I.addEventListener('click',e=>{const ke=e.target.closest('.ke');if(ke){const x=ke.closest('.kay').querySelector('input[type=range]');if(x.disabled)return;const s=+x.step,n=Math.max(1,Math.round((x.max-x.min)/s/50));if(koy(x,+x.value+ke.dataset.ad*s*n)){clearTimeout(bek);bek=setTimeout(()=>x.isConnected&&at(x,'change'),450)}return}
+  const kd=e.target.closest('.kd');if(kd&&!kd.disabled){const k=kd.closest('.kay'),x=k.querySelector('input[type=range]'),c=+x.dataset.car||1;if(k.classList.contains('yaz')){k.classList.remove('yaz');k.querySelector('.ky')?.remove();return}k.classList.add('yaz');const d=document.createElement('div');d.className='ky';d.innerHTML=`<input type="number" step="any" inputmode="decimal" aria-label="Yeni değer" value="${+(x.value*c).toFixed(2)}"><button class="iki">Tamam</button>${x.dataset.v0!==undefined?'<button class="iki" data-sf>Sıfırla</button>':''}`;k.append(d);const n=d.querySelector('input'),ok=v=>{k.classList.remove('yaz');d.remove();if(Number.isFinite(v)&&koy(x,v))at(x,'change')};n.select();n.focus();d.onclick=q=>{const b=q.target.closest('button');if(b)ok(b.dataset.sf!==undefined?+x.dataset.v0:parseFloat(n.value)/c)};n.onkeydown=q=>{if(q.key==='Enter')ok(parseFloat(n.value)/c)}}});
+}
+// başlık: kapalıyken sağında özet yazar; biri açılınca ötekiler kapanır, açılan üste hizalanır
+export const bolum=(id,ad,ozet,ic,acik)=>`<details class="bl" data-d="${esc(id)}"${acik?' open':''}><summary><span>${ad}</span><em>${ozet??''}</em></summary><div>${ic}</div></details>`;
+export function bolumBag(I,sakla){I.querySelectorAll('details.bl').forEach(d=>d.firstElementChild.onclick=e=>{e.preventDefault();const y=!d.open;I.querySelectorAll('details.bl[open]').forEach(q=>q.open=false);d.open=y;sakla(y?d.dataset.d:'');if(y){const u=d.getBoundingClientRect().top-I.getBoundingClientRect().top;I.scrollTop+=u-6}})}

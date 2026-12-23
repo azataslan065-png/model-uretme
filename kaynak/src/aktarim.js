@@ -1,0 +1,24 @@
+// Başka bir insan iskeletinin hareketini uygulamanın insan iskeletine aktarır (Mixamo, Unreal, Rigify, BVH…)
+import*as THREE from'three';
+const V=THREE.Vector3,Q=THREE.Quaternion;
+// kaynak kemik adından rol: her yazılım başka ad kullanır
+const KUR=[['pelvis',/^(hips?|pelvis|root_?hips|spine_?base|b_root|cog)$/],['spine_01',/^(spine|spine_?0?1|lowerback|abdomen|torso)$/],['spine_02',/^(spine_?0?2|spine1|chest|spine_?mid)$/],['spine_03',/^(spine_?0?3|spine2|upper_?chest|chest2)$/],['neck_01',/^(neck|neck_?0?1|b_neck)$/],['head',/^(head|b_head)$/],
+ ['clavicle',/^(shoulder|clavicle|collar(bone)?)$/],['upperarm',/^(arm|upper_?arm|uparm)$/],['lowerarm',/^(fore_?arm|lower_?arm|elbow)$/],['hand',/^(hand|wrist)$/],['thigh',/^(up_?leg|upper_?leg|thigh|hip)$/],['calf',/^(leg|lower_?leg|calf|shin|knee)$/],['foot',/^(foot|ankle)$/],['ball',/^(toe_?base|toes?|ball)$/]];
+export function roller(ad){const R={},dolu=new Set(),l=ad.map(n=>{let t=n.replace(/^.*[:|]/,'').replace(/^(mixamorig\d*|bip0*1|valvebiped|def|character\d*|j_bip_[clr])[_ .-]?/i,'').replace(/([a-z])([A-Z])/g,'$1_$2').toLowerCase().replace(/[ .-]+/g,'_'),s='';const m=/^(left|right|l|r)_?(?=[a-z])/.exec(t)&&/^(left|right)_?|^[lr]_/.exec(t);if(m){s=m[0][0];t=t.slice(m[0].length)}else{const k=/_(left|right|l|r)(_\d+)?$/.exec(t);if(k){s=k[1][0];t=t.slice(0,k.index)}}return[n,t,s]});
+ for(const[r,re]of KUR)for(const[n,t,s]of l){const yan=/^(clavicle|upperarm|lowerarm|hand|thigh|calf|foot|ball)$/.test(r);if(yan!==!!s)continue;const k=yan?r+'_'+s:r;if(R[k]||dolu.has(n)||!re.test(t))continue;R[k]=n;dolu.add(n)}
+ const P=['thumb','index','middle','ring','pinky'];for(const[n,t,s]of l){const m=/(thumb|index|middle|ring|pinky|little)_?0*([1-3])/.exec(t);if(m&&s){const k=`${m[1]==='little'?'pinky':m[1]}_0${m[2]}_${s}`;R[k]||=n}}return R}
+// src: {n, wq(rol,i)→Q, rq(rol)→Q, rp(rol)→V, kok(i)→V, kok0:V} · T: hedef şablon {names,par,pos,rot}
+const UC={upperarm_l:'lowerarm_l',lowerarm_l:'hand_l',thigh_l:'calf_l',calf_l:'foot_l',upperarm_r:'lowerarm_r',lowerarm_r:'hand_r',thigh_r:'calf_r',calf_r:'foot_r',clavicle_l:'upperarm_l',clavicle_r:'upperarm_r'};
+export function aktar(src,T,rol){const ix=n=>T.names.indexOf(n),A={};for(const r in rol){if(ix(r)<0)continue;const u=UC[r];if(!u||!rol[u]){A[r]=null;continue}const a=src.rp(u).clone().sub(src.rp(r)),b=T.pos[ix(u)].clone().sub(T.pos[ix(r)]);if(/clavicle/.test(r)||a.length()<1e-6||b.length()<1e-6){A[r]=null;continue}A[r]=new Q().setFromUnitVectors(b.normalize(),a.normalize())}
+ // elde de kolun dinlenme farkı geçerli
+ for(const s of'lr'){if(A['lowerarm_'+s]&&rol['hand_'+s])A['hand_'+s]=A['lowerarm_'+s];for(const p of['thumb','index','middle','ring','pinky'])for(const k of[1,2,3])if(rol[`${p}_0${k}_${s}`])A[`${p}_0${k}_${s}`]=A['lowerarm_'+s]||null}
+ const yr=T.rot.map((q,i)=>T.par[i]<0?q.clone():T.rot[T.par[i]].clone().invert().multiply(q)),q=T.names.map(()=>new Float32Array(src.n*4)),p=new Float32Array(src.n*3),h0=src.kok0.y||1,W=T.names.map(()=>new Q());
+ for(let i=0;i<src.n;i++){T.names.forEach((n,k)=>{const u=T.par[k]<0?new Q():W[T.par[k]];if(rol[n]&&n!=='root'){const D=src.wq(n,i).clone().multiply(src.rq(n).clone().invert());W[k].copy(D);if(A[n])W[k].multiply(A[n]);W[k].multiply(T.rot[k])}else W[k].copy(u).multiply(yr[k]);const l=u.clone().invert().multiply(W[k]);if(i){const o=(i-1)*4;if(l.x*q[k][o]+l.y*q[k][o+1]+l.z*q[k][o+2]+l.w*q[k][o+3]<0)l.set(-l.x,-l.y,-l.z,-l.w)}l.toArray(q[k],i*4)});const d=src.kok(i).clone().sub(src.kok0).divideScalar(h0);d.toArray(p,i*3)}
+ return{q,p,n:src.n}}
+// three.js sahnesi + klip → kaynak
+export function sahneKaynak(sc,clip,fps=24,dinlenme){sc.updateMatrixWorld(true);const K=[];sc.traverse(o=>{if(o.isBone||clip.tracks.some(t=>t.name.startsWith(o.name+'.')))K.push(o)});const by=new Map();for(const b of K)if(!by.has(b.name))by.set(b.name,b);const rol=roller([...by.keys()]);if(!rol.pelvis||!rol.thigh_l||!rol.upperarm_l)throw{kul:'Bu dosyada tanıdığım bir insan iskeleti yok. Mixamo’dan FBX olarak indirdiğin dosyayı seç.'};
+ const b=r=>by.get(rol[r]);dinlenme?.(by);sc.updateMatrixWorld(true);const RQ={},RP={};for(const r in rol){RQ[r]=b(r).getWorldQuaternion(new Q());RP[r]=b(r).getWorldPosition(new V())}
+ // öne bakış +z olsun
+ const yan=RP.upperarm_l.clone().sub(RP.upperarm_r),D=new Q().setFromAxisAngle(new V(0,1,0),-Math.atan2(-yan.z,yan.x));for(const r in rol){RQ[r].premultiply(D);RP[r].applyQuaternion(D)}
+ const n=Math.max(2,Math.round(clip.duration*fps)+1),mx=new THREE.AnimationMixer(sc);mx.clipAction(clip).play();const W=[];for(let i=0;i<n;i++){mx.setTime(Math.min(clip.duration*.99999,clip.duration*i/(n-1)));sc.updateMatrixWorld(true);const o={};for(const r in rol)o[r]=b(r).getWorldQuaternion(new Q()).premultiply(D);o._k=b('pelvis').getWorldPosition(new V()).applyQuaternion(D);W.push(o)}mx.stopAllAction();
+ return{rol,src:{n,wq:(r,i)=>W[i][r],rq:r=>RQ[r],rp:r=>RP[r],kok:i=>W[i]._k,kok0:RP.pelvis}}}

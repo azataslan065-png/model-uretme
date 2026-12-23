@@ -27,11 +27,19 @@ jobs:
           sed -i "s/\['golfA','heli4','kopek5','insan4','balik1'\]/['golfA','heli6','kopek3','insan4']/; s/a==='kopek5'/a==='kopek3'/g" tools/akis.mjs
           timeout 900 node tools/akis.mjs > /tmp/c/3_kaydet_ac_tur_degistir_disa_aktar.txt 2>&1
           timeout 600 node tools/oyn.mjs golfA kopek3 > /tmp/c/4_godot.txt 2>&1
+          timeout 400 node tools/ayar.mjs > /tmp/c/5_cubuk_hareket_ayari_indirme_secenekleri.txt 2>&1
+          timeout 400 node tools/ekran.mjs ci > /tmp/c/6_ekranlar.txt 2>&1
           sed -i '/404 (Not Found)/d' /tmp/c/*.txt; tail -n 40 /tmp/c/*.txt | cut -c1-260
           pip install -q pillow; python tools/denetim/levha.py /tmp/lab $PWD /tmp/c
           python -c "
           from PIL import Image
           import os
+          import glob
+          F=sorted(glob.glob('out/ekran/ci/*.png'));
+          for q in range(0,len(F),6):
+            E=Image.new('RGB',(6*300,650))
+            for i,f in enumerate(F[q:q+6]):E.paste(Image.open(f).convert('RGB').resize((300,650)),(i*300,0))
+            E.save(f'/tmp/c/levha/0_ekranlar_{q//6}.jpg',quality=82)
           S=Image.new('RGB',(1200,866));k=0
           for n in('golfA','kopek3'):
             for j in(0,1):

@@ -1,6 +1,6 @@
 # Geliştirme aracı: serbest lisanslı hazır modelleri tarar ya da seçilenleri hazırlar. Yayın yapmaz.
 name: Hazir model
-on: { workflow_dispatch: { inputs: { is: { default: tara } } } }
+on: { workflow_dispatch: { inputs: { is: { default: tara }, ids: { default: '' }, dal: { default: '' } } } }
 permissions: { contents: write }
 jobs:
   h:
@@ -13,7 +13,7 @@ jobs:
       - if: inputs.is == 'tara'
         run: pip install -q pillow numpy && python kaynak/tools/hazir/tara.py
       - if: inputs.is == 'isle'
-        run: mkdir /tmp/is && cp kaynak/tools/hazir/* /tmp/is/ && cd /tmp/is && npm init -y >/dev/null && npm i --no-audit --no-fund @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 @gltf-transform/functions@4.5.1 meshoptimizer@1.3.0 draco3dgltf@1.5.7 sharp@0.34.5 && NODE_OPTIONS=--max-old-space-size=12000 node isle.mjs
+        run: mkdir /tmp/is && cp kaynak/tools/hazir/* /tmp/is/ && cd /tmp/is && npm init -y >/dev/null && npm i --no-audit --no-fund @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 @gltf-transform/functions@4.5.1 meshoptimizer@1.3.0 draco3dgltf@1.5.7 sharp@0.34.5 && IDS='${{ inputs.ids }}' NODE_OPTIONS=--max-old-space-size=12000 node isle.mjs
       - run: |
           cd /tmp/h; git init -q; git checkout -q -b v; git config user.name lab; git config user.email a@b.c; git add -A; git commit -qm veri
-          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/veri-${{ inputs.is }}
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/veri-${{ inputs.dal || inputs.is }}

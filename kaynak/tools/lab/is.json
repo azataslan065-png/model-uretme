@@ -1,63 +1,57 @@
 {
  "ara": [
   {
-   "ad": "oto",
+   "ad": "otobus",
    "q": "filetype:bitmap intitle:bus Mercedes Citaro",
    "n": 6
   },
   {
-   "ad": "kamyon",
-   "q": "filetype:bitmap intitle:truck Volvo FH",
+   "ad": "ofis",
+   "q": "filetype:bitmap intitle:\"office chair\"",
    "n": 6
   },
   {
-   "ad": "bisiklet",
-   "q": "filetype:bitmap intitle:bicycle",
+   "ad": "yilan",
+   "q": "filetype:bitmap intitle:snake intitle:toy",
    "n": 6
   },
   {
-   "ad": "ucak",
-   "q": "filetype:bitmap intitle:Boeing 737-800",
+   "ad": "masa",
+   "q": "filetype:bitmap intitle:table furniture MET",
    "n": 6
   },
   {
-   "ad": "heli",
-   "q": "filetype:bitmap intitle:helicopter Bell",
+   "ad": "heykel",
+   "q": "filetype:bitmap intitle:\"full length\" standing man suit",
    "n": 6
   },
   {
-   "ad": "gemi",
-   "q": "filetype:bitmap intitle:ship model museum",
+   "ad": "minibus",
+   "q": "filetype:bitmap intitle:Volkswagen intitle:van",
    "n": 6
   },
   {
-   "ad": "sandalye",
-   "q": "filetype:bitmap intitle:chair",
+   "ad": "ordek",
+   "q": "filetype:bitmap intitle:duck standing",
    "n": 6
   },
   {
-   "ad": "dolap",
-   "q": "filetype:bitmap intitle:wardrobe",
-   "n": 6
-  },
-  {
-   "ad": "insan",
-   "q": "filetype:bitmap intitle:statue standing",
+   "ad": "robot",
+   "q": "filetype:bitmap intitle:robot humanoid standing",
    "n": 6
   }
  ],
  "foto": {
-  "trex35": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/T-Rex_maquette_from_Jurassic_Park_%285418588087%29.jpg/960px-T-Rex_maquette_from_Jurassic_Park_%285418588087%29.jpg",
-  "trex33": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/T-Rex_dinosaur_in_Park_Anava.jpg/960px-T-Rex_dinosaur_in_Park_Anava.jpg",
-  "aslan6": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/The_Lion_King-_Standing_with_Grace.jpg/960px-The_Lion_King-_Standing_with_Grace.jpg",
-  "aslan3": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Statue_of_standing_lion_in_the_Archaeological_Museum_of_Rhodes.jpg/960px-Statue_of_standing_lion_in_the_Archaeological_Museum_of_Rhodes.jpg",
-  "balik1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Carassius_wild_golden_fish_2013_G1.jpg/960px-Carassius_wild_golden_fish_2013_G1.jpg",
-  "inek4": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/2019-07-07_Cow_standing_on_the_field.jpg/960px-2019-07-07_Cow_standing_on_the_field.jpg",
-  "kedi6": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Standing_Sand_Cat_%287312331444%29.jpg/960px-Standing_Sand_Cat_%287312331444%29.jpg",
-  "kopekb2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Leopard_Shark_%28Triakis_semifasciata%29_%283148921423%29.jpg/960px-Leopard_Shark_%28Triakis_semifasciata%29_%283148921423%29.jpg",
-  "tavuk2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Rooster_standing_on_one_leg%2C_Mellon_House%2C_Castletown_-_geograph.org.uk_-_7915893.jpg/960px-Rooster_standing_on_one_leg%2C_Mellon_House%2C_Castletown_-_geograph.org.uk_-_7915893.jpg",
-  "tavuk6": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Master_Yang_Jun_Golden_Rooster_Stands_On_One_Leg_%28Left%29.jpg",
-  "traktor3": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Ford_8N_tractor%2C_side_view.jpg/960px-Ford_8N_tractor%2C_side_view.jpg",
-  "zurafa5": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Giraffe_walking_on_the_grass.jpg/960px-Giraffe_walking_on_the_grass.jpg"
+  "kamyon2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Volvo_FH_truck_in_Belarus_2.jpg/960px-Volvo_FH_truck_in_Belarus_2.jpg",
+  "kamyon4": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Volvo_Truck_FH-Semi-trailer_truck-02ASD.jpg/960px-Volvo_Truck_FH-Semi-trailer_truck-02ASD.jpg",
+  "ucak2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Southwest_Boeing_737-800_N8676A_BWI_MD1.jpg/960px-Southwest_Boeing_737-800_N8676A_BWI_MD1.jpg",
+  "ucak3": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/United_Boeing_737-800_N78509_BWI_MD1.jpg/960px-United_Boeing_737-800_N78509_BWI_MD1.jpg",
+  "heli4": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Bell_206L3_LongRanger_III%2C_Bonisair_Helicopters_01.jpg/960px-Bell_206L3_LongRanger_III%2C_Bonisair_Helicopters_01.jpg",
+  "heli6": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/MSP_Bell_407_Helicopter.jpg/960px-MSP_Bell_407_Helicopter.jpg",
+  "gemi3": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Model_of_the_Kyrenia_Ship_at_Athens_War_Museum_on_November_22%2C_2022.jpg/960px-Model_of_the_Kyrenia_Ship_at_Athens_War_Museum_on_November_22%2C_2022.jpg",
+  "gemi1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Ship_model_Istanbul_Naval_Museum_2024.jpg/960px-Ship_model_Istanbul_Naval_Museum_2024.jpg",
+  "sandalye5": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Folding_bed_chair_%28porter%27s_chair%29_MET_25243.jpg/960px-Folding_bed_chair_%28porter%27s_chair%29_MET_25243.jpg",
+  "dolap5": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Wardrobe_MET_DP240601.jpg/960px-Wardrobe_MET_DP240601.jpg",
+  "insan2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Ancient_Egypt_New_Kingdom_18th_Dynasty_Standing_statue_of_Akhenaten_%2828465830280%29.jpg/960px-Ancient_Egypt_New_Kingdom_18th_Dynasty_Standing_statue_of_Akhenaten_%2828465830280%29.jpg"
  }
 }

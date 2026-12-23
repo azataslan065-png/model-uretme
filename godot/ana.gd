@@ -450,7 +450,7 @@ func _canli(dt: float) -> void:
 	var uz: float = max(boy, yuk)
 	var yh: float = uz * float(bilgi.get("yuru_hiz", 0.55))
 	var kh: float = uz * float(bilgi.get("kos_hiz", 1.7))
-	var hed := ist.length() * (kh if kosu or havada else yh)
+	var hed: float = ist.length() * (kh if kosu or havada else yh)
 	hiz = move_toward(hiz, hed, dt * uz * 3.2)
 	if ist.length() > 0.08:
 		yon = lerp_angle(yon, atan2(ist.x, ist.z), 1.0 - exp(-dt * 7.0))
@@ -483,7 +483,7 @@ func _canli(dt: float) -> void:
 func _arac(dt: float) -> void:
 	var b := govde as CharacterBody3D
 	var v := _tus()
-	var ust := 26.0 if kosu else 15.0
+	var ust: float = 26.0 if kosu else 15.0
 	if tur == "tank" or tur == "tren":
 		ust *= 0.45
 	var gaz := -v.y
@@ -494,7 +494,7 @@ func _arac(dt: float) -> void:
 		hiz = move_toward(hiz, h, dt * (9.0 if sign(h) == sign(hiz) or abs(hiz) < 0.3 else 20.0))
 	else:
 		hiz = move_toward(hiz, 0, dt * 4.5)
-	var don := -v.x * 0.55 * clamp(1.4 - abs(hiz) / 30.0, 0.35, 1.0)
+	var don: float = -v.x * 0.55 * clamp(1.4 - abs(hiz) / 30.0, 0.35, 1.0)
 	egim = lerp(egim, don, 1.0 - exp(-dt * 6.0))
 	yon += hiz / max(1.0, boy * 0.62) * tan(egim) * dt
 	var zn := b.get_floor_normal() if b.is_on_floor() else Vector3.UP
@@ -529,11 +529,11 @@ func _ucan(dt: float) -> void:
 	var b := govde as CharacterBody3D
 	var v := _tus()
 	var hl := tur == "heli"
-	var ust := 9.0 if hl else 24.0
+	var ust: float = 9.0 if hl else 24.0
 	hiz = move_toward(hiz, max(0.0, -v.y) * ust if not hl else -v.y * ust, dt * (7.0 if hl else 6.0))
 	yon -= v.x * dt * (1.6 if hl else 1.0) * (1.0 if hl else clamp(hiz / 10.0, 0.25, 1.0))
 	var kal := (1.0 if basili.has("yuk") else 0.0) - (1.0 if basili.has("alc") else 0.0)
-	var kay := kal * (5.0 if hl else hiz * 0.45)
+	var kay: float = kal * (5.0 if hl else hiz * 0.45)
 	if not hl and hiz < 9.0 and b.position.y > 0.1:
 		kay -= (9.0 - hiz) * 0.6
 	dusey = lerp(dusey, kay, 1.0 - exp(-dt * 2.5))

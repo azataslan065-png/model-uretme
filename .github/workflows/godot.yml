@@ -16,12 +16,12 @@ jobs:
           U=https://github.com/godotengine/godot/releases/download/$G-stable
           curl -fsSLo g.zip $U/Godot_v$G-stable_linux.x86_64.zip && unzip -q g.zip && mv Godot_v$G-stable_linux.x86_64 /usr/local/bin/godot
           curl -fsSLo t.tpz $U/Godot_v$G-stable_export_templates.tpz
-          D=$HOME/.local/share/godot/export_templates/$G.stable; mkdir -p "$D"; unzip -qj t.tpz 'templates/web_nothreads*' templates/version.txt -d "$D"; rm t.tpz; ls -la "$D"; godot --version
+          D=$HOME/.local/share/godot/export_templates/$G.stable; mkdir -p "$D"; unzip -qj t.tpz 'templates/web_nothreads*' templates/version.txt -d "$D"; rm t.tpz; mkdir -p arac; cp g.zip arac/godot.zip; cp "$D/web_nothreads_release.zip" arac/; ls -la "$D"; godot --version
       - run: |
           cd godot; mkdir -p cikti; godot --headless --import 2>&1 | tail -20
           godot --headless --export-release Web cikti/index.html 2>&1 | tail -30
           godot --headless --export-pack Web cikti/oyna.pck 2>&1 | tail -5
-          ls -la cikti; test -s cikti/index.wasm
+          ls -la cikti; test -s cikti/index.wasm; ! godot --headless --import 2>&1 | grep 'SCRIPT ERROR'
       - run: |
           git config user.name lab; git config user.email lab@users.noreply.github.com
-          git checkout --orphan veri-godot; git rm -rfq --cached .; git add -f godot/cikti; git commit -qm "Godot ciktisi"; git push -f origin veri-godot
+          git checkout --orphan veri-godot; git rm -rfq --cached .; git add -f godot/cikti arac; git commit -qm "Godot ciktisi"; git push -f origin veri-godot

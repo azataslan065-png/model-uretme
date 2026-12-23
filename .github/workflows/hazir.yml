@@ -1,0 +1,16 @@
+# Geliştirme aracı: serbest lisanslı hazır modelleri tarar ya da seçilenleri hazırlar. Yayın yapmaz.
+name: Hazir model
+on: { workflow_dispatch: { inputs: { is: { default: tara } } } }
+permissions: { contents: write }
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install -q pillow numpy && python kaynak/tools/hazir/${{ inputs.is }}.py
+      - run: |
+          cd /tmp/h; git init -q; git checkout -q -b v; git config user.name lab; git config user.email a@b.c; git add -A; git commit -qm veri
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/veri-hazir

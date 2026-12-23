@@ -1,22 +1,20 @@
 # Görev
-Taban: 5309b15
-Tarih: 23.12.2026 07:40 – 12:30
+Taban: e5c270a
+Tarih: 23.12.2026 14:38 – 24.12.2026 00:30 (gerekirse uzar)
 
-## AZAT'ın sözleri (değiştirilmedi; … ile kısaltılan yerler var)
-> Hiç olmamış desem yeridir. Üstelik canlı nesnelerde kapı ne alaka? Sistem bunları tanımalı; insan kemiklerini araba kemiklerine koyup koşturabiliyor, araba koşmaz ki… Şu an saat 07:40, gerekiyorsa 12:30'a kadar aralıksız çalış fakat hangi nesnenin nasıl olduğu, kemik yapısı, hareketler, fotoğrafın arkasındaki doğru görüntü; doğru ve detaylı istiyorum.
+## AZAT'ın sözleri (değiştirilmedi)
+> 1. Görev: Hareketlerin çoğu eksik, Mixamo'daki bütün hareketleri ve uygun diğer ayarları ilgili nesne için uygulamaya yükle.
+> 2. Görev: Mevcut düzende ciddi gelişmeler var fakat bir o kadar da eksikler mevcut, görsel yüklenince varsa nesne kafası, yüz vb. çiziliyor.
+> 3. Görev: Arayüzü yeniden tasarla; bazı seçenekler çok butonlu olduğu için ekranda tutarsızlık oluşuyor, göze batmayacak açılır kapanır bir menü olabilir ve bazı kişiselleştirme ayarları yapılırken sağa sola yönlendirilen çubuklar yüzünden istemeden ayar bozulabiliyor.
+> 4. Görev: Hareketler için hız ayarı verilebilir ve indirme seçenekleri için Mixamo hangi seçenekleri sunuyorsa onlar eklenmeli.
+> 5. Görev: Şunlar da olsa, burayı böyle yapsak dediğin başka bir ayar varsa uygula.
+> 6. Görev: Her nesne için daha fazla hazır ve detaylı model ekle
+>
+> Görev: Her aşamayı adım adım detaylı test et; bir sorun veya ekran görüntüsünde beğenmediğin bir yer olursa düzenle. (…) Yaptığın düzenlemeleri Gemini'nin kontrol etmesiyle ilerlemeni istiyorum. (…) iş bitince bütün uygulamayı baştan aşağı kontrol etsin hata vs bildirsin
 
-> Hazır kökünden yapıyorsun; motor olarak Godot'un en son sürümünü de ekle, aradan çıksın…
+> (15:03) nesne dedim, canlı ve cansız. Şu ana kadar sadece canlı üzerinden gittin, işlerin bitince cansızlara da bak; kapı, dolap, taç, araba gibi detaylı olarak incele ikisini de.
+> (15:04) Gemini ile beraber hareket etmeyi unutma
 
-> Soru sorma başka, sana verdiğim süreyi iyi kullan, hata yapma, akıllı ve verimli bir sistem istiyorum.
+Hâlâ geçerli olanlar: hesap ve sınır yok, ücretsiz, dış servis yok, önce test; köke yalnız AZAT'ın onayıyla. Sorular AZAT'a değil Gemini'ye.
 
-Daha önce söylediği ve hâlâ geçerli olan: hesap ve sınır olmayacak, ücretsiz olacak, dış servis kullanılmayacak, her değişiklik önce teste gidecek, köke yalnız onayıyla dokunulacak.
-
-## Şartlar (sözlerinden Claude çıkardı; eksik ya da yanlış çıkarım varsa denetçi yazsın)
-1. Fotoğraftaki nesne doğru tanınıyor.
-2. İskelet türüne uygun: araçta insan ya da hayvan iskeleti yok.
-3. Hareketler türüne uygun ve bozulmadan oynuyor.
-4. Canlı nesneye kapı gibi parça önerilmiyor.
-5. Fotoğrafın görmediği arka ve öbür yan doğru, ayrıntılı ve inandırıcı.
-6. Godot'un son kararlı sürümü eklendi, model içinde türüne göre oynuyor.
-7. Uygulama hatasız: üretme, kaydetme, açma, dışa aktarma çalışıyor.
-8. Dış servise ya da hesaba bağımlılık eklenmedi.
+Not: Mixamo'nun ham dosyaları lisansı gereği herkese açık depoya konamaz. Aynı işi serbest lisanslı hareketler ve kullanıcının kendi Mixamo dosyasını yükleyebilmesi karşılıyor.

@@ -1,0 +1,18 @@
+node:internal/fs/promises:1037
+  const result = await PromisePrototypeThen(
+                 ^
+
+Error: ENOENT: no such file or directory, stat '/tmp/lab/c_kapi2.webp'
+    at async Object.stat (node:internal/fs/promises:1037:18)
+    at async resolvePathsAndDirectoryForInputFiles (/home/runner/work/model-uretme/model-uretme/kaynak/node_modules/playwright-core/lib/coreBundle.js:63701:18)
+    at async convertInputFiles (/home/runner/work/model-uretme/model-uretme/kaynak/node_modules/playwright-core/lib/coreBundle.js:63720:42)
+    at async _Frame.setInputFiles (/home/runner/work/model-uretme/model-uretme/kaynak/node_modules/playwright-core/lib/coreBundle.js:63566:27)
+    at async _Page.setInputFiles (/home/runner/work/model-uretme/model-uretme/kaynak/node_modules/playwright-core/lib/coreBundle.js:64982:16)
+    at async file:///home/runner/work/model-uretme/model-uretme/kaynak/tools/tur.mjs:7:122 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: '/tmp/lab/c_kapi2.webp'
+}
+
+Node.js v22.24.0

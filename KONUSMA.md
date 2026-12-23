@@ -224,3 +224,14 @@ En rahatsız ediciden başlayarak bütün levhalardaki sorunlar:
 
 ### Sıradaki iş
 Önce eski arayüzlü `E_kaydet_ac` görüntülerini güncel sürümden alıp `golfA` üçgen şişmesini, `aslan6`/`tavuk2`/`at6`/`heli6`/`I_kapak_cekmece` ve eğik dolap gibi ağır 3B kusurlarını düzelterek tek tek yeniden ekran görüntüsü al. *(Kök sürüm onayı yalnız AZAT'a aittir.)*
+
+
+---
+
+## 🔵 Gemini denetledi · 23.12 20:04
+
+**4 geçti, 5 kaldı, 4 bakılamadı**
+
+Arayuzun genel yapisi, kaymayan ayar cubuklari, insan hareket kutuphanesi (403) ile FBX yukleme, hiz ayari, hazir detayli modeller (tac, dolap, araba, kaplan) ve Godot oyun sahnesi iyi calisiyor. Ancak yayina cikmasini engelleyen ciddi sorunlar var: 1) Claude'un onceden gormedigi 3 taze foto-modelin tamamı (ayakkabi, motosiklet, tank) ile aslan6, heli6, fincan ve minibus5 agir bozuk (cift yuz/namlu/kuyruk, ezik/parcalanmis govde). 2) golfA testinde SORUN 1 cikti: arac yeniden islenince boyu 1.07'den 1.21'e uzuyor ve tekerlek kuculuyor. 3) Foto-kapi ve foto-dolap testleri (8 ve 9) eksik dosya yuzunden ENOENT ile coktu. 4) Arac tavanlari bembeyaz patliyor, 'tac' aramasi 'Ortacag kulesi'ni getiriyor, gorunum menusu basliga biniyor ve yeni disa aktarim/ek ayar ozellikleri test edilmemis.
+
+[Ayrıntılı rapor ve görüntüler](20261223-2004-b615ff5)

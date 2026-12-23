@@ -462,6 +462,34 @@ export async function cizimden(
         }
       R[y] = a || b ? (a && b ? (a + b) / 2 : Math.max(a, b)) : -1.5;
     }
+    {
+      // kenarı çizimin kendi çözünürlüğünde ölç: ızgara basamakları halka yapmasın
+      const cT = (cx + ox - 4 + 0.5) / k;
+      for (let y = 0; y < Y; y++) {
+        if (R[y] <= 0) continue;
+        let t = 0,
+          n = 0;
+        const v0 = Math.max(0, Math.round((y + oy - 4) / k)),
+          v1 = Math.min(TH, Math.round((y + oy - 3) / k));
+        for (let v = v0; v < v1; v++) {
+          let a = -1,
+            b = -1;
+          for (let q = 0; q < TW; q++) {
+            const i = v * TW + q;
+            if (!o.kagit[i] && !o.dl[i] && M[(y + oy) * W + cl(Math.floor(q * k + 4), 0, W - 1)]) {
+              if (a < 0) a = q;
+              b = q;
+            }
+          }
+          if (a < 0) continue;
+          const l = (cT - a) * k,
+            r = (b + 1 - cT) * k;
+          t += l > 1 && r > 1 ? (l + r) / 2 : Math.max(l, r);
+          n++;
+        }
+        if (n && Math.abs(t / n - R[y]) < 2.5) R[y] = t / n;
+      }
+    }
     const R2 = R.map((v, y) => {
         let s = 0,
           w = 0;

@@ -17,6 +17,7 @@ import { exportModel, FMT } from "./export.js";
 import { parseHuman, insanP, anaAd, insanAd } from "./parse.js";
 import { tasarlaYerel, bul, renkBul, malBul, olcuBul, kucuk as kucukT } from "./tasarim.js";
 import { cizimden, golgeli, DELIK } from "./cizim3b.js";
+import * as TV from "./tuval.js";
 import { ayir, bolge, eksenler, TIP, derinlik } from "./parcala.js";
 const $ = (s) => document.querySelector(s),
   el = (h) => {
@@ -1416,41 +1417,12 @@ function cUret() {
       },
     });
   } else {
-    const B = BICIM(),
-      a = st.cizA;
+    const B = BICIM();
     I.innerHTML =
       bol +
-      `<canvas id="tuval" width="1000" height="800" aria-label="Çizim alanı"></canvas><div class="bol arc">${[
-        ["kalem", "Kalem"],
-        ["doldur", "Boya"],
-        ["delik", "Delik"],
-        ["silgi", "Silgi"],
-      ]
-        .map(([k, n]) => `<button data-ca="${k}" aria-pressed="${a === k}">${n}</button>`)
-        .join(
-          "",
-        )}</div><div class="rnk">${CRENK.map((c) => `<button data-cr="${c}" style="background:${c}" aria-label="Renk ${c}" aria-pressed="${st.cizR === c}"></button>`).join("")}<label style="background:${st.cizR}" aria-label="Başka renk"><input type="color" id="cro" value="${st.cizR}"></label></div><div class="sira" style="margin-bottom:11px"><button class="iki" id="gal">Geri al</button><button class="iki" id="sil">Temizle</button><label class="iki" style="text-align:center;cursor:pointer">Fotoğraf<input type="file" accept="image/*" id="cf" hidden></label></div><input type="text" id="cm" placeholder="Ne çizdin? Örnek: ${claude_ ? "ahşap sandalye" : "mavi balık"}" value="${esc(st.cizMetin)}" aria-label="Çizimin adı ve rengi"><div style="height:11px"></div>${claude_ ? "" : sec("cizB", "Nasıl 3B olsun?", B[st.cizB] ? st.cizB : "sis", B) + (st.cizB === "motor" || st.cizB === "don" ? "" : kay("cizK", "Kalınlık", st.cizK, 0.05, 1, 0.05)) + `<label class="renk">Çizgiler modelde görünsün<input type="checkbox" id="cizC" style="width:24px;height:24px;accent-color:var(--v)"${st.cizC ? " checked" : ""}></label>`}${olcuAlan()}<div class="yap">${hata()}<button class="ana" id="ur">${claude_ ? "Çizimden tasarla" : "3B modele çevir"}</button></div>${claude_ ? "" : `<p class="not" style="margin-top:0">${{ sis: "Nesneyi yandan ya da önden, dış çizgisi kapalı olacak şekilde çiz. İçi kendiliğinden dolar ve hacim kazanır.", duz: "Çizim eşit kalınlıkta bir levhaya dönüşür.", don: "Çizimin dış hattı kendi ekseni çevresinde döndürülür. Yalnızca yarısını çizmen de yeter.", motor: "Fotoğraf motoru çizimi yorumlayıp arka yüzü de tahmin eder. Telefonda bir iki dakika sürer; motor inmemişse önce 485 MB iner." }[st.cizB] || ""}</p>`}`;
+      `<button class="onz" id="duz" aria-label="Çizim ekranını aç"><canvas id="tuval" width="1000" height="1000"></canvas><span>${TV.bosMu() ? "Çizmeye başla" : "Çizimi düzenle"}</span></button><label class="iki" style="display:block;text-align:center;cursor:pointer;margin-bottom:11px">Kâğıttaki çizimin fotoğrafını ekle<input type="file" accept="image/*" id="cf" hidden></label><input type="text" id="cm" placeholder="Ne çizdin? Örnek: ${claude_ ? "ahşap sandalye" : "mavi balık"}" value="${esc(st.cizMetin)}" aria-label="Çizimin adı ve rengi"><div style="height:11px"></div>${claude_ ? "" : sec("cizB", "Nasıl 3B olsun?", B[st.cizB] ? st.cizB : "sis", B) + (st.cizB === "motor" || st.cizB === "don" ? "" : kay("cizK", "Kalınlık", st.cizK, 0.05, 1, 0.05)) + `<label class="renk">Çizgiler modelde görünsün<input type="checkbox" id="cizC" style="width:24px;height:24px;accent-color:var(--v)"${st.cizC ? " checked" : ""}></label>`}${olcuAlan()}<div class="yap">${hata()}<button class="ana" id="ur">${claude_ ? "Çizimden tasarla" : "3B modele çevir"}</button></div>${claude_ ? "" : `<p class="not" style="margin-top:0">${{ sis: "Nesneyi yandan ya da önden, dış çizgisi kapalı olacak şekilde çiz. İçi kendiliğinden dolar ve hacim kazanır.", duz: "Çizim eşit kalınlıkta bir levhaya dönüşür.", don: "Çizimin dış hattı kendi ekseni çevresinde döndürülür. Yalnızca yarısını çizmen de yeter.", motor: "Fotoğraf motoru çizimi yorumlayıp arka yüzü de tahmin eder. Telefonda bir iki dakika sürer; motor inmemişse önce 485 MB iner." }[st.cizB] || ""}</p>`}`;
     cizimKur();
     I.querySelector("#cm").oninput = (e) => (st.cizMetin = e.target.value);
-    I.querySelectorAll("[data-ca]").forEach(
-      (b) =>
-        (b.onclick = () => {
-          st.cizA = b.dataset.ca;
-          ciz();
-        }),
-    );
-    I.querySelectorAll("[data-cr]").forEach(
-      (b) =>
-        (b.onclick = () => {
-          st.cizR = b.dataset.cr;
-          if (st.cizA !== "doldur") st.cizA = "kalem";
-          ciz();
-        }),
-    );
-    I.querySelector("#cro").onchange = (e) => {
-      st.cizR = e.target.value;
-      ciz();
-    };
     const cb = I.querySelector("[data-k=cizB]");
     if (cb) {
       cb.onchange = () => {
@@ -1466,8 +1438,9 @@ function cUret() {
       I.querySelector("#cizC").onchange = (e) => (st.cizC = e.target.checked);
     }
     bag({
+      duz: cizAc,
       ur: () => {
-        if (!cizgi.length && !cizFoto) {
+        if (TV.bosMu()) {
           st.hata = "Önce bir şey çiz ya da çizimin fotoğrafını ekle.";
           ciz();
           return;
@@ -1506,157 +1479,55 @@ function cUret() {
 }
 // çizim
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-const CRENK = [
-  "#17191b",
-  "#f4f1ea",
-  "#b3231d",
-  "#e0852a",
-  "#e8c22e",
-  "#3f8f4f",
-  "#2f6fb5",
-  "#6b4a9c",
-  "#d98aa6",
-  "#7a4b2a",
-  "#8b9196",
-];
 const BICIM = () => ({
   sis: "Yumuşak hacim (hayvan, karakter, meyve)",
   duz: "Düz levha (tabela, anahtar, logo)",
   don: "Döndür (vazo, şişe, kule)",
   ...(motorVar() ? { motor: "Fotoğraf motoru (gerçekçi tahmin, daha yavaş)" } : {}),
 });
-Object.assign(st, { cizA: "kalem", cizR: "#17191b", cizB: "sis", cizK: 0.5, cizC: true });
-let cizgi = [],
-  cizFoto = null;
-// boya kovası: tıklanan bölgeyi aynı renkte doldurur, çizgi kenarına kadar taşar
-function kova(x, X, Y, renk) {
-  const W = 1000,
-    H = 800,
-    im = x.getImageData(0, 0, W, H),
-    p = im.data,
-    i0 = cl(Y | 0, 0, H - 1) * W + cl(X | 0, 0, W - 1),
-    b = [p[i0 * 4], p[i0 * 4 + 1], p[i0 * 4 + 2]],
-    c = new THREE.Color(renk).convertLinearToSRGB(),
-    n = [c.r * 255, c.g * 255, c.b * 255].map(Math.round),
-    g = new Uint8Array(W * H),
-    st_ = [i0],
-    ben = (i) => Math.abs(p[i * 4] - b[0]) + Math.abs(p[i * 4 + 1] - b[1]) + Math.abs(p[i * 4 + 2] - b[2]) < 110;
-  g[i0] = 1;
-  const l = [];
-  while (st_.length) {
-    const i = st_.pop(),
-      q = i % W;
-    l.push(i);
-    for (const j of [q ? i - 1 : -1, q < W - 1 ? i + 1 : -1, i - W, i + W])
-      if (j >= 0 && j < W * H && !g[j] && ben(j)) {
-        g[j] = 1;
-        st_.push(j);
-      }
+Object.assign(st, { cizB: "sis", cizK: 0.5, cizC: true });
+const cizFotoAl = async (f) => {
+  try {
+    TV.D.foto = await createImageBitmap(f);
+    TV.D.altlik = false;
+    return true;
+  } catch {
+    tost("Bu görsel açılamadı. JPG ya da PNG dene.");
+    return false;
   }
-  const ek = [];
-  for (const i of l)
-    for (const j of [i - 1, i + 1, i - W, i + W])
-      if (j >= 0 && j < W * H && !g[j] && p[j * 4] + p[j * 4 + 1] + p[j * 4 + 2] > 260) {
-        g[j] = 1;
-        ek.push(j);
-      }
-  for (const i of [...l, ...ek]) {
-    p[i * 4] = n[0];
-    p[i * 4 + 1] = n[1];
-    p[i * 4 + 2] = n[2];
-  }
-  x.putImageData(im, 0, 0);
-}
+};
+const cizAc = () => {
+  if (!st.busy)
+    TV.ac({
+      kapanis: () => {
+        if (st.sekme === "uret" && st.mod === "cizim") ciz();
+      },
+      tost,
+      fotoSec: cizFotoAl,
+    });
+};
 function cizimKur() {
-  const c = $("#tuval"),
-    x = c.getContext("2d", { willReadFrequently: true });
-  const yaz = (l) => {
-      if (l.dol) {
-        kova(x, l.p[0][0], l.p[0][1], l.r);
-        return;
-      }
-      x.strokeStyle = l.r;
-      x.lineWidth = l.w;
-      x.lineCap = x.lineJoin = "round";
-      x.beginPath();
-      l.p.forEach((p, i) => (i ? x.lineTo(...p) : x.moveTo(...p)));
-      if (l.p.length === 1) x.lineTo(l.p[0][0] + 0.1, l.p[0][1]);
-      x.stroke();
-    },
-    bas = () => {
-      x.fillStyle = "#fff";
-      x.fillRect(0, 0, 1000, 800);
-      if (cizFoto) {
-        const k = Math.min(1000 / cizFoto.width, 800 / cizFoto.height);
-        x.drawImage(
-          cizFoto,
-          500 - (cizFoto.width * k) / 2,
-          400 - (cizFoto.height * k) / 2,
-          cizFoto.width * k,
-          cizFoto.height * k,
-        );
-      }
-      cizgi.forEach(yaz);
-    };
-  bas();
-  let k = null;
-  const q = (e) => {
-    const b = c.getBoundingClientRect();
-    return [((e.clientX - b.left) / b.width) * 1000, ((e.clientY - b.top) / b.height) * 800];
-  };
-  c.onpointerdown = (e) => {
-    if (st.busy) return;
-    const a = st.cizA;
-    if (a === "doldur" || a === "delik") {
-      const l = { dol: 1, p: [q(e)], r: a === "delik" ? DELIK : st.cizR };
-      cizgi.push(l);
-      yaz(l);
-      return;
-    }
-    c.setPointerCapture(e.pointerId);
-    k = { p: [q(e)], r: a === "silgi" ? "#ffffff" : st.cizR, w: a === "silgi" ? 46 : 9 };
-    cizgi.push(k);
-    yaz(k);
-  };
-  c.onpointermove = (e) => {
-    if (!k) return;
-    const p = k.p,
-      n = q(e);
-    p.push(n);
-    yaz({ ...k, p: p.slice(-2) });
-  };
-  c.onpointerup = c.onpointercancel = () => (k = null);
-  bag({
-    gal: () => {
-      if (cizgi.length) cizgi.pop();
-      else cizFoto = null;
-      bas();
-    },
-    sil: () => {
-      cizgi = [];
-      cizFoto = null;
-      bas();
-    },
-  });
+  TV.resmet($("#tuval"));
   I.querySelector("#cf").onchange = async (e) => {
-    if (e.target.files[0]) {
-      try {
-        cizFoto = await createImageBitmap(e.target.files[0]);
-        bas();
-      } catch {
-        tost("Bu görsel açılamadı");
-      }
-    }
+    if (e.target.files[0] && (await cizFotoAl(e.target.files[0]))) ciz();
   };
 }
 async function uretCizimYerel() {
-  const c = document.createElement("canvas");
-  c.width = 1000;
-  c.height = 800;
-  c.getContext("2d").drawImage($("#tuval"), 0, 0);
+  let c = document.createElement("canvas");
+  c.width = TV.CW;
+  c.height = TV.CH;
+  TV.resmet(c);
+  if (TV.D.foto && !TV.D.altlik) {
+    const [X, Y, w_, h_] = TV.fotoKutu(),
+      q = document.createElement("canvas");
+    q.width = w_;
+    q.height = h_;
+    q.getContext("2d").drawImage(c, -X, -Y);
+    c = q;
+  }
   const ad = st.cizMetin.trim() ? kisalt(st.cizMetin.trim()) : "Çizimden",
     ana = renkBul(st.cizMetin) || "#c9c2b6",
-    foto = !!cizFoto;
+    foto = !!TV.D.foto && !TV.D.altlik;
   if (st.cizB === "motor" && motorVar()) {
     st.fotoAd = ad;
     st.fotoKay = null;
@@ -3155,8 +3026,10 @@ window.__y = {
   ayir,
   bolge,
   degisYerel,
+  TV,
   cizgiler: (l) => {
-    cizgi = l;
+    TV.D.foto = null;
+    TV.kur(l.map((o) => (o.dol ? { t: "dol", q: o.p[0], r: o.r } : { t: "c", k: "kalem", ...o })));
   },
   arastir,
   denetim,

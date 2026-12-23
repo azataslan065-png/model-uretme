@@ -11,6 +11,8 @@ var ap: AnimationPlayer
 var kam: Camera3D
 var boy := 1.0               # dünyadaki uzunluk (m)
 var yuk := 1.0
+var eni := 1.0
+var su_mat: ShaderMaterial
 var hiz := 0.0
 var dusey := 0.0
 var yon := 0.0
@@ -95,13 +97,21 @@ func _zemin() -> void:
 	p.size = Vector2(500, 500)
 	m.mesh = p
 	var sh := Shader.new()
-	sh.code = "shader_type spatial;\nvarying vec3 w;\nuniform vec3 a:source_color;\nuniform vec3 b:source_color;\nuniform float su;\nvoid vertex(){w=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;}\nfloat h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}\nfloat n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}\nvoid fragment(){vec2 q=w.xz;float t=n(q*.25)*.6+n(q*1.7)*.28+n(q*9.0)*.12;if(su>.5){t=n(q*.5+TIME*.25)*.6+n(q*1.9-TIME*.4)*.4;}vec2 g=abs(fract(q/4.0+.5)-.5);float c=1.0-smoothstep(.0,.012,min(g.x,g.y));ALBEDO=mix(a,b,t)*(1.0-c*.10*(1.0-su));ROUGHNESS=mix(.95,.15,su);}"
+	sh.code = "shader_type spatial;\nvarying vec3 w;\nuniform vec3 a:source_color;\nuniform vec3 b:source_color;\nuniform float su;\nuniform vec3 tk;\nuniform vec2 tr;\nvoid vertex(){w=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;}\nfloat h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}\nfloat n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}\nvoid fragment(){vec2 q=w.xz;if(tr.x>0.0){vec2 e=q-tk.xy;float c0=cos(tk.z),s0=sin(tk.z);e=vec2(e.x*c0-e.y*s0,e.x*s0+e.y*c0)/tr;if(dot(e,e)<1.0)discard;}float t=n(q*.25)*.6+n(q*1.7)*.28+n(q*9.0)*.12;if(su>.5){t=n(q*.5+TIME*.25)*.6+n(q*1.9-TIME*.4)*.4;}vec2 g=abs(fract(q/4.0+.5)-.5);float c=1.0-smoothstep(.0,.012,min(g.x,g.y));ALBEDO=mix(a,b,t)*(1.0-c*.10*(1.0-su));ROUGHNESS=mix(.95,.15,su);}"
 	var sm := ShaderMaterial.new()
 	sm.shader = sh
 	sm.set_shader_parameter("a", Color(0.05, 0.22, 0.32) if su else (Color(0.42, 0.40, 0.28) if dip else Color(0.24, 0.33, 0.16)))
 	sm.set_shader_parameter("b", Color(0.16, 0.42, 0.50) if su else (Color(0.66, 0.62, 0.44) if dip else Color(0.44, 0.50, 0.27)))
 	sm.set_shader_parameter("su", 1.0 if su else 0.0)
 	m.material_override = sm
+	if su:
+		su_mat = sm
+		# teknenin içi için açılan deliğin altında ikinci su yüzeyi: dışarı taşan yer de su görünür
+		var m2 := MeshInstance3D.new()
+		m2.mesh = p
+		m2.material_override = sm.duplicate()
+		m2.position.y = -0.55
+		add_child(m2)
 	b.add_child(m)
 	add_child(b)
 	if su:
@@ -311,6 +321,7 @@ func _model() -> void:
 	var o: float = hedef / max(0.0001, en)
 	boy = a.size.z * o
 	yuk = a.size.y * o
+	eni = a.size.x * o
 	kap = Node3D.new()
 	var tas := Node3D.new()
 	tas.scale = Vector3.ONE * o
@@ -598,6 +609,22 @@ func _ciz() -> void:
 				var a: float = k.v * 2.3
 				var c := VURGU if b else Color(0.93, 0.93, 0.92, 0.92)
 				ui.draw_circle(m, R2, Color(0.1, 0.11, 0.12, 0.35))
+				if tur == "ikiteker":
+					# gidon: iki tutamak ve ortada boğaz
+					var g := Vector2.from_angle(a)
+					var dk := Vector2(-g.y, g.x)
+					for y in [-1.0, 1.0]:
+						var bas: Vector2 = m + g * y * R2 * 0.18 + dk * R2 * 0.10
+						var dir: Vector2 = m + g * y * R2 * 0.52 - dk * R2 * 0.16
+						var uc: Vector2 = m + g * y * R2 * 0.94 + dk * R2 * 0.06
+						ui.draw_line(m, bas, Color(0.45, 0.46, 0.48), 16.0, true)
+						ui.draw_line(bas, dir, Color(0.45, 0.46, 0.48), 16.0, true)
+						ui.draw_line(dir, uc, Color(0.45, 0.46, 0.48), 16.0, true)
+						ui.draw_line(dir.lerp(uc, 0.25), uc, Color(0.10, 0.11, 0.12, 0.98), 34.0, true)
+						ui.draw_circle(uc, 17, VURGU if b else Color(0.93, 0.93, 0.92, 0.92))
+					ui.draw_circle(m, 34, Color(0.14, 0.15, 0.17, 0.98))
+					ui.draw_arc(m, 34, 0, TAU, 32, c, 3.0, true)
+					continue
 				ui.draw_arc(m, R2 - 16, 0, TAU, 64, Color(0.10, 0.11, 0.12, 0.95), 30.0, true)
 				ui.draw_arc(m, R2 - 16, 0, TAU, 64, c, 4.0, true)
 				ui.draw_arc(m, R2 - 16, a - PI / 2 - 0.16, a - PI / 2 + 0.16, 12, VURGU, 30.0, true)
@@ -646,6 +673,19 @@ func _dokun(k: Dictionary, p: Vector2, ilk: bool) -> void:
 				k.v = 0.0 if k.v > 0.5 else 1.0
 
 func _unhandled_input(e: InputEvent) -> void:
+	# fare de parmak gibi çalışır (tarayıcıda dokunmatik ekranlı aygıtta fareyi motor kendisi çevirmiyor)
+	if e is InputEventMouseButton and e.device != -1 and e.button_index == MOUSE_BUTTON_LEFT:
+		var t := InputEventScreenTouch.new()
+		t.index = 90
+		t.pressed = e.pressed
+		t.position = e.position
+		e = t
+	elif e is InputEventMouseMotion and e.device != -1 and (e.button_mask & MOUSE_BUTTON_MASK_LEFT):
+		var s := InputEventScreenDrag.new()
+		s.index = 90
+		s.position = e.position
+		s.relative = e.relative
+		e = s
 	if e is InputEventScreenTouch:
 		if e.pressed:
 			for i in range(K.size() - 1, -1, -1):
@@ -919,7 +959,11 @@ func _gemi(dt: float) -> void:
 	b.position += Vector3(sin(yon), 0, cos(yon)) * hiz * dt
 	var t := Time.get_ticks_msec() * 0.001
 	b.rotation.y = yon
-	b.position.y = -min(yuk * 0.16, boy * 0.05) + sin(t * 1.3) * 0.012 * boy
+	b.position.y = -min(yuk * 0.12, boy * 0.035) + sin(t * 1.3) * 0.008 * boy
+	if su_mat:
+		# açık teknelerin içi su dolu görünmesin
+		su_mat.set_shader_parameter("tk", Vector3(b.position.x, b.position.z, yon))
+		su_mat.set_shader_parameter("tr", Vector2(min(eni * 0.30, boy * 0.085), boy * 0.36))
 	kap.rotation = Vector3(sin(t * 0.9) * 0.03 - hiz / max(1.0, ust) * 0.05, 0, sin(t * 0.7) * 0.05 - egim * 0.10 * clamp(hiz / ust, 0.0, 1.0))
 
 func _balik(dt: float) -> void:

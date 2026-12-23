@@ -1,0 +1,7 @@
+  [k] OYNA hazir tur=araba klip=["Direksiyon", "Geri gitme", "Motor titreşimi", "Sürüş"] boy=4.4
+golfA açıldı true 
+kapandı true
+  [k] OYNA hazir tur=dort klip=["Bekleme", "Dörtnala", "Koşu", "Kükreme", "Otlama", "Yürüme"] boy=3.4
+kopek3 açıldı true 
+  [k] OYNA kare hizi 5.0
+kapandı true

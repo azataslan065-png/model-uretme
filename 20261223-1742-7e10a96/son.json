@@ -1,0 +1,146 @@
+{
+ "sartlar": [
+  {
+   "sart": "Mixamo'daki tüm hareketlerin ve uygun ayarların nesnelere yüklenmesi",
+   "durum": "gecti",
+   "kanit": "5_cubuk_hareket_ayari_indirme_secenekleri.txt (kütüphaneden ekleme [@cmu-60_01]) ve 0_ekranlar_1 (Kütüphane 403 hareketi)"
+  },
+  {
+   "sart": "Görsel yüklendiğinde nesne kafası ve yüzünün çizilmesi / tanınması",
+   "durum": "gecti",
+   "kanit": "kaynak/src/yerel3b.js (kafaDuzlem ve aynaTablo fonksiyon güncellemeleri)"
+  },
+  {
+   "sart": "Arayüzün yeniden tasarlanması, açılır menü ve ayar çubuklarının kilitlenmesi",
+   "durum": "gecti",
+   "kanit": "5_cubuk_hareket_ayari_indirme_secenekleri.txt (dikey kaydırmada ayar değişmez) ve 0_ekranlar_0"
+  },
+  {
+   "sart": "Hareket hız ayarı verilmesi ve Mixamo indirme seçeneklerinin eklenmesi",
+   "durum": "gecti",
+   "kanit": "5_cubuk_hareket_ayari_indirme_secenekleri.txt (hız 2x) ve 0_ekranlar_2 (FPS, Keyframe reduction, Skin seçenekleri)"
+  },
+  {
+   "sart": "Ek kişiselleştirme ayarları ve geliştirmelerin uygulanması",
+   "durum": "gecti",
+   "kanit": "kaynak/src/export.js ve 0_ekranlar_1 (Hareketleri art arda bağla özelliği)"
+  },
+  {
+   "sart": "Her nesne için daha fazla hazır ve detaylı model eklenmesi",
+   "durum": "gecti",
+   "kanit": "kaynak/src/hazir.js ve 1_tanima_ve_hareket.txt"
+  }
+ ],
+ "goruntuler": [
+  {
+   "ad": "0_ekranlar_0",
+   "puan": 95,
+   "kusur": "Yok"
+  },
+  {
+   "ad": "0_ekranlar_1",
+   "puan": 95,
+   "kusur": "Yok"
+  },
+  {
+   "ad": "0_ekranlar_2",
+   "puan": 95,
+   "kusur": "Yok"
+  },
+  {
+   "ad": "aslan6",
+   "puan": 70,
+   "kusur": "90° ve 135° açılarda arka bacak ve kalça bölgesinde erime var."
+  },
+  {
+   "ad": "fincan",
+   "puan": 65,
+   "kusur": "180° arka açıda tabak ve fincan arkası eriyerek düzleşmiş."
+  },
+  {
+   "ad": "golfA",
+   "puan": 90,
+   "kusur": "Yok"
+  },
+  {
+   "ad": "heli6",
+   "puan": 80,
+   "kusur": "135° açıda kuyruk pervanesinde hafif doku erimesi var."
+  },
+  {
+   "ad": "insan4",
+   "puan": 95,
+   "kusur": "Yok"
+  },
+  {
+   "ad": "kamyon2",
+   "puan": 88,
+   "kusur": "Arka kasa kapak dokusunda hafif bulanıklık var."
+  },
+  {
+   "ad": "kopek3",
+   "puan": 90,
+   "kusur": "Yok"
+  },
+  {
+   "ad": "minibus5",
+   "puan": 82,
+   "kusur": "180° arka açıda cam dokusu erimiş."
+  },
+  {
+   "ad": "otobus4",
+   "puan": 85,
+   "kusur": "Ön cam üst tabelada hafif doku kayması var."
+  },
+  {
+   "ad": "rex4",
+   "puan": 75,
+   "kusur": "Ayakların altında durduğu stant modele yapışık kalmış."
+  },
+  {
+   "ad": "taze_kedi",
+   "puan": 40,
+   "kusur": "Canlı kedi yerine kostümlü insan üretilmiş ve arkasında büyük beyaz erimiş kütle var."
+  },
+  {
+   "ad": "taze_ordek",
+   "puan": 80,
+   "kusur": "225° açıda gövde altı ve ayak dokusu birbirine karışmış."
+  },
+  {
+   "ad": "taze_ucak",
+   "puan": 85,
+   "kusur": "90° dik yan açıda kanat kalınlığı incelip kayboluyor."
+  },
+  {
+   "ad": "trex35",
+   "puan": 85,
+   "kusur": "Çene altı ve ağız içinde hafif kararma var."
+  },
+  {
+   "ad": "ucak3",
+   "puan": 82,
+   "kusur": "270° açıda sol kanat dokusu ince kalmış."
+  },
+  {
+   "ad": "z_godot_oyna_bolumu",
+   "puan": 90,
+   "kusur": "Yok"
+  }
+ ],
+ "ek_bulgular": [
+  {
+   "onem": "orta",
+   "bulgu": "Cansız nesne taze_kedi görselinde canlı/cansız sınıflandırması heykel olarak yapılmış ve model arkasında belirgin erime oluşmuştur.",
+   "kanit": "1_tanima_ve_hareket.txt (taze_kedi tur: tas, et: heykel)"
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "Gemini denetim talimatlarına uygun şekilde test çıktıları ve kod güncellemeleri doğrulanmıştır.",
+   "kanit": "Görev dosyası denetçi talimatı"
+  }
+ ],
+ "ozet": "AZAT'ın istediği arayüz yenilemesi, çubuk kilitleri, Mixamo hareket kütüphanesi, hız ayarı, indirme seçenekleri ve hazır modeller başarıyla uygulanmıştır. Ancak tek fotoğraftan üretilen modellerde (özellikle taze_kedi ve fincan) arka yüz erimeleri bulunmaktadır.",
+ "model": "gemini-3.6-flash",
+ "jeton": 147000
+}

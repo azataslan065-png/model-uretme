@@ -1,10 +1,18 @@
-{"ara":[
-{"ad":"rex","q":"filetype:bitmap intitle:Tyrannosaurus (statue OR animatronic OR sculpture)","n":14,"s":330},
-{"ad":"kopek","q":"filetype:bitmap intitle:\"German Shepherd\" standing","n":10,"s":330},
-{"ad":"at","q":"filetype:bitmap intitle:horse walking side","n":10,"s":330},
-{"ad":"fil","q":"filetype:bitmap intitle:elephant walking","n":8,"s":330},
-{"ad":"aslan","q":"filetype:bitmap intitle:lion walking","n":8,"s":330},
-{"ad":"kus","q":"filetype:bitmap intitle:pigeon standing","n":8,"s":330},
-{"ad":"moto","q":"filetype:bitmap intitle:motorcycle side","n":8,"s":330},
-{"ad":"insan","q":"filetype:bitmap mannequin full body","n":8,"s":330},
-{"ad":"ucak","q":"filetype:bitmap intitle:\"model airplane\"","n":8,"s":330}]}
+{
+ "foto": {
+  "kopek3": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/German-shepherd-4040871920._%282%29.jpg/960px-German-shepherd-4040871920._%282%29.jpg",
+  "kopek2": "https://upload.wikimedia.org/wikipedia/commons/7/76/Adult_male_German_shepherd_dog_standing_at_the_beach_%28retouched%29.jpg",
+  "kopek5": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Black-german-shepherd-29944091920.jpg/960px-Black-german-shepherd-29944091920.jpg",
+  "at5": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Domestic_horse_at_Suryachaur_and_the_mountains_in_the_back1.jpg/960px-Domestic_horse_at_Suryachaur_and_the_mountains_in_the_back1.jpg",
+  "at6": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Walking_horse.JPG",
+  "fil5": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Right_Walking_Elephant_Serengeti_Nov26_A7CR_16823.jpg/960px-Right_Walking_Elephant_Serengeti_Nov26_A7CR_16823.jpg",
+  "kus2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Iridescent_black_pigeon_standing_on_a_rock.jpg/960px-Iridescent_black_pigeon_standing_on_a_rock.jpg",
+  "kus4": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/A_pigeon_standing_on_a_cannon.jpg/960px-A_pigeon_standing_on_a_cannon.jpg",
+  "moto3": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Side-view_of_the_Horex_VR6_Classic_motorcycle.jpg/960px-Side-view_of_the_Horex_VR6_Classic_motorcycle.jpg",
+  "rex4": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Tyrannosaurus_Figure_in_Albay_Park_and_Wildlife.jpg/960px-Tyrannosaurus_Figure_in_Albay_Park_and_Wildlife.jpg",
+  "rex11": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Tyrannosaurus_Rex_-_geograph.org.uk_-_1545485.jpg",
+  "rex9": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Tyrannosaurus_sculpture%2C_Rotary_Splash_Park%2C_Drumheller%2C_Alberta%2C_2025-07-13_01.jpg/960px-Tyrannosaurus_sculpture%2C_Rotary_Splash_Park%2C_Drumheller%2C_Alberta%2C_2025-07-13_01.jpg",
+  "insan4": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Sam4.jpg",
+  "ucak6": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Model_airplane_in_Flight_%28308808647%29.jpg/960px-Model_airplane_in_Flight_%28308808647%29.jpg"
+ }
+}

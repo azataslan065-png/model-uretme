@@ -49,3 +49,13 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 - [ ] 12. TEST (23.12 07:00): Qwen bulguları (tools/qw.mjs) + her fotoğraf türü (src/foto.js, fotocoz.js, magick.wasm; tools/foto.mjs) + APK galeri seçimi (ClipData). Köke ALINMADI, onay bekliyor. Kökte foto.js ve magick.wasm da kopyalanmalı.
 - [ ] 13. TEST (23.12): çok açılı üretim (src/birlestir.js: simetri düzlemi, ek fotoğraf hizalama; "Diğer açılar" + İnternetten bul). Köke ALINMADI. Bilinen kusur: orta eksendeki logo/plaka bazen iki kez çıkıyor. Lab verisi: tools/lab + /tmp/lab.
 - [ ] 14. (23.12) tanıma, iskelet.js, tur.js, otomatik iskelet+hareket, araç tekerleği, Godot 4.8 Oyna (godot/, test/oyna, Oyna.java, OynaSahne.java) TESTTE. Sürüyor: APK Godot emülatör denemesi, ince ayar. Kökte onay yok.
+
+## 23.12.2026 sabah: tanıma + Godot (TESTTE, kök için onay bekliyor)
+- [x] Nesne tanıma (TinyCLIP, cihaz içi, 45 MB) → tür, ad, baş yönü; yanlışsa Hareket > "Bu ne?" ya da "çevir"
+- [x] Türe göre iskelet (`iskelet.js`), araç tekerlekleri daire yayıyla (`tur.js yaylar`), traktör yönü, TIR
+- [x] Helikopter pervanesi ayrılır (`pervane`, `pala`), uçak ekseni gövde kalınlığından ve ufka paralel (`govdeEgim`)
+- [x] Gizli yüz: canlıda iskelete göre ayna, araçta desene göre kaydırılan ayna (`desen`), kalan yer renk yayılımı
+- [x] "Oyna" bölümü: Godot 4.8 (web iframe, APK'da ayrı süreç)
+- Bilinen sınır: tek fotoğrafta hiç görünmeyen yüz tahmindir; yazılar aynada ters çıkar; önden amblem bazen çift
+- Sınama: `tools/akis.mjs`, `akis2.mjs`, `tur.mjs`, `oyn.mjs`, `lab.mjs`; APK: `apk-sina.yml`
+- Köke alma: `node build.mjs kok` → kök dosyalar + `apk.yml kanal=kok` (yalnız AZAT onayıyla)

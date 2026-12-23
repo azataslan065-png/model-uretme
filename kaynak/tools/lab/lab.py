@@ -17,7 +17,7 @@ def kes(im):
     im.putalpha(Image.fromarray((m*255).astype('u1')).resize(im.size,Image.BICUBIC));return im
 def ara(q,n):
     p=urllib.parse.urlencode(dict(format='json',action='query',generator='search',gsrnamespace=6,gsrsearch=q,gsrlimit=n,prop='imageinfo',iiprop='url|size|mime',iiurlwidth=960))
-    r=json.loads(al('https://commons.wikimedia.org/w/api.php?'+p));return sorted(r.get('query',{}).get('pages',{}).values(),key=lambda x:x['index'])
+    r=json.loads(al('https://commons.wikimedia.org/w/api.php?'+p));print('HAM',q,str(r)[:300]);return sorted(r.get('query',{}).get('pages',{}).values(),key=lambda x:x['index'])
 for q in is_.get('ara',[]):
     try:
         for p in ara(q['q'],q.get('n',8)):

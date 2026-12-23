@@ -125,3 +125,14 @@ Görüntüler: [ekranlar.jpg](konusma/12231323-ekranlar.jpg), [hazir_bolumu.jpg]
 3. **Hareket geçiş önizlemesi ve kareyi poz olarak sabitleme (`Hareket`):** İki hareket arasında yumuşak geçişi (blend) deneme ve zaman çubuğunda durulan kareyi `Duruş` / kapak karesi olarak sabitleme (özellikle `Oyunda dene` öncesi gerçek akışı test etmek için).
 
 *Not: Bu sürümde yukarıdaki bozuk etiketler, arama hatası ve panel kesilmeleri giderilmeden köke geçilmemeli; kök sürüm onayı yalnız AZAT'a aittir.*
+
+
+---
+
+## 🔵 Gemini denetledi · 23.12 17:09
+
+**4 geçti, 2 kaldı, 3 bakılamadı**
+
+Arayüz tasarımı, kaymayan çubuklar, hız ayarı ve Mixamo indirme seçenekleri (Skin, FPS, kare azaltma, T duruşu, Unity FBX) telefonda oldukça temiz ve testlerden geçmiş. Ancak AZAT'ın istediği asıl ağır noktalarda iş tamamlanmamış: tek fotoğraftan 3B üretimde aslan6'nın çift/ters yüzü sürüyor, heli6/minibus5/ucak3/fincan/taze_gitar/taze_ayi gibi modellerde ağır bozukluklar ve kamyon2'de dağılan ön tekerlekler var. Ayrıca kapı, dolap, taç ve hazır detaylı model kütüphanesi için hiçbir liste, ekran görüntüsü veya test sunulmamış; hayvan ve cansız nesne kütüphane hareketleri de doğrulanmamış. Bu hâliyle köke alınmamalı; önce hazır modeller ve test eksikleri tamamlanıp belirgin 3B/yüz/tekerlek kusurları düzeltilmeli.
+
+[Ayrıntılı rapor ve görüntüler](20261223-1709-a2af47e)

@@ -1,0 +1,21 @@
+golfA {"h":null,"tur":"araba","et":"araba","rig":"ozel","teker":4,"tR":0.08,"kemik":5,"klip":4,"boy":[0.55,0.37,1]}
+  biçimler {"glb":["x.glb",10240460],"gltf":["x.gltf",13652998],"fbx":["x.fbx",12843644],"obj":["x_obj.zip",6532978],"stl":["x.stl",58502284],"usdz":["x.usdz",15146008]}
+  çevrildi {"h":null,"tur":"araba","et":"araba","rig":"ozel","teker":4,"tR":0.08,"kemik":5,"klip":4,"boy":[0.55,0.37,1]}
+  → dort {"h":null,"tur":"dort","et":"","rig":"dort","kemik":27,"klip":6,"boy":[0.55,0.37,1]}
+  → esya {"h":null,"tur":"esya","et":"","rig":"ozel","kemik":1,"klip":1,"boy":[0.55,0.37,1]}
+  → araba {"h":null,"tur":"araba","et":"","rig":"ozel","teker":4,"tR":0.08,"kemik":5,"klip":4,"boy":[0.55,0.37,1]}
+  GLB geri 1 {"h":null,"tur":"araba","et":"","rig":"ozel","teker":4,"tR":0.08,"kemik":5,"klip":4,"boy":[0.55,0.37,1]}
+heli6 {"h":null,"tur":"heli","et":"helikopter","rig":"ozel","kemik":2,"klip":4,"boy":[0.41,0.45,1]}
+  biçimler {"glb":["x.glb",7246204],"gltf":["x.gltf",9659695],"fbx":["x.fbx",8777324],"obj":["x_obj.zip",5048328],"stl":["x.stl",37706884],"usdz":["x.usdz",10133299]}
+  GLB geri 1 {"h":null,"tur":"heli","et":"helikopter","rig":"ozel","kemik":2,"klip":4,"boy":[0.41,0.45,1]}
+kopek3 {"h":null,"tur":"dort","et":"köpek","rig":"dort","kemik":27,"klip":6,"boy":[0.38,0.83,1]}
+  biçimler {"glb":["x.glb",10322396],"gltf":["x.gltf",13759982],"fbx":["x.fbx",14341868],"obj":["x_obj.zip",6848721],"stl":["x.stl",21553484],"usdz":["x.usdz",14131601]}
+  çevrildi {"h":null,"tur":"dort","et":"köpek","rig":"dort","kemik":27,"klip":6,"boy":[0.38,0.83,1]}
+  → araba {"h":null,"tur":"araba","et":"","rig":"ozel","teker":0,"kemik":1,"klip":2,"boy":[0.38,0.83,1]}
+  → esya {"h":null,"tur":"esya","et":"","rig":"ozel","kemik":1,"klip":1,"boy":[0.38,0.83,1]}
+  → dort {"h":null,"tur":"dort","et":"","rig":"dort","kemik":27,"klip":6,"boy":[0.38,0.83,1]}
+  GLB geri 1 {"h":null,"tur":"dort","et":"","rig":"dort","kemik":27,"klip":6,"boy":[0.38,0.83,1]}
+insan4 {"h":null,"tur":"insan","et":"insansı robot","rig":"human","kemik":67,"klip":24,"boy":[0.29,1,0.14]}
+  biçimler {"glb":["x.glb",5798016],"gltf":["x.gltf",7724018],"fbx":["x.fbx",7639228],"obj":["x_obj.zip",4357575],"stl":["x.stl",6175884],"usdz":["x.usdz",7449324]}
+  GLB geri 1 {"h":null,"tur":"insan","et":"insansı robot","rig":"human","kemik":67,"klip":24,"boy":[0.29,1,0.14]}
+hepsi geçti

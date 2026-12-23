@@ -1,88 +1,76 @@
 # Gemini denetim raporu
-23.12.2026 15:45 · sürüm `61537fc` · gemini-helium
+23.12.2026 17:09 · sürüm `a2af47e` · gemini-helium
 
-**1 geçti, 5 kaldı, 8 bakılamadı**
+**4 geçti, 2 kaldı, 3 bakılamadı**
 
-Uygulama genel olarak açılıp hareket üretiyor ve Godot bölümü çalışıyor; insan4, trex35, rex4, golfA ve otobus4 makul seviyede. Ancak dışa aktarma (ply, 3mf, dae) ve GLB geri yükleme çöktüğü hâlde test 'hepsi geçti' diyor. minibus5 ve otobus4 teker algılamıyor, kamyon2 tekerleri sürüşte bükülüyor, kopek3/aslan6/heli6 ve taze görsellerde ciddi geometri bozulmaları var. Kod farkı boş olduğundan hız ayarı, Mixamo yükleme, hazır modeller ve dış servis kısıtları doğrulanamadı.
+Arayüz tasarımı, kaymayan çubuklar, hız ayarı ve Mixamo indirme seçenekleri (Skin, FPS, kare azaltma, T duruşu, Unity FBX) telefonda oldukça temiz ve testlerden geçmiş. Ancak AZAT'ın istediği asıl ağır noktalarda iş tamamlanmamış: tek fotoğraftan 3B üretimde aslan6'nın çift/ters yüzü sürüyor, heli6/minibus5/ucak3/fincan/taze_gitar/taze_ayi gibi modellerde ağır bozukluklar ve kamyon2'de dağılan ön tekerlekler var. Ayrıca kapı, dolap, taç ve hazır detaylı model kütüphanesi için hiçbir liste, ekran görüntüsü veya test sunulmamış; hayvan ve cansız nesne kütüphane hareketleri de doğrulanmamış. Bu hâliyle köke alınmamalı; önce hazır modeller ve test eksikleri tamamlanıp belirgin 3B/yüz/tekerlek kusurları düzeltilmeli.
 
 ## Şartlar
-### ❌ Kaldı: 1. Görev: Nesneye uygun hareket setleri
-1_tanima_ve_hareket.txt: insan4 için 25 hareket var; fakat minibus5 ve otobus4 teker:0 çıktığı için yalnız 3 hareket alıyor (Geri gitme, Direksiyon eksik).
+### ❔ Bakılamadı: 1. Mixamo hareketleri ve uygun ayarlar (serbest kütüphane + kendi Mixamo dosyasını yükleme)
+İnsan için 0_ekranlar_1 görüntüsünde Kütüphane (403), arama, kategori ve 'Mixamo dosyanı yükle (FBX, GLB, BVH)' var; 5_cubuk_hareket_ayari_indirme_secenekleri.txt içinde @cmu-60_01 ekleme, ayna, yerinde ve FBX yükleme (@oz-my070fc40) TAMAM. Ancak aslan6, kopek3, rex4, taze_ayi, trex35 ekranlarında Kütüphane sayısı görünmüyor; hayvan ve cansız nesne kütüphane hareketleri (nesneh.js) test edilmemiş.
 
-**Düzeltme:** Otobüs ve minibüste teker algılamasını ve araç hareketlerini düzelt.
+**Düzeltme:** Dört ayaklı, dinozor ve cansız nesne kütüphane hareketlerini otomatik test ve ekran görüntüleriyle doğrula; yilan türünde de temel hareket desteği ya da açıklama ekle.
 
-### ❔ Bakılamadı: 1. Görev: Kullanıcı Mixamo yükleme ve ek ayarlar
-Kod farkı boş; ekran görüntülerinde yalnız Hareket sekmesinin üst kısmı görünüyor, yükleme ve ayar kanıtı yok.
+### ❌ Kaldı: 2. Görsel yüklenince kafa, yüz vb. parçaların çift/bozuk çizilmesi sorununun çözülmesi
+aslan6 90° açısında yüz çift/erimiş görünüyor, 135° ve 180° açılarında başın arka/yan yüzünde ikinci bir aslan yüzü ve açık ağız var. kopek3 135° açısında ve z_godot_oyna_bolumu 3. karede yüz/çene yanı düz kahverengi bir leke gibi erimiş. kamyon2 135° ve 180° açılarında 'MTC plus' yazısı ayna tersi ('CTM') basılmış.
 
-### ❌ Kaldı: 2. Görev: Nesne kafası, yüz ve gövdenin düzgün çizilmesi
-kopek3 (45°, 90°, 135° ve z_godot_oyna_bolumu), aslan6 (90° bölünmüş yüz, 135° silinmiş yan), taze_ayakkabi (kafada leke çıkıntısı), taze_kedi (erimiş yüz ve kollar).
+**Düzeltme:** iskelet.js içindeki kafaDuzlem hesabını dönmüş başlarda ve yan/3-4 profillerde yeniden iyileştir; fotoğrafın hiç görmediği yüz ve yazılı yan yüzeylerde sert ayna yansıtmasını sınırla.
 
-**Düzeltme:** Arka plan gürültü temizliğini ve yan/ön yüz tamamlama kalitesini iyileştir.
+### ✅ Geçti: 3. Arayüzün yeniden tasarlanması (açılır kapanır menü, istemeden bozulmayan ayar çubukları)
+0_ekranlar_0, 0_ekranlar_1 ve 0_ekranlar_2'de ayarlar özetli açılır kapanır başlıklarda (details.bl) toplanmış; üst görünüm butonları tek göz menüsünde (mGor) birleştirilmiş; çubuklara −/+ ve sayıya dokunup yazma eklenmiş. 5_cubuk_hareket_ayari_indirme_secenekleri.txt: dikey kaydırmada ayar değişmiyor (sayfa 69→230 kayıyor), çapraz harekette değişmiyor, dokununca sıçramıyor, geri/ileri al ve sayı yazma TAMAM.
 
-### ❔ Bakılamadı: 3. Görev: Açılır kapanır ve sade arayüz tasarımı
-Görsellerde alt 5 sekme (Üret, Düzenle, Hareket, Aktar, Modellerim) görünüyor; açılır kapanır menü ve diğer sekmeler gösterilmedi, kod farkı boş.
+### ✅ Geçti: 4. Hareketler için hız ayarı ve Mixamo indirme seçenekleri
+0_ekranlar_1'de sahne altında hızlı 1× düğmesi ve Hareket ayarları içinde Hız çubuğu (0,25×–3×) var. 0_ekranlar_2'de Aktar sekmesinde Görünüm (Skin), Saniyedeki kare (FPS: 24/30/60/asıl), Kare azaltma (Yok/Düzgün/Değişken), Duruş (Asıl/T duruşu) ve FBX Unity dahil biçimler var. 5_cubuk_hareket_ayari_indirme_secenekleri.txt: hız 2×, görünümsüz çok küçük (250044), 60 kare > 24 kare (368988 > 250044), azaltma küçültür (189532), Unity (8440801) ve FBX geri yükleme sapması 2.74e-7 m.
 
-### ❔ Bakılamadı: 3. Görev: Kaydırıcı çubukların istemeden ayarı bozmaması
-Görsellerde yalnız zaman çubuğu var; dokunma korumasına dair test veya kod kanıtı yok.
+### ✅ Geçti: 5. Uygulanan ek ayar ve iyileştirmeler
+Kod farkı ve ekranlarda Düzenle başlığında geri al/ileri al düğmeleri, hazır yüzey malzemeleri (mat, parlak, metal, krom, altın, ahşap, plastik, kumaş, cam), hareket kırpma/aynalama/kol açıklığı/oldğu yerde oynat, panel büyütme tutamacı (#tut), sahne altı hızlı hız düğmesi ve Hareket başlığında 'Oyunda dene' düğmesi eklenmiş. Çoğu 5_cubuk_hareket_ayari_indirme_secenekleri.txt ve 0_ekranlar_0..2 ile doğrulanmış.
 
-### ❔ Bakılamadı: 4. Görev: Hareket hız ayarı
-Görsellerde ve 1_tanima_ve_hareket.txt çıktısında hız ayarı görünmüyor, kod farkı boş.
+### ❔ Bakılamadı: 6. Her nesne için daha fazla hazır ve detaylı model eklenmesi
+kaynak/src/hazir.js eklenmiş ve 0_ekranlar_0'da 'Hazır' sekme düğmesi görünüyor; ancak kod farkında hazir/liste.json yok, Hazır sekmesinin açık ekran görüntüsü yok, hiçbir hazır modelin (kapı, dolap, taç, araba vb.) görüntüsü ya da indirme/kurma testi yok.
 
-### ❌ Kaldı: 4. Görev: Mixamo benzeri dışa aktarma seçenekleri
-3_kaydet_ac_tur_degistir_disa_aktar.txt: 4 modelde de ply, 3mf, dae hatalı (is not iterable); GLB geri yükleme a.arrayBuffer is not a function hatası veriyor.
+### ❌ Kaldı: 7. Her aşamanın adım adım test edilmesi; canlı ve cansızların (kapı, dolap, taç, araba) detaylı incelenmesi
+Test paketinde kapı, dolap ve taç modelleri hiç yok. Çalıştırılan test görsellerinde ciddi hatalar düzeltilmeden kalmış: heli6 çift kuyruk ve eksik pervane, taze_ayi iki kopuk parça hâlinde 27 kemikli ayı, kamyon2 dönüşte dağılan ön tekerlekler, minibus5 ve otobus4 teker:0, ucak3 delik deşik gövde, fincan ve taze_gitar yan yatmış yassı kütle, aslan6 çift/ters yüz. Godot testi yalnız golfA ve kopek3 için yapılmış.
 
-**Düzeltme:** Bozuk dışa aktarma biçimlerini ve GLB geri yükleme işlevini onar.
+**Düzeltme:** Kapı, dolap, taç ve hazır kütüphane modelleri için test ve 8 yönlü görüntü ekle; yukarıdaki ağır 3B/iskelet/tekerlek kusurlarını gidermeden ilerleme.
 
-### ❔ Bakılamadı: 5. Görev: Ek faydalı ayarlar
-Kod farkı boş; Düzenle ve Aktar sekmelerine ait görüntü veya test yok.
+### ❔ Bakılamadı: 8. Gemini ile beraber ilerleme ve iş bitince tam kontrol
+Bu rapor son kontrol olarak yapılıyor; ancak geliştirme sırasındaki ara adımlarda Gemini'ye danışıldığına dair bir kayıt bu teslimde yer almıyor.
 
-### ❔ Bakılamadı: 6. Görev: Her nesne için daha fazla hazır ve detaylı model
-Modellerim sekmesi açılmamış, hazır model listesine dair test veya kod farkı yok.
-
-### ❌ Kaldı: 7. Görev: Adım adım test ve görsel kusurların düzeltilmesi
-3_kaydet_ac_tur_degistir_disa_aktar.txt hatalara rağmen 'hepsi geçti' yazıyor; kopek3, heli6 ve kamyon2 görsel kusurları sürüyor.
-
-**Düzeltme:** Test betiği hata yakaladığında başarısız dönmeli.
-
-### ❔ Bakılamadı: 8. Görev: Gemini ile birlikte çalışma ve tam denetim
-Süreç içi Gemini onaylarına dair kanıt verilmedi.
-
-### ❌ Kaldı: Cansız nesne incelemesi (kapı, dolap, taç, araba vb.)
-Kapı, dolap, taç test edilmemiş; mevcut cansızlarda (fincan, heli6, minibus5, kamyon2, ucak3) ciddi biçim ve teker sorunları var.
-
-**Düzeltme:** Test setine kapı, dolap, taç ekle ve cansız model geometrisini düzelt.
-
-### ❔ Bakılamadı: Kısıtlar: Hesap/sınır/dış servis yok, köke onaysız birleşme yok
-Kod farkı boş; dış servis ve dal durumu çıktılardan doğrulanamıyor.
-
-### ✅ Geçti: Godot oyun bölümü çalışması (ek test)
-4_godot.txt: golfA ve kopek3 açıldı/kapandı true; z_godot_oyna_bolumu görüntüsünde hareket tuşları ve kumanda görünüyor.
+### ✅ Geçti: 9. Hesap ve sınır yok, ücretsiz, dış servis yok, köke onay almadan çıkmama
+Tüm ekranların üstünde sarı 'TEST SÜRÜMÜ' bandı var. Kod farkında hesap, kota veya üçüncü taraf ücretli servis yok; hazir.js yalnız aynı GitHub Pages adresinden (azataslan065-png.github.io/model-uretme/) indirip önbelleğe alıyor.
 
 ## Görüntüler
-- **heli6** (3/10): 90°-225° arası kuyruk çift kola ayrılmış; ana pervane palaları büyük oranda eksik.
-- **taze_at** (3/10): Çizim renksiz beyaz kütleye dönmüş, binici ata yapışmış, 90° ve 270° kâğıt gibi ince, etiket boş.
-- **taze_ayakkabi** (3/10): Arka plandaki leke kafaya ikinci kafa gibi yapışmış, boyun kambur; dosya adı içerikle uyumsuz.
-- **taze_kedi** (3/10): 'Oyuncak bebek' sanılmış; yüz erimiş, kollar göğüste yapışık topak, sırtta şişkinlik var.
-- **aslan6** (4/10): 90° açıda bölünmüş/çift yüz, 135° yan yüzde silinme, arka bacak fotoğraftaki gibi güdük kalmış.
-- **fincan** (4/10): 90°-270° ekseni eğik; 135°-225° arkası kapalı koyu kabuk gibi, taban ve kenar biçimi yok.
-- **minibus5** (4/10): Arka plaka okunuyor fakat 90°-180° ön yarı kesik ve bulanık; teker algılanmamış (teker:0).
-- **ucak3** (4/10): Gövde delikli/karlı dokulu, 180°-225° arası yazı aynalı, motorlar gövdeyle bulanık birleşmiş.
-- **kamyon2** (5/10): Sürüş anında tekerler iç içe ve bükülmüş; 135°-180° yan yazı aynalı, 225°-270° arka kısım ezik.
-- **kopek3** (5/10): Yan gövde temiz ama 45°-135° arası ağız, çene ve dil yana doğru erimiş ve bükülmüş.
-- **z_godot_oyna_bolumu** (5/10): Kumanda çalışıyor ama kopek3 yüzü önden çarpık, golfA tavanı aşırı parlak, üst beyaz yazı zor okunuyor.
-- **golfA** (6/10): Gövde iyi ama tavan ve camlar karlı/beyaz gürültülü; 225°-270° arka kısım bulanık ve lekeli.
-- **otobus4** (6/10): Yan ve ön gövde iyi; 90°-135° arka duvar bulanık gri leke, tavan karlı, teker:0.
-- **rex4** (6/10): 8 açıda gövde ve kaide korunmuş; kuyruk ucu soluk pembe, küçük kollar belirsiz.
-- **insan4** (7/10): 8 açıda da en tutarlı model; baş üstü topuz sivrileşmiş, 180° sırtta hafif ön dikiş izi var.
-- **trex35** (7/10): 8 açıda siluet ve açık çene çok tutarlı; ayaklar tabanda düz, ön kollar ve sırt dokusu pürüzlü.
+- **taze_ayi** (1/10): Tamamen kopuk iki ayrı şekilsiz topak oluşmuş (ayıya benzemiyor) ama uygulama 27 kemikli dört ayaklı iskelet ve yürüme/koşma animasyonu bağlamış.
+- **heli6** (2/10): Üst ana pervane palleri neredeyse tamamen yok olmuş (yalnız küçük göbek kalmış). Kuyruk gövdesi 90°, 135°, 180°, 225° açılarında ikiye ayrılmış/çift kuyruk gibi duruyor. Yüzey benekli.
+- **minibus5** (3/10): teker:0 olduğundan tekerlekler dönmüyor. 90°, 135°, 180° ve 225° açılarında ön yarı karanlık, bulanık, far/cam/ön tekerlek içermeyen erimiş bir kütle.
+- **ucak3** (3/10): Tüm açılarda gövde ve kanatlar siyah delik/benek dolu (delik deşik görünüm). 90°/270° açılarında ince ve parçalı; iniş takımları erimiş.
+- **aslan6** (4/10): 90° açısında yüz çift/erimiş görünüyor; 135° ve 180° açılarında başın ters tarafında ikinci bir yüz/ağız çizilmiş. Arka bacak fotoğraftaki gibi kesik.
+- **fincan** (4/10): 90°, 135°, 180°, 225° ve 270° açılarında tabak ve fincan dik/eğik duran kalın bir istiridye/topak hâline gelmiş; arka ve alt düz oturmuyor.
+- **kamyon2** (4/10): Orta görüntüde Sürüş oynarken ön tekerlekler dağılıp parçalanmış biçimde dönüyor. 135° ve 180° açılarında 'MTC plus' yazısı ayna tersi ('CTM'). 225°/270° arka kapak çökük ve bulanık.
+- **taze_gitar** (4/10): Ön açılar (0°, 45°, 315°) fotoğrafa uyuyor; ancak 90°, 135°, 180°, 225°, 270° açılarında kutu ve gitar yan yatmış yassı/şişkin tek bir minder gibi.
+- **kopek3** (5/10): 0°, 45° ve 180° düzgün; ancak 135° açısında yüz/burun kısmı düzleşip erimiş görünüyor. 270° açısında kuyruk kalın ve küt, arka bacaklar ince.
+- **taze_kamera** (5/10): Ön yüz ve Canon yazısı seçiliyor ama siyah gövde yeşile/sarıya dönmüş; 90°–225° arka yüz ekran ve tuş olmadan karanlık, kabarık erimiş plastik gibi.
+- **golfA** (6/10): Genel şekil ve 4 tekerlek iyi. Tavan, kaput ve camlar yoğun beyaz karıncalanmalı/parlak; 225° ve 270° açılarında arka yüz bulanık ve stop lambaları nokta gibi.
+- **otobus4** (6/10): teker:0 olduğundan tekerlekler dönmüyor. Ön ve yanlar anlaşılır; tavan karıncalı/beyaz, 90° ve 135° arka yüz karanlık ve bulanık.
+- **rex4** (6/10): Şekil 8 yönde de tutarlı; ancak alttaki sergi kaidesi ayaklara yapışık kalıp birlikte hareket ediyor. Kuyruk ucu soluk/yassı pembe-beyaz görünüyor.
+- **taze_koltuk** (6/10): Dört ayak, kolçak ve oyuklu sırt iyi ayrılmış; ancak 45°, 90°, 135°, 225°, 270° açılarında koltuk yere düz basmıyor, belirgin şekilde yana/arkaya eğik duruyor.
+- **z_godot_oyna_bolumu** (6/10): Kontrol düğmeleri telefonda net. golfA kaput ve camlar bembeyaz patlamış, arkası bulanık; kopek3 3. karede yüzün görünen yanı düz ve erimiş gibi.
+- **0_ekranlar_2** (7/10): Aktar 1. ekranda FBX açıklaması 'Dörtgen ağ,' diye yarım kesiliyor. Görünüm menüsü açıkken Işık kısmında yalnız 'Stüdyo' görünüyor, devamı gizli/kaydırmalı.
+- **insan4** (7/10): 8 yönde de gövde temiz ve inandırıcı. Baş üstündeki askı kancası tüm açılarda sivri boynuz/soğan ucu gibi çıkmış; 135°/225° açılarında bilekte koyu leke var.
+- **trex35** (7/10): Bu setin en tutarlı modellerinden; arka ve yanlar inandırıcı. Göz üstünde küçük boynuz benzeri çıkıntılar var, kuyruk fotoğraftaki gibi kısa.
+- **0_ekranlar_1** (8/10): Sayı girme kutusu, Hareket listesi, ayar paneli ve 403'lü Kütüphane araması telefonda temiz ve okunaklı. Dalga dansında karakter tutarlı.
+- **0_ekranlar_0** (9/10): Metin, Görsel, Çizim, Hazır sekmeleri ve Düzenle akordeon menüsü düzenli. Hazır sekmesi açık hâlde gösterilmemiş.
 
 ## Ek bulgular
-- **yuksek:** Test betiği çökmeleri gizleyip 'hepsi geçti' yazıyor. (3_kaydet_ac_tur_degistir_disa_aktar.txt: ply, 3mf, dae ve GLB geri hataları sonunda 'hepsi geçti' çıktısı.)
-- **yuksek:** Bazı yeni görsellerde tanıma hatası veya boş etiket var. (1_tanima_ve_hareket.txt: taze_kedi -> 'oyuncak bebek', taze_at -> et:''.)
-- **orta:** Godot ekranındaki beyaz üst yazı gökyüzü üstünde silik kalıyor. (z_godot_oyna_bolumu sol üst: 'Fotoğraftan' etiketi.)
-- **orta:** Araçlarda karşı yüz yazıları ters (aynalı) ve tavanlar karlı dokulu. (kamyon2 (135°, 180°), ucak3 (180°, 225°), golfA ve otobus4 tavan yüzeyleri.)
-- **dusuk:** taze_ayakkabi dosyası ayakkabı yerine siyah-beyaz çocuk fotoğrafı içeriyor. (1_tanima_ve_hareket.txt ve taze_ayakkabi görüntüsü.)
-- **dusuk:** Kod farkı boş olduğundan kod tabanlı denetim yapılamadı. (KOD FARKI (e5c270a..61537fc) bölümü boş.)
+- **yuksek:** Kopuk çoklu nesneli fotoğraf uyarısı yok: taze_ayi iki ayrı kütle olarak üretildiği hâlde dört ayaklı hayvan iskeleti bağlandı. (1_tanima_ve_hareket.txt (taze_ayi rig:dort kemik:27) ve taze_ayi görüntüsü.)
+- **yuksek:** kamyon2 ön tekerlekleri Sürüş animasyonunda parçalanmış gibi dönüyor; minibus5 ve otobus4 tekerlekleri hiç ayırt edilmemiş (teker:0). (kamyon2 orta kare ve 1_tanima_ve_hareket.txt (minibus5 teker:0, otobus4 teker:0).)
+- **yuksek:** Fotoğraftan gelen yazılar öbür yüze ayna tersi kopyalanıyor. (kamyon2 135° ve 180° açılarında 'MTC plus' ters ('CTM') görünüyor.)
+- **orta:** AZAT özellikle kapı, dolap, taç, araba gibi cansızların detaylı incelenmesini ve her nesne için hazır model eklenmesini istedi; ancak testte hiç kapı, dolap, taç veya hazır kütüphane modeli yok. (Test dosyaları ve kaynak kod farkında hazir/liste.json veya hazır model test/ekranı bulunmuyor.)
+- **orta:** Hazır modeller ilk kullanımda internetten indiriliyor; çevrimdışı/bağlantısız senaryo ve önbellek davranışı test edilmemiş. (kaynak/src/hazir.js (fetch kok()+liste.json / .glb).)
+- **orta:** Godot testi yalnız golfA ve kopek3 ile sınırlı; insan, helikopter, uçak veya kütüphaneden eklenmiş hareketli model Godot'da denenmemiş. (4_godot.txt ve z_godot_oyna_bolumu.)
+- **dusuk:** 4_godot.txt çıktısında kopek3 klipleri 'Kükreme' ve 'Otlama' adıyla görünüyor; arayüzde 'Havlama' ve 'Koklama'ya çevrilse de dosya içi klip adları eski kalıyor. (4_godot.txt vs 1_tanima_ve_hareket.txt ve z_godot_oyna_bolumu.)
+- **dusuk:** Mixamo'nun sunduğu Collada (.dae) biçimi Aktar listesinde yok; FBX, Unity FBX, GLB, glTF, Godot, LOD, OBJ, STL, USDZ, USD mevcut. (kaynak/src/export.js (FMT).)
+- **dusuk:** app.js hareketYukle yalnız 'human' iskeleti için açık; ayrıca 'yilan' türünde hareket kütüphanesi kapalı. (kaynak/src/app.js (kutup=u.rig!=='yilan', u.rig==='human').)
 
 ---
 Bu raporu Gemini yazdı; Claude metnine dokunmadı. "Geçti" kök onayı değildir.

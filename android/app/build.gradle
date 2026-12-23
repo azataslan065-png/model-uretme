@@ -1,13 +1,18 @@
 plugins { id 'com.android.application' }
 
-/* Sayfa APK'ya gömülür: uygulama kendi kopyasından açılır (bkz. Ana.ver). Bulut üretimi ağdan gelir. */
+/* Sayfa APK'ya gömülür: uygulama kendi kopyasından açılır (bkz. Ana.ver). Fotoğraf motorunun ağ dosyası (485 MB) ilk kullanımda iner. */
 /* KANAL=test ise sayfalar test/ klasöründen gömülür, ad "TEST · …", paket ".test" ile biter. Varsayılan: kök.
    (2026-12-05 kuralı) Test sürümleri uygulama olarak dağıtılmaz; test derlemesi yalnızca denetim içindir. Kök yalnızca onayla. */
 def KANAL = (System.getenv('KANAL') ?: 'kok') == 'test' ? 'test' : 'kok'
 def KAYNAK = KANAL == 'test' ? '../../test/' : '../../'
-def SITE = ['index.html', 'uygulama.js', 'veri.bin', 'icon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest']
+def SITE = ['index.html', 'uygulama.js', 'veri.bin', 'icon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest',
+            'motor.js', 'ort/ort.webgpu.min.mjs', 'ort/ort-wasm-simd-threaded.asyncify.mjs', 'ort/ort-wasm-simd-threaded.asyncify.wasm', 'ort/u2netp.onnx']
 def hedef = file('build/site'); hedef.deleteDir(); hedef.mkdirs()
-SITE.each { ad -> def k = file(KAYNAK + ad); if (k.exists()) { def f = new File(hedef, ad); f.bytes = k.bytes } }
+SITE.each { ad -> def k = file(KAYNAK + ad); if (k.exists()) { def f = new File(hedef, ad); f.parentFile.mkdirs(); f.bytes = k.bytes } }
+/* Test kapısı web adresindeki erişim içindir. Test APK'sı yalnız derleyenin eline geçer, dağıtılmaz; kapı betiği içine konmaz. */
+if (KANAL == 'test') { def h = new File(hedef, 'index.html'); h.setText(h.getText('UTF-8').replaceAll('<script src="[^"]*test-kapisi\\.js"[^>]*></script>', ''), 'UTF-8') }
+/* SINA=1: GitHub'daki emülatör denemesi (x86_64 kitaplığı ve hata ayıklama eklenir). Telefona giden derlemede yoktur. */
+def SINA = System.getenv('SINA') == '1' && KANAL == 'test'
 
 def NO = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
 def ON = KANAL == 'test' ? 'TEST · ' : ''
@@ -24,6 +29,8 @@ android {
         resValue 'string', 'app_name', ON + 'Model Üretme'
         buildConfigField 'String', 'YOL', KANAL == 'test' ? '"/model-uretme/test/"' : '"/model-uretme/"'
         buildConfigField 'String', 'SAYFA', '"index.html"'
+        buildConfigField 'boolean', 'SINA', SINA ? 'true' : 'false'
+        ndk { abiFilters.addAll(SINA ? ['x86_64'] : ['arm64-v8a']) }
     }
     signingConfigs {
         imza {
@@ -44,3 +51,5 @@ android {
     lint { checkReleaseBuilds false; abortOnError false }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
+
+dependencies { implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.28.0' }

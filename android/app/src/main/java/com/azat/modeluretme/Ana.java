@@ -24,12 +24,13 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/* Model Üretme kabuğu. Sayfa ve veri APK'ya gömülüdür (bkz. ver()); bulut üretimi ağdan gelir. */
+/* Model Üretme kabuğu. Sayfa ve veri APK'ya gömülüdür (bkz. ver()); fotoğraf motoru telefonda çalışır (bkz. Motor). */
 public class Ana extends Activity {
     private static final String EV = "azataslan065-png.github.io", YOL = BuildConfig.YOL;
     private static final String ZEMIN = "#17191b";
     private static final int DOSYA = 41;
     private WebView w;
+    private Motor motor;
     private ValueCallback<Uri[]> dosyaGeri;
     private Uri cekilen;
 
@@ -52,6 +53,8 @@ public class Ana extends Activity {
         s.setUserAgentString(s.getUserAgentString() + " ModelUretmeApp/" + BuildConfig.VERSION_CODE);
         w.setOverScrollMode(View.OVER_SCROLL_NEVER);
         w.addJavascriptInterface(new Dosya(this), "ModelDosya");   // model dosyalarını kaydetme
+        w.addJavascriptInterface(motor = new Motor(this, w), "ModelMotor");   // fotoğraftan 3B hesabı
+        if (BuildConfig.SINA) WebView.setWebContentsDebuggingEnabled(true);   // yalnız GitHub'daki deneme derlemesi
 
         w.setWebViewClient(new WebViewClient() {
             @Override public void onPageCommitVisible(WebView v, String u) { super.onPageCommitVisible(v, u); Yakinlastirma.engelle(v); }
@@ -115,17 +118,26 @@ public class Ana extends Activity {
             if (ad.isEmpty()) ad = BuildConfig.SAYFA;
             if (ad.contains("..") || ad.startsWith("/")) return null;
             if (ad.equals("sw.js")) return new WebResourceResponse("text/javascript", "utf-8", 404, "Yok", new HashMap<String, String>(), new java.io.ByteArrayInputStream(new byte[0]));
-            String tur = ad.endsWith(".html") ? "text/html" : ad.endsWith(".js") ? "text/javascript" : ad.endsWith(".png") ? "image/png"
+            if (ad.equals("motor-sonuc") || ad.equals("motor-ag")) {   // yerel motorun sonucu ve ağ dosyası
+                InputStream m = null;
+                if (ad.equals("motor-ag")) m = new java.io.FileInputStream(motor.ag());
+                else { byte[] s = motor.sonucAl(); if (s != null) m = new java.io.ByteArrayInputStream(s); }
+                if (m == null) return new WebResourceResponse("text/plain", "utf-8", 404, "Yok", new HashMap<String, String>(), new java.io.ByteArrayInputStream(new byte[0]));
+                Map<String, String> h = new HashMap<>(); h.put("Cache-Control", "no-store");
+                return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, m);
+            }
+            String tur = ad.endsWith(".html") ? "text/html" : (ad.endsWith(".js") || ad.endsWith(".mjs")) ? "text/javascript" : ad.endsWith(".wasm") ? "application/wasm" : ad.endsWith(".onnx") ? "application/octet-stream" : ad.endsWith(".png") ? "image/png"
                        : ad.endsWith(".svg") ? "image/svg+xml" : ad.endsWith(".bin") ? "application/octet-stream" : ad.endsWith(".webmanifest") ? "application/manifest+json" : null;
             if (tur == null) return null;
             InputStream in = getAssets().open(ad);
             Map<String, String> hd = new HashMap<>(); hd.put("Cache-Control", "no-store");
-            return new WebResourceResponse(tur, (tur.startsWith("image/png") || tur.startsWith("application/octet")) ? null : "utf-8", 200, "OK", hd, in);
+            return new WebResourceResponse(tur, (tur.startsWith("image/png") || tur.startsWith("application/octet") || tur.equals("application/wasm")) ? null : "utf-8", 200, "OK", hd, in);
         } catch (Exception e) { return null; }
     }
 
     @Override public void onBackPressed() { if (w.canGoBack()) w.goBack(); else finish(); }
     @Override protected void onPause() { super.onPause(); w.onPause(); }
     @Override protected void onResume() { super.onResume(); w.onResume(); Magaza.denetle(this); }
-    @Override protected void onDestroy() { if (w != null) w.destroy(); super.onDestroy(); }
+    @Override public void onTrimMemory(int s) { super.onTrimMemory(s); if (motor != null && s >= TRIM_MEMORY_BACKGROUND) motor.hafifle(); }
+    @Override protected void onDestroy() { if (motor != null) motor.kapat(); if (w != null) w.destroy(); super.onDestroy(); }
 }

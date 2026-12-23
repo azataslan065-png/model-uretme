@@ -29,6 +29,10 @@ jobs:
           timeout 600 node tools/oyn.mjs golfA kopek3 > /tmp/c/4_godot.txt 2>&1
           timeout 400 node tools/ayar.mjs > /tmp/c/5_cubuk_hareket_ayari_indirme_secenekleri.txt 2>&1
           timeout 400 node tools/ekran.mjs ci > /tmp/c/6_ekranlar.txt 2>&1
+          git fetch -q origin veri-lab && git archive FETCH_HEAD | tar x -C /tmp/lab || true
+          timeout 600 node tools/hzui.mjs > /tmp/c/7_hazir_modeller_kapi_tac_dolap_araba.txt 2>&1
+          KN=1 timeout 300 node tools/tur.mjs c_kapi2 c_dolap2 > /tmp/c/8_foto_kapi_dolap.txt 2>&1
+          timeout 600 node tools/kap.mjs c_dolap1 c_dolap2 > /tmp/c/9_fotograftan_dolapta_kapi_cekmece_bulma.txt 2>&1
           sed -i '/404 (Not Found)/d' /tmp/c/*.txt; tail -n 40 /tmp/c/*.txt | cut -c1-260
           pip install -q pillow; python tools/denetim/levha.py /tmp/lab $PWD /tmp/c
           python -c "
@@ -40,6 +44,14 @@ jobs:
             E=Image.new('RGB',(6*300,650))
             for i,f in enumerate(F[q:q+6]):E.paste(Image.open(f).convert('RGB').resize((300,650)),(i*300,0))
             E.save(f'/tmp/c/levha/0_ekranlar_{q//6}.jpg',quality=82)
+          F=sorted(glob.glob('out/ekran/hz/*.png'))+[f for f in('out/tur/c_kapi2_0.png','out/tur/c_kapi2_1.png','out/tur/c_dolap2_0.png','out/tur/K_c_dolap1.png','out/tur/K_c_dolap2.png') if os.path.exists(f)];
+          for q in range(0,len(F),6):
+            E=Image.new('RGB',(6*300,650))
+            for i,f in enumerate(F[q:q+6]):E.paste(Image.open(f).convert('RGB').resize((300,650)),(i*300,0))
+            E.save(f'/tmp/c/levha/1_cansiz_ve_hazir_{q//6}.jpg',quality=82)
+          for a in('c_dolap1','c_dolap2'):
+            f=f'out/tur/K_{a}.jpg'
+            if os.path.exists(f):Image.open(f).convert('RGB').save(f'/tmp/c/levha/2_kapaklari_acik_{a}.jpg',quality=82)
           S=Image.new('RGB',(1200,866));k=0
           for n in('golfA','kopek3'):
             for j in(0,1):

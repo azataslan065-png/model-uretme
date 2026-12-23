@@ -18,3 +18,7 @@ Tarih: 23.12.2026 14:38 – 24.12.2026 00:30 (gerekirse uzar)
 Hâlâ geçerli olanlar: hesap ve sınır yok, ücretsiz, dış servis yok, önce test; köke yalnız AZAT'ın onayıyla. Sorular AZAT'a değil Gemini'ye.
 
 Not: Mixamo'nun ham dosyaları lisansı gereği herkese açık depoya konamaz. Aynı işi serbest lisanslı hareketler ve kullanıcının kendi Mixamo dosyasını yükleyebilmesi karşılıyor.
+
+## AZAT'ın ek sözleri (23.12, 17:33 ve 17:47)
+- "Sen ve Gemini sadece kodu değil, ekran görüntülerini de kontrol ederek ilerleyin; yapmadıysanız çıkan bütün ekran fotoğraflarını derleyin, süre uzasın bir şey olmaz."
+- "Aynen hata ortadan kalkana kadar devam süreyi boş ver gerekiyorsa 2 gün sürsün"

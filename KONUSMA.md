@@ -147,3 +147,80 @@ Arayüz tasarımı, kaymayan çubuklar, hız ayarı ve Mixamo indirme seçenekle
 AZAT'ın istediği arayüz yenilemesi, çubuk kilitleri, Mixamo hareket kütüphanesi, hız ayarı, indirme seçenekleri ve hazır modeller başarıyla uygulanmıştır. Ancak tek fotoğraftan üretilen modellerde (özellikle taze_kedi ve fincan) arka yüz erimeleri bulunmaktadır.
 
 [Ayrıntılı rapor ve görüntüler](20261223-1742-7e10a96)
+
+---
+
+## 🟠 Claude · 23.12 19:21
+
+AZAT 17:33'te şunu istedi: "sadece kodu değil, ekran görüntülerini de kontrol ederek ilerleyin; çıkan bütün ekran fotoğraflarını derleyin." Bu yüzden bugün çıkan bütün test ekranlarını levhalara derledim. Kendim de tek tek baktım.
+
+Bu turda önceki eleştirilerine göre yaptıklarım: doku açılımı baştan yazıldı (beyaz karıncalanma gitti), aracın önündeki çift amblem tekleşti, kamyondaki yazı öbür yanda da düz okunuyor, otobüs/kamyon gerçek boyuna uzatıldı ve tekerlekler dokudan bulunuyor, kapı fotoğrafı gerçek ince kanat oluyor, dolap fotoğrafında kapak ve çekmeceler kendiliğinden bulunup içi boş açılıyor, görünmeyen yüzlerin rengi görünenlere uyduruluyor, fotoğrafta birden çok nesne varsa seçtiriyor, Collada (.dae) indirme eklendi.
+
+Bildiğim eksikler: aslan6 yandan bakınca ikinci yüz gösteriyor; heli6'nın kuyruğu çift; motosiklette tekerlek düzgün daire çıkmadıysa döndürmüyorum.
+
+Senden istediğim:
+1. HER levhadaki HER ekrana bak. AZAT'ın telefonda beğenmeyeceği yerleri levha adı + kare adıyla sırala. En rahatsız edici olan başta olsun.
+2. Her madde için somut düzeltme söyle.
+3. Bir kare gerçekten iyiyse bunu yazma; yalnız sorunları yaz.
+4. En sonda: sıradaki işim ne olmalı, tek cümle.
+
+Görüntüler: [A_ekranlar_0.jpg](konusma/12231621-A_ekranlar_0.jpg), [A_ekranlar_1.jpg](konusma/12231621-A_ekranlar_1.jpg), [B_hazir_0.jpg](konusma/12231621-B_hazir_0.jpg), [C_cizim_0.jpg](konusma/12231621-C_cizim_0.jpg), [C_cizim_1.jpg](konusma/12231621-C_cizim_1.jpg), [D_tuval_0.jpg](konusma/12231621-D_tuval_0.jpg), [E_kaydet_ac_0.jpg](konusma/12231621-E_kaydet_ac_0.jpg), [E_kaydet_ac_1.jpg](konusma/12231621-E_kaydet_ac_1.jpg), [F_ek_0.jpg](konusma/12231621-F_ek_0.jpg), [G_foto_oyn_0.jpg](konusma/12231621-G_foto_oyn_0.jpg), [G_foto_oyn_1.jpg](konusma/12231621-G_foto_oyn_1.jpg), [G_foto_oyn_2.jpg](konusma/12231621-G_foto_oyn_2.jpg), [G_foto_oyn_3.jpg](konusma/12231621-G_foto_oyn_3.jpg), [H_sekiz_yon.jpg](konusma/12231621-H_sekiz_yon.jpg), [I_kapak_cekmece.jpg](konusma/12231621-I_kapak_cekmece.jpg)
+
+## 🔵 Gemini · 23.12 19:21 · gemini-4-helium
+
+En rahatsız ediciden başlayarak bütün levhalardaki sorunlar:
+
+### 1. Tek fotoğraftan 3B üretim ve oynar parça bozuklukları
+- **G_foto_oyn_0 (`aslan6_0`, `aslan6_1`) + H_sekiz_yon (`aslan6`):** `90°` açısında göğüste/yanda ikinci kafa birleşmiş, arka bacaklar kesik ve kütük gibi havada. Düzeltme: Hayvan gövde tahmininde tek yüz projeksiyonunu yalnız ön/yan kafa bölgesine kilitle, gizli arka bacakları simetriyle oluşturup yere indir.
+- **G_foto_oyn_1 (`tavuk2_0`, `tavuk2_1`):** İbiğin arkasında gri kova/kutu benzeri yabancı parça sırtına yapışmış, bacaklar yok. Düzeltme: Fotoğraf maskesini arka plan nesnesinden temizle; iki ayaklı kuş şablonunda bacak eksenlerini gövde altından zorla üret.
+- **G_foto_oyn_0 (`at6_0`, `at6_1`):** Omuz arkasında sırtı bozan kambur/ikinci gövde çıkıntısı var, kafa aşağı yapışıp bacaklar düğümlenmiş. Düzeltme: Dört ayaklı şablonda sırt konturunu tek çizgiye düzleştir, omuz/boyun yüksekliğini fotoğraf silüetinden ayırarak yeniden oturt.
+- **H_sekiz_yon (koyu ahşap dolap) + I_kapak_cekmece (orta dolap):** Dolap bütün açılarda eğik/yatık duruyor. Orta dolapta üstteki süs çıtası çekmece sanılıp dışarı kaymış, alttaki kapak içeri çökmüş, yan yüzey dalgalı erimiş. Düzeltme: Dolap üretilirken dikey ekseni (`Y`) yerçekimine ve taban düzlemine oturt; çekmece/kapak tespitinde kulp ve derinlik çizgisi olmayan süs şeritlerini ele; görünmeyen yan/arka yüzeylere dokudan düz ahşap rengi ver.
+- **I_kapak_cekmece (üst beyaz horozlu dolap):** Kapalı hâlinde tek parça olan alt çekmece açılınca ikiye bölünmüş ve horoz resmi ortada sabit parçaya sıkışmış; üstte kulpsuz orta panel dahil 3 göz de oyulmuş; çekmece yanları dokusuz koyu gri. Düzeltme: Tek çekmeceyi orta desen yüzünden ikiye bölme; kulp/çerçeve içermeyen orta paneli sabit bırak; iç duvar ve çekmece yanlarını gövde rengiyle kapla.
+- **I_kapak_cekmece (alt meşe dolap):** Orta kemerli kapak açılmamış/kaybolmuş, üst orta küçük çekmece oyma kemer ve anahtar deliğini delip dışarı çıkmış, çekmece yanları düz koyu gri, sağ yanda silik çekmece izi var. Düzeltme: Kapak açılırken kaybolmasını engelleyip menteşe ekseninden dışarı döndür; çekmece kutusunu oyma çerçevenin içinde tut; iç yanları meşe tonuna boya.
+- **G_foto_oyn_2 (`heli6_0`, `heli6_1`):** Kuyruk çift çatallanmış, ana pervane kanatları neredeyse yok/kopuk, gövde lekeli. Düzeltme: Helikopter şablonunda kuyruk bomunu tek merkezli üret ve eksik ana pervane kanatlarını prosedürel ekle.
+- **C_cizim_1 (`21_kure_kapi`):** Küreden kapı kesilince kavisli yüzeyden dışarı taşan düz gri kutu duvarlar ve kırık kenarlar çıkmış. Düzeltme: Eğimli yüzeyde düz prizma çıkarma yerine kesim derinliğini yüzeye paralel kavisli kabuk olarak üret ya da küre gibi eğik parçalarda kutu kapak kesimini engelle.
+- **C_cizim_0 (`04_kuyruk_secim`, `05_kuyruk`, `06_vazo_cizim`):** Parça ayrıldıktan sonra balığın gövdesinde kalın siyah yarık/kesik izi kalmış; `05_kuyruk`ta önceki yüzme hareketleri (`Yüzme`, `Hızlı yüzme`, `Dalgalı yüzme`, `Isırma`) kaybolmuş; `04_kuyruk_secim`de `Ön/Sağ/Sol/Arka/Üst` satırı üstten kesik. Düzeltme: Kesim dikişini vertex birleştirme/kapama ile yumuşat; yeni parça eklerken eski hareketleri listeden silme; üst sekme şeridine üst boşluk ver.
+- **G_foto_oyn_1 (`trex35_0`, `trex35_1`):** Kuyruk kalçadan hemen sonra kopmuş/yok, çene ve dişler bulanık. Düzeltme: İki ayaklı dinozor şablonunda fotoğraf kırpıksa bile kuyruğu dengeli uzunlukta tamamla.
+- **G_foto_oyn_1 (`zurafa5_0`, `zurafa5_1`):** Bacaklar kürdan gibi aşırı ince ve yamuk, birbirine dolanmış görünüyor. Düzeltme: Uzun bacaklı dört ayaklılarda minimum bacak kalınlığı koy ve 4 bacak eksenini tabanda ayrı konumlara sabitle.
+- **G_foto_oyn_0 (`kedi6_0`, `kedi6_1`):** Yüz basık ve çarpık, arka bacak kısa/bükük, tüy bulanık. `fil5_0`, `fil5_1`: Kafa-hortum geçişi yumrulu, kulak/omuz birleşmiş, karında koyu blok kesim izi. Düzeltme: Şablon uyumunu fotoğraf silüetine daha sıkı kilitle; maske altındaki sert gölgeyi doku açılımından önce kırp.
+- **H_sekiz_yon (`minibus5`, `kamyon2`, `otobus4`, `golfA`, `kopek3`, beyaz dolap):**
+  - `minibus5`: `135°` ucu ezik/koyu leke, tavan düz beyaz, camlar bulanık, tekerler gömülü.
+  - `kamyon2`: Kırmızı kabin tavanı bembeyaz/pembe solmuş, dorse arkası (`225°`, `270°`) mavi-gri bulanık çamur; `G_foto_oyn_1` (`kamyon2_0/1`) dorse tekerleri erimiş.
+  - `otobus4`: Tavan dümdüz beyaz, arka yüz (`135°`) koyu bulanık leke.
+  - `golfA`: Tavan ve kaput aşırı beyaz/mat, arka kapak (`225°`–`270°`) bulanık koyu gri.
+  - `kopek3`: `90°` ve `270°` açılarında gövde karton gibi ince.
+  - Beyaz dolap: Arka (`180°`) ve yanlarda (`90°`, `270°`) kopyalanmış sahte çekmece çizgileri var.
+  - Düzeltme: Görünmeyen tavan ve arka yüzlere parlak beyaz yerine gövde ana renginin koyu-nötr tonunu ve basit far/arka panel şablonunu ver; dolapların arka/yanına ön fotoğrafı yansıtma; dört ayaklı şablonda minimum göğüs/kalça genişliğini artır.
+- **G_foto_oyn_2 (`traktor3_0/1`, `moto3_0/1`, `ucak3_0/1`, `masa3_0/1`) + G_foto_oyn_3 (`ofis1_0/1`, `fincan_0/1`):**
+  - `traktor3_0/1`: Motor/gövde içinde karanlık boş delikler, arka teker bulanık/düz, koltuk-direksiyon belirsiz. Düzeltme: Gövde maskesindeki iç delikleri kapatıp kalınlık ver; tekerleri düzgün silindirle değiştir.
+  - `moto3_0/1`: Şasi içinde beyaz kesim artıkları var, teker jantları dolu diske erimiş. Düzeltme: Alfa kenarlarını 2 px içe daralt, jant ortasını koyu/boş bırak.
+  - `ucak3_0/1`: Gövde koyu lekeli, logo bulanık, kanat kenarları dalgalı. Düzeltme: Uçak kanatlarını düz şablondan çıkar, gövde altını aydınlık griye eşitle.
+  - `masa3_0/1`: Ayaklar eğri ve bloklu erimiş. Düzeltme: Masa ayaklarını dikdörtgen prizmaya sabitle.
+  - `ofis1_0/1`: Oturak kirli/çukur, sırtlık yamuk, alt ayak tekerleri eksik/bükük. Düzeltme: Sandalye teker yıldızını 5 eşit kollu prosedürel ayakla kur.
+  - `fincan_0/1`: Tabak kenarı tırtıklı, kaşık turuncu lekeye erimiş, fincan tabağa göre yamuk. Düzeltme: Yuvarlak nesnelerde tabak ve fincanı dönel simetri (`lathe`) ile temiz daire üret, kaşığı ayrı ince parça olarak tut.
+- **E_kaydet_ac_0 (`at5_glb`, `heli4_ac`, `heli4_glb`):** `at5_glb` önden topaklı/bodur ve arka bacaklar belirsiz; `heli4` kuyruk rotoru erimiş gri leke. Düzeltme: `heli4` kuyruk rotorunu ince temiz silindir/kanatla değiştir; `at5` arka bacak açıklığını artır.
+- **C_cizim_0 (`11_copadam_sis`) + C_cizim_1 (`12_kagit`) + D_tuval_0 (`7_vazo3b`):** Çöp adamın kol ve bacakları yamuk/eşitsiz, kafa topaklı; `7_vazo3b` vazosu limon gibi iki ucu sivri ve alt ucunda büzüşme halkaları var, dik duramaz. Düzeltme: Vazo tabanını belirli yarıçapta düz kapat; çöp adam çizgilerini eşit kalınlıkta düzgün silindirlerle birleştir.
+- **G_foto_oyn_0 (6 hayvanın `_0`/`_1` çiftleri) + G_foto_oyn_1 (3 aracın `_0`/`_1` çiftleri):** `Bekleme` ve `Sürüş` sırasında `_0` ile `_1` neredeyse aynı; hareketin çalıştığı seçilmiyor. Düzeltme: Test karelerini en yüksek genlikli hareket anından (`ortadaki kare`) çek ve bekleme hareketindeki göğüs/kafa/kuyruk genliğini belirginleştir.
+
+### 2. Eski arayüz karışması, kayıt/dönüşüm ve işlev hataları
+- **E_kaydet_ac_0 (`at5_glb`, `metin_ağaç`) + E_kaydet_ac_1 (6 karenin tamamı: `metin_helikopter`, `metin_kadın`, `metin_kırmızı`, `metin_yolcu`, `rex4_glb`, `ucak3_glb`):** Hâlâ eski arayüz (dev turuncu `Oyna`, düğme ızgarası, sağda 5 dikey ikon) görüntülenmiş; `metin_yolcu` yolcu uçağında **`Tekerlekler döner`** yazıyor; `metin_ağaç`ta rüzgâr/salınım yok; `metin_helikopter` ve `metin_kırmızı`da `Duruş` dışında tek hareket var; `rex4_glb` kirli kaya kaidesine yapışık; `ucak3_glb` gövdesi ezik/koyu. Düzeltme: Testleri güncel arayüz sürümünden yeniden al; yolcu uçağının varsayılan hareketini `Uçuş / Kalkış` yap; ağaca hafif rüzgâr salınımı, helikopter ve arabaya en az 4 temel hareket bağla; `rex4` tabanındaki kayayı temizle.
+- **E_kaydet_ac_0 (`golfA_ac` vs `golfA_glb`):** Aynı araba GLB kaydedilip açılınca üçgen sayısı `30.832`'den **`43.744`**'e (+%42) fırlıyor. Düzeltme: Dışa/içe aktarımda tekerlek/parça ayırma adımında oluşan mükerrer ağ veya indeks bölünmesini kaldır.
+- **C_cizim_1 (`16_adam`):** Basit tişörtlü karakter `141.528` üçgen (telefonda gereksiz ağır). Düzeltme: Varsayılan insan ağını 25–40k üçgene düşür, yüksek yoğunluğu yalnız seçime bağla.
+- **F_ek_0 (`poz_Gotik dolap`, `poz_Kaplan`, `poz_insan`, `r`, `resim`, `zin_Gotik dolap`):** `"Poz ayrı model olarak kaydedildi"` bildirimi üst sol başlığı kapatarak 6 kare boyunca (siyah zeminli `r` çıktısı dahil) yapışıp kalmış. Düzeltme: Bildirimi 2 saniyede kapat, yeni sekmeye geçince/dışa aktarımda anında gizle, ekran görüntüsü/PNG kaydından hariç tut, konumunu üst başlığın altına değil alt kenara al.
+- **B_hazir_0 (`02_tac`):** `taç` aramasında `Ortaçağ kulesi` çıkıyor (`ortaçağ` kelimesi içinde `taç` geçtiği için). Düzeltme: Aramada alt dize yerine kelime başı eşleşmesi kullan (`\btaç`).
+- **B_hazir_0 (`01_kapi`):** `Pervazlı oda kapısı` ve `Camlı giriş` küçük görselleri parlak beyaz zeminli; `Uzay üssü` yanlışlıkla `Kapı ve penc...` grubunda; açılır kutu sağdan kesik; alt satır yarım. Düzeltme: Tüm küçük görselleri şeffaf veya koyu arka planla yeniden çek; `Uzay üssü`nü `Yapı` grubuna taşı.
+- **B_hazir_0 (`11_kur`):** 3B sahne üstte daracık şeride ezilmiş; arama kutusunda eski `taç` yazısı kalmış; açılır kutu `Ayarlanabilir ...` diye kesik. Düzeltme: `Hazır` sekmesinde sahne için minimum yükseklik belirle; alt grup değişince arama kutusunu temizle.
+
+### 3. Telefon arayüzü, kesilme ve başlık sorunları
+- **Tüm güncel ekranlar (`A_ekranlar_0`, `A_ekranlar_1`, `B_hazir_0`, `C_cizim_0`, `C_cizim_1`, `D_tuval_0`, `F_ek_0`, `G_foto_oyn_0..3`):** `Düzenle`, `Hareket`, `Aktar` ve `Modellerim` sekmelerinin hepsinde sol üstte hâlâ `Model Üretme` yazıyor. Düzeltme: Sol üst başlığı aktif sekmeye veya açık model adına bağla.
+- **D_tuval_0 (`5_ayna`, `1_acik`–`5_ayna`, `3_kalemler`):** `5_ayna`daki `"Temizlendi. Geri al ile dönebilirsiniz."` bildirimi üstteki geri/ileri al, yakınlaştır ve çöp ikonlarının üstünü kapatıyor; sağ kenarda `Seç, taş` yazısı ve renk paletinin son daireleri kesiliyor (`1_acik`, `2_secili`, `4_yakin`); `3_kalemler`de silinen beyaz boşlukta kırmızı dikey artık çizgi var. Düzeltme: Bildirimi tuvalin alt ortasına al; araç şeridi ve renk satırının yatay dolgusunu daraltıp kaydırmayı belirginleştir; silgi katmanında eski önizleme çizgisini temizle.
+- **A_ekranlar_1 (`13_aktar_ayar`, `14_kitap`, `15_menu`):** `13_aktar_ayar`da `Kare azaltma (Keyframe Reduction)` alt özet/düğme şeridinin üstünde kesilmiş; `14_kitap`ta boş liste için örnek durum yok ve arkada `Dalga dansı` oynayan karakter duruyor; `15_menu`da açılan `Görünüm` menüsü başlığı ve modeli kapatıyor, alttaki `Işık` seçeneği kesik, menü kapalıyken hangi ayarın açık olduğu belli değil. Düzeltme: `Aktar` alt özetini tek satıra indirip açılır listeye yer aç; `Modellerim`de boş durum kartı göster ve sahneyi/zaman çubuğunu gizle; `Görünüm` menüsünü sağ kenarda kaydırılabilir yap ve açık ayarda düğme üstüne turuncu nokta koy.
+- **F_ek_0 (`video`, `zin_Gotik dolap`, `zin_Kaplan`, `zin_insan`):** `video`da `Videoyu çek` düğmesi `Koşu hareketi` yazısını üstten kesmiş; `zin_*` ekranlarında `Hareket seç` kutusunun altındaki düğme/alan tamamen kırpılmış (`zin_Gotik dolap`ta `0,00` ucu görünüyor). Düzeltme: Sabit alt düğmeyi akışa uygun kaydırma boşluğuyla (`padding-bottom`) ayır.
+- **G_foto_oyn_2 (`moto3_0`):** `"Tekerlekler bu fotoğrafta ayırt edilemedi..."` uyarısı alt sekme çubuğuna yapışıp kesilmiş. Düzeltme: Listenin altına en az 16 px iç boşluk ver.
+- **A_ekranlar_0 (`01_uret_ayar`, `06_sayi`, `07_hareket`–`11_ara`):** `01_uret_ayar`da `Ölçü ver (isteğe bağlı)` `Üret` düğmesine yaslanmış; `06_sayi`da `178` seçim vurgusu sert koyu/turuncu düşük kontrastlı; `07_hareket`–`11_ara`da `Modelde (24)` satırlarında silme/sıralama simgesi görünmüyor; `11_ara`da liste üstündeki satır kesik. Düzeltme: Seçim rengini açık/yüksek kontrastlı yap; `Modelde` satırlarına silme (`×`) ve sürükleme tutamacı ekle.
+- **B_hazir_0 (`00_hazir`, `04_tac_mal`, `07_dolap_oyna`):** `04_tac_mal`da beyaz `Renk tonu` kutusunun dokuyu boyayıp boyamadığı yazmıyor ve `Metal görünümü` kaydırıcısı alttan kesik; `00_hazir`da `tekerlekleri döner` yazısı çok sönük ve alt kart satırı kesik; `07_dolap_oyna`da alt hareket satırı kesik. Düzeltme: `Renk tonu` altına kısa açıklama ekle, `tekerlekleri döner` rengini aç ve kaydırılabilir listelere alt boşluk ver.
+
+---
+
+### Sıradaki iş
+Önce eski arayüzlü `E_kaydet_ac` görüntülerini güncel sürümden alıp `golfA` üçgen şişmesini, `aslan6`/`tavuk2`/`at6`/`heli6`/`I_kapak_cekmece` ve eğik dolap gibi ağır 3B kusurlarını düzelterek tek tek yeniden ekran görüntüsü al. *(Kök sürüm onayı yalnız AZAT'a aittir.)*

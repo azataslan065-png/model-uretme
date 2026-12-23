@@ -1,0 +1,13 @@
+aslan6: 8 yön görüntüsü üretilemedi
+fincan: 8 yön görüntüsü üretilemedi
+golfA: 8 yön görüntüsü üretilemedi
+heli6: 8 yön görüntüsü üretilemedi
+insan4: 8 yön görüntüsü üretilemedi
+kamyon2: 8 yön görüntüsü üretilemedi
+kopek3: 8 yön görüntüsü üretilemedi
+minibus5: 8 yön görüntüsü üretilemedi
+otobus4: 8 yön görüntüsü üretilemedi
+rex4: 8 yön görüntüsü üretilemedi
+taze_ayakkabi: 8 yön görüntüsü üretilemedi
+trex35: 8 yön görüntüsü üretilemedi
+ucak3: 8 yön görüntüsü üretilemedi

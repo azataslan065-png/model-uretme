@@ -1,0 +1,16 @@
+[k] D: Motor indirilemedi. Bağlantını kontrol et; kaldığı yerden sürer.
+    at Mt (http://localhost:43147/dist/motor.js?v=mxzuzz54:1:10372)
+    at async kt (http://localhost:43147/dist/motor.js?v=mxzuzz54:1:10689)
+    at async onmessage (http://localhost:43147/dist/motor.js?v=mxzuzz54:1:22245)
+[k] {t: hata, kul: Motor indirilemedi. Bağlantını kontrol et; kaldığı yerden sürer., bilgi: Object, ayr: }
+  [k] OYNA hazir tur=insan klip=["Dance", "Idle", "Jump", "Kick", "Run", "Walk", "Wave"] boy=0.50731190381599
+golfA açıldı true 
+kapandı true
+[k] D: Motor indirilemedi. Bağlantını kontrol et; kaldığı yerden sürer.
+    at Mt (http://localhost:43147/dist/motor.js?v=mxzuzz54:1:10372)
+    at async kt (http://localhost:43147/dist/motor.js?v=mxzuzz54:1:10689)
+    at async onmessage (http://localhost:43147/dist/motor.js?v=mxzuzz54:1:22245)
+[k] {t: hata, kul: Motor indirilemedi. Bağlantını kontrol et; kaldığı yerden sürer., bilgi: Object, ayr: }
+  [k] OYNA hazir tur=insan klip=["Dance", "Idle", "Jump", "Kick", "Run", "Walk", "Wave"] boy=0.50731190381599
+kopek3 açıldı true 
+kapandı true

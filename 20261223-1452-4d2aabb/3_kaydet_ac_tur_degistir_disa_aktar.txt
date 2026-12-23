@@ -1,0 +1,23 @@
+[k] D: Motor indirilemedi. Bağlantını kontrol et; kaldığı yerden sürer.
+    at Mt (http://localhost:44407/dist/motor.js?v=mxzuzz54:1:10372)
+    at async kt (http://localhost:44407/dist/motor.js?v=mxzuzz54:1:10689)
+    at async onmessage (http://localhost:44407/dist/motor.js?v=mxzuzz54:1:22245)
+[k] {t: hata, kul: Motor indirilemedi. Bağlantını kontrol et; kaldığı yerden sürer., bilgi: Object, ayr: }
+golfA {"h":"Motor indirilemedi. Bağlantını kontrol et; kaldığı yerden sürer. (1 çekirdek · bölünen adım: 0)","rig":"human","kemik":73,"klip":24,"boy":[1.18,1.81,0.51]}
+  biçimler {"glb":["x.glb",9967740],"gltf":["x.gltf",13273683],"fbx":["x.fbx",12489516],"obj":["x_obj.zip",7175422],"stl":["x.stl",9264484],"usdz":["x.usdz",13900610],"ply":"yok (intermediate value) is not iterable","3mf":"yok (intermediate value) is not iterable","dae":"yok (intermediate value) is not iterable"}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: DataError: Failed to execute 'get' on 'IDBObjectStore': No key or key range specified.
+    at http://localhost:44407/dist/uygulama.js?v=mxzuzz54:4699:5272
+    at http://localhost:44407/dist/uygulama.js?v=mxzuzz54:4699:3907
+    at new Promise (<anonymous>)
+    at Hf (http://localhost:44407/dist/uygulama.js?v=mxzuzz54:4699:3858)
+    at async Object.n2 [as ac] (http://localhost:44407/dist/uygulama.js?v=mxzuzz54:4699:5247)
+    at async <anonymous>:388:23
+    at /home/runner/work/model-uretme/model-uretme/kaynak/tools/akis.mjs:11:10 {
+  log: []
+}
+
+Node.js v22.24.0

@@ -1,57 +1,16 @@
 {
- "ara": [
-  {
-   "ad": "otobus",
-   "q": "filetype:bitmap intitle:bus Mercedes Citaro",
-   "n": 6
-  },
-  {
-   "ad": "ofis",
-   "q": "filetype:bitmap intitle:\"office chair\"",
-   "n": 6
-  },
-  {
-   "ad": "yilan",
-   "q": "filetype:bitmap intitle:snake intitle:toy",
-   "n": 6
-  },
-  {
-   "ad": "masa",
-   "q": "filetype:bitmap intitle:table furniture MET",
-   "n": 6
-  },
-  {
-   "ad": "heykel",
-   "q": "filetype:bitmap intitle:\"full length\" standing man suit",
-   "n": 6
-  },
-  {
-   "ad": "minibus",
-   "q": "filetype:bitmap intitle:Volkswagen intitle:van",
-   "n": 6
-  },
-  {
-   "ad": "ordek",
-   "q": "filetype:bitmap intitle:duck standing",
-   "n": 6
-  },
-  {
-   "ad": "robot",
-   "q": "filetype:bitmap intitle:robot humanoid standing",
-   "n": 6
-  }
- ],
+ "ara": [],
  "foto": {
-  "kamyon2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Volvo_FH_truck_in_Belarus_2.jpg/960px-Volvo_FH_truck_in_Belarus_2.jpg",
-  "kamyon4": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Volvo_Truck_FH-Semi-trailer_truck-02ASD.jpg/960px-Volvo_Truck_FH-Semi-trailer_truck-02ASD.jpg",
-  "ucak2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Southwest_Boeing_737-800_N8676A_BWI_MD1.jpg/960px-Southwest_Boeing_737-800_N8676A_BWI_MD1.jpg",
-  "ucak3": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/United_Boeing_737-800_N78509_BWI_MD1.jpg/960px-United_Boeing_737-800_N78509_BWI_MD1.jpg",
-  "heli4": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Bell_206L3_LongRanger_III%2C_Bonisair_Helicopters_01.jpg/960px-Bell_206L3_LongRanger_III%2C_Bonisair_Helicopters_01.jpg",
-  "heli6": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/MSP_Bell_407_Helicopter.jpg/960px-MSP_Bell_407_Helicopter.jpg",
-  "gemi3": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Model_of_the_Kyrenia_Ship_at_Athens_War_Museum_on_November_22%2C_2022.jpg/960px-Model_of_the_Kyrenia_Ship_at_Athens_War_Museum_on_November_22%2C_2022.jpg",
-  "gemi1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Ship_model_Istanbul_Naval_Museum_2024.jpg/960px-Ship_model_Istanbul_Naval_Museum_2024.jpg",
-  "sandalye5": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Folding_bed_chair_%28porter%27s_chair%29_MET_25243.jpg/960px-Folding_bed_chair_%28porter%27s_chair%29_MET_25243.jpg",
-  "dolap5": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Wardrobe_MET_DP240601.jpg/960px-Wardrobe_MET_DP240601.jpg",
-  "insan2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Ancient_Egypt_New_Kingdom_18th_Dynasty_Standing_statue_of_Akhenaten_%2828465830280%29.jpg/960px-Ancient_Egypt_New_Kingdom_18th_Dynasty_Standing_statue_of_Akhenaten_%2828465830280%29.jpg"
+  "masa3": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Dining_Table_MET_192549.jpg/960px-Dining_Table_MET_192549.jpg",
+  "masa4": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Bureau_table_MET_DT168.jpg/960px-Bureau_table_MET_DT168.jpg",
+  "minibus1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/DSC05647_CCTV_Van%2C_Volkswagen_T6%2C_Bundespolizei_%C3%96sterreich%2C_Front_Right%2C_2023-10.jpg/960px-DSC05647_CCTV_Van%2C_Volkswagen_T6%2C_Bundespolizei_%C3%96sterreich%2C_Front_Right%2C_2023-10.jpg",
+  "minibus5": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Volkswagen_camper_van%2C_Hastings_-_geograph.org.uk_-_2829615.jpg/960px-Volkswagen_camper_van%2C_Hastings_-_geograph.org.uk_-_2829615.jpg",
+  "otobus1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Mercedes-Benz_Citaro_Bus_in_Munich-Pasing.jpg/960px-Mercedes-Benz_Citaro_Bus_in_Munich-Pasing.jpg",
+  "otobus4": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Mercedes-Benz_O530_Citaro_%28EvoBus%29%2C_SMRT_Buses.jpg/960px-Mercedes-Benz_O530_Citaro_%28EvoBus%29%2C_SMRT_Buses.jpg",
+  "ofis1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Sihoo_M57_mesh_office_chair_18.jpg/960px-Sihoo_M57_mesh_office_chair_18.jpg",
+  "ordek5": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Female_Paradise_Duck_standing_on_lawn.jpg/960px-Female_Paradise_Duck_standing_on_lawn.jpg",
+  "ordek4": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/20250119_164743_a_black_muscovy_duck_standing_at_Chunghsing_Lake.jpg/960px-20250119_164743_a_black_muscovy_duck_standing_at_Chunghsing_Lake.jpg",
+  "yilan1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Toy_snake_%282025%29.jpg/960px-Toy_snake_%282025%29.jpg",
+  "fincan": "https://raw.githubusercontent.com/azataslan065-png/model-uretme/main/kaynak/tools/sina/fincan.jpg"
  }
 }

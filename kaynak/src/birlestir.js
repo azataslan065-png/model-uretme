@@ -11,8 +11,8 @@ const ortak=(H,g,M,o=[0,0,0])=>{let k=0;const{L,n}=H,ad=Math.max(1,n/5000|0);let
 const kesisim=(A,g,B,M,s)=>{const i=ortak(A,g,M);return i/(A.n+B.n/(s*s*s)-i)};
 // düşey simetri düzlemi: normali (cos a, sin a, 0), uzaklığı d
 export const aynaM=(a,d)=>{const c=Math.cos(a),s=Math.sin(a);return[1-2*c*c,-2*c*s,0,2*d*c,-2*c*s,1-2*s*s,0,2*d*s,0,0,1,0]};
-export function simetri(g,H){let en={p:-1};const dene=(a,d)=>{const p=kesisim(H,g,H,aynaM(a,d),1);if(p>en.p)en={p,a,d}};const r=Math.PI/180;
-  for(let a=0;a<180;a+=5){const d0=H.m[0]*Math.cos(a*r)+H.m[1]*Math.sin(a*r);for(const e of[-.05,0,.05])dene(a*r,d0+e)}
+export function simetri(g,H,boyuna){let en={p:-1};/*araçlarda düzlem uzun eksen boyunca geçer*/let a1=0;if(boyuna){let a=0,b=0,c=0;for(let i=0;i<H.n;i++){const x=H.L[i*3]-H.m[0],y=H.L[i*3+1]-H.m[1];a+=x*x;b+=x*y;c+=y*y}a1=.5*Math.atan2(2*b,a-c)+Math.PI/2}const dene=(a,d)=>{const p=kesisim(H,g,H,aynaM(a,d),1);if(p>en.p)en={p,a,d}};const r=Math.PI/180;
+  for(let a=0;a<180;a+=5){if(boyuna&&Math.abs(Math.cos(a*r-a1))<.86)continue;const d0=H.m[0]*Math.cos(a*r)+H.m[1]*Math.sin(a*r);for(const e of[-.05,0,.05])dene(a*r,d0+e)}
   for(const[da,dd]of[[2.5,.025],[1.2,.012],[.6,.006]])for(let t=0;t<3;t++){const{a,d}=en;for(const x of[-1,0,1])for(const y of[-1,0,1])if(x||y){const A=a+x*da*r,m=H.m[0]*(Math.cos(A)-Math.cos(a))+H.m[1]*(Math.sin(A)-Math.sin(a));dene(A,d+m+y*dd)}}return en}
 // B fotoğrafının modelini A'nınkine oturtur: A noktası → B çerçevesi. f: dönüş, s: ölçek, l/z: boyuna ve yükseklik esnemesi (u yönünde), p/r: küçük eğimler
 const kur=t=>{const cu=Math.cos(t.u),su=Math.sin(t.u),l=t.l-1,E=[1+l*cu*cu,l*cu*su,0,0,l*cu*su,1+l*su*su,0,0,0,0,t.z,0],c=Math.cos(t.f),s=Math.sin(t.f),D=[c,-s,0,0,s,c,0,0,0,0,1,0],P=[1,0,t.p,0,0,1,t.r,0,-t.p,-t.r,1,0],M=carp(P,carp(D,E));for(let q=0;q<12;q++)M[q]=q%4<3?M[q]*t.s:0;for(let q=0;q<3;q++)M[q*4+3]=t.b[q]-(M[q*4]*t.a[0]+M[q*4+1]*t.a[1]+M[q*4+2]*t.a[2]);return M};

@@ -1,6 +1,6 @@
 # Geliştirme aracı: motoru özgür lisanslı fotoğraflarla çalıştırır, sonucu "veri-lab" dalına yazar. Yayın yapmaz.
 name: Lab
-on: { workflow_dispatch: { inputs: { is: { default: cansiz } } } }
+on: { workflow_dispatch: { inputs: { is: { default: cansiz }, dal: { default: veri-lab2 } } } }
 permissions: { contents: write }
 jobs:
   lab:
@@ -11,4 +11,4 @@ jobs:
       - run: mkdir -p /tmp/lab && pip install -q onnxruntime numpy pillow scipy && LAB_DIR=/tmp/lab LAB_IS=kaynak/tools/lab/${{ inputs.is }}.json python kaynak/tools/lab/lab.py | tee /tmp/lab/gunluk.txt
       - run: |
           cd /tmp/lab; rm -f decoder.onnx; git init -q; git checkout -q -b v; git config user.name lab; git config user.email a@b.c; git add -A; git commit -qm veri
-          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/veri-lab
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/${{ inputs.dal }}

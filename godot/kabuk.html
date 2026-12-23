@@ -4,5 +4,5 @@
 <script>const A=$GODOT_CONFIG,E=new Engine(A),M=document.getElementById('m'),I=document.querySelector('#c i');
 const hata=e=>{M.textContent='Oyun motoru bu tarayıcıda açılamadı. '+(e&&e.message||e||'');console.error(e)};
 (async()=>{try{const P=window.parent!==window?window.parent:window.opener||window,v=P.__oyna;if(!v)throw new Error('Model bulunamadı');
-E.config&&0;await Promise.all([E.init(A.executable)]);E.copyToFS('/userfs/oyna/model.glb',v.glb);E.copyToFS('/userfs/oyna/bilgi.json',new TextEncoder().encode(JSON.stringify(v.bilgi)).buffer);
+await Promise.all([E.init(A.executable)]);E.copyToFS('/oyna/model.glb',v.glb);E.copyToFS('/oyna/bilgi.json',new TextEncoder().encode(JSON.stringify(v.bilgi)).buffer);
 await E.startGame({onProgress:(a,b)=>{if(b)I.style.width=100*a/b+'%'}});document.getElementById('d').remove()}catch(e){hata(e)}})();</script></body></html>

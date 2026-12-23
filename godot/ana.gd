@@ -57,17 +57,17 @@ func _dunya() -> void:
 	e.background_mode = Environment.BG_SKY
 	e.sky = g
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	e.ambient_light_energy = 0.9
-	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	e.ambient_light_energy = 0.16
+	e.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	e.fog_enabled = true
 	e.fog_light_color = Color(0.74, 0.82, 0.88)
-	e.fog_density = 0.004
+	e.fog_density = 0.0025
 	var w := WorldEnvironment.new()
 	w.environment = e
 	add_child(w)
 	var l := DirectionalLight3D.new()
 	l.rotation = Vector3(-0.95, 0.7, 0)
-	l.light_energy = 1.15
+	l.light_energy = 0.62
 	l.shadow_enabled = true
 	l.directional_shadow_max_distance = 45.0
 	add_child(l)
@@ -187,8 +187,11 @@ func _bul(n: Node, tip: String) -> Node:
 			return r
 	return null
 
+func _yol() -> String:
+	return "/oyna/" if OS.has_feature("web") else "user://oyna/"
+
 func _model() -> void:
-	var f := FileAccess.open("user://oyna/bilgi.json", FileAccess.READ)
+	var f := FileAccess.open(_yol() + "bilgi.json", FileAccess.READ)
 	if f:
 		var j = JSON.parse_string(f.get_as_text())
 		if j is Dictionary:
@@ -198,7 +201,7 @@ func _model() -> void:
 	var d := GLTFDocument.new()
 	var st := GLTFState.new()
 	var ic: Node = null
-	var h := d.append_from_file("user://oyna/model.glb", st)
+	var h := d.append_from_file(_yol() + "model.glb", st)
 	if h == OK:
 		ic = d.generate_scene(st)
 	if ic == null:
@@ -327,6 +330,8 @@ func _dugme(cl: CanvasLayer, ad: String, cap: Vector2, yer: Vector2, f: Callable
 	b.anchor_bottom = cap.y
 	b.offset_left = yer.x
 	b.offset_top = yer.y
+	b.offset_right = yer.x + b.custom_minimum_size.x
+	b.offset_bottom = yer.y + b.custom_minimum_size.y
 	b.focus_mode = Control.FOCUS_NONE
 	b.add_theme_font_size_override("font_size", 28)
 	for s in ["normal", "hover", "pressed"]:

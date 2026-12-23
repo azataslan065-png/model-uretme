@@ -52,6 +52,7 @@ public class Ana extends Activity {
         s.setTextZoom(100);
         s.setUserAgentString(s.getUserAgentString() + " ModelUretmeApp/" + BuildConfig.VERSION_CODE);
         w.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        w.addJavascriptInterface(new Oyna(this), "ModelOyna");   // Godot sahnesi
         w.addJavascriptInterface(new Dosya(this), "ModelDosya");   // model dosyalarını kaydetme
         w.addJavascriptInterface(motor = new Motor(this, w), "ModelMotor");   // fotoğraftan 3B hesabı
         if (BuildConfig.SINA) WebView.setWebContentsDebuggingEnabled(true);   // yalnız GitHub'daki deneme derlemesi

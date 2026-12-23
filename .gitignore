@@ -5,3 +5,6 @@ kaynak/node_modules/
 kaynak/dist/
 kaynak/out/
 __pycache__/
+godot/.godot
+godot/cikti
+*.uid

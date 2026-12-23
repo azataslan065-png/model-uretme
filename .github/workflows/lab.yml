@@ -1,0 +1,13 @@
+# Geliştirme aracı: motoru özgür lisanslı fotoğraflarla çalıştırır, sonucu günlüğe yazar. Yayın yapmaz.
+name: Lab
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q onnxruntime numpy pillow && python kaynak/tools/lab/lab.py

@@ -1,7 +1,10 @@
-# APK'yı Android emülatöründe gerçek fotoğraf motoruyla dener. Yayın yapmaz; geçici bir anahtarla imzalar.
+# (sadece=oyna: yalnız Godot) APK'yı Android emülatöründe gerçek fotoğraf motoruyla dener. Yayın yapmaz; geçici bir anahtarla imzalar.
 name: APK dene
 on:
   workflow_dispatch:
+    inputs:
+      kanal: { description: 'bos ya da oyna', default: '' }
+      gpu: { description: 'emulator gpu', default: 'swiftshader_indirect' }
 permissions:
   contents: read
 jobs:
@@ -39,10 +42,10 @@ jobs:
           ram-size: 7168M
           heap-size: 1024M
           disk-size: 8G
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu ${{ inputs.gpu }} -noaudio -no-boot-anim -camera-back none
           script: |
             adb install -r android/app/build/outputs/apk/release/app-release.apk
-            node kaynak/tools/sina/sina.mjs || (adb logcat -d | grep -iE "Motor|onnx|FATAL|AndroidRuntime|chromium|lowmemory" | tail -60; adb exec-out screencap -p > hata.png; mkdir -p sonuc; mv hata.png sonuc/; exit 1)
+            SADECE=${{ inputs.kanal }} node kaynak/tools/sina/sina.mjs || (adb logcat -d | grep -iE "Motor|onnx|FATAL|AndroidRuntime|chromium|lowmemory" | tail -60; adb exec-out screencap -p > hata.png; mkdir -p sonuc; mv hata.png sonuc/; exit 1)
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: deneme-sonucu, path: sonuc, retention-days: 3 }

@@ -1,0 +1,18 @@
+# Claude'un "soru" dalına koyduğu soruyu Gemini'ye iletir; konuşma "denetim" dalında KONUSMA.md dosyasında birikir.
+name: Gemini soru
+on: { workflow_dispatch: }
+permissions: { contents: write }
+concurrency: { group: soru, cancel-in-progress: false }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
+        run: |
+          git config user.name gemini-denetim; git config user.email actions@github.com
+          git worktree add -q --detach /tmp/s origin/soru; git worktree add -q --detach /tmp/w origin/denetim
+          python kaynak/tools/denetim/soru.py /tmp/s /tmp/w
+          cd /tmp/w; git add -A; git commit -qm "Konusma"; for i in 1 2 3 4; do git push -q origin HEAD:refs/heads/denetim && break; git pull -q --rebase origin denetim; done

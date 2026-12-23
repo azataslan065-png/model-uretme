@@ -47,4 +47,4 @@ jobs:
           cat /tmp/r/SON.md >> $GITHUB_STEP_SUMMARY; S=$(git rev-parse --short HEAD); D=$(TZ=Europe/Istanbul date +%Y%m%d-%H%M)-$S
           git config user.name gemini-denetim; git config user.email actions@github.com
           git fetch -q origin denetim && git worktree add -q /tmp/w FETCH_HEAD || { git worktree add -q --detach /tmp/w; cd /tmp/w; git checkout -q --orphan denetim; git rm -rqf .; }
-          cd /tmp/w; mkdir -p $D; cp /tmp/r/* /tmp/c/levha/*.jpg /tmp/c/*.txt $D/; cp /tmp/r/SON.md README.md; git add -A; git commit -qm "Denetim $D"; git push -q origin HEAD:refs/heads/denetim
+          cd /tmp/w; mkdir -p $D; cp /tmp/r/* /tmp/c/levha/*.jpg /tmp/c/*.txt $D/; cp /tmp/r/SON.md README.md; { printf '\n\n---\n\n## 🔵 Gemini denetledi · %s\n\n' "$(TZ=Europe/Istanbul date '+%d.%m %H:%M')"; sed -n '4,/^## Şartlar/p' /tmp/r/SON.md | grep -v '^## Şartlar'; echo "[Ayrıntılı rapor ve görüntüler]($D)"; } >> KONUSMA.md; git add -A; git commit -qm "Denetim $D"; for i in 1 2 3 4; do git push -q origin HEAD:refs/heads/denetim && break; git pull -q --rebase origin denetim; done

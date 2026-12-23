@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       kanal: { description: 'bos ya da oyna', default: '' }
-      gpu: { description: 'emulator gpu', default: 'swiftshader_indirect' }
+      gpu: { description: 'emulator gpu', default: 'swangle_indirect' }
 permissions:
   contents: read
 jobs:

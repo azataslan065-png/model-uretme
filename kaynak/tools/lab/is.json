@@ -1,18 +1,20 @@
-{
- "foto": {
-  "kopek3": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/German-shepherd-4040871920._%282%29.jpg/960px-German-shepherd-4040871920._%282%29.jpg",
-  "kopek2": "https://upload.wikimedia.org/wikipedia/commons/7/76/Adult_male_German_shepherd_dog_standing_at_the_beach_%28retouched%29.jpg",
-  "kopek5": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Black-german-shepherd-29944091920.jpg/960px-Black-german-shepherd-29944091920.jpg",
-  "at5": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Domestic_horse_at_Suryachaur_and_the_mountains_in_the_back1.jpg/960px-Domestic_horse_at_Suryachaur_and_the_mountains_in_the_back1.jpg",
-  "at6": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Walking_horse.JPG",
-  "fil5": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Right_Walking_Elephant_Serengeti_Nov26_A7CR_16823.jpg/960px-Right_Walking_Elephant_Serengeti_Nov26_A7CR_16823.jpg",
-  "kus2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Iridescent_black_pigeon_standing_on_a_rock.jpg/960px-Iridescent_black_pigeon_standing_on_a_rock.jpg",
-  "kus4": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/A_pigeon_standing_on_a_cannon.jpg/960px-A_pigeon_standing_on_a_cannon.jpg",
-  "moto3": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Side-view_of_the_Horex_VR6_Classic_motorcycle.jpg/960px-Side-view_of_the_Horex_VR6_Classic_motorcycle.jpg",
-  "rex4": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Tyrannosaurus_Figure_in_Albay_Park_and_Wildlife.jpg/960px-Tyrannosaurus_Figure_in_Albay_Park_and_Wildlife.jpg",
-  "rex11": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Tyrannosaurus_Rex_-_geograph.org.uk_-_1545485.jpg",
-  "rex9": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Tyrannosaurus_sculpture%2C_Rotary_Splash_Park%2C_Drumheller%2C_Alberta%2C_2025-07-13_01.jpg/960px-Tyrannosaurus_sculpture%2C_Rotary_Splash_Park%2C_Drumheller%2C_Alberta%2C_2025-07-13_01.jpg",
-  "insan4": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Sam4.jpg",
-  "ucak6": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Model_airplane_in_Flight_%28308808647%29.jpg/960px-Model_airplane_in_Flight_%28308808647%29.jpg"
- }
-}
+{"ara":[
+{"ad":"kedi","q":"filetype:bitmap intitle:cat standing side","n":6},
+{"ad":"aslan","q":"filetype:bitmap intitle:lion standing","n":6},
+{"ad":"inek","q":"filetype:bitmap intitle:cow standing","n":6},
+{"ad":"zurafa","q":"filetype:bitmap intitle:giraffe walking","n":6},
+{"ad":"tavuk","q":"filetype:bitmap intitle:rooster standing","n":6},
+{"ad":"kopekb","q":"filetype:bitmap intitle:shark aquarium side","n":6},
+{"ad":"balik","q":"filetype:bitmap intitle:fish carp \"white background\"","n":6},
+{"ad":"oto","q":"filetype:bitmap intitle:bus intitle:front city","n":6},
+{"ad":"kamyon","q":"filetype:bitmap intitle:truck intitle:front volvo","n":6},
+{"ad":"bisiklet","q":"filetype:bitmap intitle:bicycle side view","n":6},
+{"ad":"ucak","q":"filetype:bitmap intitle:Boeing 737 landing","n":6},
+{"ad":"heli","q":"filetype:bitmap intitle:helicopter hovering","n":6},
+{"ad":"gemi","q":"filetype:bitmap intitle:sailboat model ship","n":6},
+{"ad":"heykel","q":"filetype:bitmap intitle:statue standing man full","n":6},
+{"ad":"sandalye","q":"filetype:bitmap intitle:chair wooden \"white background\"","n":6},
+{"ad":"trex3","q":"filetype:bitmap intitle:\"T. rex\" OR intitle:\"T-rex\" park","n":10},
+{"ad":"yilan","q":"filetype:bitmap intitle:snake \"white background\"","n":5},
+{"ad":"dolap","q":"filetype:bitmap intitle:wardrobe OR intitle:cabinet antique furniture","n":6},
+{"ad":"traktor","q":"filetype:bitmap intitle:tractor side","n":5}]}

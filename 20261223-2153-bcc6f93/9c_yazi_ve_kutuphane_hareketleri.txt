@@ -1,0 +1,22 @@
+== yazidan kurulan modellerin hareketleri
+[k] THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.
+agac ["Küçük ağaç",null,"bitki","Kütüphane (13)"] Duruş, Rüzgârda sallanma3,6 sn, Fırtına1,7 sn, Vitrin dönüşü7,0 sn
+yolcu uçağı ["Yolcu uçağı",null,null,"Kütüphane (16)"] Duruş, Tekerlekler döner1,6 sn, Kalkış ve tırmanma4,0 sn, Sert dönüş4,0 sn, Türbülans2,4 sn, İniş4,0 sn, Vitrin dönüşü7,0 sn
+helikopter ["Helikopter",null,null,"Kütüphane (14)"] Duruş, Pervane döner0,8 sn, Havalanma4,0 sn, İniş4,0 sn, Kendi çevresinde dönme4,0 sn, Vitrin dönüşü7,0 sn
+kırmızı spor araba ["Kırmızı spor araba",null,null,"Kütüphane (18)"] Duruş, Sürüş1,6 sn, Geri gitme2,4 sn, Hızlı sürüş0,7 sn, Kayarak dönme (drift)3,2 sn, Ani fren1,6 sn, Yerinde tam dönüş2,6 sn, Vitrin dönüşü7,0 sn
+taç ["Altın taç",null,"esya","Kütüphane (13)"] Duruş, Vitrin dönüşü7,0 sn
+üç kapılı beyaz gardırop ["Gardırop",null,null,"Kütüphane (30)"] Duruş, Kapılar açılır1,3 sn, 1. kapı açılır1,2 sn, 2. kapı açılır1,2 sn, 3. kapı açılır1,2 sn, Havada süzülme4,0 sn, Zıplama1,0 sn, Vitrin dönüşü7,0 sn
+yelkenli gemi ["Yelkenli gemi",null,null,"Kütüphane (15)"] Duruş, Dalgada yüzme5,0 sn, Fırtınalı deniz3,0 sn, Vitrin dönüşü7,0 sn, Demirde sallanma6,0 sn, Dümen kırma5,0 sn
+masa lambası ["Masa lambası",null,null,"Kütüphane (11)"] Duruş, Vitrin dönüşü7,0 sn, Havada süzülme4,0 sn, Zıplama1,0 sn
+== hayvan ve cansiz kutuphanesi
+human 403
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at /home/runner/work/model-uretme/model-uretme/kaynak/tools/harsay.mjs:9:49 {
+  log: []
+}
+
+Node.js v22.24.0

@@ -235,3 +235,14 @@ En rahatsız ediciden başlayarak bütün levhalardaki sorunlar:
 Arayuzun genel yapisi, kaymayan ayar cubuklari, insan hareket kutuphanesi (403) ile FBX yukleme, hiz ayari, hazir detayli modeller (tac, dolap, araba, kaplan) ve Godot oyun sahnesi iyi calisiyor. Ancak yayina cikmasini engelleyen ciddi sorunlar var: 1) Claude'un onceden gormedigi 3 taze foto-modelin tamamı (ayakkabi, motosiklet, tank) ile aslan6, heli6, fincan ve minibus5 agir bozuk (cift yuz/namlu/kuyruk, ezik/parcalanmis govde). 2) golfA testinde SORUN 1 cikti: arac yeniden islenince boyu 1.07'den 1.21'e uzuyor ve tekerlek kuculuyor. 3) Foto-kapi ve foto-dolap testleri (8 ve 9) eksik dosya yuzunden ENOENT ile coktu. 4) Arac tavanlari bembeyaz patliyor, 'tac' aramasi 'Ortacag kulesi'ni getiriyor, gorunum menusu basliga biniyor ve yeni disa aktarim/ek ayar ozellikleri test edilmemis.
 
 [Ayrıntılı rapor ve görüntüler](20261223-2004-b615ff5)
+
+
+---
+
+## 🔵 Gemini denetledi · 23.12 21:53
+
+**6 geçti, 4 kaldı, 0 bakılamadı**
+
+Arayüz yenilemesi, kaydırmada bozulmayan çubuklar, hız ayarı, Mixamo indirme seçenekleri, ek araçlar ve 588 hazır model sağlam ilerleme gösteriyor. Ancak denetimden geçemiyor: 9c hayvan/cansız kütüphane testi çöktü, 37 cansız fotoğraf levhasının 35'i 'GORUNTU URETILEMEDI' oldu, dolap otomatik kapak/çekmece ayırmada çift kapak ve kopuk desen hataları var, bazı canlı ve taze modellerde (taze_kaplumbaga, aslan6, kopek3, fincan, heli6, minibus5, insan4) ciddi geometri/yüz kusurları sürüyor ve dolapta yanlış tost ('Kapı olarak kuruldu.') çıkıyor.
+
+[Ayrıntılı rapor ve görüntüler](20261223-2153-bcc6f93)

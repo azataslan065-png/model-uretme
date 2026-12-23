@@ -1,0 +1,21 @@
+TAMAM dikey kaydırmada ayar değişmez 
+TAMAM dikey kaydırma sayfayı kaydırır 69→225
+TAMAM çapraz harekette ayar değişmez 
+TAMAM dokununca sıçramaz 
+TAMAM yatay çekince değişir 178,0,0.1,35,1 → 191,0,0.1,35,1
+TAMAM geri al 178,0,0.1,35,1
+TAMAM ileri al 
+TAMAM artı düğmesi 192,0,0.1,35,1
+TAMAM sayı yazma 
+TAMAM kütüphaneden ekleme [ '@cmu-60_01' ]
+TAMAM hız 2× 
+TAMAM ayna + yerinde ayarlı 
+TAMAM kaydet/aç sonrası ekli hareket ve ayar 
+TAMAM düzenleyince hareket kalır 
+{"tam":12595596,"gorsuz":250044,"f24":250044,"f60":368988,"duzgun":270204,"degisken":189532,"t":12595836,"glbg":87748,"unity":8475216,"glb":11985832}
+TAMAM görünümsüz çok küçük 
+TAMAM 60 kare 24 kareden büyük 
+TAMAM azaltma küçültür 
+TAMAM FBX geri yükleme (en büyük sapma m) [ 'Gorsuz', 2.74264064055715e-7 ]
+TAMAM T duruşlu FBX yükleme [ null, '@oz-my0gy4u00', 3 ]
+hepsi geçti

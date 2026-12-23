@@ -1,0 +1,17 @@
+# Tanıma modelini hazırlar (TinyCLIP, MIT) ve "veri" dalına koyar. Yayın yapmaz.
+name: Tani modeli
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  yap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers onnx onnxruntime numpy pillow
+      - run: python kaynak/tools/tani/yap.py
+      - run: |
+          git config user.name lab; git config user.email lab@users.noreply.github.com
+          git checkout --orphan veri; git rm -rfq --cached . ; git add -f cikti; git commit -qm "Tanıma modeli"; git push -f origin veri

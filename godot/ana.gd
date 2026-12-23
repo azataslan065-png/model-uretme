@@ -550,6 +550,8 @@ func _ucan(dt: float) -> void:
 	egim = lerp(egim, (hiz / ust * 0.22 if hl else -dusey / max(6.0, hiz)), 1.0 - exp(-dt * 3.0))
 	kap.rotation = Vector3(egim, 0, yatis)
 	kap.position.y = sin(Time.get_ticks_msec() * 0.002) * 0.08 if b.position.y > 0.3 else 0.0
+	if ap and _klip("uc") != "":
+		_oynat(_klip("uc"), 1.6 + abs(hiz) / ust)
 
 func _yuzen(dt: float) -> void:
 	var b := govde as CharacterBody3D

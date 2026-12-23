@@ -1,0 +1,2 @@
+// yüz yönü düzeltmesi: node tools/bas.mjs aslan6 → out/bas/*.jpg (kendisi | kamera | gövde)
+import fs from'fs';let s=fs.readFileSync('tools/lab.mjs','utf8');s=s.replace("const g=await __y.fotodan3b(C[0],{N:160,ucgen:26000,tex:2048,ek:C.slice(1)});","let g=await __y.fotodan3b(C[0],{N:160,ucgen:26000,tex:2048,ek:C.slice(1)});if(window.__bas)g=await __y.basDuzelt(window.__bas);").replace("if(process.env.KLIP)","if(process.env.BAS)await p.evaluate(k=>window.__bas=k,process.env.BAS);if(process.env.KLIP)");fs.writeFileSync('tools/_b.mjs',s);await import('./_b.mjs?'+Date.now())

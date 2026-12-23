@@ -99,6 +99,8 @@ K_={'Süslü dış kapı':('#3a3a3a',[('Kapı açılır','kapi','sol',.28,.005,.
 'Çekmeceli ofis masası':('#cfcfcf',[('Üst çekmece açılır','cekmece','',.725,.605,.975,.815,.75,0,0),('Orta çekmece açılır','cekmece','',.725,.355,.975,.595,.75,0,0),('Alt çekmece açılır','cekmece','',.725,.105,.975,.345,.75,0,0)]),
 'Ortaçağ sandığı':('#4d3524',[('Kapak açılır','sandik','',0,.63,1,1,1,0,0)]),'Ahşap hazine sandığı':('#7a5636',[('Kapak açılır','sandik','',0,.595,1,1,1,0,0)]),'Oymalı sandık':('#5d4a30',[('Kapak açılır','sandik','',0,.7,1,1,1,1,0)])}
 TUM={'Sığınak kapısı':'sol','Ferforje bahçe kapısı':'sol','Mor kapı kanadı':'sag','Kemerli ahşap kapı':'sol'}
+# sergi zemini gibi modele ait olmayan yüzeyler (malzeme adının başı)
+AT={'Ekskavatör':['lambert1'],'Ev robotu':['M_Suelo'],'Buharlı lokomotif':['boden']}
 S=[]
 for x in L:
     if x['ad'] in SIL:continue
@@ -115,6 +117,8 @@ for x in L:
     for r in p:
         if r.get('pv')=='UST':
             h=next(h for h in b['n'] if h[0]==r['n'][0]);r['pv']=[(h[1][0]+h[2][0])/2,h[2][1],(h[1][2]+h[2][2])/2]
+    if e['ad'] in AT:e['at']=AT[e['ad']]
+    if e['ad']=='Buharlı lokomotif':e['h']=24.0
     if p:e['p']=p
     S.append(e)
 json.dump(S,open(D+'/liste.json','w'),ensure_ascii=False,separators=(',',':'))

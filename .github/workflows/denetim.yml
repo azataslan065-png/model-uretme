@@ -29,10 +29,13 @@ jobs:
           timeout 600 node tools/oyn.mjs golfA kopek3 > /tmp/c/4_godot.txt 2>&1
           timeout 400 node tools/ayar.mjs > /tmp/c/5_cubuk_hareket_ayari_indirme_secenekleri.txt 2>&1
           timeout 400 node tools/ekran.mjs ci > /tmp/c/6_ekranlar.txt 2>&1
-          git fetch -q origin veri-lab && git archive FETCH_HEAD | tar x -C /tmp/lab || true
+          git -C .. fetch -q --depth 1 origin veri-lab && git -C .. archive FETCH_HEAD | tar x -C /tmp/lab; ls /tmp/lab | grep c_ || true
           timeout 600 node tools/hzui.mjs > /tmp/c/7_hazir_modeller_kapi_tac_dolap_araba.txt 2>&1
           KN=1 timeout 300 node tools/tur.mjs c_kapi2 c_dolap2 > /tmp/c/8_foto_kapi_dolap.txt 2>&1
           timeout 600 node tools/kap.mjs c_dolap1 c_dolap2 > /tmp/c/9_fotograftan_dolapta_kapi_cekmece_bulma.txt 2>&1
+          mkdir -p out; echo "import * as THREE from 'three';import {ColladaLoader} from 'three/examples/jsm/loaders/ColladaLoader.js';window.CL={THREE,ColladaLoader}" > _cl.js; npx esbuild _cl.js --bundle --outfile=out/cl.js --log-level=error
+          { echo '== Collada'; timeout 300 node tools/dae.mjs; echo '== GLB geri acma'; timeout 300 node tools/dis.mjs; echo '== birlestirme, poz sabitleme, PNG, video'; timeout 500 node tools/ek.mjs; } > /tmp/c/9b_collada_glb_geri_acma_ek_ayarlar.txt 2>&1
+          { echo '== yazidan kurulan modellerin hareketleri'; timeout 500 node tools/metin.mjs agac 'yolcu uçağı' helikopter 'kırmızı spor araba' taç 'üç kapılı beyaz gardırop' 'yelkenli gemi' 'masa lambası'; echo '== hayvan ve cansiz kutuphanesi'; timeout 300 node tools/harsay.mjs; } > /tmp/c/9c_yazi_ve_kutuphane_hareketleri.txt 2>&1
           sed -i '/404 (Not Found)/d' /tmp/c/*.txt; tail -n 40 /tmp/c/*.txt | cut -c1-260
           pip install -q pillow; python tools/denetim/levha.py /tmp/lab $PWD /tmp/c
           python -c "

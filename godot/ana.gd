@@ -287,6 +287,8 @@ func _arayuz() -> void:
 	ui.draw.connect(_ciz)
 	cl.add_child(ui)
 	yazi = Label.new()
+	yazi.add_theme_color_override("font_outline_color", Color(0.08, 0.1, 0.12, 0.92))
+	yazi.add_theme_constant_override("outline_size", 9)
 	yazi.position = Vector2(28, 96)
 	yazi.text = str(bilgi.get("ad", "Model"))
 	yazi.add_theme_font_size_override("font_size", 34)

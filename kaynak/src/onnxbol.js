@@ -1,6 +1,6 @@
 // ONNX grafiğindeki dikkat (attention) hesabını sorgu ekseninde parçalara böler: tepe bellek parça sayısı kadar düşer, sonuç aynıdır.
 const td=new TextDecoder(),te=new TextEncoder();
-export function oku(b){const L=[];let p=0;const vi=()=>{let r=0n,s=0n;for(;;){const x=b[p++];r|=BigInt(x&127)<<s;if(x<128)return r;s+=7n}};while(p<b.length){const a=p,k=Number(vi()),f=k>>>3,w=k&7;let d=null,v=0;if(w===0)v=vi();else if(w===2){const n=Number(vi());if(!(n>=0&&p+n<=b.length))throw new Error('onnx eksik');d=b.subarray(p,p+n);p+=n}else if(w===5)p+=4;else if(w===1)p+=8;else throw new Error('onnx');L.push({f,w,d,v,ham:b.subarray(a,p)})}return L}
+export function oku(b){const L=[];let p=0;const vi=()=>{let r=0n,s=0n;for(;;){if(p>=b.length)throw new Error('onnx eksik');const x=b[p++];r|=BigInt(x&127)<<s;if(x<128)return r;s+=7n}};while(p<b.length){const a=p,k=Number(vi()),f=k>>>3,w=k&7;let d=null,v=0;if(w===0)v=vi();else if(w===2){const n=Number(vi());if(!(n>=0&&p+n<=b.length))throw new Error('onnx eksik');d=b.subarray(p,p+n);p+=n}else if(w===5)p+=4;else if(w===1)p+=8;else throw new Error('onnx');L.push({f,w,d,v,ham:b.subarray(a,p)})}return L}
 const vy=n=>{const o=[];n=BigInt.asUintN(64,BigInt(n));do{let x=Number(n&127n);n>>=7n;if(n)x|=128;o.push(x)}while(n);return o};
 const bir=l=>{let n=0;for(const a of l)n+=a.length;const o=new Uint8Array(n);n=0;for(const a of l){o.set(a,n);n+=a.length}return o};
 const alan=(f,d)=>bir([vy(f<<3|2),vy(d.length),d]),met=(f,s)=>alan(f,te.encode(s)),say=(f,n)=>Uint8Array.from([...vy(f<<3),...vy(n)]);

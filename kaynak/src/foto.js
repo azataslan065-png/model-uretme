@@ -1,0 +1,27 @@
+// Hangi türde olursa olsun fotoğrafı açar, uygulamanın geri kalanına JPG/PNG olarak verir
+const yz=(u,a,n)=>String.fromCharCode(...u.subarray(a,a+n));
+export function tani(u){const h=yz(u,0,12);if(u[0]===255&&u[1]===216)return'image/jpeg';if(h.startsWith('\x89PNG'))return'image/png';if(h.startsWith('GIF8'))return'image/gif';if(h.startsWith('RIFF')&&h.endsWith('WEBP'))return'image/webp';if(h.startsWith('BM'))return'image/bmp';if(h.startsWith('%PDF'))return'application/pdf';
+  if(yz(u,4,4)==='ftyp'){const m=yz(u,8,4),y=yz(u,8,56);if(/avif|avis/.test(y))return'image/avif';if(/hei[cxms]|hev[cx]|mif1|msf1/.test(y))return'image/heic';if(m==='crx ')return'image/raw';return'video/mp4'}
+  if(h.startsWith('II*\0')||h.startsWith('MM\0*'))return'image/tiff';if(h.startsWith('FUJIFILM')||h.startsWith('IIU\0')||h.startsWith('IIRO')||h.startsWith('MMOR'))return'image/raw';if(yz(u,0,4)==='\x1aE\xdf\xa3')return'video/webm';
+  if(/<svg[\s>]/i.test(new TextDecoder().decode(u.subarray(0,4096))))return'image/svg+xml';return''}
+const HAM=/^(dng|cr2|cr3|crw|nef|nrw|arw|srf|sr2|orf|rw2|raf|pef|srw|raw|rwl|3fr|iiq|erf|kdc|dcr|mrw|x3f)$/i;
+// ham (RAW) dosyanın içindeki en büyük hazır JPG
+function gomulu(u){let en=null;for(let i=0;i+4<u.length;i++){if(u[i]!==255||u[i+1]!==216||u[i+2]!==255)continue;let p=i+2,W=0,H=0,ok=false;while(p+9<u.length&&u[p]===255){const m=u[p+1];if(m===255){p++;continue}if(m===0xda){ok=true;break}const n=u[p+2]<<8|u[p+3];if(m===0xc0||m===0xc1||m===0xc2){H=u[p+5]<<8|u[p+6];W=u[p+7]<<8|u[p+8]}if(n<2)break;p+=2+n}if(ok&&W&&(!en||W*H>en.W*en.H))en={i,W,H}}return en&&Math.max(en.W,en.H)>=320?u.subarray(en.i):null}
+function yon(u){const l=u[0]===73,d=new DataView(u.buffer,u.byteOffset,u.byteLength);try{const o=d.getUint32(4,l),n=d.getUint16(o,l);for(let i=0;i<n;i++)if(d.getUint16(o+2+i*12,l)===274)return d.getUint16(o+10+i*12,l)}catch{}return 1}
+const tuv=(W,H)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(W));c.height=Math.max(1,Math.round(H));return c};
+function ciz(k,W,H,max,y=1){const s=Math.min(1,max/Math.max(W,H)),w=W*s,h=H*s,t=y>4,c=t?tuv(h,w):tuv(w,h),x=c.getContext('2d');x.imageSmoothingQuality='high';if(y===3)x.transform(-1,0,0,-1,w,h);else if(y===6)x.transform(0,1,-1,0,h,0);else if(y===8)x.transform(0,-1,1,0,0,w);x.drawImage(k,0,0,w,h);return c}
+const resim=(b,max,svg)=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(b);i.onload=()=>{try{let W=i.naturalWidth||1024,H=i.naturalHeight||1024;if(svg){const k=1400/Math.max(W,H);W*=k;H*=k}ok(ciz(i,W,H,max))}catch(e){no(e)}finally{URL.revokeObjectURL(u)}};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('resim'))};i.src=u});
+let W_;function coz(u,uz,max){return new Promise((ok,no)=>{if(!window.MODEL_FOTO)return no(new Error('çözücü yok'));W_||=new Worker(new URL(window.MODEL_FOTO,location.href),{type:'module'});const w=W_,z=setTimeout(()=>bit(new Error('sure')),180000),bit=(e,r)=>{clearTimeout(z);w.terminate();if(W_===w)W_=null;e?no(e):ok(r)};w.onmessage=({data:r})=>{if(r.hata)return bit(new Error(r.hata));const c=tuv(r.W,r.H);c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(r.d.buffer,r.d.byteOffset,r.W*r.H*4),r.W,r.H),0,0);bit(null,c)};w.onerror=e=>bit(new Error(e.message||'işçi'));w.postMessage({b:u,uz,tur:{'image/heic':'HEIC','image/avif':'AVIF','image/tiff':'TIFF','image/jpeg':'JPEG'}[tani(u)]||'',max})})}
+// → {b: Blob (JPG/PNG/WEBP), yol}
+export async function fotoAc(f,max=2400){let u;try{u=new Uint8Array(await f.arrayBuffer())}catch{throw{kul:'Fotoğraf telefondan okunamadı. Bulutta duruyorsa önce telefona indir, sonra yeniden seç.'}}
+  if(!u.length)throw{kul:'Seçilen dosya boş geldi. Fotoğrafı yeniden seç.'};const t=tani(u),uz=(/\.([a-z0-9]{2,5})$/i.exec(f.name||'')?.[1]||'').toUpperCase();
+  if(t.startsWith('video/'))throw{kul:'Bu bir video. Videodan bir kare alıp (ekran görüntüsü) onu seç.'};if(t==='application/pdf')throw{kul:'Bu bir PDF belgesi. Sayfanın ekran görüntüsünü alıp onu seç.'};
+  const b=new Blob([u],{type:t||f.type||''}),notlar=[];let c=null,yol='';const dene=async(ad,g)=>{if(!c)try{c=await g();yol=ad}catch(e){notlar.push(ad+': '+(e?.message||e))}};
+  const ham=async()=>{const g=gomulu(u);if(!g)throw new Error('gömülü yok');const j=await createImageBitmap(new Blob([g],{type:'image/jpeg'}),{imageOrientation:'none'});return ciz(j,j.width,j.height,max,/^(II|MM)/.test(yz(u,0,2))?yon(u):1)};
+  const hm=t==='image/raw'||t==='image/tiff'&&HAM.test(uz);if(hm)await dene('ham',ham);
+  if(t==='image/svg+xml')await dene('resim',()=>resim(b,max,true));
+  if(!hm&&t!=='image/tiff'&&t!=='image/svg+xml'){let ayni=false;await dene('tarayici',async()=>{const i=await createImageBitmap(b);if(Math.max(i.width,i.height)<=max&&/jpeg|png|webp/.test(t)){ayni=true;i.close();return 1}const y=ciz(i,i.width,i.height,max);i.close();return y});if(ayni)return{b,yol};await dene('resim',()=>resim(b,max))}
+  await dene('cozucu',()=>coz(u,uz,max));if(!hm)await dene('ham',ham);
+  if(!c){console.warn('foto',t,uz,notlar);throw{kul:navigator.onLine===false&&/inmedi|işçi/.test(notlar.join())?'Bu fotoğraf türü için çözücü bir kez inmeli. İnternete bağlanıp yeniden seç.':`Bu dosya açılamadı${uz?` (${uz})`:''}. Dosya bozuk ya da fotoğraf değil.`,notlar}}
+  const x=c.getContext('2d',{willReadFrequently:true}),p=x.getImageData(0,0,c.width,c.height).data;let s=false;for(let i=3;i<p.length;i+=4*17)if(p[i]<250){s=true;break}
+  return{b:await new Promise(r=>c.toBlob(r,s?'image/png':'image/jpeg',.94)),yol}}

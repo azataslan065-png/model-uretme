@@ -100,11 +100,19 @@ public class Ana extends Activity {
         if (kod != DOSYA || dosyaGeri == null) return;
         Uri[] r = null;
         if (sonuc == RESULT_OK) {
+            // bazı galeriler seçileni getData yerine ClipData ile yollar
             if (veri != null && veri.getData() != null) r = new Uri[]{ veri.getData() };
-            else if (cekilen != null) r = new Uri[]{ cekilen };   // kameradan
-        } else if (cekilen != null) { try { getContentResolver().delete(cekilen, null, null); } catch (Exception ignored) { } }
+            else if (veri != null && veri.getClipData() != null && veri.getClipData().getItemCount() > 0 && veri.getClipData().getItemAt(0).getUri() != null) r = new Uri[]{ veri.getClipData().getItemAt(0).getUri() };
+            else if (cekilen != null && dolu(cekilen)) r = new Uri[]{ cekilen };   // kameradan
+        }
+        // kamera kullanılmadıysa ayrılan boş kayıt Galeri'de kalmasın
+        if (cekilen != null && (r == null || !cekilen.equals(r[0]))) { try { getContentResolver().delete(cekilen, null, null); } catch (Exception ignored) { } }
         dosyaGeri.onReceiveValue(r);
         dosyaGeri = null; cekilen = null;
+    }
+
+    private boolean dolu(Uri u) {
+        try (InputStream i = getContentResolver().openInputStream(u)) { return i != null && i.read() >= 0; } catch (Exception e) { return false; }
     }
 
     /* Sayfa ve simgeler APK içinden verilir. */

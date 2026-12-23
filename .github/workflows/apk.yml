@@ -61,10 +61,16 @@ jobs:
         run: |
           if ls android/app/build/outputs/apk/*/*unsigned*.apk android/app/build/outputs/apk/*/*/*unsigned*.apk 2>/dev/null | grep -q .; then echo "::error::APK imzasiz"; exit 1; fi
           rm -f "$IMZA_DOSYA"
+      - name: icerik
+        run: |
+          A=$(ls android/app/build/outputs/apk/release/*.apk); ls -la $A
+          unzip -l $A | grep -E "lib/|assets/" | awk '{print $1,$4}'
+          $(ls -d $ANDROID_HOME/build-tools/*/ | tail -1)apksigner verify --print-certs $A | grep -i "SHA-256" | head -1
+          $(ls -d $ANDROID_HOME/build-tools/*/ | tail -1)aapt2 dump badging $A | grep -E "^package|native-code|application-label:"
       - name: Test derleme ciktisi
         if: ${{ (github.event.inputs.kanal || 'kok') != 'kok' }}
         uses: actions/upload-artifact@v4
-        with: { name: model-uretme-test-apk, path: 'android/app/build/outputs/apk/release/*.apk', retention-days: 3 }
+        with: { name: model-uretme-test-apk, path: 'android/app/build/outputs/apk/release/*.apk', retention-days: 2 }
       - name: Yayinla
         if: ${{ (github.event.inputs.kanal || 'kok') == 'kok' }}
         env:

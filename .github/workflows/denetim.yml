@@ -8,7 +8,7 @@ concurrency: { group: denetim, cancel-in-progress: true }
 jobs:
   denetim:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -16,7 +16,7 @@ jobs:
         with: { node-version: 22 }
       - name: Fotograflar ve motor
         run: |
-          pip install -q onnxruntime numpy pillow; mkdir -p /tmp/lab /tmp/c
+          pip install -q onnxruntime numpy pillow scipy; mkdir -p /tmp/lab /tmp/c
           python kaynak/tools/denetim/set.py ${{ github.run_number }} /tmp/set.json
           LAB_DIR=/tmp/lab LAB_IS=/tmp/set.json python kaynak/tools/lab/lab.py; rm -f /tmp/lab/ara_*; ls -la /tmp/lab
       - name: Yayindaki test surumunu sina
@@ -29,13 +29,16 @@ jobs:
           timeout 600 node tools/oyn.mjs golfA kopek3 > /tmp/c/4_godot.txt 2>&1
           timeout 400 node tools/ayar.mjs > /tmp/c/5_cubuk_hareket_ayari_indirme_secenekleri.txt 2>&1
           timeout 400 node tools/ekran.mjs ci > /tmp/c/6_ekranlar.txt 2>&1
-          git -C .. fetch -q --depth 1 origin veri-lab && git -C .. archive FETCH_HEAD | tar x -C /tmp/lab; ls /tmp/lab | grep c_ || true
+          mkdir -p /tmp/yl; git -C .. fetch -q --depth 1 origin veri-lab && git -C .. archive FETCH_HEAD | tar x -C /tmp/yl
+          CN='c_araba2 c_tac2 c_dolap1 c_dolap2 c_kapi2 c_telefon1 c_canta1 c_firin1 c_koltuk1 c_gramofon1 c_lamba1'
+          for a in $CN; do cp /tmp/yl/$a.tp /tmp/yl/$a.webp /tmp/lab/; KN=1 timeout 200 node tools/tur.mjs $a >> /tmp/c/1_tanima_ve_hareket.txt 2>&1 || echo "$a: ÇALIŞMADI" >> /tmp/c/1_tanima_ve_hareket.txt; timeout 200 node tools/lab.mjs $a > /tmp/l.txt 2>&1 || echo "$a: 8 yön görüntüsü üretilemedi" >> /tmp/c/2_hatalar.txt; grep HATA /tmp/l.txt >> /tmp/c/2_hatalar.txt; done
+          echo "ekran goruntuleri uretildi: $(ls out/ekran/ci/*.png 2>/dev/null | wc -l) adet (bos ise hata yok demektir)" >> /tmp/c/6_ekranlar.txt; echo "sayfa hatasi satiri yoksa sorun cikmadi" >> /tmp/c/2_hatalar.txt
           timeout 600 node tools/hzui.mjs > /tmp/c/7_hazir_modeller_kapi_tac_dolap_araba.txt 2>&1
-          KN=1 timeout 300 node tools/tur.mjs c_kapi2 c_dolap2 > /tmp/c/8_foto_kapi_dolap.txt 2>&1
+          KN=1 timeout 300 node tools/tur.mjs c_dolap2 c_kapi2 > /tmp/c/8_foto_kapi_dolap.txt 2>&1
           timeout 600 node tools/kap.mjs c_dolap1 c_dolap2 > /tmp/c/9_fotograftan_dolapta_kapi_cekmece_bulma.txt 2>&1
           mkdir -p out; echo "import * as THREE from 'three';import {ColladaLoader} from 'three/examples/jsm/loaders/ColladaLoader.js';window.CL={THREE,ColladaLoader}" > _cl.js; npx esbuild _cl.js --bundle --outfile=out/cl.js --log-level=error
           { echo '== Collada'; timeout 300 node tools/dae.mjs; echo '== GLB geri acma'; timeout 300 node tools/dis.mjs; echo '== birlestirme, poz sabitleme, PNG, video'; timeout 500 node tools/ek.mjs; } > /tmp/c/9b_collada_glb_geri_acma_ek_ayarlar.txt 2>&1
-          { echo '== yazidan kurulan modellerin hareketleri'; timeout 500 node tools/metin.mjs agac 'yolcu uçağı' helikopter 'kırmızı spor araba' taç 'üç kapılı beyaz gardırop' 'yelkenli gemi' 'masa lambası'; echo '== hayvan ve cansiz kutuphanesi'; timeout 300 node tools/harsay.mjs; } > /tmp/c/9c_yazi_ve_kutuphane_hareketleri.txt 2>&1
+          { echo '== yazidan kurulan modellerin hareketleri'; timeout 500 node tools/metin.mjs agac 'yolcu uçağı' helikopter 'kırmızı spor araba' taç 'üç kapılı beyaz gardırop' 'yelkenli gemi' 'masa lambası'; echo '== hayvan ve cansiz kutuphanesi'; timeout 900 node tools/kutup.mjs; } > /tmp/c/9c_yazi_ve_kutuphane_hareketleri.txt 2>&1
           sed -i '/404 (Not Found)/d' /tmp/c/*.txt; tail -n 40 /tmp/c/*.txt | cut -c1-260
           pip install -q pillow; python tools/denetim/levha.py /tmp/lab $PWD /tmp/c
           python -c "
@@ -52,6 +55,11 @@ jobs:
             E=Image.new('RGB',(6*300,650))
             for i,f in enumerate(F[q:q+6]):E.paste(Image.open(f).convert('RGB').resize((300,650)),(i*300,0))
             E.save(f'/tmp/c/levha/1_cansiz_ve_hazir_{q//6}.jpg',quality=82)
+          F=sorted(glob.glob('out/kutup/*.png'));
+          for q in range(0,len(F),10):
+            E=Image.new('RGB',(5*300,1300))
+            for i,f in enumerate(F[q:q+10]):E.paste(Image.open(f).convert('RGB').resize((300,650)),(i%5*300,i//5*650))
+            E.save(f'/tmp/c/levha/3_her_tur_kutuphane_{q//10}.jpg',quality=80)
           for a in('c_dolap1','c_dolap2'):
             f=f'out/tur/K_{a}.jpg'
             if os.path.exists(f):Image.open(f).convert('RGB').save(f'/tmp/c/levha/2_kapaklari_acik_{a}.jpg',quality=82)

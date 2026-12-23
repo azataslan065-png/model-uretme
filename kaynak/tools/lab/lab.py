@@ -2,6 +2,7 @@
 import io,os,base64,json,urllib.request,urllib.parse,urllib.error,time
 import numpy as np,onnxruntime as ort
 from PIL import Image
+import sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from onar import onar
 UA={'User-Agent':'ModelUretme-lab/1.0 (github.com/azataslan065-png/model-uretme)'}
 def al(u):
     for d in range(7):
@@ -20,7 +21,7 @@ def kes(im):
     im=im.convert('RGBA');im.thumbnail((1000,1000));a=np.asarray(im)
     x=np.asarray(im.convert('RGB').resize((320,320),Image.LANCZOS)).astype('f4');x/=max(1,x.max());x=(x-[.485,.456,.406])/[.229,.224,.225]
     m=kesS.run(None,{kesS.get_inputs()[0].name:x.transpose(2,0,1)[None].astype('f4')})[0][0,0];m=(m-m.min())/(np.ptp(m)+1e-9);m=np.clip((m-.25)/.5,0,1)
-    im.putalpha(Image.fromarray((m*255).astype('u1')).resize(im.size,Image.BICUBIC));return im
+    im.putalpha(Image.fromarray((m*255).astype('u1')).resize(im.size,Image.BICUBIC));return onar(im)
 def ara(q,n):
     p=urllib.parse.urlencode(dict(format='json',action='query',generator='search',gsrnamespace=6,gsrsearch=q,gsrlimit=n,prop='imageinfo',iiprop='url|size|mime',iiurlwidth=960))
     for d in range(6):

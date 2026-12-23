@@ -29,7 +29,7 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 - [x] 10j. `tuval.js`: tam ekran çizim düzenleyicisi (kalem, fırça, keçeli, şekiller, boya, delik, silgi, çizgi sil, seç/taşı/büyüt/döndür, geri/ileri, yakınlaştırma, ayna, damlalık, altlık fotoğraf). Test: tools/tuv.mjs. Yeni inceleme paketleri sohbette verildi (3 txt)
 - [x] 10k. Gemini yeni paketler (17 bulgu) `tools/gem3.mjs` ile doğrulandı. Düzeltildi: büyük çizim reddi/bellek (hücre tavanı 5M), yalnız delik kalan çizim, yarım çizim döndürme ekseni, yüzeysiz GLB, "1.85 kilo", kesik motor dosyası kendini onarır, yazıdaki ölçü her ailede tutar, görüntü önbelleği 7->4
 - [ ] 10i. AZAT telefonda denesin: çizim, oynar parça, yazıyla değiştirme
-- [x] 11a. KÖK (web) güncellendi (23.12 05:10, AZAT onayladı): test 053682a ile aynı kod. Eski kök: `kok-2026-12-22` etiketi
+- [x] 11a. KÖK (web) güncellendi (23.12 05:10, AZAT onayladı): test 053682a ile aynı kod. Eski kök dosyaları: commit 053682a
 - [ ] 11b. APK: Android WebView çok çekirdek (SharedArrayBuffer) vermiyor, motor tek çekirdekte kalır. ÖNCE yerel motor (onnxruntime-android) eklenmeli; Ana.java/build.gradle ort/, .mjs, .wasm, .onnx dosyalarını da tanımıyor
 - [ ] 9. Onaydan sonra kök ve APK güncellensin (köktekinde eski bulut bölümü duruyor)
 - [x] 8. Onayla kök sürüm ve APK (2026-12-22)

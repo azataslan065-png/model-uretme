@@ -15,6 +15,9 @@ import { fotoAra, fotoAl } from "./ara.js";
 import * as MS from "./mesh.js";
 import { exportModel, FMT } from "./export.js";
 import { parseHuman, insanP, anaAd, insanAd } from "./parse.js";
+import { tasarlaYerel, bul, renkBul, malBul, olcuBul, kucuk as kucukT } from "./tasarim.js";
+import { cizimden, golgeli, DELIK } from "./cizim3b.js";
+import { ayir, bolge, eksenler, TIP, derinlik } from "./parcala.js";
 const $ = (s) => document.querySelector(s),
   el = (h) => {
     const t = document.createElement("template");
@@ -202,7 +205,10 @@ function size() {
   dirty = 3;
   tutYer();
 }
-new ResizeObserver(size).observe($("#sahne"));
+new ResizeObserver(() => {
+  size();
+  if (st.prc) prcYer();
+}).observe($("#sahne"));
 ctl.addEventListener("change", () => {
   dirty = 2;
   tutYer();
@@ -739,12 +745,24 @@ async function tasarla(istek, gorsel = []) {
   }, true);
 }
 const istekMetin = () => [st.metin.trim(), st.kat && `(tür: ${st.kat.ad})`].filter(Boolean).join(" ");
+const yerel = () => {
+  const h = st.metin.trim() || st.kat?.ad || "";
+  if (!h) return null;
+  const y = yerelH();
+  if (y?.type === "human") return y;
+  const r = /(^|\s)(ve|ile)\s/.test(kucukT(h).split(",")[0]) ? null : tasarlaYerel(h);
+  return r ? { type: "tas", r, ad: r.ad } : y;
+};
 async function uretMetin() {
   if (claude_) return tasarla("İSTEK: " + istekMetin());
   const m = yerel();
   if (!m) return;
   await calis(async () => {
-    if (m.type === "gen") {
+    if (m.type === "tas") {
+      is("Tasarım kuruluyor", 0.3);
+      await receteAc(m.r);
+      olcuUygula();
+    } else if (m.type === "gen") {
       is("Model kuruluyor", 0.3);
       await receteAc({ ad: kisalt(st.metin || m.ad), parcalar: [{ s: "hazir", ad: m.id, p: m.p }] });
       olcuUygula();
@@ -984,7 +1002,7 @@ const renkli = (t, id) => {
       .sort((a, b) => a[0] - b[0])[0];
   return k && r ? { [k]: r[1] } : {};
 };
-const yerel = () => {
+const yerelH = () => {
   const h = st.metin.trim() || st.kat?.ad || "";
   if (!h) return null;
   const a = anaAd(h);
@@ -1120,8 +1138,7 @@ async function ac(id) {
     if (r.tip === "insan") {
       durdur();
       await insan(r.p, { ort: true, ad: r.ad });
-    } else if (r.tip === "hazir")
-      throw { kul: "Bu hazır model kaldırıldı. Claude sayfasında yeniden tasarlatabilirsin." };
+    } else if (r.tip === "hazir") throw { kul: "Bu hazır model kaldırıldı. Üret bölümünden yeniden oluşturabilirsin." };
     else if (r.tip === "recete") koy(await uretRecete(r.recete, r.rp, (m, v) => is(m, v)), r.ad);
     else {
       const g = await glb(await r.glb.arrayBuffer()),
@@ -1241,6 +1258,7 @@ $("nav").onclick = (e) => {
   if (st.sekme !== b.dataset.s) {
     st.hata = null;
     if (st.rigJ) rigBitir();
+    if (st.prc) prcBitir();
   }
   st.sekme = b.dataset.s;
   ciz();
@@ -1256,7 +1274,7 @@ const I = $("#icerik"),
   hata = () => (st.hata ? `<p class="hata" role="alert">${esc(st.hata)}</p>` : "");
 const kalSec = () => sec("kalite", "Kalite", st.kalite, KAL);
 function ciz() {
-  $("#panel").classList.toggle("genis", st.sekme === "uret" && !st.busy && st.mod === "cizim" && !!claude_);
+  $("#panel").classList.toggle("genis", st.sekme === "uret" && !st.busy && st.mod === "cizim");
   document.querySelectorAll(".sek").forEach((b) => b.setAttribute("aria-selected", b.dataset.s === st.sekme));
   const y = I.scrollTop,
     ay = ciz.s === st.sekme;
@@ -1288,14 +1306,8 @@ const olcuAlan = () =>
     claude_
       ? sec("guc", "Tasarım", st.guc, { tam: "Ayrıntılı: araştır, tasarla, denetle", hizli: "Hızlı: doğrudan tasarla" })
       : "";
-const yokNot = () =>
-  `<p class="not">${CLAUDE_URL ? `${motorVar() ? "<b>Kapısı açılan, parçaları oynayan modeller</b> için Claude içindeki sayfayı kullan." : "<b>Burada yalnızca insan, araç, ağaç, bitki, kaya ve dağ üretilir.</b> Her nesneyi tasarlayan sürüm Claude içindeki sayfadır."} Orada ürettiğini GLB olarak kaydedip burada açabilirsin.</p><a class="iki" style="display:block;text-align:center;text-decoration:none;color:inherit;margin-top:9px" href="${CLAUDE_URL}" target="_blank" rel="noopener">Claude sayfasını aç</a>` : "Serbest tasarım bu görünümde kapalı.</p>"}`;
 function cUret() {
-  const uyr =
-      claude_ || (st.mod === "gorsel" && !claudeB && motorVar())
-        ? ""
-        : `<div class="uyari" style="margin:12px 0 0">${claudeB ? "Claude'a bağlanılıyor…" : yokNot()}</div>`,
-    bol = `<div class="bol">${[
+  const bol = `<div class="bol">${[
       ["metin", "Metin"],
       ["gorsel", "Görsel"],
       ["cizim", "Çizim"],
@@ -1306,7 +1318,7 @@ function cUret() {
   if (st.mod === "metin") {
     I.innerHTML =
       bol +
-      `<textarea id="met" placeholder="${claude_ ? "Ne istersen yaz. Örnek: 40 cm boyunda, pirinç ayaklı eski bir gramofon" : "Örnek: kırmızı spor araba, 45 yaşında sakallı adam, çam ağacı"}" aria-label="Model tarifi">${esc(st.metin)}</textarea>${claude_ || claudeB ? "" : `<p class="not" style="margin:7px 0 0">${motorVar() ? 'Ne istersen yaz. İnsan, araç, ağaç, bitki, kaya ve dağ anında kurulur; diğerleri fotoğraftan çıkarılır. <button id="gg" style="text-decoration:underline;color:var(--v);font-weight:600;padding:6px 0">Kendi fotoğrafını kullan</button>' : "Yazıdan: insan, araç, ağaç, bitki, kaya, dağ."}</p>`}<div style="height:10px"></div>${cip}${gucSec()}${kalSec()}${olcuAlan()}<div class="yap">${hata()}<button class="ana" id="ur"></button></div><div id="mn"></div>${!claude_ && st.bul?.l?.length ? `<h2 id="bul">"${esc(st.bul.t)}" fotoğrafları</h2><p class="not" style="margin:0 0 9px">Nesnenin tamamı görünen, tek nesneli olanı seç.</p><div class="izg">${st.bul.l.map((r, i) => `<button class="kart" data-f3="${i}"><img src="${esc(r.k)}" alt="${esc(r.ad)}" loading="lazy" crossorigin="anonymous"><span>${esc(r.lis || r.ad)}</span></button>`).join("")}</div>` : ""}${uyr}`;
+      `<textarea id="met" placeholder="${claude_ ? "Ne istersen yaz. Örnek: 40 cm boyunda, pirinç ayaklı eski bir gramofon" : "Örnek: üç kapılı beyaz gardırop, kırmızı spor araba, gramofon"}" aria-label="Model tarifi">${esc(st.metin)}</textarea>${claude_ || claudeB ? "" : `<p class="not" style="margin:7px 0 0">Ne istersen yaz. İnsan, araç, mobilya, ev eşyası, yapı ve bitki anında kurulur, oynayan parçaları çalışır.${motorVar() ? " Diğer her şey fotoğraftan çıkarılır." : ""}</p>`}<div style="height:10px"></div>${cip}${gucSec()}${kalSec()}${olcuAlan()}<div class="yap">${hata()}<div class="sira"><button class="iki" id="ft" hidden>Fotoğraftan yap</button><button class="ana" id="ur"></button></div></div><div id="mn"></div>${!claude_ && st.bul?.l?.length ? `<h2 id="bul">"${esc(st.bul.t)}" fotoğrafları</h2><p class="not" style="margin:0 0 9px">Nesnenin tamamı görünen, tek nesneli olanı seç.</p><div class="izg">${st.bul.l.map((r, i) => `<button class="kart" data-f3="${i}"><img src="${esc(r.k)}" alt="${esc(r.ad)}" loading="lazy" crossorigin="anonymous"><span>${esc(r.lis || r.ad)}</span></button>`).join("")}</div>` : ""}`;
     I.querySelectorAll("[data-f3]").forEach(
       (b) =>
         (b.onclick = () => {
@@ -1326,6 +1338,7 @@ function cUret() {
       b.textContent = claude_ ? "Tasarla" : ar ? "Fotoğraf ara" : "Üret";
       b.disabled = st.busy || !d || (!m && !ar);
       b.dataset.ar = ar ? 1 : "";
+      I.querySelector("#ft").hidden = !(!claude_ && m && m.type !== "human" && motorVar() && st.metin.trim());
       I.querySelector("#mn").innerHTML = claude_
         ? '<p class="not" style="margin-top:0">Claude nesneyi önce internette araştırır, parça parça tasarlar, sonra sonucu inceleyip hataları düzeltir. Kendi Claude kullanım hakkından düşer, başka ücreti yoktur.</p>'
         : d && !m
@@ -1333,7 +1346,7 @@ function cUret() {
             ? st.metin.trim()
               ? '<p class="not" style="margin-top:0">Bu nesnenin özgür lisanslı fotoğraflarını internette bulurum. Birini seçersin, telefonun 3B modele çevirir.</p>'
               : ""
-            : '<p class="hata" style="margin-top:0">Bu nesne burada yazıdan üretilemiyor. Claude sayfasını aç.</p>'
+            : '<p class="hata" style="margin-top:0">Bu nesne için fotoğraf motoru gerekiyor, bu tarayıcı onu çalıştıramıyor. Güncel Chrome ile aç ya da çizerek üret.</p>'
           : "";
     };
     g();
@@ -1342,13 +1355,7 @@ function cUret() {
       st.metin = t.value;
       g();
     };
-    bag({
-      ur: () => (I.querySelector("#ur").dataset.ar ? fotoAraBas() : uretMetin()),
-      gg: () => {
-        st.mod = "gorsel";
-        ciz();
-      },
-    });
+    bag({ ur: () => (I.querySelector("#ur").dataset.ar ? fotoAraBas() : uretMetin()), ft: fotoAraBas });
   } else if (!claude_ && st.mod === "gorsel" && motorVar()) {
     I.innerHTML =
       bol +
@@ -1370,11 +1377,10 @@ function cUret() {
           ciz();
         };
     });
-  } else if (!claude_)
+  } else if (!claude_ && st.mod === "gorsel")
     I.innerHTML =
       bol +
-      `<h2>${st.mod === "gorsel" ? "Görselden" : "Çizimden"} üretim</h2><p class="not" style="margin:0">Bu özellik yalnızca Claude sayfasında çalışır.</p>` +
-      uyr;
+      '<p class="not">Fotoğraf motoru bu tarayıcıda çalışmıyor. Sayfayı güncel Chrome ile aç. Yazı ve Çizim bölümleri burada da çalışır.</p>';
   else if (st.mod === "gorsel") {
     const n = Object.values(st.gor).filter(Boolean).length;
     I.innerHTML =
@@ -1410,11 +1416,55 @@ function cUret() {
       },
     });
   } else {
+    const B = BICIM(),
+      a = st.cizA;
     I.innerHTML =
       bol +
-      `<canvas id="tuval" width="1000" height="800" aria-label="Çizim alanı"></canvas><div class="sira" style="margin-bottom:11px"><button class="iki" id="gal">Geri al</button><button class="iki" id="sil">Temizle</button><label class="iki" style="text-align:center;cursor:pointer">Fotoğraf<input type="file" accept="image/*" id="cf" hidden></label></div><input type="text" id="cm" placeholder="Ne çizdin? Örnek: ahşap sandalye" value="${esc(st.cizMetin)}" aria-label="Çizimin tarifi"><div style="height:11px"></div>${olcuAlan()}<div class="yap">${hata()}<button class="ana" id="ur">Çizimden tasarla</button></div>`;
+      `<canvas id="tuval" width="1000" height="800" aria-label="Çizim alanı"></canvas><div class="bol arc">${[
+        ["kalem", "Kalem"],
+        ["doldur", "Boya"],
+        ["delik", "Delik"],
+        ["silgi", "Silgi"],
+      ]
+        .map(([k, n]) => `<button data-ca="${k}" aria-pressed="${a === k}">${n}</button>`)
+        .join(
+          "",
+        )}</div><div class="rnk">${CRENK.map((c) => `<button data-cr="${c}" style="background:${c}" aria-label="Renk ${c}" aria-pressed="${st.cizR === c}"></button>`).join("")}<label style="background:${st.cizR}" aria-label="Başka renk"><input type="color" id="cro" value="${st.cizR}"></label></div><div class="sira" style="margin-bottom:11px"><button class="iki" id="gal">Geri al</button><button class="iki" id="sil">Temizle</button><label class="iki" style="text-align:center;cursor:pointer">Fotoğraf<input type="file" accept="image/*" id="cf" hidden></label></div><input type="text" id="cm" placeholder="Ne çizdin? Örnek: ${claude_ ? "ahşap sandalye" : "mavi balık"}" value="${esc(st.cizMetin)}" aria-label="Çizimin adı ve rengi"><div style="height:11px"></div>${claude_ ? "" : sec("cizB", "Nasıl 3B olsun?", B[st.cizB] ? st.cizB : "sis", B) + (st.cizB === "motor" || st.cizB === "don" ? "" : kay("cizK", "Kalınlık", st.cizK, 0.05, 1, 0.05)) + `<label class="renk">Çizgiler modelde görünsün<input type="checkbox" id="cizC" style="width:24px;height:24px;accent-color:var(--v)"${st.cizC ? " checked" : ""}></label>`}${olcuAlan()}<div class="yap">${hata()}<button class="ana" id="ur">${claude_ ? "Çizimden tasarla" : "3B modele çevir"}</button></div>${claude_ ? "" : `<p class="not" style="margin-top:0">${{ sis: "Nesneyi yandan ya da önden, dış çizgisi kapalı olacak şekilde çiz. İçi kendiliğinden dolar ve hacim kazanır.", duz: "Çizim eşit kalınlıkta bir levhaya dönüşür.", don: "Çizimin dış hattı kendi ekseni çevresinde döndürülür. Yalnızca yarısını çizmen de yeter.", motor: "Fotoğraf motoru çizimi yorumlayıp arka yüzü de tahmin eder. Telefonda bir iki dakika sürer; motor inmemişse önce 485 MB iner." }[st.cizB] || ""}</p>`}`;
     cizimKur();
     I.querySelector("#cm").oninput = (e) => (st.cizMetin = e.target.value);
+    I.querySelectorAll("[data-ca]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          st.cizA = b.dataset.ca;
+          ciz();
+        }),
+    );
+    I.querySelectorAll("[data-cr]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          st.cizR = b.dataset.cr;
+          if (st.cizA !== "doldur") st.cizA = "kalem";
+          ciz();
+        }),
+    );
+    I.querySelector("#cro").onchange = (e) => {
+      st.cizR = e.target.value;
+      ciz();
+    };
+    const cb = I.querySelector("[data-k=cizB]");
+    if (cb) {
+      cb.onchange = () => {
+        st.cizB = cb.value;
+        ciz();
+      };
+      const ck = I.querySelector("[data-k=cizK]");
+      if (ck)
+        ck.oninput = () => {
+          st.cizK = +ck.value;
+          ck.previousElementSibling.textContent = Math.round(st.cizK * 100);
+        };
+      I.querySelector("#cizC").onchange = (e) => (st.cizC = e.target.checked);
+    }
     bag({
       ur: () => {
         if (!cizgi.length && !cizFoto) {
@@ -1422,7 +1472,7 @@ function cUret() {
           ciz();
           return;
         }
-        uretCizim();
+        claude_ ? uretCizim() : uretCizimYerel();
       },
     });
   }
@@ -1455,34 +1505,99 @@ function cUret() {
   if (kk) kk.onchange = () => LS.s("kalite", (st.kalite = kk.value));
 }
 // çizim
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const CRENK = [
+  "#17191b",
+  "#f4f1ea",
+  "#b3231d",
+  "#e0852a",
+  "#e8c22e",
+  "#3f8f4f",
+  "#2f6fb5",
+  "#6b4a9c",
+  "#d98aa6",
+  "#7a4b2a",
+  "#8b9196",
+];
+const BICIM = () => ({
+  sis: "Yumuşak hacim (hayvan, karakter, meyve)",
+  duz: "Düz levha (tabela, anahtar, logo)",
+  don: "Döndür (vazo, şişe, kule)",
+  ...(motorVar() ? { motor: "Fotoğraf motoru (gerçekçi tahmin, daha yavaş)" } : {}),
+});
+Object.assign(st, { cizA: "kalem", cizR: "#17191b", cizB: "sis", cizK: 0.5, cizC: true });
 let cizgi = [],
   cizFoto = null;
+// boya kovası: tıklanan bölgeyi aynı renkte doldurur, çizgi kenarına kadar taşar
+function kova(x, X, Y, renk) {
+  const W = 1000,
+    H = 800,
+    im = x.getImageData(0, 0, W, H),
+    p = im.data,
+    i0 = cl(Y | 0, 0, H - 1) * W + cl(X | 0, 0, W - 1),
+    b = [p[i0 * 4], p[i0 * 4 + 1], p[i0 * 4 + 2]],
+    c = new THREE.Color(renk).convertLinearToSRGB(),
+    n = [c.r * 255, c.g * 255, c.b * 255].map(Math.round),
+    g = new Uint8Array(W * H),
+    st_ = [i0],
+    ben = (i) => Math.abs(p[i * 4] - b[0]) + Math.abs(p[i * 4 + 1] - b[1]) + Math.abs(p[i * 4 + 2] - b[2]) < 110;
+  g[i0] = 1;
+  const l = [];
+  while (st_.length) {
+    const i = st_.pop(),
+      q = i % W;
+    l.push(i);
+    for (const j of [q ? i - 1 : -1, q < W - 1 ? i + 1 : -1, i - W, i + W])
+      if (j >= 0 && j < W * H && !g[j] && ben(j)) {
+        g[j] = 1;
+        st_.push(j);
+      }
+  }
+  const ek = [];
+  for (const i of l)
+    for (const j of [i - 1, i + 1, i - W, i + W])
+      if (j >= 0 && j < W * H && !g[j] && p[j * 4] + p[j * 4 + 1] + p[j * 4 + 2] > 260) {
+        g[j] = 1;
+        ek.push(j);
+      }
+  for (const i of [...l, ...ek]) {
+    p[i * 4] = n[0];
+    p[i * 4 + 1] = n[1];
+    p[i * 4 + 2] = n[2];
+  }
+  x.putImageData(im, 0, 0);
+}
 function cizimKur() {
   const c = $("#tuval"),
-    x = c.getContext("2d");
-  const bas = () => {
-    x.fillStyle = "#fff";
-    x.fillRect(0, 0, 1000, 800);
-    if (cizFoto) {
-      const k = Math.min(1000 / cizFoto.width, 800 / cizFoto.height);
-      x.drawImage(
-        cizFoto,
-        500 - (cizFoto.width * k) / 2,
-        400 - (cizFoto.height * k) / 2,
-        cizFoto.width * k,
-        cizFoto.height * k,
-      );
-    }
-    x.strokeStyle = "#17191b";
-    x.lineWidth = 7;
-    x.lineCap = x.lineJoin = "round";
-    for (const l of cizgi) {
+    x = c.getContext("2d", { willReadFrequently: true });
+  const yaz = (l) => {
+      if (l.dol) {
+        kova(x, l.p[0][0], l.p[0][1], l.r);
+        return;
+      }
+      x.strokeStyle = l.r;
+      x.lineWidth = l.w;
+      x.lineCap = x.lineJoin = "round";
       x.beginPath();
-      l.forEach((p, i) => (i ? x.lineTo(...p) : x.moveTo(...p)));
-      if (l.length === 1) x.lineTo(l[0][0] + 0.1, l[0][1]);
+      l.p.forEach((p, i) => (i ? x.lineTo(...p) : x.moveTo(...p)));
+      if (l.p.length === 1) x.lineTo(l.p[0][0] + 0.1, l.p[0][1]);
       x.stroke();
-    }
-  };
+    },
+    bas = () => {
+      x.fillStyle = "#fff";
+      x.fillRect(0, 0, 1000, 800);
+      if (cizFoto) {
+        const k = Math.min(1000 / cizFoto.width, 800 / cizFoto.height);
+        x.drawImage(
+          cizFoto,
+          500 - (cizFoto.width * k) / 2,
+          400 - (cizFoto.height * k) / 2,
+          cizFoto.width * k,
+          cizFoto.height * k,
+        );
+      }
+      cizgi.forEach(yaz);
+    };
   bas();
   let k = null;
   const q = (e) => {
@@ -1491,20 +1606,30 @@ function cizimKur() {
   };
   c.onpointerdown = (e) => {
     if (st.busy) return;
+    const a = st.cizA;
+    if (a === "doldur" || a === "delik") {
+      const l = { dol: 1, p: [q(e)], r: a === "delik" ? DELIK : st.cizR };
+      cizgi.push(l);
+      yaz(l);
+      return;
+    }
     c.setPointerCapture(e.pointerId);
-    k = [q(e)];
+    k = { p: [q(e)], r: a === "silgi" ? "#ffffff" : st.cizR, w: a === "silgi" ? 46 : 9 };
     cizgi.push(k);
-    bas();
+    yaz(k);
   };
   c.onpointermove = (e) => {
     if (!k) return;
-    k.push(q(e));
-    bas();
+    const p = k.p,
+      n = q(e);
+    p.push(n);
+    yaz({ ...k, p: p.slice(-2) });
   };
   c.onpointerup = c.onpointercancel = () => (k = null);
   bag({
     gal: () => {
-      cizgi.pop();
+      if (cizgi.length) cizgi.pop();
+      else cizFoto = null;
       bas();
     },
     sil: () => {
@@ -1515,15 +1640,338 @@ function cizimKur() {
   });
   I.querySelector("#cf").onchange = async (e) => {
     if (e.target.files[0]) {
-      cizFoto = await createImageBitmap(e.target.files[0]);
-      bas();
+      try {
+        cizFoto = await createImageBitmap(e.target.files[0]);
+        bas();
+      } catch {
+        tost("Bu görsel açılamadı");
+      }
     }
   };
+}
+async function uretCizimYerel() {
+  const c = document.createElement("canvas");
+  c.width = 1000;
+  c.height = 800;
+  c.getContext("2d").drawImage($("#tuval"), 0, 0);
+  const ad = st.cizMetin.trim() ? kisalt(st.cizMetin.trim()) : "Çizimden",
+    ana = renkBul(st.cizMetin) || "#c9c2b6",
+    foto = !!cizFoto;
+  if (st.cizB === "motor" && motorVar()) {
+    st.fotoAd = ad;
+    st.fotoKay = null;
+    st.ham = golgeli(c, { ana, foto, cizgi: st.cizC });
+    try {
+      await uretMotor();
+    } finally {
+      st.ham = null;
+    }
+    return;
+  }
+  await calis(async () => {
+    durdur();
+    const g = await cizimden(
+      c,
+      {
+        bicim: st.cizB === "motor" ? "sis" : st.cizB,
+        kalin: st.cizK,
+        ana,
+        cizgi: st.cizC,
+        foto,
+        ucgen: { low: 6000, medium: 14000, high: 26000, ultra: 50000, film: 80000 }[st.kalite],
+      },
+      (m, v) => is(m, v),
+    );
+    st.kaynak = null;
+    st.geriR = [];
+    koy(g, ad, { ort: true });
+    olcuUygula();
+    await kaydet();
+    st.sekme = "duzen";
+  });
 }
 const bosModel = () => {
   I.innerHTML =
     '<h2>Henüz model yok</h2><p class="not">Üret sekmesinden bir model oluştur ya da Modellerim bölümünden aç.</p>';
 };
+// ---------- yazıyla değiştirme (cihazda) ----------
+const degAlan = () =>
+  `<h2>Ne değişsin?</h2><div class="sira"><input type="text" id="dy" placeholder="${st.model?.userData.params ? "Örnek: sakalı olsun, mavi kazak" : st.model?.userData.recete?.metin ? "Örnek: üç kapılı yap, siyah olsun" : "Örnek: kırmızı yap, boyu 2 metre"}" aria-label="Değişiklik isteği" value="${esc(st.degMetin || "")}" style="flex:2"><button class="ana" id="dyb" style="flex:1">Değiştir</button></div>${st.geriR?.length && st.model?.userData.recete ? '<button class="iki" style="margin-top:9px" id="dyo">Önceki hâline dön</button>' : ""}`;
+function degBag() {
+  const d = I.querySelector("#dy");
+  if (!d) return;
+  const git = () => {
+    const m = d.value.trim();
+    if (!m) {
+      d.focus();
+      return;
+    }
+    degisYerel(m);
+  };
+  d.oninput = () => (st.degMetin = d.value);
+  d.onkeydown = (e) => {
+    if (e.key === "Enter") git();
+  };
+  bag({
+    dyb: git,
+    dyo: () => {
+      const e = st.geriR?.pop();
+      if (e)
+        calis(async () => {
+          await receteAc(e.r, { ort: false, olcek: e.ol, ad: e.ad });
+          await kaydet(false);
+        });
+    },
+  });
+}
+const sade = (t) => kucukT(t).replace(/[çğıöşü]/g, (c) => ({ ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" })[c]);
+const MESAN = {
+  kasa: "cerceve kasa",
+  govde: "govde",
+  minder: "minder yastik",
+  kanat: "kanat",
+  ahsap: "ahsap",
+  koyu: "koyu",
+  cati: "cati",
+  duvar: "duvar",
+  kapi: "kapi",
+  yorgan: "yorgan ortu",
+  yastik: "yastik",
+  tabla: "tabla ustu",
+  ayak: "ayak bacak",
+  kulp: "kulp",
+  abajur: "abajur",
+  jant: "jant",
+  lastik: "lastik",
+  etiket: "etiket",
+  celik: "celik",
+};
+async function degisYerel(ne) {
+  await calis(async () => {
+    const o = st.model,
+      u = o.userData,
+      t = kucukT(ne),
+      f = sade(ne),
+      c = renkBul(t),
+      mz = malBul(t);
+    let oldu = 0;
+    durdur();
+    if (u.params) {
+      const p = structuredClone(u.params),
+        a = parseHuman(""),
+        b = parseHuman(t);
+      st.geri.push(structuredClone(p));
+      for (const k in b) {
+        if (k === "seed") continue;
+        if (k === "s") {
+          for (const q in b.s)
+            if (b.s[q] !== a.s?.[q]) {
+              p.s[q] = b.s[q];
+              oldu = 1;
+            }
+        } else if (JSON.stringify(b[k]) !== JSON.stringify(a[k])) {
+          p[k] = b[k];
+          oldu = 1;
+        }
+      }
+      if (/sakalsız|sakalı (kes|olmasın)|tıraş/.test(t)) {
+        p.beard = "yok";
+        oldu = 1;
+      }
+      if (/daha uzun boy|boyunu uzat/.test(t)) {
+        p.height = Math.min(212, p.height + 8);
+        oldu = 1;
+      }
+      if (!oldu) {
+        st.geri.pop();
+        throw { kul: "Bunu anlayamadım. Saç, sakal, yaş, boy, kilo, kıyafet ve renklerini yazabilirsin." };
+      }
+      await insan(p, {});
+      await kaydet(false);
+      st.degMetin = "";
+      return;
+    }
+    const sakla = () => {
+      if (u.recete)
+        st.geriR = [...(st.geriR || []).slice(-9), { r: structuredClone(u.recete), ol: u.rp?.olcek || 1, ad: st.ad }];
+    };
+    // ölçü
+    const b = kutu(o).getSize(new THREE.Vector3()),
+      ol = olcuBul(t);
+    let k = [1, 1, 1],
+      m;
+    if ((m = t.match(/(?:%|yüzde)\s*(\d+)/)) && /büyü|küçü|uza|kısa|geniş|dar|incel|kalın/.test(t)) {
+      const y = 1 + ((/küçü|kısa|dar|incel/.test(t) ? -1 : 1) * Math.min(90, +m[1])) / 100;
+      k = /uza|kısa/.test(t)
+        ? [1, y, 1]
+        : /geniş|dar/.test(t)
+          ? [y, 1, 1]
+          : /kalın|incel/.test(t)
+            ? [1, 1, y]
+            : [y, y, y];
+    } else if ((m = t.match(/(iki|üç|dört|\d+)\s*kat\w*\s*(büyü|küçü)/))) {
+      const y = { iki: 2, üç: 3, dört: 4 }[m[1]] || +m[1] || 2;
+      k = k.map(() => (m[2] === "büyü" ? y : 1 / y));
+    } else if (ol.en || ol.boy || ol.der) {
+      const v = [ol.en / b.x || 0, ol.boy / b.y || 0, ol.der / b.z || 0],
+        d = v.filter(Boolean),
+        g = d.length === 1 ? d[0] : 0;
+      k = v.map((x) => x || g || 1);
+    } else if (/büyüt|daha büyük/.test(t)) k = [1.25, 1.25, 1.25];
+    else if (/küçült|daha küçük/.test(t)) k = [0.8, 0.8, 0.8];
+    else if (/daha uzun|uzat|yükselt/.test(t)) k = [1, 1.2, 1];
+    else if (/daha kısa|kısalt|alçalt/.test(t)) k = [1, 0.83, 1];
+    else if (/daha geniş|genişlet/.test(t)) k = [1.2, 1, 1];
+    else if (/daha dar|daralt/.test(t)) k = [0.83, 1, 1];
+    const olc = k.some((x) => Math.abs(x - 1) > 1e-3);
+    // belirli parça: malzeme adıyla
+    const r = u.recete && !u.degisti ? u.recete : null,
+      uy = (ad) => {
+        const a = sade(ad.replace(/_/g, " ")).replace(/\d+$/, "").trim();
+        return (
+          a.length > 2 && (MESAN[a] || a).split(" ").some((w) => f.split(/[^a-z0-9]+/).some((q) => q.startsWith(w)))
+        );
+      };
+    if (r?.malzemeler && c) {
+      const l = Object.keys(r.malzemeler).filter(uy);
+      if (l.length && !(r.metin && bul(t))) {
+        sakla();
+        const y = structuredClone(r);
+        for (const a of l) {
+          y.malzemeler[a] = { ...y.malzemeler[a], renk: c };
+          delete y.malzemeler[a].renk2;
+        }
+        await receteAc(y, { ort: false, olcek: u.rp.olcek, ad: st.ad });
+        oldu = 1;
+      }
+    }
+    if (!oldu && r?.metin) {
+      const y = tasarlaYerel(r.metin + ", " + ne, r.aile);
+      const oz = (x) => JSON.stringify([x.malzemeler, x.parcalar, x.ad]);
+      if (y && !olc && oz(y) !== oz(tasarlaYerel(r.metin, r.aile) || {})) {
+        sakla();
+        await receteAc(y, { ort: false, olcek: u.rp.olcek, ad: st.ad === r.ad ? y.ad : st.ad });
+        oldu = 1;
+      }
+    }
+    const hz1 = r?.parcalar?.length === 1 && r.parcalar[0].s === "hazir" ? r.parcalar[0] : null;
+    if (!oldu && hz1 && c) {
+      const q = renkli(t, hz1.ad);
+      if (Object.keys(q).length) {
+        sakla();
+        await receteAc(
+          { ...r, parcalar: [{ ...hz1, p: { ...hz1.p, ...q } }] },
+          { ort: false, olcek: u.rp.olcek, ad: st.ad },
+        );
+        oldu = 1;
+      }
+    }
+    if (!oldu && (c || mz || /\bmat\b|parlak/.test(t))) {
+      const L = MS.meshes(o).filter((x) => !x.userData.tel),
+        M = (x) => x.userData.asil || x.material;
+      let h = L.filter((x) => uy(M(x).name || x.name));
+      if (!h.length) {
+        const say = new Map();
+        for (const x of L) say.set(M(x), (say.get(M(x)) || 0) + x.geometry.attributes.position.count);
+        const en = [...say].sort((a, b) => b[1] - a[1])[0][0];
+        h = L.filter((x) => M(x) === en);
+      }
+      for (const y of new Set(h.map(M))) {
+        if (c) {
+          if (y.map?.image && u.bulut) boyaDoku(y, c);
+          else y.color.set(c);
+        }
+        if (mz) {
+          y.metalness = /metal|krom/.test(mz) ? 0.95 : 0;
+          y.roughness = mz === "krom" ? 0.12 : mz === "metal" ? 0.35 : mz === "cam" ? 0.05 : 0.75;
+        }
+        if (/\bmat\b/.test(t)) y.roughness = 0.95;
+        else if (/parlak/.test(t)) y.roughness = 0.15;
+        y.needsUpdate = true;
+      }
+      u.degisti = 1;
+      oldu = 1;
+    }
+    if (olc) {
+      const z = st.model,
+        v = z.userData;
+      await temiz(() => olcekle(z, ...k, 0));
+      if (v.recete && !v.degisti && k[0] === k[1] && k[1] === k[2]) v.rp.olcek *= k[0];
+      else v.degisti = 1;
+      ortala();
+      bilgi();
+      oldu = 1;
+    }
+    if (!oldu)
+      throw {
+        kul: r?.metin
+          ? 'Bunu anlayamadım. Renk, malzeme, ölçü ya da adet yazabilirsin: "siyah olsun", "4 çekmeceli", "boyu 2 metre".'
+          : 'Bunu anlayamadım. Renk, malzeme ve ölçü yazabilirsin: "kırmızı yap", "metal olsun", "%20 büyüt".',
+      };
+    if (c) {
+      const R_ =
+          /(?<!\p{L})(kırmızı|bordo|turuncu|sarı|yeşil|lacivert|turkuaz|mavi|mor|pembe|siyah|beyaz|gri|kahverengi|krem|bej|altın|gümüş)(?!\p{L})/giu,
+        y = (t.match(R_) || []).pop();
+      if (y && R_.test(kucukT(st.ad))) {
+        const a = kucukT(st.ad).replace(R_, y);
+        st.ad = a[0].toLocaleUpperCase("tr") + a.slice(1);
+      }
+    }
+    st.degMetin = "";
+    dirty = 3;
+    bilgi();
+    await kaydet(false);
+  });
+}
+// dokunun açık koyu ayrıntısını koruyarak rengini değiştirir
+function boyaDoku(m, c) {
+  const i = m.map.image,
+    k = document.createElement("canvas");
+  k.width = i.width;
+  k.height = i.height;
+  const x = k.getContext("2d");
+  x.drawImage(i, 0, 0);
+  const d = x.getImageData(0, 0, k.width, k.height),
+    p = d.data,
+    h = new Uint32Array(256);
+  for (let q = 0; q < p.length; q += 4 * 13) h[(p[q] * 0.3 + p[q + 1] * 0.59 + p[q + 2] * 0.11) | 0]++;
+  let n = 0,
+    to = 0,
+    or = 128;
+  for (const v of h) to += v;
+  for (let q = 0; q < 256; q++) {
+    n += h[q];
+    if (n > to * 0.5) {
+      or = q;
+      break;
+    }
+  }
+  const C = new THREE.Color(c).convertLinearToSRGB(),
+    R_ = [C.r, C.g, C.b];
+  for (let q = 0; q < p.length; q += 4) {
+    const l = p[q] * 0.3 + p[q + 1] * 0.59 + p[q + 2] * 0.11,
+      g = cl(0.96 + (l - or) / 190, 0.2, 1.7);
+    for (let e = 0; e < 3; e++) {
+      const v = R_[e] * g;
+      p[q + e] = 255 * (v > 1 ? 1 : v) + (g > 1.25 ? (g - 1.25) * 110 : 0);
+    }
+  }
+  x.putImageData(d, 0, 0);
+  const t = new THREE.CanvasTexture(k);
+  for (const q of [
+    "flipY",
+    "colorSpace",
+    "wrapS",
+    "wrapT",
+    "anisotropy",
+    "channel",
+    "generateMipmaps",
+    "minFilter",
+    "magFilter",
+  ])
+    t[q] = m.map[q];
+  m.map = t;
+}
 let gec = 0;
 function cDuzen() {
   if (!st.model) return bosModel();
@@ -1540,7 +1988,8 @@ function cDuzen() {
   const D = (ad, h) =>
     `<details data-d="${ad}"${ac[ad] ? " open" : ""}><summary>${ad}</summary><div>${h}</div></details>`;
   I.innerHTML =
-    `<div class="sira" style="margin-bottom:12px"><button class="iki" id="ger"${st.geri.length ? "" : " disabled"}>Geri al</button><button class="iki" id="ras">Rastgele yüz</button></div>` +
+    (claude_ ? "" : degAlan()) +
+    `<div class="sira" style="margin:12px 0"><button class="iki" id="ger"${st.geri.length ? "" : " disabled"}>Geri al</button><button class="iki" id="ras">Rastgele yüz</button></div>` +
     kay("height", "Boy", p.height, p.age < 14 ? 115 : 140, 212, 1, (v) => v + " cm") +
     kay("weight", "Kilo", p.weight, -1, p.age < 18 ? 0.5 : 1, 0.02, pc) +
     kay("muscle", "Kas miktarı", p.muscle, -1, 1, 0.02, pc) +
@@ -1593,6 +2042,7 @@ function cDuzen() {
         '<p class="not">Ultra ve film kalitesi telefonda daha yavaş açılır.</p>',
     ) +
     hata();
+  degBag();
   I.querySelectorAll("details").forEach((d) => (d.ontoggle = () => (ac[d.dataset.d] = d.open)));
   const set = (k, v) => {
     if (k.startsWith("s.")) p.s[k.slice(2)] = v;
@@ -1690,7 +2140,7 @@ function cDuzenGenel() {
     hz1 = rc?.parcalar?.length === 1 && rc.parcalar[0].s === "hazir" ? rc.parcalar[0] : null,
     HG = hz1 && HAZIR[hz1.ad],
     hp = HG && varsayilan(hz1.ad, hz1.p);
-  I.innerHTML = `${o.userData.motor && st.motor ? `<p class="not" style="margin:0 0 12px">${esc(st.motor)}</p>` : ""}${rc && claude_ ? `<h2>Ne değişsin?</h2><textarea id="dg" placeholder="Örnek: kapıyı kırmızı yap, iki pencere daha ekle" aria-label="Değişiklik isteği">${esc(st.degMetin || "")}</textarea><div class="sira" style="margin-top:9px"><button class="iki" id="iyi">Kontrol et, geliştir</button><button class="ana" id="deg">Değiştir</button></div>${st.geriR?.length ? '<button class="iki" style="margin-top:9px;background:none" id="onc">Önceki tasarıma dön</button>' : ""}${hata()}` : ""}${st.kaynak?.length ? `<details><summary>Araştırılan kaynaklar</summary><div class="kyn">${st.kaynak.map((k) => `<a href="${esc(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.title)}</a>`).join("")}</div></details>` : ""}
+  I.innerHTML = `${o.userData.motor && st.motor ? `<p class="not" style="margin:0 0 12px">${esc(st.motor)}</p>` : ""}${!claude_ ? degAlan() : ""}${rc && claude_ ? `<h2>Ne değişsin?</h2><textarea id="dg" placeholder="Örnek: kapıyı kırmızı yap, iki pencere daha ekle" aria-label="Değişiklik isteği">${esc(st.degMetin || "")}</textarea><div class="sira" style="margin-top:9px"><button class="iki" id="iyi">Kontrol et, geliştir</button><button class="ana" id="deg">Değiştir</button></div>${st.geriR?.length ? '<button class="iki" style="margin-top:9px;background:none" id="onc">Önceki tasarıma dön</button>' : ""}${hata()}` : ""}${st.kaynak?.length ? `<details><summary>Araştırılan kaynaklar</summary><div class="kyn">${st.kaynak.map((k) => `<a href="${esc(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.title)}</a>`).join("")}</div></details>` : ""}
   ${
     HG
       ? `<h2>${HG.ad} ayarları</h2>${HG.tip ? sec("h.tip", HG.tip[0], hp.tip, HG.tip[1]) : ""}${Object.entries(
@@ -1789,6 +2239,7 @@ function cDuzenGenel() {
       uy();
     };
   }
+  degBag();
   const dg = I.querySelector("#dg");
   if (dg) dg.oninput = () => (st.degMetin = dg.value);
   bag({
@@ -2085,9 +2536,206 @@ function rigBitir() {
   tuts = [];
   ctl.enabled = true;
 }
+// ---------- parça ayırıp oynatma ----------
+const YONAD = { on: "Ön", sag: "Sağ", sol: "Sol", arka: "Arka", ust: "Üst" };
+let prcEl = null,
+  prcM = null;
+function prcBasla() {
+  durdur();
+  if (st.view === "tel") {
+    st.view = "mat";
+    gorunum();
+  }
+  st.prc = { yon: "on", tip: "kapi", kenar: "sol", derin: derinlik("kapi"), r: null };
+  prcYon("on");
+}
+function prcYon(y) {
+  const p = st.prc,
+    b = kutu(st.model),
+    [R_, U, D] = eksenler(y),
+    k = [];
+  for (let i = 0; i < 8; i++)
+    k.push(new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z));
+  const mm = (a) => {
+      const v = k.map((q) => q.dot(a));
+      return [Math.min(...v), Math.max(...v)];
+    },
+    [x0, x1] = mm(R_),
+    [y0, y1] = mm(U);
+  p.yon = y;
+  p.on = mm(D)[1];
+  p.r = [x0 + (x1 - x0) * 0.28, y0 + (y1 - y0) * 0.28, x1 - (x1 - x0) * 0.28, y1 - (y1 - y0) * 0.28];
+  p.sin = [x0, y0, x1, y1];
+  ortala(D.clone().add(new THREE.Vector3(0, 0, y === "ust" ? 0.001 : 0)));
+  ctl.enabled = false;
+  document.querySelector(".arac").hidden = true;
+  prcKur();
+  ciz();
+}
+const prcEk = (a, b) => {
+    const [R_, U, D] = eksenler(st.prc.yon),
+      b_ = $("#sahne").getBoundingClientRect(),
+      v = new THREE.Vector3().addScaledVector(R_, a).addScaledVector(U, b).addScaledVector(D, st.prc.on).project(cam);
+    return [((v.x + 1) / 2) * b_.width, ((1 - v.y) / 2) * b_.height];
+  },
+  prcDun = (X, Y) => {
+    const [R_, U, D] = eksenler(st.prc.yon),
+      b = $("#sahne").getBoundingClientRect(),
+      v = new THREE.Vector3(((X - b.left) / b.width) * 2 - 1, 1 - ((Y - b.top) / b.height) * 2, 0.5)
+        .unproject(cam)
+        .sub(cam.position),
+      t = (st.prc.on - cam.position.dot(D)) / v.dot(D),
+      q = cam.position.clone().addScaledVector(v, t);
+    return [q.dot(R_), q.dot(U)];
+  };
+function prcKur() {
+  prcEl?.remove();
+  const e = (prcEl = el(
+    `<div class="kes"><b></b>${["sol", "sag", "ust", "alt"].map((k) => `<u data-n="${k}"></u>`).join("")}${[0, 1, 2, 3].map((i) => `<i data-h="${i}"></i>`).join("")}</div>`,
+  ));
+  let s = null;
+  e.onpointerdown = (v) => {
+    e.setPointerCapture(v.pointerId);
+    s = { h: v.target.dataset.h, p: prcDun(v.clientX, v.clientY), r: st.prc.r.slice() };
+    v.preventDefault();
+  };
+  e.onpointermove = (v) => {
+    if (!s) return;
+    const q = prcDun(v.clientX, v.clientY),
+      dx = q[0] - s.p[0],
+      dy = q[1] - s.p[1],
+      r = s.r.slice(),
+      S_ = st.prc.sin,
+      mx = (S_[2] - S_[0]) * 0.02,
+      my = (S_[3] - S_[1]) * 0.02;
+    if (s.h === undefined) {
+      r[0] += dx;
+      r[2] += dx;
+      r[1] += dy;
+      r[3] += dy;
+    } else {
+      const h = +s.h;
+      if (h & 1) r[2] = Math.max(r[0] + mx, r[2] + dx);
+      else r[0] = Math.min(r[2] - mx, r[0] + dx);
+      if (h & 2) r[1] = Math.min(r[3] - my, r[1] + dy);
+      else r[3] = Math.max(r[1] + my, r[3] + dy);
+    }
+    st.prc.r = r;
+    prcYer();
+  };
+  e.onpointerup = e.onpointercancel = () => {
+    s = null;
+    prcKutu();
+  };
+  $("#sahne").append(e);
+  prcYer();
+  prcKutu();
+}
+function prcYer() {
+  if (!prcEl || !st.prc) return;
+  cam.updateMatrixWorld();
+  const p = st.prc,
+    [a, b] = prcEk(p.r[0], p.r[3]),
+    [c, d] = prcEk(p.r[2], p.r[1]);
+  Object.assign(prcEl.style, { left: a + "px", top: b + "px", width: c - a + "px", height: d - b + "px" });
+  prcEl.classList.toggle("yuv", p.tip === "tekerlek");
+  prcEl
+    .querySelectorAll("u")
+    .forEach((u) => (u.hidden = !(["kapi", "kapak", "salla"].includes(p.tip) && u.dataset.n === p.kenar)));
+}
+function prcKutu() {
+  prcM?.removeFromParent();
+  prcM?.geometry.dispose();
+  prcM = null;
+  if (!st.prc) return;
+  const p = st.prc,
+    z = bolge(st.model, p);
+  const w = p.r[2] - p.r[0],
+    h = p.r[3] - p.r[1],
+    d = z.on - z.arka + z.kal * 0.01;
+  prcM = new THREE.Mesh(
+    new THREE.BoxGeometry(w, h, d),
+    new THREE.MeshBasicMaterial({ color: "#ef7d4a", transparent: true, opacity: 0.28, depthWrite: false }),
+  );
+  const m = new THREE.Matrix4().makeBasis(z.R, z.U, z.D);
+  prcM.quaternion.setFromRotationMatrix(m);
+  prcM.position
+    .set(0, 0, 0)
+    .addScaledVector(z.R, (p.r[0] + p.r[2]) / 2)
+    .addScaledVector(z.U, (p.r[1] + p.r[3]) / 2)
+    .addScaledVector(z.D, z.on - d / 2 + z.kal * 0.01);
+  S.add(prcM);
+  dirty = 3;
+}
+function prcBitir() {
+  st.prc = null;
+  prcEl?.remove();
+  prcEl = null;
+  prcKutu();
+  ctl.enabled = true;
+  document.querySelector(".arac").hidden = false;
+  dirty = 3;
+}
+function cParca() {
+  const p = st.prc,
+    kn = {
+      kapi: { sol: "Sol kenar", sag: "Sağ kenar" },
+      kapak: { ust: "Üst kenar", alt: "Alt kenar" },
+      salla: { ust: "Üst", alt: "Alt", sol: "Sol", sag: "Sağ" },
+    }[p.tip];
+  I.innerHTML = `<h2>Oynar parça ekle</h2><p class="not" style="margin:0 0 11px">Turuncu çerçeveyi oynayacak yerin üstüne sürükle, köşelerinden boyutlandır.</p><div class="bol">${Object.entries(
+    YONAD,
+  )
+    .map(([k, a]) => `<button data-py="${k}" aria-pressed="${p.yon === k}">${a}</button>`)
+    .join(
+      "",
+    )}</div>${sec("ptip", "Bu parça ne?", p.tip, TIP)}${kn ? sec("pken", p.tip === "salla" ? "Bağlı olduğu yer" : "Menteşe", p.kenar, kn) : ""}${kay("pder", "Kesim derinliği", p.derin, 0.02, 1, 0.01, (v) => "%" + Math.round(v * 100))}<label class="al">Hareketin adı (isteğe bağlı)<input type="text" id="pad" maxlength="30" value="${esc(p.ad || "")}" placeholder="Örnek: ön kapak"></label>${hata()}<div class="sira"><button class="iki" id="pvz">Vazgeç</button><button class="ana" id="pay">Ayır ve oynat</button></div>`;
+  I.querySelectorAll("[data-py]").forEach((b) => (b.onclick = () => prcYon(b.dataset.py)));
+  I.querySelector("[data-k=ptip]").onchange = (e) => {
+    p.tip = e.target.value;
+    p.derin = derinlik(p.tip);
+    p.kenar = { kapi: "sol", kapak: "ust", salla: "ust" }[p.tip] || "";
+    prcYer();
+    prcKutu();
+    ciz();
+  };
+  const q = I.querySelector("[data-k=pken]");
+  if (q)
+    q.onchange = () => {
+      p.kenar = q.value;
+      prcYer();
+    };
+  const d = I.querySelector("[data-k=pder]");
+  d.oninput = () => {
+    p.derin = +d.value;
+    d.previousElementSibling.textContent = "%" + Math.round(p.derin * 100);
+  };
+  d.onchange = prcKutu;
+  I.querySelector("#pad").oninput = (e) => (p.ad = e.target.value);
+  bag({
+    pvz: () => {
+      prcBitir();
+      ciz();
+    },
+    pay: () => {
+      const s = st.prc;
+      calis(async () => {
+        is("Parça ayrılıyor", 0.4);
+        await new Promise((r) => setTimeout(r, 40));
+        const r = await temiz(() => ayir(st.model, s));
+        prcBitir();
+        koy(r.g, st.ad, { ort: false, tut: true });
+        ortala();
+        await kaydet(false);
+        oyna(r.klip);
+      });
+    },
+  });
+}
 function cHareket() {
   if (!st.model) return bosModel();
   const u = st.model.userData;
+  if (st.prc) return cParca();
   if (st.rigJ) {
     I.innerHTML = `<h2>Eklemleri yerleştir</h2><p class="not" style="margin:0 0 12px">Noktaları modelin üstünde doğru yerlere sürükle. Önden ve yandan kontrol et.</p><div class="bol"><button data-y="on" aria-pressed="${st.rigYon === "on"}">Önden</button><button data-y="yan" aria-pressed="${st.rigYon === "yan"}">Yandan</button></div><label class="renk">İki taraf birlikte oynasın<input type="checkbox" id="sim" style="width:24px;height:24px;accent-color:var(--v)"${st.sim ? " checked" : ""}></label><div class="sira"><button class="iki" id="vz">Vazgeç</button><button class="ana" id="kur">İskeleti kur</button></div>${hata()}`;
     I.querySelectorAll("[data-y]").forEach(
@@ -2145,9 +2793,11 @@ function cHareket() {
     .join(
       "",
     )}</div><p class="not">Yalnızca canlılar ve robotlar için. Eklemler kendiliğinden yerleşir, sen düzeltirsin. İnsan modeli öne bakmalı, kolları gövdeden ayrık olmalı.</p>`;
+  const pr = '<button class="ana" id="prc" style="margin-bottom:12px">Oynar parça ekle</button>';
   if (!u.skeleton) {
-    I.innerHTML = `${u.recete ? `<h2>Bu nesnede oynayan parça yok</h2>${hrk || '<p class="not" style="margin:0 0 12px">Hareket eklemek için modeli Claude sayfasında tasarlat.</p>'}<details style="margin-top:14px"><summary>Bu bir canlı, iskelet ekle</summary>${cnl}</details>` : `<h2>Canlı iskeleti</h2>${cnl}`}${hata()}`;
+    I.innerHTML = `<h2>Oynayan parçalar</h2><p class="not" style="margin:0 0 11px">Modelin istediğin yerini kapı, kapak, çekmece, tekerlek ya da sallanan parça yap.</p>${pr}${hrk}<h2>Canlı iskeleti</h2>${cnl}${hata()}`;
     hrkBag();
+    bag({ prc: prcBasla });
     I.querySelectorAll("[data-r]").forEach(
       (b) =>
         (b.onclick = () => {
@@ -2163,8 +2813,9 @@ function cHareket() {
     .map((n) => `<button data-a="${esc(n)}" aria-pressed="${st.clip === n}">${esc(RG.CLIPTR[n] || n)}</button>`)
     .join(
       "",
-    )}</div>${u.params ? `<h2>Yüz kemikleri</h2>${kay("jaw", "Çene açıklığı", st.jaw || 0, 0, 1, 0.02)}${kay("eyx", "Bakış sağ / sol", st.eyx || 0, -1, 1, 0.02)}${kay("eyy", "Bakış yukarı / aşağı", st.eyy || 0, -1, 1, 0.02)}` : ""}${u.joints ? '<button class="iki" style="margin-top:12px" id="yk">Eklemleri yeniden yerleştir</button>' : ""}${u.rig === "ozel" ? hrk : ""}${hata()}`;
+    )}</div>${u.params ? `<h2>Yüz kemikleri</h2>${kay("jaw", "Çene açıklığı", st.jaw || 0, 0, 1, 0.02)}${kay("eyx", "Bakış sağ / sol", st.eyx || 0, -1, 1, 0.02)}${kay("eyy", "Bakış yukarı / aşağı", st.eyy || 0, -1, 1, 0.02)}` : ""}${u.joints ? '<button class="iki" style="margin-top:12px" id="yk">Eklemleri yeniden yerleştir</button>' : ""}${u.rig === "ozel" ? `<div style="height:14px"></div>${pr}${hrk}` : ""}${hata()}`;
   hrkBag();
+  bag({ prc: prcBasla });
   I.querySelectorAll("[data-a]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -2495,6 +3146,18 @@ R.domElement.addEventListener("webglcontextlost", (e) => {
   }
 })();
 window.__y = {
+  ciz_: () => uretCizimYerel(),
+  prcBasla,
+  tasarlaYerel,
+  bul,
+  cizimden,
+  golgeli,
+  ayir,
+  bolge,
+  degisYerel,
+  cizgiler: (l) => {
+    cizgi = l;
+  },
   arastir,
   denetim,
   degistir,

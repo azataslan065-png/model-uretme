@@ -104,7 +104,7 @@ export function parseHuman(text) {
     p = structuredClone(DEF),
     has = (r) => r.test(t);
   p.seed = (1 + Math.random() * 9999) | 0;
-  if (has(/kadın|\bkız|teyze|nine|hanım/)) {
+  if (has(/kadın|\bkız(?!ıl|gın|ar)|teyze|nine|hanım/)) {
     p.sex = 0;
     p.hair = "uzun";
     p.height = 166;

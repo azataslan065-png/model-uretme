@@ -14,7 +14,7 @@ export const anaAd=t=>{const w=t.toLocaleLowerCase('tr').split(/[,.;\n]/)[0].rep
 export const insanAd=a=>!a.ve&&EK.test(a.son);
 export function parseHuman(text){
   const t=' '+text.toLocaleLowerCase('tr')+' ',p=structuredClone(DEF),has=r=>r.test(t);p.seed=1+Math.random()*9999|0;
-  if(has(/kadın|\bkız|teyze|nine|hanım/)){p.sex=0;p.hair='uzun';p.height=166;p.hairC='#3b2415';p.lipK=.8;p.brow=.65;p.muscle=-.05}
+  if(has(/kadın|\bkız(?!ıl|gın|ar)|teyze|nine|hanım/)){p.sex=0;p.hair='uzun';p.height=166;p.hairC='#3b2415';p.lipK=.8;p.brow=.65;p.muscle=-.05}
   let m=t.match(/(\d{1,2})\s*yaş/);if(m)p.age=Math.max(10,Math.min(90,+m[1]));else if(has(/çocuk|\bkız çocu|oğlan/))p.age=10;else if(has(/yaşlı|dede|nine/))p.age=76;else if(has(/orta yaş/))p.age=48;else if(has(/genç|delikanlı/))p.age=21;
   if(p.age<18){p.height=Math.round(138+(p.age-10)*(p.sex?4.9:3.4));p.top='kapuson';p.topM='yun';p.topC='#c9553d';p.muscle=0;if(!p.sex)p.hair='kut'}
   if(p.age>62){p.hairC='#c9c6c0';p.muscle=-.3;if(!p.sex)p.hair='kut'}else if(p.age>50)p.hairC='#6e6a66';

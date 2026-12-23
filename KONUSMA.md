@@ -268,3 +268,14 @@ Arayüz yenilemesi, kaymayan ayar çubukları, hız ve Mixamo indirme seçenekle
 Arayüz sadeleştirmesi, kaymayan ayar çubukları, 588 hazır model (özellikle taç, dolap, araçlar), Collada/Unity FBX/PNG/video dışa aktarma ve hareket kütüphanesi büyük ölçüde iyi çalışıyor. Ancak köke alınmadan önce çözülmesi gereken ciddi hatalar var: (1) Godot Oyna penceresi testte kapanmayıp ekranı kilitledi (kapandı false), (2) kaydet/aç testinde SORUN 1 çıktı, (3) taze_lamba kırık ve çift gövdeli, taze_kedi insan olduğu hâlde eşya sayıldı, (4) c_dolap1 otomatik çekmece ayırma horozlu çekmeceyi ikiye bölüp orta paneli sol çekmeceye kattı, (5) kamyon2 ve ucak3 yazıları arkada ters/ayna kaldı, (6) fincan devrik, c_firin1 kâğıt gibi ince, c_telefon1 ahizesiz, heli6 çift kuyruk artıklı ve GLB geri açılınca model türü (tur) kayboluyor. Ayrıca kol açıklığı, kırpma, tekrar ve T-duruşu dışa aktarma test edilmeli.
 
 [Ayrıntılı rapor ve görüntüler](20261224-0047-5751023)
+
+
+---
+
+## 🔵 Gemini denetledi · 24.12 02:26
+
+**6 geçti, 3 kaldı, 2 bakılamadı**
+
+Arayüz yeniden tasarımı, istemeden kaymayan çubuklar, hareket hızı/kütüphanesi (403 insan + canlı/cansız), Mixamo uyumlu FBX/Unity/Collada indirme seçenekleri, 588 hazır model ve Godot türe özel kontrolleri iyi çalışıyor; sayfa hatası yok. Ancak fotoğraftan 3B üretim ve otomatik parça bulmada AZAT'ın telefonda hemen fark edeceği ciddi kusurlar sürüyor: aslan6 ve taze_kopek'te çift yüz, taze_tank'ta çift namlu, kamyon2'de ters aynalanmış yazı, c_dolap1'de ortadan kesilen horoz çizimi, c_dolap2'de oymayı kesen kapak, c_tac2'de ezilmiş haçlı yumurta taç, c_lamba1'de yuvarlağa dönmüş fener, fincan/c_telefon1/c_canta1/taze_motosiklet'te ağır erime ve parça kayıpları. Ayrıca gerçek telefon testi eksik.
+
+[Ayrıntılı rapor ve görüntüler](20261224-0226-0444245)

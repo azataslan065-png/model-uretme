@@ -1,0 +1,271 @@
+{
+ "sartlar": [
+  {
+   "sart": "Mixamo hareketlerinin karşılığı olarak tüm canlı ve cansız türler için geniş hareket kütüphanesi, kullanıcı Mixamo dosyası yükleme ve ilgili hareket ayarları",
+   "durum": "gecti",
+   "kanit": "kutupsay.js (403 insan, 33 dört ayaklı, 8 kuş, 8 dinozor, 6 balık, 9 örümcek), nesneh.js (cansız hareketleri), aktarim.js ve app.js (FBX/GLB/BVH/ZIP yükleme), 0_ekranlar_1 (kare 4-5), 5_cubuk_hareket_ayari_indirme_secenekleri.txt (kütüphaneden ekleme, hız, ayna, yerinde, T duruşlu FBX yükleme), 9c_yazi_ve_kutuphane_hareketleri.txt (19 türde ekleme).",
+   "duzeltme": "Yılan türünde kütüphane sekmesi app.js'de gizlenmiş (u.rig!=='yilan'); yılan için de eklenebilir."
+  },
+  {
+   "sart": "Görsel yüklenince yüz, kafa, görünmeyen taraf ve biçim bozulmalarının giderilmesi",
+   "durum": "kaldi",
+   "kanit": "aslan6 (135° ve 180° açılarda başın görünmeyen yanı erimiş kütle, arka bacak eksik/güdük), kopek3 (135° ve 315° açılarda baş yanı yüzsüz bulanık leke; z_godot_oyna_bolumu 3. kare ensede leke), c_tac2 (90°-225° arkası koyu kahverengi erimiş), c_araba2 (180°-270° ön yüz tamamen erimiş), fincan (90°-270° arası ~45° yan yatık), c_koltuk1 ve taze_koltuk (90°-270° arkaya yatık), taze_kedi ('esya' sanılıp iskeletsiz kurulmuş), taze_gitar (stand sapta siyah çıkıntılar yapmış).",
+   "duzeltme": "Baş/yüz tahmini için tek fotoğrafta görünmeyen yüz aynalaması yerine simetrik doku/geometri tamamlanması güçlendirilmeli; fincan, koltuk ve dolap gibi nesnelerde taban düzeltmesi (tabanEgim/onEgik) tekrar ayarlanmalı; kedi kapüşonlu insan gibi modellerin insan olarak tanınması iyileştirilmeli."
+  },
+  {
+   "sart": "Arayüzün yeniden tasarlanması: çok butonlu seçeneklerin açılır kapanır menüye ve tutarlı düzene alınması",
+   "durum": "gecti",
+   "kanit": "index.html, cubuk.js ve app.js'de tek göz ikonu altında birleşen görünüm/ışık menüsü (0_ekranlar_2 kare 4), özetli akordeon başlıklar (0_ekranlar_0 kare 5, 1_cansiz_ve_hazir_0 kare 4-5), kompakt satırlı hareket listesi (0_ekranlar_1), kaydırmalı panel tutamacı ve başlık çubuğu.",
+   "duzeltme": "0_ekranlar_2 4. karede görünüm menüsü taşarak alttaki Işık seçeneklerini kesiyor; menü kompaktlaştırılabilir."
+  },
+  {
+   "sart": "Sağa sola kaydırılan çubuklar yüzünden istemeden ayar bozulmasının önlenmesi",
+   "durum": "gecti",
+   "kanit": "cubuk.js (dikey kaydırma kilidi, 14 px yatay eşik, eksi/artı adım düğmeleri, sayıya dokunup yazma/sıfırlama), 0_ekranlar_0 (6. kare), 0_ekranlar_1 (1. kare), 5_cubuk_hareket_ayari_indirme_secenekleri.txt (dikey ve çapraz harekette ayar değişmez, dokununca sıçramaz, geri/ileri al ve sayı yazma TAMAM)."
+  },
+  {
+   "sart": "Hareketler için hız ayarı ve Mixamo'nun sunduğu indirme seçeneklerinin (FBX, Unity FBX, Collada, Skin, FPS, Keyframe Reduction, Pose) eklenmesi",
+   "durum": "gecti",
+   "kanit": "app.js, export.js, dae.js, 0_ekranlar_1 (hareket hızı kaydırıcısı ve oynatma çubuğunda 1x düğmesi), 0_ekranlar_2 (kare 1-2 Aktar sekmesinde FBX, Görünüm/Skin, FPS, Kare azaltma), 5_cubuk_hareket_ayari_indirme_secenekleri.txt (hız 2x, görünümsüz, 60 FPS, azaltma, FBX geri yükleme TAMAM), 9b_collada_glb_geri_acma_ek_ayarlar.txt (Collada geri açma TAMAM)."
+  },
+  {
+   "sart": "Uygun görülen başka faydalı ayar ve özelliklerin eklenmesi",
+   "durum": "gecti",
+   "kanit": "app.js ve kutuphane.js'de hareketleri art arda bağlama (birleştirme), mevcut pozu ayrı sabit model yapma, şeffaf PNG resim ve MP4/WebM video çekimi, hazır malzeme şablonları (1_cansiz_ve_hazir_0 kare 5), dış iskeletli GLB açma (disrig.js); 9b_collada_glb_geri_acma_ek_ayarlar.txt (birleştirme, poz sabitleme, resim, video TAMAM)."
+  },
+  {
+   "sart": "Her canlı ve cansız nesne için daha fazla hazır ve detaylı model eklenmesi",
+   "durum": "gecti",
+   "kanit": "hazir.js, 1_cansiz_ve_hazir_0 ('588 model içinde ara' ve gruplar; taç, dolap, kapı modelleri), 1_cansiz_ve_hazir_1 (dolap, araba, kaplan), 3_her_tur_kutuphane_0 ve 3_her_tur_kutuphane_1 (19 farklı türden hazır detaylı modeller), 7_hazir_modeller_kapi_tac_dolap_araba.txt, 9c_yazi_ve_kutuphane_hareketleri.txt."
+  },
+  {
+   "sart": "Cansız nesnelerin (kapı, dolap, taç, araba gibi) hem hazır hem fotoğraftan detaylı incelenip sorunsuz çalışması",
+   "durum": "kaldi",
+   "kanit": "Hazır modeller (1_cansiz_ve_hazir_0 ve 1) ve c_kapi2 temiz; ancak fotoğraftan kurulanlarda c_tac2 (arkası çamur), c_araba2 (önü erimiş), c_dolap2 (gövde arkaya yatık; 2_kapaklari_acik_c_dolap2 kapının sadece iç altıgenini kesip garip açmış), 2_kapaklari_acik_c_dolap1 (sol üst çekmece orta sabit panoyla birleşik açılmış), c_koltuk1/taze_koltuk (arkaya yatık), fincan (45° yatık), c_firin1 (aşırı yassı), c_telefon1 (ahize kayıp) kusurlu.",
+   "duzeltme": "bulkap.js derz bölütlemede sabit orta pano ayırımı ve kapı dış çerçeve tespiti iyileştirilmeli; fotoğraftan taç/araba arka-ön tahmini ve taban düzeltmesi elden geçirilmeli."
+  },
+  {
+   "sart": "Her aşamanın test edilmesi, ekran görüntülerinin derlenmesi ve Gemini ile baştan aşağı kontrol edilmesi",
+   "durum": "bakilamadi",
+   "kanit": "1-9c arası otomatik test çıktıları ve 37 adet ekran görüntüsü üretilmiş; ancak uygulamanın gerçek telefon/APK ortamında denendiğine ve önceki adımlarda Gemini ile kontrol sürecine dair doğrulanabilir kayıt yok.",
+   "duzeltme": "Fiziksel telefonda (özellikle fotoğraf motoru, video kaydı ve Godot açılışı) el ile kontrol edilmeli."
+  }
+ ],
+ "goruntuler": [
+  {
+   "ad": "0_ekranlar_0",
+   "puan": 9,
+   "kusur": "Arayüz düzenli ve okunaklı; yalnız 2. karede üstte kalan yazı kaydırma sonucu kesilmiş görünüyor."
+  },
+  {
+   "ad": "0_ekranlar_1",
+   "puan": 9,
+   "kusur": "Hareket ayarları, hız çubuğu, Mixamo yükleme ve arama düzenli; sayı girme kutusu net."
+  },
+  {
+   "ad": "0_ekranlar_2",
+   "puan": 7,
+   "kusur": "1. karede Dalga dansı pozunda kol kafaya çok yakın geçiyor; 4. karede açılır görünüm menüsü taşarak alttaki Işık seçeneklerini kesmiş."
+  },
+  {
+   "ad": "1_cansiz_ve_hazir_0",
+   "puan": 9,
+   "kusur": "Hazır sekmesi, arama, taç ve dolap modelleri ile malzeme ayarları temiz ve net."
+  },
+  {
+   "ad": "1_cansiz_ve_hazir_1",
+   "puan": 9,
+   "kusur": "Gotik dolap kapakları, Turuncu kas arabası ve Kaplan düzgün ve net görünüyor."
+  },
+  {
+   "ad": "1_cansiz_ve_hazir_2",
+   "puan": 8,
+   "kusur": "Kapı ve dolap hareketleri görünüyor ancak alt kısımdaki tost bildirimleri hareket listesinin alt satırlarını geçici olarak kapatıyor."
+  },
+  {
+   "ad": "2_kapaklari_acik_c_dolap1",
+   "puan": 6,
+   "kusur": "5 çekmece açılıyor fakat sol üst çekmece ortadaki sabit panoyu da içine alarak geniş açılmış; alttaki horoz motifi iki çekmece arasında bölünmüş."
+  },
+  {
+   "ad": "2_kapaklari_acik_c_dolap2",
+   "puan": 4,
+   "kusur": "Kapının dış çerçevesi yerine sadece ortadaki küçük altıgen panel kesilip hafif aralanmış; dolap gövdesi yan açılardan arkaya yatık görünüyor."
+  },
+  {
+   "ad": "3_her_tur_kutuphane_0",
+   "puan": 8,
+   "kusur": "Modeller ve eklenen hareketler temiz; Köknar ağacı tek ağaç yerine 3 gövde halinde ve tost bildirimi alt satırları örtüyor."
+  },
+  {
+   "ad": "3_her_tur_kutuphane_1",
+   "puan": 8,
+   "kusur": "Modeller ve hareketler çalışıyor; Muz modelinde ana demet yanında yerde dizili fazladan muzlar var ve tost bildirimi alt satırı örtüyor."
+  },
+  {
+   "ad": "aslan6",
+   "puan": 3,
+   "kusur": "135° ve 180° açılarda başın görünmeyen yanı erimiş ve şekilsiz bir kütleye dönmüş; arka bacaklardan biri eksik, diğeri havada kısa güdük."
+  },
+  {
+   "ad": "c_araba2",
+   "puan": 4,
+   "kusur": "0°-90° arası düzgün; ancak 180°, 225°, 270° açılarda aracın ön yüzü (farlar, ızgara, tampon) oluşmamış, erimiş turuncu leke halinde."
+  },
+  {
+   "ad": "c_canta1",
+   "puan": 8,
+   "kusur": "Ön ve arka doku gayet iyi; 45°, 90°, 270° açılarda saplarda küçük sivri çıkıntılar bulunuyor."
+  },
+  {
+   "ad": "c_dolap1",
+   "puan": 7,
+   "kusur": "Ön yüz temiz; 90° ve 270° yanlarda koyu lekelenme, 180° arka yüzde ise ön çekmece ve horoz deseninin soluk hayaleti görünüyor."
+  },
+  {
+   "ad": "c_dolap2",
+   "puan": 4,
+   "kusur": "45°, 90°, 135°, 225°, 270° açılarda dolap belirgin biçimde arkaya yatık duruyor; yan yüzeyler bulanık ve şeritli."
+  },
+  {
+   "ad": "c_firin1",
+   "puan": 6,
+   "kusur": "Ön yüz net; ancak 90° ve 270° yan açılardan gövde derinliği aşırı ince ve yassı kalmış."
+  },
+  {
+   "ad": "c_gramofon1",
+   "puan": 9,
+   "kusur": "Tüm açılardan biçim ve doku oldukça tutarlı; yalnızca sağdaki ince kurma kolu eksik."
+  },
+  {
+   "ad": "c_kapi2",
+   "puan": 9,
+   "kusur": "Düz kanat olarak gerçek kalınlıkta ve temiz kurulmuş; menteşeden düzgün açılıyor."
+  },
+  {
+   "ad": "c_koltuk1",
+   "puan": 5,
+   "kusur": "Ön ve arka doku temiz; ancak 90°, 135°, 225°, 270° açılarda sandalye belirgin biçimde arkaya doğru yatık."
+  },
+  {
+   "ad": "c_lamba1",
+   "puan": 9,
+   "kusur": "Tüm açılardan cam renkleri, oymalar ve gövde biçimi tutarlı; üst kulp yandan hafif geri eğik."
+  },
+  {
+   "ad": "c_tac2",
+   "puan": 3,
+   "kusur": "0° ve 45° güzel; ancak 90°, 135°, 180°, 225° açılarında tacın arka yarısı tamamen koyu kahverengi çamur gibi erimiş, tepedeki haç bozulmuş."
+  },
+  {
+   "ad": "c_telefon1",
+   "puan": 5,
+   "kusur": "Solda asılı duran ahize tamamen kayıp; konuşma borusu ön yüze yapışık basık kalmış, üstteki ziller belirsiz tümseklere dönüşmüş."
+  },
+  {
+   "ad": "fincan",
+   "puan": 4,
+   "kusur": "90°, 135°, 225°, 270° açılarda fincan ve tabak ~45° yan yatmış duruyor; altı koni gibi kalınlaşmış ve kaşık tabağa yapışmış."
+  },
+  {
+   "ad": "golfA",
+   "puan": 6,
+   "kusur": "Ön ve sağ yan iyi ama tavan ve ön cam aşırı beyaz parlıyor; 180°-270° arka yüz çok bulanık ve erimiş."
+  },
+  {
+   "ad": "heli6",
+   "puan": 7,
+   "kusur": "Gövde ve pervane iyi; iniş takımları erimiş ve eksik, 135°-225° açılarında gövde yanı hafif lekeli/şişkin."
+  },
+  {
+   "ad": "insan4",
+   "puan": 7,
+   "kusur": "Tüm açılardan vücut oranları temiz; ancak kafadaki askı kancası boynuz gibi kalmış ve orta karede Bekleme pozunda kollar bele/gövdeye doğru içe bükük."
+  },
+  {
+   "ad": "kamyon2",
+   "puan": 8,
+   "kusur": "MTC plus yazısı karşı yanda da düz okunuyor; 225°-270° dorse arkası koyu ve bulanık, ön burun hafif yumuşak."
+  },
+  {
+   "ad": "kopek3",
+   "puan": 5,
+   "kusur": "45° ve 90° açılarda baş eğik; 135° ve 315° açılarda başın görünmeyen yanı erimiş yüzsüz bir leke, sol bacaklar biraz ince."
+  },
+  {
+   "ad": "minibus5",
+   "puan": 4,
+   "kusur": "Fotoğrafta önü kesik olduğu için 135°-225° ön burun oluşmamış, farlar yok, ön tekerlek erimiş ve yalnızca 2 teker algılanabilmiş."
+  },
+  {
+   "ad": "otobus4",
+   "puan": 8,
+   "kusur": "Ön ve yanlar net, yazılar düzgün aynalanmış; 90°-135° arka yüz koyu ve bulanık."
+  },
+  {
+   "ad": "rex4",
+   "puan": 8,
+   "kusur": "Tüm açılardan biçim ve doku tutarlı; ancak ayak altındaki kaide modele yapışık ve kuyruk ucunda pembe-beyaz leke var."
+  },
+  {
+   "ad": "taze_gitar",
+   "puan": 6,
+   "kusur": "Gövde biçimi iyi fakat fotoğraftaki gitar standı sapın iki yanında siyah dikensi çıkıntılar oluşturmuş; arkada ses deliği izi hafifçe seçiliyor."
+  },
+  {
+   "ad": "taze_kedi",
+   "puan": 5,
+   "kusur": "İnsan figürü olmasına rağmen 'esya' sanılıp iskeletsiz kurulmuş; yanlarda bacaklar düz/şişkin ve sarı ponpon bacakta leke yapmış."
+  },
+  {
+   "ad": "taze_koltuk",
+   "puan": 5,
+   "kusur": "Ön ve arka doku temiz; ancak 90°, 135°, 225°, 270° açılarda sandalye belirgin biçimde arkaya doğru yatık."
+  },
+  {
+   "ad": "trex35",
+   "puan": 8,
+   "kusur": "Tüm açılardan tutarlı ve dinozor biçimi korunmuş; 135°-180° görünmeyen baş yanı hafif bulanık."
+  },
+  {
+   "ad": "ucak3",
+   "puan": 6,
+   "kusur": "0° ve 45° temiz; 135°, 180°, 225° açılarında kanatlar dalgalı/erimiş, iniş takımı topaklanmış ve karşı yandaki UNITED yazısı bulanık."
+  },
+  {
+   "ad": "z_godot_oyna_bolumu",
+   "puan": 6,
+   "kusur": "Araba ve köpek kontrolleri çalışıyor; ancak arabada tavan/cam bembeyaz ve arka bulanık, 3. karede köpeğin baş arkası/ensesi erimiş ve lekeli."
+  }
+ ],
+ "ek_bulgular": [
+  {
+   "onem": "yuksek",
+   "bulgu": "Hareketli cansız model GLB olarak dışa aktarılıp geri açıldığında tur bilgisi 'undefined' oluyor; bu yüzden geri açılan araba veya dolap kendi türünün kütüphane hareketlerini alamayıp genel 'esya' gibi davranıyor.",
+   "kanit": "9b_collada_glb_geri_acma_ek_ayarlar.txt ('Turuncu kas arabası ... tur undefined', 'Gotik dolap ... tur undefined') ve disrig.js (G.userData nesnesinde cansızlar için tur alanı atanmıyor)."
+  },
+  {
+   "onem": "yuksek",
+   "bulgu": "Kedi kapüşonlu insan fotoğrafı yanlışlıkla 'esya' olarak tanınmış ve iskeletsiz kurulmuş.",
+   "kanit": "1_tanima_ve_hareket.txt (taze_kedi: tur:'esya', et:'çizgi film karakteri', kemik:1) ve taze_kedi görseli."
+  },
+  {
+   "onem": "orta",
+   "bulgu": "Tost bildirimleri alt sekme çubuğunun hemen üstünde çıktığı için alt kısımdaki hareket satırlarını ve düğmeleri geçici olarak kapatıyor.",
+   "kanit": "1_cansiz_ve_hazir_2 (kare 1, 4, 5), 3_her_tur_kutuphane_0 ve 3_her_tur_kutuphane_1 görselleri."
+  },
+  {
+   "onem": "orta",
+   "bulgu": "Görünüm açılır menüsü küçük ekran yüksekliğinde sığmıyor ve en alttaki Işık seçenekleri kesiliyor.",
+   "kanit": "0_ekranlar_2 (4. kare)."
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "Collada ve GLB test çıktısında Three.js kütüphanesinin birden fazla kopyasının yüklendiği uyarısı görünüyor.",
+   "kanit": "9b_collada_glb_geri_acma_ek_ayarlar.txt ('THREE.WARNING: Multiple instances of Three.js being imported.')."
+  }
+ ],
+ "ozet": "Arayüz yenilemesi, kaymayan ayar çubukları, hız ve Mixamo indirme seçenekleri, hazır 588 model ve hareket kütüphanesi (403 insan + canlı/cansız) kodda ve testlerde başarıyla çalışıyor. Ancak fotoğraftan 3B üretiminde ve cansız parça kesiminde telefonda hemen göze çarpacak kusurlar duruyor: aslan ve köpeğin görünmeyen yüz/baş yanları erimiş, tacın arkası ve turuncu arabanın önü çamurlaşmış, fincan ve koltuklar yana/arkaya yatık, dolap kapağı sadece iç paneli kesmiş, yeni denenen kedi figürü insan yerine eşya sanılmış. Ayrıca GLB geri açmada cansız türünün kaybolması düzeltilmeli.",
+ "model": "gemini-4-hydrogen",
+ "jeton": 259412
+}

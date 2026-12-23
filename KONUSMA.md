@@ -246,3 +246,14 @@ Arayuzun genel yapisi, kaymayan ayar cubuklari, insan hareket kutuphanesi (403) 
 Arayüz yenilemesi, kaydırmada bozulmayan çubuklar, hız ayarı, Mixamo indirme seçenekleri, ek araçlar ve 588 hazır model sağlam ilerleme gösteriyor. Ancak denetimden geçemiyor: 9c hayvan/cansız kütüphane testi çöktü, 37 cansız fotoğraf levhasının 35'i 'GORUNTU URETILEMEDI' oldu, dolap otomatik kapak/çekmece ayırmada çift kapak ve kopuk desen hataları var, bazı canlı ve taze modellerde (taze_kaplumbaga, aslan6, kopek3, fincan, heli6, minibus5, insan4) ciddi geometri/yüz kusurları sürüyor ve dolapta yanlış tost ('Kapı olarak kuruldu.') çıkıyor.
 
 [Ayrıntılı rapor ve görüntüler](20261223-2153-bcc6f93)
+
+
+---
+
+## 🔵 Gemini denetledi · 23.12 23:10
+
+**6 geçti, 2 kaldı, 1 bakılamadı**
+
+Arayüz yenilemesi, kaymayan ayar çubukları, hız ve Mixamo indirme seçenekleri, hazır 588 model ve hareket kütüphanesi (403 insan + canlı/cansız) kodda ve testlerde başarıyla çalışıyor. Ancak fotoğraftan 3B üretiminde ve cansız parça kesiminde telefonda hemen göze çarpacak kusurlar duruyor: aslan ve köpeğin görünmeyen yüz/baş yanları erimiş, tacın arkası ve turuncu arabanın önü çamurlaşmış, fincan ve koltuklar yana/arkaya yatık, dolap kapağı sadece iç paneli kesmiş, yeni denenen kedi figürü insan yerine eşya sanılmış. Ayrıca GLB geri açmada cansız türünün kaybolması düzeltilmeli.
+
+[Ayrıntılı rapor ve görüntüler](20261223-2310-bcf6eda)

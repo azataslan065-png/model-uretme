@@ -257,3 +257,14 @@ Arayüz yenilemesi, kaydırmada bozulmayan çubuklar, hız ayarı, Mixamo indirm
 Arayüz yenilemesi, kaymayan ayar çubukları, hız ve Mixamo indirme seçenekleri, hazır 588 model ve hareket kütüphanesi (403 insan + canlı/cansız) kodda ve testlerde başarıyla çalışıyor. Ancak fotoğraftan 3B üretiminde ve cansız parça kesiminde telefonda hemen göze çarpacak kusurlar duruyor: aslan ve köpeğin görünmeyen yüz/baş yanları erimiş, tacın arkası ve turuncu arabanın önü çamurlaşmış, fincan ve koltuklar yana/arkaya yatık, dolap kapağı sadece iç paneli kesmiş, yeni denenen kedi figürü insan yerine eşya sanılmış. Ayrıca GLB geri açmada cansız türünün kaybolması düzeltilmeli.
 
 [Ayrıntılı rapor ve görüntüler](20261223-2310-bcf6eda)
+
+
+---
+
+## 🔵 Gemini denetledi · 24.12 00:47
+
+**8 geçti, 4 kaldı, 1 bakılamadı**
+
+Arayüz sadeleştirmesi, kaymayan ayar çubukları, 588 hazır model (özellikle taç, dolap, araçlar), Collada/Unity FBX/PNG/video dışa aktarma ve hareket kütüphanesi büyük ölçüde iyi çalışıyor. Ancak köke alınmadan önce çözülmesi gereken ciddi hatalar var: (1) Godot Oyna penceresi testte kapanmayıp ekranı kilitledi (kapandı false), (2) kaydet/aç testinde SORUN 1 çıktı, (3) taze_lamba kırık ve çift gövdeli, taze_kedi insan olduğu hâlde eşya sayıldı, (4) c_dolap1 otomatik çekmece ayırma horozlu çekmeceyi ikiye bölüp orta paneli sol çekmeceye kattı, (5) kamyon2 ve ucak3 yazıları arkada ters/ayna kaldı, (6) fincan devrik, c_firin1 kâğıt gibi ince, c_telefon1 ahizesiz, heli6 çift kuyruk artıklı ve GLB geri açılınca model türü (tur) kayboluyor. Ayrıca kol açıklığı, kırpma, tekrar ve T-duruşu dışa aktarma test edilmeli.
+
+[Ayrıntılı rapor ve görüntüler](20261224-0047-5751023)

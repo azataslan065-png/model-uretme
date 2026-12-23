@@ -1,89 +1,114 @@
 # Gemini denetim raporu
-23.12.2026 23:10 · sürüm `bcf6eda` · gemini-4-hydrogen
+24.12.2026 00:47 · sürüm `5751023` · gemini-helium
 
-**6 geçti, 2 kaldı, 1 bakılamadı**
+**8 geçti, 4 kaldı, 1 bakılamadı**
 
-Arayüz yenilemesi, kaymayan ayar çubukları, hız ve Mixamo indirme seçenekleri, hazır 588 model ve hareket kütüphanesi (403 insan + canlı/cansız) kodda ve testlerde başarıyla çalışıyor. Ancak fotoğraftan 3B üretiminde ve cansız parça kesiminde telefonda hemen göze çarpacak kusurlar duruyor: aslan ve köpeğin görünmeyen yüz/baş yanları erimiş, tacın arkası ve turuncu arabanın önü çamurlaşmış, fincan ve koltuklar yana/arkaya yatık, dolap kapağı sadece iç paneli kesmiş, yeni denenen kedi figürü insan yerine eşya sanılmış. Ayrıca GLB geri açmada cansız türünün kaybolması düzeltilmeli.
+Arayüz sadeleştirmesi, kaymayan ayar çubukları, 588 hazır model (özellikle taç, dolap, araçlar), Collada/Unity FBX/PNG/video dışa aktarma ve hareket kütüphanesi büyük ölçüde iyi çalışıyor. Ancak köke alınmadan önce çözülmesi gereken ciddi hatalar var: (1) Godot Oyna penceresi testte kapanmayıp ekranı kilitledi (kapandı false), (2) kaydet/aç testinde SORUN 1 çıktı, (3) taze_lamba kırık ve çift gövdeli, taze_kedi insan olduğu hâlde eşya sayıldı, (4) c_dolap1 otomatik çekmece ayırma horozlu çekmeceyi ikiye bölüp orta paneli sol çekmeceye kattı, (5) kamyon2 ve ucak3 yazıları arkada ters/ayna kaldı, (6) fincan devrik, c_firin1 kâğıt gibi ince, c_telefon1 ahizesiz, heli6 çift kuyruk artıklı ve GLB geri açılınca model türü (tur) kayboluyor. Ayrıca kol açıklığı, kırpma, tekrar ve T-duruşu dışa aktarma test edilmeli.
 
 ## Şartlar
-### ✅ Geçti: Mixamo hareketlerinin karşılığı olarak tüm canlı ve cansız türler için geniş hareket kütüphanesi, kullanıcı Mixamo dosyası yükleme ve ilgili hareket ayarları
-kutupsay.js (403 insan, 33 dört ayaklı, 8 kuş, 8 dinozor, 6 balık, 9 örümcek), nesneh.js (cansız hareketleri), aktarim.js ve app.js (FBX/GLB/BVH/ZIP yükleme), 0_ekranlar_1 (kare 4-5), 5_cubuk_hareket_ayari_indirme_secenekleri.txt (kütüphaneden ekleme, hız, ayna, yerinde, T duruşlu FBX yükleme), 9c_yazi_ve_kutuphane_hareketleri.txt (19 türde ekleme).
+### ❌ Kaldı: Görev 1a: Canlı ve cansız için kapsamlı hareket kütüphanesi
+kutupsay.js içinde 403 insan, 33 dört ayaklı, 8 kuş, 8 dino, 6 balık, 9 örümcek ve 9c_yazi_ve_kutuphane_hareketleri.txt içinde araç/kapılı/eşya hareketleri var. Ancak app.js içinde yılana kütüphane sekmesi kapalı (kutup=u.rig!=='yilan'), 9c çıktısında yazıdan kurulan gardırop ve masa lambasına Havada süzülme ve Zıplama verilmiş, 9b çıktısında GLB geri açılınca araba ve dolapta tur alanı undefined oluyor.
 
-### ❌ Kaldı: Görsel yüklenince yüz, kafa, görünmeyen taraf ve biçim bozulmalarının giderilmesi
-aslan6 (135° ve 180° açılarda başın görünmeyen yanı erimiş kütle, arka bacak eksik/güdük), kopek3 (135° ve 315° açılarda baş yanı yüzsüz bulanık leke; z_godot_oyna_bolumu 3. kare ensede leke), c_tac2 (90°-225° arkası koyu kahverengi erimiş), c_araba2 (180°-270° ön yüz tamamen erimiş), fincan (90°-270° arası ~45° yan yatık), c_koltuk1 ve taze_koltuk (90°-270° arkaya yatık), taze_kedi ('esya' sanılıp iskeletsiz kurulmuş), taze_gitar (stand sapta siyah çıkıntılar yapmış).
+**Düzeltme:** Yılana da kütüphane açılmalı, tur.js içindeki adTur fonksiyonuna mobilya ve aydınlatma kelimeleri eklenip saçma zıplama/süzülme varsayılanları kaldırılmalı, disrig.js GLB geri açarken tur bilgisini korumalı.
 
-**Düzeltme:** Baş/yüz tahmini için tek fotoğrafta görünmeyen yüz aynalaması yerine simetrik doku/geometri tamamlanması güçlendirilmeli; fincan, koltuk ve dolap gibi nesnelerde taban düzeltmesi (tabanEgim/onEgik) tekrar ayarlanmalı; kedi kapüşonlu insan gibi modellerin insan olarak tanınması iyileştirilmeli.
+### ✅ Geçti: Görev 1b: Kullanıcının kendi Mixamo dosyasını yüklemesi (FBX, GLB, BVH, ZIP) ve iskelet aktarımı
+0_ekranlar_1 görüntüsünde Mixamo dosyanı yükle (FBX, GLB, BVH) düğmesi görünüyor; 5_cubuk_hareket_ayari_indirme_secenekleri.txt çıktısında T duruşlu FBX yükleme geçti ([null,'@oz-my0nafoc0',3]); aktarim.js iskelet eşleme yapıyor. Not: GLB ve BVH yüklemesi test edilmemiş ve düğme yalnız insan iskeletinde açık.
 
-### ✅ Geçti: Arayüzün yeniden tasarlanması: çok butonlu seçeneklerin açılır kapanır menüye ve tutarlı düzene alınması
-index.html, cubuk.js ve app.js'de tek göz ikonu altında birleşen görünüm/ışık menüsü (0_ekranlar_2 kare 4), özetli akordeon başlıklar (0_ekranlar_0 kare 5, 1_cansiz_ve_hazir_0 kare 4-5), kompakt satırlı hareket listesi (0_ekranlar_1), kaydırmalı panel tutamacı ve başlık çubuğu.
+### ❌ Kaldı: Görev 2: Görselden 3B üretimde kafa/yüz ve çok açılı bozulmaların giderilmesi
+taze_lamba (45°-315°) kırık/havada asılı ve çift gövdeli. fincan (45°-315°) yana devrik, kulp ve kaşık erimiş. c_dolap1 (90°,180°,270°) yanlarda/arkada kopya çekmece ve horoz var, arka mavi-gri. c_firin1 (90°,270°) kâğıt gibi ince ve arka siyah yorgan dokulu. c_telefon1 ahizesi tamamen eksik. heli6 (135°) çift kuyruk/kanat artığı ve kırık pervaneli. kamyon2 (135°,180°) ve ucak3 (180°,225°) yazıları ters/ayna. aslan6 (90°,135°) ve kopek3 (135°) yüz/baş ezik veya silik. taze_kedi insan olduğu hâlde 1_tanima_ve_hareket.txt içinde esya olarak tanınmış.
 
-### ✅ Geçti: Sağa sola kaydırılan çubuklar yüzünden istemeden ayar bozulmasının önlenmesi
-cubuk.js (dikey kaydırma kilidi, 14 px yatay eşik, eksi/artı adım düğmeleri, sayıya dokunup yazma/sıfırlama), 0_ekranlar_0 (6. kare), 0_ekranlar_1 (1. kare), 5_cubuk_hareket_ayari_indirme_secenekleri.txt (dikey ve çapraz harekette ayar değişmez, dokununca sıçramaz, geri/ileri al ve sayı yazma TAMAM).
+**Düzeltme:** taze_lamba ve fincan gibi ayrık/eğik nesnelerde maske ve gövde bütünlüğü düzeltilmeli; bulkap ve onAyna mantığı gözden geçirilmeli; yaziKutu'nun kamyon2/ucak3 yazılarını yakalayıp minibus5 penceresini yazı sanmaması sağlanmalı; taze_kedi için insan sınıflaması iyileştirilmeli.
 
-### ✅ Geçti: Hareketler için hız ayarı ve Mixamo'nun sunduğu indirme seçeneklerinin (FBX, Unity FBX, Collada, Skin, FPS, Keyframe Reduction, Pose) eklenmesi
-app.js, export.js, dae.js, 0_ekranlar_1 (hareket hızı kaydırıcısı ve oynatma çubuğunda 1x düğmesi), 0_ekranlar_2 (kare 1-2 Aktar sekmesinde FBX, Görünüm/Skin, FPS, Kare azaltma), 5_cubuk_hareket_ayari_indirme_secenekleri.txt (hız 2x, görünümsüz, 60 FPS, azaltma, FBX geri yükleme TAMAM), 9b_collada_glb_geri_acma_ek_ayarlar.txt (Collada geri açma TAMAM).
+### ✅ Geçti: Görev 3a: Arayüzün sadeleşmesi ve açılır-kapanır menüler
+0_ekranlar_0/1/2 ve 1_cansiz_ve_hazir_0 görüntülerinde ayarlar açılır-kapanır başlıklara (Vücut, Yüz, Hareket ayarları, İskelet ve kareler) ve tek görünüm menüsüne (0_ekranlar_2) toplanmış. Küçük kusur olarak 1_cansiz_ve_hazir_2 ve 3_her_tur_kutuphane_0/1 görüntülerinde tost mesajı alt satırdaki düğmelerin üstünü örtüyor.
 
-### ✅ Geçti: Uygun görülen başka faydalı ayar ve özelliklerin eklenmesi
-app.js ve kutuphane.js'de hareketleri art arda bağlama (birleştirme), mevcut pozu ayrı sabit model yapma, şeffaf PNG resim ve MP4/WebM video çekimi, hazır malzeme şablonları (1_cansiz_ve_hazir_0 kare 5), dış iskeletli GLB açma (disrig.js); 9b_collada_glb_geri_acma_ek_ayarlar.txt (birleştirme, poz sabitleme, resim, video TAMAM).
+### ✅ Geçti: Görev 3b: Çubukların yanlışlıkla kaymaması ve hassas kontrol
+5_cubuk_hareket_ayari_indirme_secenekleri.txt çıktısında dikey kaydırma (69→231), çapraz dokunuş ve dokununca sıçramama geçti; geri/ileri al, + düğmesi ve sayı yazma doğrulandı. 0_ekranlar_0/1 görüntülerinde -/+ düğmeleri ve sayı giriş kutusu (178, Tamam, Sıfırla) görünüyor.
 
-### ✅ Geçti: Her canlı ve cansız nesne için daha fazla hazır ve detaylı model eklenmesi
-hazir.js, 1_cansiz_ve_hazir_0 ('588 model içinde ara' ve gruplar; taç, dolap, kapı modelleri), 1_cansiz_ve_hazir_1 (dolap, araba, kaplan), 3_her_tur_kutuphane_0 ve 3_her_tur_kutuphane_1 (19 farklı türden hazır detaylı modeller), 7_hazir_modeller_kapi_tac_dolap_araba.txt, 9c_yazi_ve_kutuphane_hareketleri.txt.
+### ❔ Bakılamadı: Görev 4a: Hareket hızı ve diğer hareket ayarları
+5_cubuk_hareket_ayari_indirme_secenekleri.txt çıktısında yalnız hız 2×, ayna+yerinde ve kaydet/aç kalıcılığı doğrulandı. 0_ekranlar_1 görüntüsünde Kolların gövdeden açıklığı ve Baştan kırp görünüyor ancak kol açıklığı, baştan/sondan kırpma ve tekrar anahtarının sonuçlarını doğrulayan test satırı yok.
 
-### ❌ Kaldı: Cansız nesnelerin (kapı, dolap, taç, araba gibi) hem hazır hem fotoğraftan detaylı incelenip sorunsuz çalışması
-Hazır modeller (1_cansiz_ve_hazir_0 ve 1) ve c_kapi2 temiz; ancak fotoğraftan kurulanlarda c_tac2 (arkası çamur), c_araba2 (önü erimiş), c_dolap2 (gövde arkaya yatık; 2_kapaklari_acik_c_dolap2 kapının sadece iç altıgenini kesip garip açmış), 2_kapaklari_acik_c_dolap1 (sol üst çekmece orta sabit panoyla birleşik açılmış), c_koltuk1/taze_koltuk (arkaya yatık), fincan (45° yatık), c_firin1 (aşırı yassı), c_telefon1 (ahize kayıp) kusurlu.
+**Düzeltme:** 5_cubuk testine kol açıklığı, baştan/sondan kırpma ve tekrarlama doğrulaması eklenmeli.
 
-**Düzeltme:** bulkap.js derz bölütlemede sabit orta pano ayırımı ve kapı dış çerçeve tespiti iyileştirilmeli; fotoğraftan taç/araba arka-ön tahmini ve taban düzeltmesi elden geçirilmeli.
+### ✅ Geçti: Görev 4b: Mixamo indirme seçenekleri (Skin, FPS, Keyframe Reduction, Pose, Collada, Unity FBX, GLB/glTF/OBJ/STL/USDZ/LOD/Godot) 
+0_ekranlar_2 görüntüsünde Görünüm (Skin), FPS ve Kare azaltma var. 5_cubuk çıktısında görünümsüz, 24/60 FPS, azaltma, Unity FBX ve FBX geri yükleme geçti. 9b çıktısında Collada (.dae) sapmasız açıldı. 3_kaydet_ac çıktısında 6 biçim boyutlarıyla üretildi. Not: T duruşuyla dışa aktarma (poz:'t') ayrıca test edilmemiş.
 
-### ❔ Bakılamadı: Her aşamanın test edilmesi, ekran görüntülerinin derlenmesi ve Gemini ile baştan aşağı kontrol edilmesi
-1-9c arası otomatik test çıktıları ve 37 adet ekran görüntüsü üretilmiş; ancak uygulamanın gerçek telefon/APK ortamında denendiğine ve önceki adımlarda Gemini ile kontrol sürecine dair doğrulanabilir kayıt yok.
+### ✅ Geçti: Görev 5: Ek ayarlar (hareket birleştirme, poz sabitleme, PNG, video, geri/ileri al, yüz yönü düzeltme) 
+9b_collada_glb_geri_acma_ek_ayarlar.txt çıktısında insan, kaplan ve Gotik dolap için hareket birleştirme, poz sabitleme, PNG resim ve video (video/mp4, 362 KB) geçti. 5_cubuk çıktısında geri/ileri al geçti. Not: Yüz yönü (basDuzelt) düğmesi kodda var ama test çıktısı yok.
 
-**Düzeltme:** Fiziksel telefonda (özellikle fotoğraf motoru, video kaydı ve Godot açılışı) el ile kontrol edilmeli.
+### ✅ Geçti: Görev 6: Her nesne için daha fazla hazır ve detaylı model
+1_cansiz_ve_hazir_0 görüntüsünde 588 hazır model görünüyor; Kraliyet tacı, Gotik dolap, Turuncu kas arabası, Kaplan ve Pervazlı oda kapısı detaylı. Küçük kusurlar: 3_her_tur_kutuphane_0 içindeki Köknar ağacı çok cılız, 3_her_tur_kutuphane_1 içindeki Muz yatay zincir gibi birleşik tuhaf, 1_cansiz_ve_hazir_1 içinde Gotik dolap içi rafsız düz kutu.
+
+### ❌ Kaldı: Cansız nesnelerin (kapı, dolap, taç, araba) detaylı incelemesi
+Hazır modeller iyi olsa da fotoğraftan üretilenlerde ciddi kusurlar var: 2_kapaklari_acik_c_dolap1 ve 9_fotograftan_dolapta_kapi_cekmece_bulma.txt çıktısında üst sol çekmece orta paneli de içine almış, alttaki horozlu çekmece ortadan ikiye bölünmüş. c_dolap2 yanlarda erimiş çıkıntılı, kapak dar açılıyor. c_tac2 haç erimiş ve yanlardan top gibi. c_araba2 ön far/ızgara çizimi kaba, ön tekerler ezik. golfA arkası çok kaba (z_godot_oyna_bolumu) ve 3_kaydet_ac çıktısı SORUN 1 verdi.
+
+**Düzeltme:** bulkap.js çekmece/kapak ayırma mantığı c_dolap1 üzerinde düzeltilmeli, c_dolap2 yan erimesi ve araç ön/arka boyaması iyileştirilmeli, 3_kaydet_ac içindeki SORUN 1 giderilmeli.
+
+### ❌ Kaldı: Godot (Oyna) bölümü ve türüne göre kontroller
+4_oyun_kontrolleri_0/1/2 görüntülerinde türe göre kontroller düzgün görünüyor. Ancak 4_godot.txt çıktısında golfA için 'kapandı false' hatası alındı; Oyna iframe'i kapanmayıp #ur dahil tüm tıklamaları engelledi ve oyn.mjs 30 sn zaman aşımıyla çöktü. Ayrıca motosiklette gidon yerine araba direksiyonu var (4_oyun_kontrolleri_0) ve Viking teknesinin içi suyla dolmuş gibi görünüyor (4_oyun_kontrolleri_1).
+
+**Düzeltme:** Oyna bölümünün Kapat düğmesi ve iframe kaldırma akışı düzeltilmeli; motosiklet için gidon görünümü ve gemi için taban/su yüksekliği iyileştirilmeli.
+
+### ✅ Geçti: Hesap, sınır, ücret ve dış servis olmaması
+app.js, hazir.js ve yerel3b.js kod farkında hesap, giriş, ücret veya ücretli dış servis yok. Hazır modeller ücretsiz statik adresten (hazir/) iniyor.
+
+### ✅ Geçti: Adım adım test ve ekran görüntülerinin derlenip denetlenmesi
+39 ekran ve model levhası ile 11 test çıktısı derlendi ve bu denetime sunuldu. Not: Testlerde çıkan kapandı false ve SORUN 1 hataları henüz giderilmedi.
 
 ## Görüntüler
-- **aslan6** (3/10): 135° ve 180° açılarda başın görünmeyen yanı erimiş ve şekilsiz bir kütleye dönmüş; arka bacaklardan biri eksik, diğeri havada kısa güdük.
-- **c_tac2** (3/10): 0° ve 45° güzel; ancak 90°, 135°, 180°, 225° açılarında tacın arka yarısı tamamen koyu kahverengi çamur gibi erimiş, tepedeki haç bozulmuş.
-- **2_kapaklari_acik_c_dolap2** (4/10): Kapının dış çerçevesi yerine sadece ortadaki küçük altıgen panel kesilip hafif aralanmış; dolap gövdesi yan açılardan arkaya yatık görünüyor.
-- **c_araba2** (4/10): 0°-90° arası düzgün; ancak 180°, 225°, 270° açılarda aracın ön yüzü (farlar, ızgara, tampon) oluşmamış, erimiş turuncu leke halinde.
-- **c_dolap2** (4/10): 45°, 90°, 135°, 225°, 270° açılarda dolap belirgin biçimde arkaya yatık duruyor; yan yüzeyler bulanık ve şeritli.
-- **fincan** (4/10): 90°, 135°, 225°, 270° açılarda fincan ve tabak ~45° yan yatmış duruyor; altı koni gibi kalınlaşmış ve kaşık tabağa yapışmış.
-- **minibus5** (4/10): Fotoğrafta önü kesik olduğu için 135°-225° ön burun oluşmamış, farlar yok, ön tekerlek erimiş ve yalnızca 2 teker algılanabilmiş.
-- **c_koltuk1** (5/10): Ön ve arka doku temiz; ancak 90°, 135°, 225°, 270° açılarda sandalye belirgin biçimde arkaya doğru yatık.
-- **c_telefon1** (5/10): Solda asılı duran ahize tamamen kayıp; konuşma borusu ön yüze yapışık basık kalmış, üstteki ziller belirsiz tümseklere dönüşmüş.
-- **kopek3** (5/10): 45° ve 90° açılarda baş eğik; 135° ve 315° açılarda başın görünmeyen yanı erimiş yüzsüz bir leke, sol bacaklar biraz ince.
-- **taze_kedi** (5/10): İnsan figürü olmasına rağmen 'esya' sanılıp iskeletsiz kurulmuş; yanlarda bacaklar düz/şişkin ve sarı ponpon bacakta leke yapmış.
-- **taze_koltuk** (5/10): Ön ve arka doku temiz; ancak 90°, 135°, 225°, 270° açılarda sandalye belirgin biçimde arkaya doğru yatık.
-- **2_kapaklari_acik_c_dolap1** (6/10): 5 çekmece açılıyor fakat sol üst çekmece ortadaki sabit panoyu da içine alarak geniş açılmış; alttaki horoz motifi iki çekmece arasında bölünmüş.
-- **c_firin1** (6/10): Ön yüz net; ancak 90° ve 270° yan açılardan gövde derinliği aşırı ince ve yassı kalmış.
-- **golfA** (6/10): Ön ve sağ yan iyi ama tavan ve ön cam aşırı beyaz parlıyor; 180°-270° arka yüz çok bulanık ve erimiş.
-- **taze_gitar** (6/10): Gövde biçimi iyi fakat fotoğraftaki gitar standı sapın iki yanında siyah dikensi çıkıntılar oluşturmuş; arkada ses deliği izi hafifçe seçiliyor.
-- **ucak3** (6/10): 0° ve 45° temiz; 135°, 180°, 225° açılarında kanatlar dalgalı/erimiş, iniş takımı topaklanmış ve karşı yandaki UNITED yazısı bulanık.
-- **z_godot_oyna_bolumu** (6/10): Araba ve köpek kontrolleri çalışıyor; ancak arabada tavan/cam bembeyaz ve arka bulanık, 3. karede köpeğin baş arkası/ensesi erimiş ve lekeli.
-- **0_ekranlar_2** (7/10): 1. karede Dalga dansı pozunda kol kafaya çok yakın geçiyor; 4. karede açılır görünüm menüsü taşarak alttaki Işık seçeneklerini kesmiş.
-- **c_dolap1** (7/10): Ön yüz temiz; 90° ve 270° yanlarda koyu lekelenme, 180° arka yüzde ise ön çekmece ve horoz deseninin soluk hayaleti görünüyor.
-- **heli6** (7/10): Gövde ve pervane iyi; iniş takımları erimiş ve eksik, 135°-225° açılarında gövde yanı hafif lekeli/şişkin.
-- **insan4** (7/10): Tüm açılardan vücut oranları temiz; ancak kafadaki askı kancası boynuz gibi kalmış ve orta karede Bekleme pozunda kollar bele/gövdeye doğru içe bükük.
-- **1_cansiz_ve_hazir_2** (8/10): Kapı ve dolap hareketleri görünüyor ancak alt kısımdaki tost bildirimleri hareket listesinin alt satırlarını geçici olarak kapatıyor.
-- **3_her_tur_kutuphane_0** (8/10): Modeller ve eklenen hareketler temiz; Köknar ağacı tek ağaç yerine 3 gövde halinde ve tost bildirimi alt satırları örtüyor.
-- **3_her_tur_kutuphane_1** (8/10): Modeller ve hareketler çalışıyor; Muz modelinde ana demet yanında yerde dizili fazladan muzlar var ve tost bildirimi alt satırı örtüyor.
-- **c_canta1** (8/10): Ön ve arka doku gayet iyi; 45°, 90°, 270° açılarda saplarda küçük sivri çıkıntılar bulunuyor.
-- **kamyon2** (8/10): MTC plus yazısı karşı yanda da düz okunuyor; 225°-270° dorse arkası koyu ve bulanık, ön burun hafif yumuşak.
-- **otobus4** (8/10): Ön ve yanlar net, yazılar düzgün aynalanmış; 90°-135° arka yüz koyu ve bulanık.
-- **rex4** (8/10): Tüm açılardan biçim ve doku tutarlı; ancak ayak altındaki kaide modele yapışık ve kuyruk ucunda pembe-beyaz leke var.
-- **trex35** (8/10): Tüm açılardan tutarlı ve dinozor biçimi korunmuş; 135°-180° görünmeyen baş yanı hafif bulanık.
-- **0_ekranlar_0** (9/10): Arayüz düzenli ve okunaklı; yalnız 2. karede üstte kalan yazı kaydırma sonucu kesilmiş görünüyor.
-- **0_ekranlar_1** (9/10): Hareket ayarları, hız çubuğu, Mixamo yükleme ve arama düzenli; sayı girme kutusu net.
-- **1_cansiz_ve_hazir_0** (9/10): Hazır sekmesi, arama, taç ve dolap modelleri ile malzeme ayarları temiz ve net.
-- **1_cansiz_ve_hazir_1** (9/10): Gotik dolap kapakları, Turuncu kas arabası ve Kaplan düzgün ve net görünüyor.
-- **c_gramofon1** (9/10): Tüm açılardan biçim ve doku oldukça tutarlı; yalnızca sağdaki ince kurma kolu eksik.
-- **c_kapi2** (9/10): Düz kanat olarak gerçek kalınlıkta ve temiz kurulmuş; menteşeden düzgün açılıyor.
-- **c_lamba1** (9/10): Tüm açılardan cam renkleri, oymalar ve gövde biçimi tutarlı; üst kulp yandan hafif geri eğik.
+- **taze_lamba** (1/10): Taze test ağır hata: lamba gövdesi kaide üzerinde havada asılı (kopuk) ve 45°-315° tüm açılarda yatay çubukla bağlı çift lamba gövdesi ve çift şapka üretilmiş.
+- **2_kapaklari_acik_c_dolap1** (2/10): Üst sol çekmece orta paneli de yutmuş; alttaki horozlu çekmece ortadan ikiye bölünmüş ve horoz resmi arkada duvarın üstünde kalmış; çekmece yanları düz gri levha.
+- **fincan** (2/10): 45°-315° her açıda fincan yaklaşık 25 derece yana devrik ve tabak dalgalı yamulmuş; kulp ve kaşık eriyip yapışmış, 180° arkadan şapka gibi görünüyor.
+- **c_firin1** (3/10): 90° ve 270° yanlardan mikrodalga levha gibi aşırı ince; 135°, 180°, 225° arka yüz siyah yorgan/kapitone gibi gerçek dışı.
+- **c_telefon1** (3/10): Fotoğrafın solundaki ahize tamamen kayıp; 90°-270° yanlar ve 180° arka karanlık/çamurlu; üstteki iki zil erimiş, kadran rakamları okunmuyor.
+- **heli6** (3/10): Pervane palleri kırık ve yamuk (90° tek yana kıvrık parça); 135° arka-sağda çift yatay kuyruk/kanat artığı var; iniş kızakları tamamen kayıp.
+- **minibus5** (3/10): Fotoğrafta kesik olan ön kısım 135° ve 180° açılarda tamamen erimiş, pencereler dikey çizgi, far ve ön tekerler yok (teker: 2).
+- **aslan6** (4/10): 90° ve 135° açılarda yüz ve yele ağır ezik/bulanık; 270° arkadan aşırı ince tek çizgi gibi görünüyor; arka sağ bacak fotoğraftaki gibi eksik/kütük.
+- **c_dolap1** (4/10): 90° ve 270° yanlara erimiş çekmece/kulp lekeleri bulaşmış; 180° arka yüz mavi-gri renkli ve öne ait çekmece ile horoz resmi bulanık kopyalanmış.
+- **c_tac2** (4/10): Üstteki haç 45°-315° açılarda eriyip kaybolmuş; 90° ve 270° yanlar çamurlu kahverengi top gibi, alt ağız açıklığı yerine kapalı küre biçiminde.
+- **kamyon2** (4/10): 135° ve 180° sol yanda MTC plus yazısı tamamen ters/ayna; 225° ve 270° arka kapılara yazı parçaları bulanık yayılmış; kırmızı tavan beyazlaşmış.
+- **taze_kedi** (4/10): Taze test: gerçek insan olduğu hâlde esya olarak tanınmış, iskelet yok. 315° açıda yüz yana biraz yayılmış, 90°-270° ponponlar ve kollar sırt çantası gibi birleşmiş, beyaz kaide ayaklara yapışık.
+- **ucak3** (4/10): 180° ve 225° sağ yanda UNITED yazısı ters/bulanık; 90° ve 270° dikey kuyruk eğik ve kanatlar/motorlar dengesiz, iniş takımları erimiş.
+- **1_cansiz_ve_hazir_2** (5/10): 1., 4. ve 5. karelerde tost bildirimi alt sıradaki hareket düğmelerini kapatıyor; 4. karede c_dolap1 çekmeceleri hatalı bölünmüş.
+- **2_kapaklari_acik_c_dolap2** (5/10): Sağ/sol yanlarda erimiş çıkıntı var; kapı açılınca üst kenarda düz ince bir yarık görünüyor ve açı oldukça dar.
+- **c_araba2** (5/10): 135°, 180°, 270°, 315° açılarda ön tekerler ezik/erimiş; 180°, 225°, 270° ön far, ızgara ve plaka çizimi yapay/kaba ve camlar bulanık gri.
+- **c_canta1** (5/10): 90° ve 270° yanlardan çanta dikdörtgen değil üçgen piramit gibi sivri; sap diplerinde 45°-315° her açıda sivri diken gibi çıkıntılar var.
+- **c_dolap2** (5/10): 90°, 135°, 225°, 270° yanlar çamurlu/erimiş ahşap görünümünde ve üst kısımda şişkin çıkıntı var; 180° arka karanlık ve bulanık.
+- **golfA** (5/10): 0°, 45°, 90°, 315° tanınır ancak camlar süt beyazı/bulanık; 180°, 225°, 270° arkada uydurulan stoplar ve boş beyaz plaka kaba ve kutu gibi.
+- **kopek3** (5/10): 0°, 45°, 180°, 315° iyi; ancak 135° açıda yüz/burun tamamen silinip bulanık lekeli olmuş, 270° arkada kuyruk ve bacaklar birbirine fazla yakın.
+- **z_godot_oyna_bolumu** (5/10): Kontroller ve direksiyon dönüşü düzgün; ancak golfA arkası çok kaba (düz kırmızı dikdörtgen ve boş beyaz plaka), görüntünün sağ yarısı boş siyah ve testte kapanmadı.
+- **c_lamba1** (6/10): Üstteki halka/kulp 90°-315° açılarda delikli halka yerine öne eğik dolu bir boyun/çıkıntı olmuş; arka kubbe desenleri bulanık.
+- **insan4** (6/10): 8 yönden oranlar temiz ve arkada çift yüz yok; ancak orta karedeki Bekleme pozunda sağ kol gövdeye fazla sokulup bükülmüş, eller bitişik ve baş tepesinde sivri çıkıntı var.
+- **otobus4** (6/10): Genel form temiz ama yalnız 2 teker bulunmuş; 90° ve 135° arka yüz karanlık bulanık; 180° yan logo silik/ayna.
+- **rex4** (6/10): Form ve bacaklar iyi; ancak fotoğraftaki sergileme altlığı ayaklara yapışık kalmış ve kuyruk ucunda pembe-gri yassı artık var.
+- **trex35** (6/10): Baş ve ağız iyi, çift yüz yok; ancak kuyruk kısa kütük gibi, ayak bilekleri/pençeler kesik ve 90°/270° karın altı karanlık.
+- **0_ekranlar_1** (7/10): Hareket listesi, arama, Mixamo yükleme ve sayı girişi temiz; 6. karede Dalga dansı pozunda karakterin dizleri ve beli biraz tuhaf bükülü.
+- **0_ekranlar_2** (7/10): Aktar ve Modellerim temiz; 1-3. karelerde Dalga dansı kolu göğse yakın/garip geçiyor; 4. karede görünüm menüsü başlığın üzerine biniyor; sağ taraf siyah boş.
+- **3_her_tur_kutuphane_0** (7/10): Köknar ağacı aşırı cılız çubuklardan oluşuyor; her karede tost mesajı alttaki düğmelerin üstüne biniyor.
+- **3_her_tur_kutuphane_1** (7/10): Muz modeli yatay zincir gibi peş peşe birleşmiş tuhaf bir şekil; tost mesajı alttaki düğmeleri örtüyor.
+- **4_oyun_kontrolleri_0** (7/10): Sarı motosiklette gidon yerine araba direksiyonu var; gökyüzündeki beyaz başlık yazıları biraz ince.
+- **4_oyun_kontrolleri_1** (7/10): Viking teknesinin gövde içine su dolmuş gibi görünüyor; köpek balığı sahnesinde üst ufuk çizgisi sert kesiliyor.
+- **4_oyun_kontrolleri_2** (7/10): Pervazlı oda kapısı 2. karede açıldığında kadrajdan üst kısmı taşıyor.
+- **c_gramofon1** (7/10): Fotoğrafın sağındaki kurma kolu tamamen eksik; pirinç huni 135°-225° arkadan matlaşmış ve ahşap üzerindeki etiket silinmiş.
+- **c_kapi2** (7/10): Düz ve kalınlığı düzgün bir kapı kanadı olmuş; ancak fotoğraf kenarındaki koyu lekeler 180° arkaya da kopyalanmış ve ayrı kapı kolu geometrisi yok.
+- **0_ekranlar_0** (8/10): Genel olarak düzenli; 2. karede kaydırmadan dolayı üst satır kesik, Çizim ve Düzenle/Vücut çubukları temiz.
+- **1_cansiz_ve_hazir_1** (8/10): Gotik dolap açılıyor ama içi rafsız düz kutu ve kapak kenarı kâğıt gibi ince; araba ve kaplan çok temiz; son karede kategori yazısı kesik.
+- **c_koltuk1** (8/10): Dört ayak temiz ayrık ve genel form çok tutarlı; 135° ve 180° sırtlık ahşabı biraz lekeli, 45° kolçak biraz kalın.
+- **1_cansiz_ve_hazir_0** (9/10): 588 hazır model listesi temiz, Kraliyet tacı ve Gotik dolap çok detaylı; 2. karede açılır menü yazısı hafif kesik (Kapı ve pen...).
 
 ## Ek bulgular
-- **yuksek:** Hareketli cansız model GLB olarak dışa aktarılıp geri açıldığında tur bilgisi 'undefined' oluyor; bu yüzden geri açılan araba veya dolap kendi türünün kütüphane hareketlerini alamayıp genel 'esya' gibi davranıyor. (9b_collada_glb_geri_acma_ek_ayarlar.txt ('Turuncu kas arabası ... tur undefined', 'Gotik dolap ... tur undefined') ve disrig.js (G.userData nesnesinde cansızlar için tur alanı atanmıyor).)
-- **yuksek:** Kedi kapüşonlu insan fotoğrafı yanlışlıkla 'esya' olarak tanınmış ve iskeletsiz kurulmuş. (1_tanima_ve_hareket.txt (taze_kedi: tur:'esya', et:'çizgi film karakteri', kemik:1) ve taze_kedi görseli.)
-- **orta:** Tost bildirimleri alt sekme çubuğunun hemen üstünde çıktığı için alt kısımdaki hareket satırlarını ve düğmeleri geçici olarak kapatıyor. (1_cansiz_ve_hazir_2 (kare 1, 4, 5), 3_her_tur_kutuphane_0 ve 3_her_tur_kutuphane_1 görselleri.)
-- **orta:** Görünüm açılır menüsü küçük ekran yüksekliğinde sığmıyor ve en alttaki Işık seçenekleri kesiliyor. (0_ekranlar_2 (4. kare).)
-- **dusuk:** Collada ve GLB test çıktısında Three.js kütüphanesinin birden fazla kopyasının yüklendiği uyarısı görünüyor. (9b_collada_glb_geri_acma_ek_ayarlar.txt ('THREE.WARNING: Multiple instances of Three.js being imported.').)
+- **yuksek:** Godot Oyna penceresi testte kapanmadı ve ekranı kilitledi (4_godot.txt içinde golfA için 'kapandı false' ve ardından #ur tıklamasında iframe engeli yüzünden Timeout 30000ms hatası.)
+- **yuksek:** Kaydet/aç ve tür değiştirme testinde hata bayrağı (3_kaydet_ac_tur_degistir_disa_aktar.txt sonunda 'SORUN 1' ve golfA tR değerinde 0.066 → 0.065 → 0.067 değişimi.)
+- **yuksek:** Dolapta otomatik kapak/çekmece ayırma (bulkap.js) hatalı bölüyor (2_kapaklari_acik_c_dolap1 görüntüsü ve 9_fotograftan_dolapta_kapi_cekmece_bulma.txt: üst sol çekmece orta paneli de almış, alt horozlu çekmece ortadan ikiye bölünmüş.)
+- **yuksek:** Taze testte lamba tamamen kırık, insan karakter eşya sanıldı (taze_lamba görüntüsünde kopuk ve çift gövde var; 1_tanima_ve_hareket.txt içinde taze_kedi 'tur:esya, et:çizgi film karakteri, kemik:1' olarak kuruldu.)
+- **yuksek:** GLB geri açıldığında araç/dolap türü (tur) kayboluyor (9b_collada_glb_geri_acma_ek_ayarlar.txt içinde Turuncu kas arabası (hareket 4→5) ve Gotik dolap geri açılınca 'tur undefined' oldu; disrig.js tur bilgisini saklamıyor ve her zaman Vitrin dönüşü ekliyor.)
+- **orta:** Yan yazı algılama (yaziKutu) gerçek yazıları kaçırıp pencereyi yazı sanıyor (kamyon2 ve ucak3 görüntülerinde 180°/225° yazılar ters kaldı (warn YZ tetiklenmedi); 1_tanima_ve_hareket.txt içinde minibus5 için sd:0 ile 2 yanlış kutu işaretlendi; yerel3b.js içinde gereksiz console.warn('warn YZ') kalmış.)
+- **orta:** Yazıdan üretilen dolap ve lambaya havada süzülme ve zıplama hareketi veriliyor (9c_yazi_ve_kutuphane_hareketleri.txt içinde 'üç kapılı beyaz gardırop' ve 'masa lambası' için Havada süzülme ve Zıplama eklendi; tur.js adTur fonksiyonu mobilya/aydınlatmayı esya sayıyor.)
+- **orta:** Yılan iskeletinde kütüphane sekmesi kapalı (app.js içinde kutup=u.rig!=='yilan' koşulu nedeniyle yılana kütüphane açılmıyor.)
+- **orta:** Oyun ekranında motosiklet direksiyonu ve tekne içi su sorunu (4_oyun_kontrolleri_0 içinde Sarı motosiklet araba direksiyonu gösteriyor; 4_oyun_kontrolleri_1 içinde Viking teknesi tabanında su görünüyor.)
+- **dusuk:** Tost bildirimi hareket düğmelerinin üstünü örtüyor (1_cansiz_ve_hazir_2 ve 3_her_tur_kutuphane_0/1 görüntülerinde beyaz tost kutusu alt satırdaki hareketleri kapatıyor.)
+- **dusuk:** Test çıktılarında üçüncü parti uyarılar ve kullanılmayan değişken (9b çıktısında 'Multiple instances of Three.js' ve eski ColladaLoader uyarısı, 9c çıktısında GLTFExporter doku birleştirme uyarısı; app.js hareketYukle içinde kullanılmayan us değişkeni.)
+- **dusuk:** AZAT'ın 'hata ortadan kalkana kadar devam' talimatına göre sürüm köke alınmaya hazır değil (4_godot.txt (kapandı false), 3_kaydet_ac (SORUN 1), taze_lamba, c_dolap1, kamyon2/ucak3 ters yazılar ve kol/kırpma/T-duruşu dışa aktarma test eksikleri açık durumda.)
 
 ---
 Bu raporu Gemini yazdı; Claude metnine dokunmadı. "Geçti" kök onayı değildir.

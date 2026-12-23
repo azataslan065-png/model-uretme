@@ -1,0 +1,62 @@
+aslan6 15291 ms {"h":null,"tur":"dort","et":"aslan","rig":"dort","kemik":27,"tost":""} Duruş, Bekleme, Yürüme, Koşu, Dörtnala, Koklama, Kükreme parça düğmesi: false
+sayfa hatası yok
+fincan 18295 ms {"h":null,"tur":"esya","et":"fincan","rig":"ozel","disk":[0.46,0.91,72],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+[k] warn YZ []
+  [k] warn YZ []
+golfA 18877 ms {"h":null,"tur":"araba","et":"araba","rig":"ozel","teker":4,"uz":1.06,"kemik":5,"tost":""} Duruş, Sürüş0,5 sn, Geri gitme0,8 sn, Direksiyon2,4 sn, Motor titreşimi0,5 sn parça düğmesi: true
+sayfa hatası yok
+[k] warn YZ []
+  [k] warn YZ []
+heli6 12685 ms {"h":null,"tur":"heli","et":"helikopter","rig":"ozel","kemik":2,"tost":""} Duruş, Pervane dönüşü2,0 sn, Havada asılı durma4,0 sn, İleri uçuş3,0 sn, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+insan4 10876 ms {"h":null,"tur":"insan","et":"insansı robot","rig":"human","kemik":67,"tost":""} Duruş, Bekleme3,1 sn, Yürüme1,6 sn, Koşu1,2 sn, Depar0,8 sn, Zıplama1,7 sn, Düşme1,5 sn, Oturma1,6 sn, Kalkma1,3 sn, Saldırı1,2 sn, Blok0,9 sn, Ölme4,6 sn, Dans2,3 sn, El sallama4,9 sn, Dönme2,5 sn, Yerden alma2,3 sn, İtme3,3 sn, Çekme1,3 sn, Oturarak bekleme2,0 sn, Tekme1,3 sn, Kılıç1,9 sn, Alkış1,5 sn, Zafer1,8 sn, Konuşma3,6 sn, Çömelerek yürüme2,5 sn parça düğmesi: false
+sayfa hatası yok
+[k] warn YZ [{"k":[217.5,77.5,338.5,102.5],"sd":28.5132542632654,"kal":2.36056338028169,"dol":0.17053317053317052}]
+  [k] warn YZ [{"k":[217.5,77.5,338.5,102.5],"sd":28.5132542632654,"kal":2.36056338028169,"dol":0.17053317053317052}]
+kamyon2 21429 ms {"h":null,"tur":"araba","et":"kamyon","rig":"ozel","teker":6,"uz":1.6,"kemik":7,"tost":""} Duruş, Sürüş0,5 sn, Geri gitme0,8 sn, Direksiyon2,4 sn, Motor titreşimi0,5 sn parça düğmesi: true
+sayfa hatası yok
+kopek3 15828 ms {"h":null,"tur":"dort","et":"köpek","rig":"dort","kemik":27,"tost":""} Duruş, Bekleme, Yürüme, Koşu, Dörtnala, Koklama, Havlama parça düğmesi: false
+sayfa hatası yok
+[k] warn YZ [{"k":[73.5,85.5,100.5,96.5],"sd":3.9696089650277098,"kal":2.5806451612903225,"dol":0.2484472049689441},{"k":[262.5,94.5,284.5,117.5],"sd":4.946155991894361,"kal":2.125,"dol":0.14912280701754385}]
+  [k] warn YZ [{"k":[73.5,85.5,100.5,96.5],"sd":3.9696089650277098,"kal":2.5806451612903225,"dol":0.2484472049689441},{"k":[262.5,94.5,284.5,117.5],"sd":4.946155991894361,"kal":2.125,"dol":0.14912280701754385}]
+minibus5 21234 ms {"h":null,"tur":"araba","et":"minibüs","rig":"ozel","teker":2,"kemik":3,"tost":""} Duruş, Sürüş0,5 sn, Geri gitme0,8 sn, Direksiyon2,4 sn, Motor titreşimi0,5 sn parça düğmesi: true
+sayfa hatası yok
+[k] warn YZ [{"k":[133.5,72.5,205.5,102.5],"sd":0,"kal":2.439655172413793,"dol":0.1600678733031674},{"k":[281.5,93.5,319.5,104.5],"sd":0,"kal":2.1363636363636362,"dol":0.19747899159663865}]
+  [k] warn YZ [{"k":[133.5,72.5,205.5,102.5],"sd":0,"kal":2.439655172413793,"dol":0.1600678733031674},{"k":[281.5,93.5,319.5,104.5],"sd":0,"kal":2.1363636363636362,"dol":0.19747899159663865}]
+otobus4 17316 ms {"h":null,"tur":"araba","et":"otobüs","rig":"ozel","teker":2,"uz":1.48,"kemik":3,"tost":""} Duruş, Sürüş0,5 sn, Geri gitme0,8 sn, Direksiyon2,4 sn, Motor titreşimi0,5 sn parça düğmesi: true
+sayfa hatası yok
+rex4 14462 ms {"h":null,"tur":"dino","et":"tyrannosaurus","rig":"dino","kemik":25,"tost":""} Duruş, Bekleme, Yürüme, Koşu, Kükreme, Isırma parça düğmesi: false
+sayfa hatası yok
+taze_kedi 11883 ms {"h":null,"tur":"esya","et":"çizgi film karakteri","rig":"ozel","disk":[0.08,0.05,-76],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+taze_lamba 20127 ms {"h":null,"tur":"esya","et":"lamba","rig":"ozel","disk":[0.36,0.25,-88],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+trex35 14465 ms {"h":null,"tur":"dino","et":"tyrannosaurus","rig":"dino","kemik":25,"tost":""} Duruş, Bekleme, Yürüme, Koşu, Kükreme, Isırma parça düğmesi: false
+sayfa hatası yok
+ucak3 9182 ms {"h":null,"tur":"ucak","et":"uçak","rig":"ozel","kemik":1,"tost":""} Duruş, Uçuş5,0 sn, Takla3,0 sn, Kalkış3,0 sn, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+[k] warn YZ []
+  [k] warn YZ []
+c_araba2 20602 ms {"h":null,"tur":"araba","et":"araba","rig":"ozel","teker":4,"kemik":5,"tost":""} Duruş, Sürüş0,5 sn, Geri gitme0,8 sn, Direksiyon2,4 sn, Motor titreşimi0,5 sn parça düğmesi: true
+sayfa hatası yok
+c_tac2 23627 ms {"h":null,"tur":"esya","et":"taç","rig":"ozel","disk":[0.82,0.87,23],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+c_dolap1 21648 ms {"h":null,"tur":"kapili","et":"çekmeceli dolap","rig":"ozel","disk":[0.76,0.75,-2],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+c_dolap2 20981 ms {"h":null,"tur":"kapili","et":"dolap","rig":"ozel","disk":[0.28,0.46,-81],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+c_kapi2 6301 ms {"h":null,"tur":"kapili","et":"kapı","rig":"ozel","kemik":1,"tost":"Kapı olarak kuruldu."} Duruş, Kapı açılır1,3 sn, Kapı açılıp kapanır3,4 sn, Sağ menteşeden açılır1,3 sn, Yana kayarak açılır2,8 sn, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+c_telefon1 22588 ms {"h":null,"tur":"esya","et":"telefon","rig":"ozel","disk":[0.8,0.47,-49],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+c_canta1 17285 ms {"h":null,"tur":"esya","et":"çanta","rig":"ozel","disk":[0.32,0.79,-81],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+c_firin1 13665 ms {"h":null,"tur":"kapili","et":"mikrodalga","rig":"ozel","egik":[0.115,0],"disk":[0.15,0.42,-83],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+c_koltuk1 11347 ms {"h":null,"tur":"esya","et":"sandalye","rig":"ozel","disk":[0.38,0.55,81],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+c_gramofon1 14054 ms {"h":null,"tur":"esya","et":"gramofon","rig":"ozel","disk":[0.22,0.24,-63],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+c_lamba1 20340 ms {"h":null,"tur":"esya","et":"lamba","rig":"ozel","disk":[0.22,0.2,-86],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok

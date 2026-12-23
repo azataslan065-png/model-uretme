@@ -31,7 +31,8 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 - [ ] 10i. AZAT telefonda denesin: çizim, oynar parça, yazıyla değiştirme
 - [x] 11a. KÖK (web) güncellendi (23.12 05:10, AZAT onayladı): test 053682a ile aynı kod. Eski kök dosyaları: commit 053682a
 - [x] 11b. APK yerel motoru: `Motor.java` (onnxruntime-android 1.28.0, hızlı çekirdekler), sayfa bağlantısı yerel3b.js `YM()`. Emülatörde gerçek motorla sınandı (`APK dene` iş akışı, kaynak/tools/sina): hesap 23-29 sn (x86, 4 çekirdek), bellek 1,2 GB
-- [ ] 11c. AZAT test APK'sını telefonda denesin -> onaylarsa: kök web + `APK` iş akışı kanal=kok -> Uygulama Merkezi'nden kendisi yayınlar
+- [x] 11c. KÖK web + KÖK APK (23.12 06:15, AZAT test APK'sını indiremeyince 'doğrudan köke al' dedi). Önceki kök web: commit 25858bf
+- [ ] 11d. Telefonda kök APK denemesi: süre, açılıştaki insan yeşil mi (emülatörde yeşildi)
 - [ ] 9. Onaydan sonra kök ve APK güncellensin (köktekinde eski bulut bölümü duruyor)
 - [x] 8. Onayla kök sürüm ve APK (2026-12-22)
 ## Notlar / kararlar

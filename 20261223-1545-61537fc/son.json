@@ -1,0 +1,196 @@
+{
+ "sartlar": [
+  {
+   "sart": "1. Görev: Nesneye uygun hareket setleri",
+   "durum": "kaldi",
+   "kanit": "1_tanima_ve_hareket.txt: insan4 için 25 hareket var; fakat minibus5 ve otobus4 teker:0 çıktığı için yalnız 3 hareket alıyor (Geri gitme, Direksiyon eksik).",
+   "duzeltme": "Otobüs ve minibüste teker algılamasını ve araç hareketlerini düzelt."
+  },
+  {
+   "sart": "1. Görev: Kullanıcı Mixamo yükleme ve ek ayarlar",
+   "durum": "bakilamadi",
+   "kanit": "Kod farkı boş; ekran görüntülerinde yalnız Hareket sekmesinin üst kısmı görünüyor, yükleme ve ayar kanıtı yok."
+  },
+  {
+   "sart": "2. Görev: Nesne kafası, yüz ve gövdenin düzgün çizilmesi",
+   "durum": "kaldi",
+   "kanit": "kopek3 (45°, 90°, 135° ve z_godot_oyna_bolumu), aslan6 (90° bölünmüş yüz, 135° silinmiş yan), taze_ayakkabi (kafada leke çıkıntısı), taze_kedi (erimiş yüz ve kollar).",
+   "duzeltme": "Arka plan gürültü temizliğini ve yan/ön yüz tamamlama kalitesini iyileştir."
+  },
+  {
+   "sart": "3. Görev: Açılır kapanır ve sade arayüz tasarımı",
+   "durum": "bakilamadi",
+   "kanit": "Görsellerde alt 5 sekme (Üret, Düzenle, Hareket, Aktar, Modellerim) görünüyor; açılır kapanır menü ve diğer sekmeler gösterilmedi, kod farkı boş."
+  },
+  {
+   "sart": "3. Görev: Kaydırıcı çubukların istemeden ayarı bozmaması",
+   "durum": "bakilamadi",
+   "kanit": "Görsellerde yalnız zaman çubuğu var; dokunma korumasına dair test veya kod kanıtı yok."
+  },
+  {
+   "sart": "4. Görev: Hareket hız ayarı",
+   "durum": "bakilamadi",
+   "kanit": "Görsellerde ve 1_tanima_ve_hareket.txt çıktısında hız ayarı görünmüyor, kod farkı boş."
+  },
+  {
+   "sart": "4. Görev: Mixamo benzeri dışa aktarma seçenekleri",
+   "durum": "kaldi",
+   "kanit": "3_kaydet_ac_tur_degistir_disa_aktar.txt: 4 modelde de ply, 3mf, dae hatalı (is not iterable); GLB geri yükleme a.arrayBuffer is not a function hatası veriyor.",
+   "duzeltme": "Bozuk dışa aktarma biçimlerini ve GLB geri yükleme işlevini onar."
+  },
+  {
+   "sart": "5. Görev: Ek faydalı ayarlar",
+   "durum": "bakilamadi",
+   "kanit": "Kod farkı boş; Düzenle ve Aktar sekmelerine ait görüntü veya test yok."
+  },
+  {
+   "sart": "6. Görev: Her nesne için daha fazla hazır ve detaylı model",
+   "durum": "bakilamadi",
+   "kanit": "Modellerim sekmesi açılmamış, hazır model listesine dair test veya kod farkı yok."
+  },
+  {
+   "sart": "7. Görev: Adım adım test ve görsel kusurların düzeltilmesi",
+   "durum": "kaldi",
+   "kanit": "3_kaydet_ac_tur_degistir_disa_aktar.txt hatalara rağmen 'hepsi geçti' yazıyor; kopek3, heli6 ve kamyon2 görsel kusurları sürüyor.",
+   "duzeltme": "Test betiği hata yakaladığında başarısız dönmeli."
+  },
+  {
+   "sart": "8. Görev: Gemini ile birlikte çalışma ve tam denetim",
+   "durum": "bakilamadi",
+   "kanit": "Süreç içi Gemini onaylarına dair kanıt verilmedi."
+  },
+  {
+   "sart": "Cansız nesne incelemesi (kapı, dolap, taç, araba vb.)",
+   "durum": "kaldi",
+   "kanit": "Kapı, dolap, taç test edilmemiş; mevcut cansızlarda (fincan, heli6, minibus5, kamyon2, ucak3) ciddi biçim ve teker sorunları var.",
+   "duzeltme": "Test setine kapı, dolap, taç ekle ve cansız model geometrisini düzelt."
+  },
+  {
+   "sart": "Kısıtlar: Hesap/sınır/dış servis yok, köke onaysız birleşme yok",
+   "durum": "bakilamadi",
+   "kanit": "Kod farkı boş; dış servis ve dal durumu çıktılardan doğrulanamıyor."
+  },
+  {
+   "sart": "Godot oyun bölümü çalışması (ek test)",
+   "durum": "gecti",
+   "kanit": "4_godot.txt: golfA ve kopek3 açıldı/kapandı true; z_godot_oyna_bolumu görüntüsünde hareket tuşları ve kumanda görünüyor."
+  }
+ ],
+ "goruntuler": [
+  {
+   "ad": "aslan6",
+   "puan": 4,
+   "kusur": "90° açıda bölünmüş/çift yüz, 135° yan yüzde silinme, arka bacak fotoğraftaki gibi güdük kalmış."
+  },
+  {
+   "ad": "fincan",
+   "puan": 4,
+   "kusur": "90°-270° ekseni eğik; 135°-225° arkası kapalı koyu kabuk gibi, taban ve kenar biçimi yok."
+  },
+  {
+   "ad": "golfA",
+   "puan": 6,
+   "kusur": "Gövde iyi ama tavan ve camlar karlı/beyaz gürültülü; 225°-270° arka kısım bulanık ve lekeli."
+  },
+  {
+   "ad": "heli6",
+   "puan": 3,
+   "kusur": "90°-225° arası kuyruk çift kola ayrılmış; ana pervane palaları büyük oranda eksik."
+  },
+  {
+   "ad": "insan4",
+   "puan": 7,
+   "kusur": "8 açıda da en tutarlı model; baş üstü topuz sivrileşmiş, 180° sırtta hafif ön dikiş izi var."
+  },
+  {
+   "ad": "kamyon2",
+   "puan": 5,
+   "kusur": "Sürüş anında tekerler iç içe ve bükülmüş; 135°-180° yan yazı aynalı, 225°-270° arka kısım ezik."
+  },
+  {
+   "ad": "kopek3",
+   "puan": 5,
+   "kusur": "Yan gövde temiz ama 45°-135° arası ağız, çene ve dil yana doğru erimiş ve bükülmüş."
+  },
+  {
+   "ad": "minibus5",
+   "puan": 4,
+   "kusur": "Arka plaka okunuyor fakat 90°-180° ön yarı kesik ve bulanık; teker algılanmamış (teker:0)."
+  },
+  {
+   "ad": "otobus4",
+   "puan": 6,
+   "kusur": "Yan ve ön gövde iyi; 90°-135° arka duvar bulanık gri leke, tavan karlı, teker:0."
+  },
+  {
+   "ad": "rex4",
+   "puan": 6,
+   "kusur": "8 açıda gövde ve kaide korunmuş; kuyruk ucu soluk pembe, küçük kollar belirsiz."
+  },
+  {
+   "ad": "taze_at",
+   "puan": 3,
+   "kusur": "Çizim renksiz beyaz kütleye dönmüş, binici ata yapışmış, 90° ve 270° kâğıt gibi ince, etiket boş."
+  },
+  {
+   "ad": "taze_ayakkabi",
+   "puan": 3,
+   "kusur": "Arka plandaki leke kafaya ikinci kafa gibi yapışmış, boyun kambur; dosya adı içerikle uyumsuz."
+  },
+  {
+   "ad": "taze_kedi",
+   "puan": 3,
+   "kusur": "'Oyuncak bebek' sanılmış; yüz erimiş, kollar göğüste yapışık topak, sırtta şişkinlik var."
+  },
+  {
+   "ad": "trex35",
+   "puan": 7,
+   "kusur": "8 açıda siluet ve açık çene çok tutarlı; ayaklar tabanda düz, ön kollar ve sırt dokusu pürüzlü."
+  },
+  {
+   "ad": "ucak3",
+   "puan": 4,
+   "kusur": "Gövde delikli/karlı dokulu, 180°-225° arası yazı aynalı, motorlar gövdeyle bulanık birleşmiş."
+  },
+  {
+   "ad": "z_godot_oyna_bolumu",
+   "puan": 5,
+   "kusur": "Kumanda çalışıyor ama kopek3 yüzü önden çarpık, golfA tavanı aşırı parlak, üst beyaz yazı zor okunuyor."
+  }
+ ],
+ "ek_bulgular": [
+  {
+   "onem": "yuksek",
+   "bulgu": "Test betiği çökmeleri gizleyip 'hepsi geçti' yazıyor.",
+   "kanit": "3_kaydet_ac_tur_degistir_disa_aktar.txt: ply, 3mf, dae ve GLB geri hataları sonunda 'hepsi geçti' çıktısı."
+  },
+  {
+   "onem": "yuksek",
+   "bulgu": "Bazı yeni görsellerde tanıma hatası veya boş etiket var.",
+   "kanit": "1_tanima_ve_hareket.txt: taze_kedi -> 'oyuncak bebek', taze_at -> et:''."
+  },
+  {
+   "onem": "orta",
+   "bulgu": "Godot ekranındaki beyaz üst yazı gökyüzü üstünde silik kalıyor.",
+   "kanit": "z_godot_oyna_bolumu sol üst: 'Fotoğraftan' etiketi."
+  },
+  {
+   "onem": "orta",
+   "bulgu": "Araçlarda karşı yüz yazıları ters (aynalı) ve tavanlar karlı dokulu.",
+   "kanit": "kamyon2 (135°, 180°), ucak3 (180°, 225°), golfA ve otobus4 tavan yüzeyleri."
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "taze_ayakkabi dosyası ayakkabı yerine siyah-beyaz çocuk fotoğrafı içeriyor.",
+   "kanit": "1_tanima_ve_hareket.txt ve taze_ayakkabi görüntüsü."
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "Kod farkı boş olduğundan kod tabanlı denetim yapılamadı.",
+   "kanit": "KOD FARKI (e5c270a..61537fc) bölümü boş."
+  }
+ ],
+ "ozet": "Uygulama genel olarak açılıp hareket üretiyor ve Godot bölümü çalışıyor; insan4, trex35, rex4, golfA ve otobus4 makul seviyede. Ancak dışa aktarma (ply, 3mf, dae) ve GLB geri yükleme çöktüğü hâlde test 'hepsi geçti' diyor. minibus5 ve otobus4 teker algılamıyor, kamyon2 tekerleri sürüşte bükülüyor, kopek3/aslan6/heli6 ve taze görsellerde ciddi geometri bozulmaları var. Kod farkı boş olduğundan hız ayarı, Mixamo yükleme, hazır modeller ve dış servis kısıtları doğrulanamadı.",
+ "model": "gemini-helium",
+ "jeton": 22099
+}

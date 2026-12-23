@@ -1,73 +1,88 @@
 # Gemini denetim raporu
-23.12.2026 14:52 · sürüm `4d2aabb` · gemini-helium
+23.12.2026 15:45 · sürüm `61537fc` · gemini-helium
 
-**1 geçti, 3 kaldı, 4 bakılamadı**
+**1 geçti, 5 kaldı, 8 bakılamadı**
 
-Bu sürüm şu hâliyle teslim edilemez. Test makinesinde 3B motor indirilemediği için 13 fotoğrafın hiçbiri modele dönüşmedi, 8 yön levhalarının tamamı boş kaldı ve Godot dahil tüm testler varsayılan insan ('Örnek karakter') üzerinde çalıştı. Bundan bağımsız olarak model açma (IndexedDB DataError) ve ply/3mf/dae dışa aktarımı çöküyor, canlı nesnelerde recete/ozel durumunda kapı önerilmesine açık kod açığı duruyor, gemi ve yapıya tekerlek öneriliyor, yüz simetri düzeltmesi (YUZ_E=9) ölü kod ve Godot 4.8'in son kararlı sürüm olduğuna dair kanıt yok.
+Uygulama genel olarak açılıp hareket üretiyor ve Godot bölümü çalışıyor; insan4, trex35, rex4, golfA ve otobus4 makul seviyede. Ancak dışa aktarma (ply, 3mf, dae) ve GLB geri yükleme çöktüğü hâlde test 'hepsi geçti' diyor. minibus5 ve otobus4 teker algılamıyor, kamyon2 tekerleri sürüşte bükülüyor, kopek3/aslan6/heli6 ve taze görsellerde ciddi geometri bozulmaları var. Kod farkı boş olduğundan hız ayarı, Mixamo yükleme, hazır modeller ve dış servis kısıtları doğrulanamadı.
 
 ## Şartlar
-### ❔ Bakılamadı: 1. Fotoğraftaki nesne doğru tanınıyor.
-1_tanima_ve_hareket.txt içindeki tüm denemelerde (kamyon2, kopek3, minibus5, otobus4, rex4, taze_ayakkabi, trex35, ucak3) 'Motor indirilemedi' hatası oluştu; hiçbir fotoğrafta tanıma çıktısı alınamadı ve ekranda varsayılan 'Örnek karakter' kaldı.
+### ❌ Kaldı: 1. Görev: Nesneye uygun hareket setleri
+1_tanima_ve_hareket.txt: insan4 için 25 hareket var; fakat minibus5 ve otobus4 teker:0 çıktığı için yalnız 3 hareket alıyor (Geri gitme, Direksiyon eksik).
 
-**Düzeltme:** Test ortamında motor ve tanıma dosyalarının (tani.onnx, tani.json) yerel veya erişilebilir olduğundan emin olup 13 fotoğraf için tanıma sonucunu yeniden yazdır.
+**Düzeltme:** Otobüs ve minibüste teker algılamasını ve araç hareketlerini düzelt.
 
-### ❔ Bakılamadı: 2. İskelet türüne uygun: araçta insan ya da hayvan iskeleti yok.
-1_tanima_ve_hareket.txt ve 3_kaydet_ac_tur_degistir_disa_aktar.txt çıktılarında kamyon2, minibus5, otobus4, ucak3, golfA, kopek3, rex4, trex35 hep rig:'human', kemik:73 görünüyor; ancak bu sonuç motor indirilemediği için ekranda kalan varsayılan 'Örnek karakter'e ait. Gerçek üretilmiş araç veya hayvan üzerinde iskelet doğrulanamadı.
+### ❔ Bakılamadı: 1. Görev: Kullanıcı Mixamo yükleme ve ek ayarlar
+Kod farkı boş; ekran görüntülerinde yalnız Hareket sekmesinin üst kısmı görünüyor, yükleme ve ayar kanıtı yok.
 
-**Düzeltme:** Önce motor indirme sorununu çöz, sonra araç ve hayvan modellerinde üretilen gerçek rig ve kemik listelerini testle doğrula.
+### ❌ Kaldı: 2. Görev: Nesne kafası, yüz ve gövdenin düzgün çizilmesi
+kopek3 (45°, 90°, 135° ve z_godot_oyna_bolumu), aslan6 (90° bölünmüş yüz, 135° silinmiş yan), taze_ayakkabi (kafada leke çıkıntısı), taze_kedi (erimiş yüz ve kollar).
 
-### ❔ Bakılamadı: 3. Hareketler türüne uygun ve bozulmadan oynuyor.
-2_hatalar.txt dosyasında 13 modelin tamamında '8 yön görüntüsü üretilemedi' yazıyor. Tüm model levhalarında ortada yalnızca varsayılan 'Örnek karakter' (insan hareketleri), sağda ise kırmızı 'GORUNTU URETILEMEDI' görünüyor.
+**Düzeltme:** Arka plan gürültü temizliğini ve yan/ön yüz tamamlama kalitesini iyileştir.
 
-**Düzeltme:** Motor çalıştıktan sonra her modelin kendi hareketleriyle oynatılmış karelerini ve 8 yön levhalarını yeniden üret.
+### ❔ Bakılamadı: 3. Görev: Açılır kapanır ve sade arayüz tasarımı
+Görsellerde alt 5 sekme (Üret, Düzenle, Hareket, Aktar, Modellerim) görünüyor; açılır kapanır menü ve diğer sekmeler gösterilmedi, kod farkı boş.
 
-### ❌ Kaldı: 4. Canlı nesneye kapı gibi parça önerilmiyor.
-kaynak/src/app.js içinde cHareket fonksiyonunda 'const ip=PARCA[u.tur]||(u.recete||u.rig==="ozel"?PARCA.esya:[])' yazılmış; canlı türler PARCA nesnesinde tanımsız (undefined) olduğundan recete veya ozel durumunda PARCA.esya içindeki 'kapi' önerilebiliyor. Ayrıca iskeletsiz durumda 'u.recete' varsa 'Oynar parça ekle' düğmesi doğrudan açılıyor ve parcaTip() tüm TIP listesine (kapı dahil) düşüyor.
+### ❔ Bakılamadı: 3. Görev: Kaydırıcı çubukların istemeden ayarı bozmaması
+Görsellerde yalnız zaman çubuğu var; dokunma korumasına dair test veya kod kanıtı yok.
 
-**Düzeltme:** Canlı türleri PARCA içinde açıkça boş dizi olarak tanımla ve canliMi(u.tur) iken u.recete veya rig==='ozel' olsa da parça düğmesini ve kapı seçeneğini gizle.
+### ❔ Bakılamadı: 4. Görev: Hareket hız ayarı
+Görsellerde ve 1_tanima_ve_hareket.txt çıktısında hız ayarı görünmüyor, kod farkı boş.
 
-### ❔ Bakılamadı: 5. Fotoğrafın görmediği arka ve öbür yan doğru, ayrıntılı ve inandırıcı.
-2_hatalar.txt ve aslan6..ucak3 levhalarının tamamında 8 yön görüntüsü üretilemedi ('GORUNTU URETILEMEDI'). Hiçbir modelin arkası veya öbür yanı görülemedi.
+### ❌ Kaldı: 4. Görev: Mixamo benzeri dışa aktarma seçenekleri
+3_kaydet_ac_tur_degistir_disa_aktar.txt: 4 modelde de ply, 3mf, dae hatalı (is not iterable); GLB geri yükleme a.arrayBuffer is not a function hatası veriyor.
 
-**Düzeltme:** Motor çalıştırıldıktan sonra tüm modellerin (taze_ayakkabi dahil) 8 yön görüntülerini yeniden üret.
+**Düzeltme:** Bozuk dışa aktarma biçimlerini ve GLB geri yükleme işlevini onar.
 
-### ❌ Kaldı: 6. Godot'un son kararlı sürümü eklendi, model içinde türüne göre oynuyor.
-4_godot.txt çıktısında hem golfA (araba) hem kopek3 (köpek) Godot içinde 'tur=insan' ve insan klipleriyle (Dance, Idle, Jump, Kick, Run, Walk, Wave) açıldı. z_godot_oyna_bolumu görselinde de yalnızca 'Örnek karakter' var. Ayrıca 'Godot 4.8' bilgisi yalnızca godot/project.godot, OynaSahne.java yorumu ve app.js metninde geçiyor; bunun son kararlı sürüm olduğuna dair test/derleme kanıtı yok.
+### ❔ Bakılamadı: 5. Görev: Ek faydalı ayarlar
+Kod farkı boş; Düzenle ve Aktar sekmelerine ait görüntü veya test yok.
 
-**Düzeltme:** Godot'un gerçekten son kararlı sürümünü doğrulayıp derleme çıktısına yaz; motor çalıştıktan sonra araba (sürüş), köpek (koşu) ve kuş/uçak (uçuş) modellerini Godot içinde ayrı ayrı test edip görüntü al.
+### ❔ Bakılamadı: 6. Görev: Her nesne için daha fazla hazır ve detaylı model
+Modellerim sekmesi açılmamış, hazır model listesine dair test veya kod farkı yok.
 
-### ❌ Kaldı: 7. Uygulama hatasız: üretme, kaydetme, açma, dışa aktarma çalışıyor.
-1) Üretme tüm testlerde 'Motor indirilemedi' hatası verdi. 2) 3_kaydet_ac_tur_degistir_disa_aktar.txt çıktısında dışa aktarma ply, 3mf ve dae biçimlerinde çöktü ('yok (intermediate value) is not iterable'). 3) Aynı testte model açma (ac) 'DataError: Failed to execute get on IDBObjectStore: No key or key range specified' hatasıyla (dist/uygulama.js:4699:5272) programı durdurdu.
+### ❌ Kaldı: 7. Görev: Adım adım test ve görsel kusurların düzeltilmesi
+3_kaydet_ac_tur_degistir_disa_aktar.txt hatalara rağmen 'hepsi geçti' yazıyor; kopek3, heli6 ve kamyon2 görsel kusurları sürüyor.
 
-**Düzeltme:** Motor yükleme hatasını, ply/3mf/dae dışa aktarıcılarındaki yineleme hatasını ve ac() içindeki anahtarsız IndexedDB get çağrısını düzelt; kaydetme, açma ve tür değiştirme akışını baştan sona geçir.
+**Düzeltme:** Test betiği hata yakaladığında başarısız dönmeli.
 
-### ✅ Geçti: 8. Dış servise ya da hesaba bağımlılık eklenmedi.
-5309b15..4d2aabb kod farkında (Oyna.java, OynaSahne.java, godot/ana.gd, godot/kabuk.html, kaynak/src/motor.js) yeni bir dış servis, API anahtarı veya hesap zorunluluğu eklenmedi; tanıma modeli yerel './ort/tani.onnx' ve './ort/tani.json' adresinden, Godot sahnesi yerel paketten okunuyor.
+### ❔ Bakılamadı: 8. Görev: Gemini ile birlikte çalışma ve tam denetim
+Süreç içi Gemini onaylarına dair kanıt verilmedi.
+
+### ❌ Kaldı: Cansız nesne incelemesi (kapı, dolap, taç, araba vb.)
+Kapı, dolap, taç test edilmemiş; mevcut cansızlarda (fincan, heli6, minibus5, kamyon2, ucak3) ciddi biçim ve teker sorunları var.
+
+**Düzeltme:** Test setine kapı, dolap, taç ekle ve cansız model geometrisini düzelt.
+
+### ❔ Bakılamadı: Kısıtlar: Hesap/sınır/dış servis yok, köke onaysız birleşme yok
+Kod farkı boş; dış servis ve dal durumu çıktılardan doğrulanamıyor.
+
+### ✅ Geçti: Godot oyun bölümü çalışması (ek test)
+4_godot.txt: golfA ve kopek3 açıldı/kapandı true; z_godot_oyna_bolumu görüntüsünde hareket tuşları ve kumanda görünüyor.
 
 ## Görüntüler
-- **aslan6** (0/10): Solda aslan fotoğrafı var; ortada motor indirilemediği için varsayılan 'Örnek karakter' (insan, 73 kemik) duruyor, sağda 'GORUNTU URETILEMEDI' yazıyor.
-- **fincan** (0/10): Solda kahve fincanı var; ortada varsayılan insan modeli, sağda 'GORUNTU URETILEMEDI' yazıyor.
-- **golfA** (0/10): Solda gümüş station araba var; ortada varsayılan insan modeli, sağda 'GORUNTU URETILEMEDI' yazıyor.
-- **heli6** (0/10): Solda helikopter var; ortada varsayılan insan modeli, sağda 'GORUNTU URETILEMEDI' yazıyor.
-- **insan4** (0/10): Solda gri manken var; ortada yine fotoğrafın modeli değil varsayılan 'Örnek karakter' duruyor, sağda 'GORUNTU URETILEMEDI' yazıyor.
-- **kamyon2** (0/10): Solda tır/kamyon var; ortada varsayılan insan modeli, sağda 'GORUNTU URETILEMEDI' yazıyor.
-- **kopek3** (0/10): Solda kurt köpeği var; ortada varsayılan insan modeli, sağda 'GORUNTU URETILEMEDI' yazıyor.
-- **minibus5** (0/10): Solda sarı minibüs var; ortada varsayılan insan modeli, sağda 'GORUNTU URETILEMEDI' yazıyor.
-- **otobus4** (0/10): Solda şehir içi otobüs var; ortada varsayılan insan modeli, sağda 'GORUNTU URETILEMEDI' yazıyor.
-- **rex4** (0/10): Solda T-Rex maketi var; ortada varsayılan insan modeli, sağda 'GORUNTU URETILEMEDI' yazıyor.
-- **taze_ayakkabi** (0/10): Solda bez ayakkabı çifti var; ortada varsayılan insan modeli, sağda 'GORUNTU URETILEMEDI' yazıyor.
-- **trex35** (0/10): Solda T-Rex görseli var; ortada varsayılan insan modeli, sağda 'GORUNTU URETILEMEDI' yazıyor.
-- **ucak3** (0/10): Solda yolcu uçağı var; ortada varsayılan insan modeli, sağda 'GORUNTU URETILEMEDI' yazıyor.
-- **z_godot_oyna_bolumu** (2/10): Godot sahnesi ve arayüz düğmeleri (Tekme, El sallama, Dans, Zıpla, Koş, Kapat) açılıyor ancak araba/köpek yerine varsayılan 'Örnek karakter' (insan) oynuyor. Altta geniş siyah boşluk var ve dört karede 1-3 ile 2-4 kareleri aynı.
+- **heli6** (3/10): 90°-225° arası kuyruk çift kola ayrılmış; ana pervane palaları büyük oranda eksik.
+- **taze_at** (3/10): Çizim renksiz beyaz kütleye dönmüş, binici ata yapışmış, 90° ve 270° kâğıt gibi ince, etiket boş.
+- **taze_ayakkabi** (3/10): Arka plandaki leke kafaya ikinci kafa gibi yapışmış, boyun kambur; dosya adı içerikle uyumsuz.
+- **taze_kedi** (3/10): 'Oyuncak bebek' sanılmış; yüz erimiş, kollar göğüste yapışık topak, sırtta şişkinlik var.
+- **aslan6** (4/10): 90° açıda bölünmüş/çift yüz, 135° yan yüzde silinme, arka bacak fotoğraftaki gibi güdük kalmış.
+- **fincan** (4/10): 90°-270° ekseni eğik; 135°-225° arkası kapalı koyu kabuk gibi, taban ve kenar biçimi yok.
+- **minibus5** (4/10): Arka plaka okunuyor fakat 90°-180° ön yarı kesik ve bulanık; teker algılanmamış (teker:0).
+- **ucak3** (4/10): Gövde delikli/karlı dokulu, 180°-225° arası yazı aynalı, motorlar gövdeyle bulanık birleşmiş.
+- **kamyon2** (5/10): Sürüş anında tekerler iç içe ve bükülmüş; 135°-180° yan yazı aynalı, 225°-270° arka kısım ezik.
+- **kopek3** (5/10): Yan gövde temiz ama 45°-135° arası ağız, çene ve dil yana doğru erimiş ve bükülmüş.
+- **z_godot_oyna_bolumu** (5/10): Kumanda çalışıyor ama kopek3 yüzü önden çarpık, golfA tavanı aşırı parlak, üst beyaz yazı zor okunuyor.
+- **golfA** (6/10): Gövde iyi ama tavan ve camlar karlı/beyaz gürültülü; 225°-270° arka kısım bulanık ve lekeli.
+- **otobus4** (6/10): Yan ve ön gövde iyi; 90°-135° arka duvar bulanık gri leke, tavan karlı, teker:0.
+- **rex4** (6/10): 8 açıda gövde ve kaide korunmuş; kuyruk ucu soluk pembe, küçük kollar belirsiz.
+- **insan4** (7/10): 8 açıda da en tutarlı model; baş üstü topuz sivrileşmiş, 180° sırtta hafif ön dikiş izi var.
+- **trex35** (7/10): 8 açıda siluet ve açık çene çok tutarlı; ayaklar tabanda düz, ön kollar ve sırt dokusu pürüzlü.
 
 ## Ek bulgular
-- **yuksek:** 3B motor test makinesinde indirilemediği için uygulamanın temel işi (fotoğraftan 3B model üretme, tanıma, iskeletleme, arka yüz) hiç çalıştırılamadı; bu durum AZAT'ın 'hata yapma, her değişiklik önce teste gidecek' beklentisini karşılamiyor ve dış sunucudan motor indirme bağımlılığının kırılgan olduğunu gösteriyor. (1_tanima_ve_hareket.txt, 3_kaydet_ac_tur_degistir_disa_aktar.txt ve 4_godot.txt dosyalarının tamamında 'Motor indirilemedi. Bağlantını kontrol et; kaldığı yerden sürer.')
-- **yuksek:** tanit() fonksiyonu motor.js içinde './ort/tani.onnx' ve './ort/tani.json' dosyalarını istiyor; ancak bu dosyaların eklendiğine dair farkta kanıt yok. Dosyalar eksikse nesne tanıma sessizce null dönüp kapanıyor. (kaynak/src/motor.js (t==='tani' dalı) ve kaynak/src/yerel3b.js (tanit catch -> return null).)
-- **orta:** PARCA listesinde gemi, yapı ve eşya için 'tekerlek' öneriliyor; ayrıca eşyaya 'kapi' ve 'tekerlek' birlikte verilmiş. Nesnenin türüne göre mantıklı parça ayrımı eksik. (kaynak/src/tur.js: gemi:['tekerlek','kapi','kapak'], yapi:['kapi','salla','tekerlek'], esya:['kapak','cekmece','kapi','tekerlek','salla'].)
-- **orta:** yuzBak içindeki yüz simetri düzeltme kodu ölü kod: korelasyon değeri en fazla 1 olabileceği halde eşik YUZ_E=9 tanımlanmış, bu yüzden 'if(en>YUZ_E)' koşulu hiçbir zaman çalışmayacak. (kaynak/src/yerel3b.js (const YUZ_E=9;).)
-- **orta:** iskelet.js içinde 'bocek' ve 'orumcek' için yerlestir dalı yok; 'bocek' tur.js içinde orumcek iskeletine yönlendiriliyor ancak guessJoints dışında özel yerleşim yapılmıyor. Ayrıca bacak kontrolünde '&&0' bırakılmış ölü şart var. (kaynak/src/iskelet.js (if(Math.abs(L.p[0]-R.p[0])<en*.02&&0)R=null; tur dalları: dort, dino, kus, balik, yilan).)
-- **dusuk:** godot/ana.gd içinde 'havada = tur in UCAN and false' gibi yarım/ölü ifade bırakılmış; oynaBilgi içinde insan yürüme hızı '.85*2/1' olarak garip sabitlenmiş. (godot/ana.gd (havada = tur in UCAN and false) ve kaynak/src/tur.js (oynaBilgi: insan:[.85*2/1,3.6]).)
-- **dusuk:** APK tarafındaki OynaSahne.java'nın 'res://oyna.pck' dosyasını paketleyip paketlemediği ve köke dokunulup dokunulmadığı bu çıktılarda kanıtlanmadı; Godot testleri yalnızca web iframe üzerinden çalıştı. (android/app/src/main/java/com/azat/modeluretme/OynaSahne.java ve 4_godot.txt.)
+- **yuksek:** Test betiği çökmeleri gizleyip 'hepsi geçti' yazıyor. (3_kaydet_ac_tur_degistir_disa_aktar.txt: ply, 3mf, dae ve GLB geri hataları sonunda 'hepsi geçti' çıktısı.)
+- **yuksek:** Bazı yeni görsellerde tanıma hatası veya boş etiket var. (1_tanima_ve_hareket.txt: taze_kedi -> 'oyuncak bebek', taze_at -> et:''.)
+- **orta:** Godot ekranındaki beyaz üst yazı gökyüzü üstünde silik kalıyor. (z_godot_oyna_bolumu sol üst: 'Fotoğraftan' etiketi.)
+- **orta:** Araçlarda karşı yüz yazıları ters (aynalı) ve tavanlar karlı dokulu. (kamyon2 (135°, 180°), ucak3 (180°, 225°), golfA ve otobus4 tavan yüzeyleri.)
+- **dusuk:** taze_ayakkabi dosyası ayakkabı yerine siyah-beyaz çocuk fotoğrafı içeriyor. (1_tanima_ve_hareket.txt ve taze_ayakkabi görüntüsü.)
+- **dusuk:** Kod farkı boş olduğundan kod tabanlı denetim yapılamadı. (KOD FARKI (e5c270a..61537fc) bölümü boş.)
 
 ---
 Bu raporu Gemini yazdı; Claude metnine dokunmadı. "Geçti" kök onayı değildir.

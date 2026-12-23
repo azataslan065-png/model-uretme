@@ -1,0 +1,30 @@
+aslan6 16770 ms {"h":null,"tur":"dort","et":"aslan","rig":"dort","kemik":27,"tost":""} Duruş, Bekleme, Yürüme, Koşu, Dörtnala, Koklama, Kükreme parça düğmesi: false
+sayfa hatası yok
+fincan 19738 ms {"h":null,"tur":"esya","et":"fincan","rig":"ozel","kemik":1,"tost":""} Duruş, Vitrin dönüşü parça düğmesi: true
+sayfa hatası yok
+golfA 18679 ms {"h":null,"tur":"araba","et":"araba","rig":"ozel","teker":4,"kemik":5,"tost":""} Duruş, Sürüş, Geri gitme, Direksiyon, Motor titreşimi parça düğmesi: true
+sayfa hatası yok
+heli6 12436 ms {"h":null,"tur":"heli","et":"helikopter","rig":"ozel","kemik":2,"tost":""} Duruş, Pervane dönüşü, Havada asılı durma, İleri uçuş, Vitrin dönüşü parça düğmesi: true
+sayfa hatası yok
+insan4 11532 ms {"h":null,"tur":"insan","et":"insansı robot","rig":"human","kemik":67,"tost":""} Duruş, Bekleme, Yürüme, Koşu, Depar, Zıplama, Düşme, Oturma, Kalkma, Saldırı, Blok, Ölme, Dans, El sallama, Dönme, Yerden alma, İtme, Çekme, Oturarak bekleme, Tekme, Kılıç, Alkış, Zafer, Konuşma, Çömelerek yürüme parça düğmesi: false
+sayfa hatası yok
+kamyon2 20329 ms {"h":null,"tur":"araba","et":"kamyon","rig":"ozel","teker":4,"kemik":5,"tost":""} Duruş, Sürüş, Geri gitme, Direksiyon, Motor titreşimi parça düğmesi: true
+sayfa hatası yok
+kopek3 17138 ms {"h":null,"tur":"dort","et":"köpek","rig":"dort","kemik":27,"tost":""} Duruş, Bekleme, Yürüme, Koşu, Dörtnala, Koklama, Havlama parça düğmesi: false
+sayfa hatası yok
+minibus5 21133 ms {"h":null,"tur":"araba","et":"minibüs","rig":"ozel","teker":0,"kemik":1,"tost":""} Duruş, Sürüş, Motor titreşimi parça düğmesi: true
+sayfa hatası yok
+otobus4 16847 ms {"h":null,"tur":"araba","et":"otobüs","rig":"ozel","teker":0,"kemik":1,"tost":""} Duruş, Sürüş, Motor titreşimi parça düğmesi: true
+sayfa hatası yok
+rex4 15828 ms {"h":null,"tur":"dino","et":"tyrannosaurus","rig":"dino","kemik":25,"tost":""} Duruş, Bekleme, Yürüme, Koşu, Kükreme, Isırma parça düğmesi: false
+sayfa hatası yok
+taze_at 12753 ms {"h":null,"tur":"dort","et":"","rig":"dort","kemik":27,"tost":""} Duruş, Bekleme, Yürüme, Koşu, Dörtnala, Otlama, Kükreme parça düğmesi: false
+sayfa hatası yok
+taze_ayakkabi 12547 ms {"h":null,"tur":"insan","et":"insan","rig":"human","kemik":67,"tost":""} Duruş, Bekleme, Yürüme, Koşu, Depar, Zıplama, Düşme, Oturma, Kalkma, Saldırı, Blok, Ölme, Dans, El sallama, Dönme, Yerden alma, İtme, Çekme, Oturarak bekleme, Tekme, Kılıç, Alkış, Zafer, Konuşma, Çömelerek yürüme parça düğmesi: false
+sayfa hatası yok
+taze_kedi 14600 ms {"h":null,"tur":"insan","et":"oyuncak bebek","rig":"human","kemik":67,"tost":""} Duruş, Bekleme, Yürüme, Koşu, Depar, Zıplama, Düşme, Oturma, Kalkma, Saldırı, Blok, Ölme, Dans, El sallama, Dönme, Yerden alma, İtme, Çekme, Oturarak bekleme, Tekme, Kılıç, Alkış, Zafer, Konuşma, Çömelerek yürüme parça düğmesi: false
+sayfa hatası yok
+trex35 15009 ms {"h":null,"tur":"dino","et":"tyrannosaurus","rig":"dino","kemik":25,"tost":""} Duruş, Bekleme, Yürüme, Koşu, Kükreme, Isırma parça düğmesi: false
+sayfa hatası yok
+ucak3 10313 ms {"h":null,"tur":"ucak","et":"uçak","rig":"ozel","kemik":1,"tost":""} Duruş, Uçuş, Takla, Kalkış, Vitrin dönüşü parça düğmesi: true
+sayfa hatası yok

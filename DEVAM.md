@@ -47,3 +47,4 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 - Mağaza kimliği: model-uretme. Test ve kök ayrı yerel depo kullanır (model-uretme-test / model-uretme).
 - Eski adı Yontu idi.
 - [ ] 12. TEST (23.12 07:00): Qwen bulguları (tools/qw.mjs) + her fotoğraf türü (src/foto.js, fotocoz.js, magick.wasm; tools/foto.mjs) + APK galeri seçimi (ClipData). Köke ALINMADI, onay bekliyor. Kökte foto.js ve magick.wasm da kopyalanmalı.
+- [ ] 13. TEST (23.12): çok açılı üretim (src/birlestir.js: simetri düzlemi, ek fotoğraf hizalama; "Diğer açılar" + İnternetten bul). Köke ALINMADI. Bilinen kusur: orta eksendeki logo/plaka bazen iki kez çıkıyor. Lab verisi: tools/lab + /tmp/lab.

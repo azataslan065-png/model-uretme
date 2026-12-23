@@ -16,6 +16,7 @@ def onar(im):
             P=np.zeros((H+2,W+2),bool);P[1+dy:H+1+dy,1+dx:W+1+dx]=m;Q=np.zeros((H+2,W+2),int);Q[1:-1,1:-1]=A;M=np.zeros((H+2,W+2),bool);M[1:-1,1:-1]=m;P&=~M
             d+=(P&(Q>=205)).sum();b+=(P&(Q<205)).sum()
         if d>(d+b)*.62:Y[m]=255
+    Z=N.binary_dilation(A>190,np.ones((5,5)));Y[(A>12)&~Z&(Y<0)]=0
     L,c=N.label(A>40,S4);B=sorted([((A[L==i]>100).sum(),A[L==i].mean(),i) for i in range(1,c+1)],reverse=True)
     for t,o,i in B[1:]:
         if t<B[0][0]*.03 or o<165 and t<B[0][0]*.3:Y[L==i]=0

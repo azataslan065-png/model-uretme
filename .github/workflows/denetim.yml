@@ -23,15 +23,15 @@ jobs:
         run: |
           cd kaynak; npm ci --ignore-scripts >/dev/null 2>&1 || npm i --ignore-scripts >/dev/null; cp -r ../test dist; mkdir -p out; echo '<!doctype html>' > out/t.html
           export APP=$PWD; set +e
-          for f in /tmp/lab/*.tp; do a=$(basename $f .tp); KN=1 timeout 200 node tools/tur.mjs $a >> /tmp/c/1_tanima_ve_hareket.txt 2>&1 || echo "$a: ÇALIŞMADI" >> /tmp/c/1_tanima_ve_hareket.txt; timeout 200 node tools/lab.mjs $a > /tmp/l.txt 2>&1 || echo "$a: 8 yön görüntüsü üretilemedi" >> /tmp/c/2_hatalar.txt; grep HATA /tmp/l.txt >> /tmp/c/2_hatalar.txt; done
+          for f in /tmp/lab/*.tp; do a=$(basename $f .tp); SEKIZ=1 KN=1 timeout 200 node tools/tur.mjs $a >> /tmp/c/1_tanima_ve_hareket.txt 2>&1 || echo "$a: ÇALIŞMADI" >> /tmp/c/1_tanima_ve_hareket.txt; [ -f out/lab/$a.jpg ] || echo "$a: 8 yön görüntüsü üretilemedi" >> /tmp/c/2_hatalar.txt; done
           sed -i "s/\['golfA','heli4','kopek5','insan4','balik1'\]/['golfA','heli6','kopek3','insan4']/; s/a==='kopek5'/a==='kopek3'/g" tools/akis.mjs
           timeout 900 node tools/akis.mjs > /tmp/c/3_kaydet_ac_tur_degistir_disa_aktar.txt 2>&1
-          timeout 600 node tools/oyn.mjs golfA kopek3 > /tmp/c/4_godot.txt 2>&1
+          { timeout 600 node tools/oyn.mjs golfA kopek3; echo '== turune gore kontroller, iki parmakla'; timeout 900 node tools/oyna_kontrol.mjs araba ikiteker tren tank ucak heli gemi balik insan dort kus kapili; } > /tmp/c/4_godot.txt 2>&1
           timeout 400 node tools/ayar.mjs > /tmp/c/5_cubuk_hareket_ayari_indirme_secenekleri.txt 2>&1
           timeout 400 node tools/ekran.mjs ci > /tmp/c/6_ekranlar.txt 2>&1
           mkdir -p /tmp/yl; git -C .. fetch -q --depth 1 origin veri-lab && git -C .. archive FETCH_HEAD | tar x -C /tmp/yl
           CN='c_araba2 c_tac2 c_dolap1 c_dolap2 c_kapi2 c_telefon1 c_canta1 c_firin1 c_koltuk1 c_gramofon1 c_lamba1'
-          for a in $CN; do cp /tmp/yl/$a.tp /tmp/yl/$a.webp /tmp/lab/; KN=1 timeout 200 node tools/tur.mjs $a >> /tmp/c/1_tanima_ve_hareket.txt 2>&1 || echo "$a: ÇALIŞMADI" >> /tmp/c/1_tanima_ve_hareket.txt; timeout 200 node tools/lab.mjs $a > /tmp/l.txt 2>&1 || echo "$a: 8 yön görüntüsü üretilemedi" >> /tmp/c/2_hatalar.txt; grep HATA /tmp/l.txt >> /tmp/c/2_hatalar.txt; done
+          for a in $CN; do cp /tmp/yl/$a.tp /tmp/yl/$a.webp /tmp/lab/; SEKIZ=1 KN=1 timeout 200 node tools/tur.mjs $a >> /tmp/c/1_tanima_ve_hareket.txt 2>&1 || echo "$a: ÇALIŞMADI" >> /tmp/c/1_tanima_ve_hareket.txt; [ -f out/lab/$a.jpg ] || echo "$a: 8 yön görüntüsü üretilemedi" >> /tmp/c/2_hatalar.txt; done
           echo "ekran goruntuleri uretildi: $(ls out/ekran/ci/*.png 2>/dev/null | wc -l) adet (bos ise hata yok demektir)" >> /tmp/c/6_ekranlar.txt; echo "sayfa hatasi satiri yoksa sorun cikmadi" >> /tmp/c/2_hatalar.txt
           timeout 600 node tools/hzui.mjs > /tmp/c/7_hazir_modeller_kapi_tac_dolap_araba.txt 2>&1
           KN=1 timeout 300 node tools/tur.mjs c_dolap2 c_kapi2 > /tmp/c/8_foto_kapi_dolap.txt 2>&1
@@ -60,6 +60,11 @@ jobs:
             E=Image.new('RGB',(5*300,1300))
             for i,f in enumerate(F[q:q+10]):E.paste(Image.open(f).convert('RGB').resize((300,650)),(i%5*300,i//5*650))
             E.save(f'/tmp/c/levha/3_her_tur_kutuphane_{q//10}.jpg',quality=80)
+          F=[f'out/kont/{a}_{j}.png' for a in 'araba ikiteker tren tank ucak heli gemi balik insan dort kus kapili'.split() for j in(0,1)];F=[f for f in F if os.path.exists(f)];
+          for q in range(0,len(F),8):
+            E=Image.new('RGB',(8*230,498))
+            for i,f in enumerate(F[q:q+8]):E.paste(Image.open(f).convert('RGB').resize((230,498)),(i*230,0))
+            E.save(f'/tmp/c/levha/4_oyun_kontrolleri_{q//8}.jpg',quality=80)
           for a in('c_dolap1','c_dolap2'):
             f=f'out/tur/K_{a}.jpg'
             if os.path.exists(f):Image.open(f).convert('RGB').save(f'/tmp/c/levha/2_kapaklari_acik_{a}.jpg',quality=82)

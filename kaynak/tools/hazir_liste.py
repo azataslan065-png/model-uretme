@@ -101,11 +101,17 @@ K_={'Süslü dış kapı':('#3a3a3a',[('Kapı açılır','kapi','sol',.28,.005,.
 TUM={'Sığınak kapısı':'sol','Ferforje bahçe kapısı':'sol','Mor kapı kanadı':'sag','Kemerli ahşap kapı':'sol'}
 # sergi zemini gibi modele ait olmayan yüzeyler (malzeme adının başı)
 AT={'Ekskavatör':['lambert1'],'Ev robotu':['M_Suelo'],'Buharlı lokomotif':['boden']}
+# önü ters ya da yan duran modeller (levhada tek tek bakıldı): düşeyde ek dönüş
+YON={'Turuncu kas arabası': 180, 'Klasik sedan': 180, 'Sarı motosiklet': 180, 'Pervaneli küçük uçak': 180, 'BMX bisiklet': 180, 'Eski bisiklet': 180, 'Forklift': -90, 'Uçan kelebek': -90, 'Kral kelebeği': -90, 'Kanatlı ejderha': -90, 'Uçan kartal': -90, 'Beyaz kartal': 90, 'Su kaplumbağası': 180, 'Çekirge': 180}
+YON['Gümüş spor araba']=-13
+# tekerleği kendiliğinden bulunamayanlar: [önden uzaklık, yarıçap] boyun oranı
+TK={'Sarı mopet': [[0.072, 0.06], [0.697, 0.125]], 'Elektrikli scooter': [[0.108, 0.108], [0.885, 0.108]], 'Sarı şehir bisikleti': [[0.199, 0.198], [0.791, 0.198]],'Alevli kas arabası': [[0.197, 0.07], [0.785, 0.07]], 'Çizgi film kamyonu': [[0.18, 0.049], [0.663, 0.049], [0.805, 0.049]], 'Sarı taksi': [[0.172, 0.075], [0.781, 0.075]]}
 S=[]
 for x in L:
     if x['ad'] in SIL:continue
     b=B[x['i']];tr='tren' if re.search('lokomotif|tramvay|vagon',x['ad'].lower()) else 'tank' if x['ad']=='Ekskavatör' else x['t'];tr={'human':'insan'}.get(tr,tr);tr={'Oturan kedi':'esya','Avrupa ejderhası':'esya','Kanatlı ejderha':'kus','Bal arısı':'kus',**TR}.get(x['ad'],tr);e=dict(i=x['i'],ad=AD.get(x['ad'],x['ad']),g='insan' if x['ad'] in('Ev robotu','Sarı robot') else x['g'],t=tr,y=x['y'],l=x['l'],k=x['k'],asil=x['asil'],kb=b['kb'],v=2)
     d=DX.get(x['ad']) or ([0,YN[x['ad']],0] if YN.get(x['ad']) else None)
+    if YON.get(e['ad']):d=d or [0,0,0];d=[d[0],(d[1]+YON[e['ad']]+180)%360-180,d[2]];e['yd']=1
     if d:e['d']=d
     if x['i'].startswith('p-'):e['h']=round(b['b'][1][1]-b['b'][0][1],4)
     else:
@@ -117,6 +123,7 @@ for x in L:
     for r in p:
         if r.get('pv')=='UST':
             h=next(h for h in b['n'] if h[0]==r['n'][0]);r['pv']=[(h[1][0]+h[2][0])/2,h[2][1],(h[1][2]+h[2][2])/2]
+    if e['ad'] in TK:e['tk']=TK[e['ad']]
     if e['ad'] in AT:e['at']=AT[e['ad']]
     if e['ad']=='Buharlı lokomotif':e['h']=24.0
     if p:e['p']=p

@@ -23,7 +23,9 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 - [x] 10c. Yazıdan her nesne: Vikipedi/Vikiveri/Commons'tan özgür lisanslı fotoğraf bul -> seç -> 3B (`ara.js`). 2,3 GB'lık resim motoruna gerek kalmadı
 - [x] 10d. Telefonda denendi (23.12): ayakkabı 98 sn, yazıdan gramofon 100 sn, 4 çekirdek. Bağcık bölgesinde baklava biçimli beyaz benek kaldı
 - [x] 10e. `benek.js`: bozuk ızgara hücrelerinin benekleri siliniyor; renk her üçgende 15 noktada soruluyor (doku adımı kısalsın diye)
-- [ ] 10f. AZAT aynı ayakkabıyla denesin; onaylarsa kök ve APK
+- [x] 10f. Ayakkabı telefonda yeniden denendi: beyaz benekler gitti. Kayıtlı model açılınca süre satırı ve fotoğraf kaynağı artık korunuyor
+- [ ] 11a. KÖK (web): `node build.mjs kok` artık motoru da içeriyor; AZAT onaylayınca dist + ort köke kopyalanır
+- [ ] 11b. APK: Android WebView çok çekirdek (SharedArrayBuffer) vermiyor, motor tek çekirdekte kalır. ÖNCE yerel motor (onnxruntime-android) eklenmeli; Ana.java/build.gradle ort/, .mjs, .wasm, .onnx dosyalarını da tanımıyor
 - [ ] 9. Onaydan sonra kök ve APK güncellensin (köktekinde eski bulut bölümü duruyor)
 - [x] 8. Onayla kök sürüm ve APK (2026-12-22)
 ## Notlar / kararlar

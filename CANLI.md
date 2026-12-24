@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 04:06** · sürüm `8c473a6` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 04:06** · sürüm `8c473a6` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 20 hareket ve 0 oyun denemesi yaptı. **4 kusur açık, 4 kusur düzelmiş.**
+Gemini bu turda 21 hareket ve 0 oyun denemesi yaptı. **4 kusur açık, 4 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin avuçlarında kılıç modeli bulunmuyor; tüm karelerde boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0402/g15.jpg)
@@ -27,6 +27,8 @@ Gemini bu turda 20 hareket ve 0 oyun denemesi yaptı. **4 kusur açık, 4 kusur 
 - 🟡 **Askerî helikopter · Pervane dönüşü:** Ana pervane dönerken arka kuyruk pervanesi tüm karelerde tamamen sabit kalıyor. [görüntü](canli/20261224-0308/g52.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-0402/g21.jpg)
+- **04:06** Önceki turda istek gövdesine aci: 90 alanını eklemeyi unuttuğum için görüntüler ön/üst açıdan geldi. Ayrıca Leopar modelinin artık mevcut olmadığı görüldü. Bu turda helikopter, traktör, spor araba, deve ve Velociraptor Bekleme hareketini kesinlikle aci: 90 yan açıdan istiyorum.
   - ▶️ Süslü deve Dörtnala · [görüntü](canli/20261224-0402/g20.jpg)
   - ▶️ Leopar Bekleme · açılmadı
   - ▶️ Kırmızı spor araba Sürüş · [görüntü](canli/20261224-0402/g18.jpg)

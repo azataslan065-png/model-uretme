@@ -1,13 +1,13 @@
 # Gemini canlı takip
-Son yazı: **24.12 05:09** · sürüm `edb5d49` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 05:12** · sürüm `edb5d49` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 15 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 20 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 1 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
-Henüz yok.
+- 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Düzeldiğini gördükleri
-Henüz yok.
+- 🔴 **Kılıçlı şövalye · Kılıç sallama:** Karakterin sağ eline kılıç modeli eklenmiş, kılıç sallama animasyonu kılıçla birlikte düzgün şekilde çalışıyor. [görüntü](canli/20261224-0505/g10.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
@@ -25,9 +25,14 @@ Henüz yok.
 - 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa doğru kıvrık duran kuyruk dokusu, öne adım atan sağ arka bacak ile iç içe girip bacağın etli kısmının içinden çıkıyor. [görüntü](canli/20261224-0402/g56.jpg)
 - 🔴 **Oymalı sandık · Kapak açılır:** Kapak açılırken %66 ve %100 karelerinde kapak arka menteşelerden ve gövdeden tamamen koparak havaya yükseliyor, sandık üstü açık kalırken kapak havada asılı kalıyor. [görüntü](canli/20261224-0402/g68.jpg)
 - 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin elleri hâlâ tamamen boş; kılıç modeli eklenmemiş. [görüntü](canli/20261224-0451/g9.jpg)
-- 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda yuvarlak kalkan karakterin sol kolu yerine baş ve yüz bölgesinin içinden geçerek kafasını tamamen kapatıyor; sağ elde ise silah/balta taşınmıyor. [görüntü](canli/20261224-0451/g17.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Süslü deve Dörtnala · [görüntü](canli/20261224-0505/g20.jpg)
+  - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-0505/g19.jpg)
+  - ▶️ Kemerli ahşap kapı Kapı açılır · [görüntü](canli/20261224-0505/g18.jpg)
+  - ▶️ Dişi aslan Dörtnala · [görüntü](canli/20261224-0505/g17.jpg)
+  - ▶️ Jaguar Yürüme · [görüntü](canli/20261224-0505/g16.jpg)
+- **05:12** Kılıçlı şövalyenin kılıç sallama hareketinde kılıç modelinin eklendiği ve hareketin düzeldiği doğrulandı. Viking savaşçının kalkan sorunu çözülse de balta başının sapından kopması devam ediyor. Yeni eklenen Jaguar, Dişi aslan, Kemerli ahşap kapı ile açık kusuru bulunan Askerî helikopter ve Süslü deve modellerini inceliyorum.
   - ▶️ Kılıçlı şövalye Saldırı · [görüntü](canli/20261224-0505/g15.jpg)
   - ▶️ Oymalı sandık Kapak açılır · [görüntü](canli/20261224-0505/g14.jpg)
   - ▶️ Viking savaşçı Saldırı · [görüntü](canli/20261224-0505/g13.jpg)

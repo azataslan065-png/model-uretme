@@ -19,24 +19,6 @@
    "yol": "canli/20261224-0505/g13.jpg"
   },
   {
-   "model": "Sarı taksi",
-   "hareket": "Direksiyon",
-   "kusur": "Ön tekerlekler aşırı açıyla dönmüyor, çamurluk sınırları içinde kalıyor.",
-   "onem": "orta",
-   "goruntu": "g4",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1612/g4.jpg"
-  },
-  {
-   "model": "Beyaz kartal",
-   "hareket": "Yürüme",
-   "kusur": "Hatalı yürüme hareketi listeden kaldırılmış, uçuş hareketleri bırakılmış.",
-   "onem": "orta",
-   "goruntu": "g5",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1612/g5.jpg"
-  },
-  {
    "model": "Leopar",
    "hareket": "Bekleme",
    "kusur": "Bekleme pozunda leopar tek ön patisi üzerinde donuk kalıyor; Dörtnala hareketinde arka ayaklar yere basmıyor.",
@@ -62,33 +44,6 @@
    "goruntu": "g56, g58",
    "durum": "acik",
    "yol": ""
-  },
-  {
-   "model": "Viking zırhı",
-   "hareket": "El sallama",
-   "kusur": "Hatalı el sallama hareketi listeden kaldırılmış.",
-   "onem": "orta",
-   "goruntu": "g16",
-   "durum": "duzeldi",
-   "yol": ""
-  },
-  {
-   "model": "Eski kırmızı traktör",
-   "hareket": "Sürüş",
-   "kusur": "Janttaki dikey çizgi dönerken oluşan ışık yansımasıdır, tekerlek yapısında bölünme yoktur.",
-   "onem": "yuksek",
-   "goruntu": "g17",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1612/g17.jpg"
-  },
-  {
-   "model": "Eski çelik kasa",
-   "hareket": "Kapı açılır",
-   "kusur": "Ön açı kontrolünde kapının sağ menteşelere sabitlenmiş şekilde sağa doğru açıldığı, kol ve kilit aksamının kapıyla birlikte hareket ettiği doğrulandı.",
-   "onem": "orta",
-   "goruntu": "g24",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1612/g24.jpg"
   },
   {
    "model": "Pullu zırhlı savaşçı",
@@ -172,5 +127,5 @@
    "yol": "canli/20261224-1612/g14.jpg"
   }
  ],
- "sha": "bf2609e"
+ "sha": "f199cfb"
 }

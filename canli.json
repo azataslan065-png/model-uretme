@@ -91,15 +91,6 @@
    "yol": "canli/20261224-1742/g1.jpg"
   },
   {
-   "model": "Büyük yelkenli gemi",
-   "hareket": "Dalgada yüzme",
-   "kusur": "Dalgada yüzme hareketi seçildiğinde model görüntülenmiyor, gri ekran kalıyordu.",
-   "onem": "yuksek",
-   "goruntu": "g2",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1742/g2.jpg"
-  },
-  {
    "model": "Kılıçlı şövalye",
    "hareket": "Kılıç sallama",
    "kusur": "%50 ve %75 karelerinde sağ el parmakları açık ve gergin duruyor; kılıç kabzası kavranmıyor, ayaya yapışık kalıyor.",
@@ -116,16 +107,7 @@
    "goruntu": "g6",
    "durum": "acik",
    "yol": "canli/20261224-1742/g6.jpg"
-  },
-  {
-   "model": "Pinas yelkenli",
-   "hareket": "Dalgada yüzme",
-   "kusur": "Dalgada yüzme hareketi seçildiğinde ekran boş gri kalıyordu.",
-   "onem": "yuksek",
-   "goruntu": "g7",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1742/g7.jpg"
   }
  ],
- "sha": "f199cfb"
+ "sha": "f757bdd"
 }

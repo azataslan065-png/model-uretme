@@ -28,42 +28,6 @@
    "yol": "canli/20261224-0402/g6.jpg"
   },
   {
-   "model": "Eski kırmızı traktör",
-   "hareket": "Sürüş",
-   "kusur": "Sürüş sırasında arka tekerlek jant göbeğinin ortasından geçen dikey sabit kesik çizgi tüm karelerde jantı iki uyumsuz parçaya bölmeye devam ediyor.",
-   "onem": "yuksek",
-   "goruntu": "g23",
-   "durum": "acik",
-   "yol": "canli/20261224-0402/g23.jpg"
-  },
-  {
-   "model": "Kırmızı spor araba",
-   "hareket": "Sürüş",
-   "kusur": "Tekerlek dönerken jant kolları dairesel rijit dönüş yapmak yerine esneyip bükülerek ve kalınlık değiştirerek biçimsel bozulmaya uğruyor.",
-   "onem": "yuksek",
-   "goruntu": "g24",
-   "durum": "acik",
-   "yol": "canli/20261224-0402/g24.jpg"
-  },
-  {
-   "model": "Süslü deve",
-   "hareket": "Dörtnala",
-   "kusur": "Dörtnala hareketinde devenin ön bacakları kauçuk gibi bükülüp uzuyor; %75 karesinde gövde öne yığılırken ayak bilekleri gövde altına kırışık şekilde katlanıyor.",
-   "onem": "yuksek",
-   "goruntu": "g25",
-   "durum": "acik",
-   "yol": "canli/20261224-0402/g25.jpg"
-  },
-  {
-   "model": "Kaplan",
-   "hareket": "Yürüme",
-   "kusur": "45 derece açıdan da (%0-%100) göğüs ve ön bacaklar arasında yırtılmış/siyah şerit halinde sarkan doku bozulması ve iç içe geçen arka bacak deformasyonu doğrulandı.",
-   "onem": "yuksek",
-   "goruntu": "g31, g35",
-   "durum": "acik",
-   "yol": "canli/20261224-0402/g31.jpg"
-  },
-  {
    "model": "Gri buzdolabı",
    "hareket": "Üst kapı açılır",
    "kusur": "Kapı açılırken %33 karesinde üst kapının ön yüzeyi aniden koyu siyaha dönüyor; kapı kulpu kanatla birlikte dönüyor ancak kapı içi de derinliksiz düz gri duvar olarak görünüyor.",
@@ -143,6 +107,42 @@
    "goruntu": "g33",
    "durum": "duzeldi",
    "yol": "canli/20261224-1128/g33.jpg"
+  },
+  {
+   "model": "Kaplan",
+   "hareket": "Yürüme",
+   "kusur": "Yeni ayakta duran kaplan modelinde göğüs-ön bacak arasındaki siyah yırtık şerit ve iç içe geçen arka bacak deformasyonu giderilmiş.",
+   "onem": "yuksek",
+   "goruntu": "g36",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1128/g36.jpg"
+  },
+  {
+   "model": "Kırmızı spor araba",
+   "hareket": "Sürüş",
+   "kusur": "Geniş yan kadrajda jant kollarının dairesel rijit biçimini koruyarak döndüğü, değişimin yansıma/ışık kaynaklı olduğu doğrulandı; şekil bozulması yok.",
+   "onem": "yuksek",
+   "goruntu": "g37",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1128/g37.jpg"
+  },
+  {
+   "model": "Eski kırmızı traktör",
+   "hareket": "Sürüş",
+   "kusur": "Sürüş sırasında arka tekerlek jant göbeği ve lastiğin tam ortasından geçen sabit dikey kesik/ek çizgisi %0-%100 karelerinin tümünde jantı iki uyumsuz parçaya bölmeye devam ediyor.",
+   "onem": "yuksek",
+   "goruntu": "g38",
+   "durum": "acik",
+   "yol": "canli/20261224-1128/g38.jpg"
+  },
+  {
+   "model": "Süslü deve",
+   "hareket": "Dörtnala",
+   "kusur": "Dörtnala hareketinde ön bacaklar kauçuk gibi bükülüp uzamaya devam ediyor; %75 karesinde gövde öne yığılırken ön bilekler gövde altına katlanıyor.",
+   "onem": "yuksek",
+   "goruntu": "g39",
+   "durum": "acik",
+   "yol": "canli/20261224-1128/g39.jpg"
   }
  ],
  "sha": "b90d420"

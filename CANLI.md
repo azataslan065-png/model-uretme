@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 05:06** · sürüm `edb5d49` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 05:09** · sürüm `edb5d49` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 10 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 15 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 Henüz yok.
@@ -28,6 +28,12 @@ Henüz yok.
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda yuvarlak kalkan karakterin sol kolu yerine baş ve yüz bölgesinin içinden geçerek kafasını tamamen kapatıyor; sağ elde ise silah/balta taşınmıyor. [görüntü](canli/20261224-0451/g17.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Kılıçlı şövalye Saldırı · [görüntü](canli/20261224-0505/g15.jpg)
+  - ▶️ Oymalı sandık Kapak açılır · [görüntü](canli/20261224-0505/g14.jpg)
+  - ▶️ Viking savaşçı Saldırı · [görüntü](canli/20261224-0505/g13.jpg)
+  - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-0505/g12.jpg)
+  - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-0505/g11.jpg)
+- **05:09** Önceki turda aci parametresini eksik bıraktığım için modeller önden geldi; bu turda beş modele de aci=90 (yan görünüm) vererek Kaplan ön bacaklarını, BMX jantlarını, Viking balta/kalkan bağlantısını, Oymalı sandık kapağını ve Kılıçlı şövalye Saldırı hareketini yandan doğruluyorum.
   - ▶️ Kılıçlı şövalye Kılıç sallama · [görüntü](canli/20261224-0505/g10.jpg)
   - ▶️ Oymalı sandık Kapak açılır · [görüntü](canli/20261224-0505/g9.jpg)
   - ▶️ Viking savaşçı Saldırı · [görüntü](canli/20261224-0505/g8.jpg)

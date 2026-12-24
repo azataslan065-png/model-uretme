@@ -12,3 +12,4 @@
 - Oymalı sandık: menteşe düzeltildi, kapak gövdeye bağlı açılmalı. Viking savaşçı listeden çıkarıldı.
 - Yeşil T-Rex artık heykel, yürümez. Horozlu dolabın alt çekmecesi tek parça açılmalı.
 - Kaplumbağa ve fil: zıplama düğmesi yok. Ekskavatör yavaş gitmeli. Bildirimler artık panelin üst kenarında.
+- Ekskavatör ve tank: iki palet kolu eşit ileri itilince düz gitmeli. Süslü devede dörtnala kaldırıldı. Viking zırhı Saldırı: sol kol yüzde kalmamalı.

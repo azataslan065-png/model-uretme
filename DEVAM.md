@@ -40,6 +40,7 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 - [ ] 12c. Gemini denetimi: 24.12 05:52'de günlük kota doldu (429). Kota yenilenince `denetim.yml` ve `canli.yml` yeniden çalıştırılacak, bulgular görüntüden doğrulanacak
 - [x] 12c2. 24.12 07:26 tam rapor (bdb188e): 6 geçti, 3 kaldı, 3 bakılamadı. Düzeltildi: kamyonda ters yazı, yalnız başı görünen hayvan (portre), ördeğin öbür yanı, mikrodalga arkası, bildirim yeri, ekskavatör hızı; denetime yürüyüş levhaları eklendi
 - [x] 12c3. 24.12 11:20 rapor (5373a37, hafif model gemini-3.8-flash): 8 geçti, 0 kaldı; ama aslandaki ağız lekesini kaçırdı, güçlü modelle yinelenecek. Aslan gerilemesi ve ördeğin öbür yanı düzeltildi
+- [x] 12c4. 24.12 12:12 rapor (b90d420, gemini-4-hydrogen): 7 geçti, 1 kaldı (foto üretimi), 1 bakılamadı; canlı: 8 düzelmiş, 6 açık. Düzeltildi: aslan ağzı (denetim girdisiyle doğrulandı), paletli araçların sürerken dönmesi (Vitrin dönüşü klibi), deve dörtnala, Viking zırhı kolu, araba sanılan kulübe. NOT: foto denemelerinde /tmp/lab/z_* (veri-lab5, denetimin girdisi) kullan
 - [ ] 12d. Kalan foto kusurları: tabaklı fincan yamuk, köşeli fener yuvarlak, kesik teker/ayak eksik, çanta sapı, telefon ahizesi
 - [ ] 12e. AZAT onaylarsa kök web + kök APK
 ## Notlar / kararlar

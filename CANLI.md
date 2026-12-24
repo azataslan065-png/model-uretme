@@ -1,7 +1,7 @@
 # Gemini canlı takip
 Son yazı: **24.12 13:24** · sürüm `023fbe2` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 42 hareket ve 8 oyun denemesi yaptı. **4 kusur açık, 2 kusur düzelmiş.**
+Gemini bu turda 46 hareket ve 9 oyun denemesi yaptı. **4 kusur açık, 2 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · Saldırı:** %25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor. [görüntü](canli/20261224-1311/g8.jpg)
@@ -21,6 +21,12 @@ Gemini bu turda 42 hareket ve 8 oyun denemesi yaptı. **4 kusur açık, 2 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Buharlı lokomotif Sürüş · [görüntü](canli/20261224-1311/g55.jpg)
+  - ▶️ Zürafa Bekleme · [görüntü](canli/20261224-1311/g54.jpg)
+  - 🎮 Kükreyen T-Rex  · [görüntü](canli/20261224-1311/g53.jpg)
+  - ▶️ Turkuaz buzdolabı Üst kapı açılır · [görüntü](canli/20261224-1311/g52.jpg)
+  - ▶️ Eski buzdolabı Kapı açılır · [görüntü](canli/20261224-1311/g51.jpg)
+- **13:24** g46 Suslu dis kapi, g47 Ferforje bahce kapisi, g48 Camli giris kapisi ve g49 Boyali ahsap dolap temiz aciliyor. Ancak g50 Eski buzdolabi Kapi acilir animasyonunda sadece kapi degil buzdolabinin tum dis metal govdesinin menteşeden saga dondugu ve icerde yirtik/bos bir ic kutu biraktigi goruldu. Bunu genis acidan (yakin=0.7) dogrulamak icin Eski buzdolabi ile Turkuaz buzdolabini inceliyoruz; ayrica Kukreyen T-Rex oyun arayuzu, Zurafa hareket listesi ve Buharli lokomotif tekerlek/kol hareketine bakiyoruz.
   - ▶️ Eski buzdolabı Kapı açılır · [görüntü](canli/20261224-1311/g50.jpg)
   - ▶️ Boyalı ahşap dolap Üst sol çekmece açılır · [görüntü](canli/20261224-1311/g49.jpg)
   - ▶️ Camlı giriş kapısı Kapı açılır · [görüntü](canli/20261224-1311/g48.jpg)

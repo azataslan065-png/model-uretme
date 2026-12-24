@@ -1,6 +1,6 @@
 # Geliştirme aracı: yeni fotoğraf motorunu telefona uygun küçük parçalara çevirir, PC ve ARM işlemcide dener. Yayın yapmaz.
 name: Motor2
-on: { workflow_dispatch: { inputs: { adlar: { default: '["aslan6","kopek3"]' }, ayarlar: { default: '["8-8-10-x","4-4-10-x"]' }, kaynak: { default: 'veri-lab5' }, aktar: { default: 'evet' }, eski: { default: '' } } } }
+on: { workflow_dispatch: { inputs: { adlar: { default: '["aslan6","kopek3"]' }, ayarlar: { default: '["8-8-10-x","4-4-10-x"]' }, kaynak: { default: 'veri-lab5' }, aktar: { default: 'evet' }, eski: { default: '' }, makineler: { default: '["ubuntu-latest","ubuntu-24.04-arm"]' } } } }
 permissions: { contents: write, actions: read }
 jobs:
   aktar:
@@ -22,7 +22,7 @@ jobs:
     if: always() && (needs.aktar.result == 'success' || inputs.aktar != 'evet')
     runs-on: ${{ matrix.makine }}
     timeout-minutes: 200
-    strategy: { fail-fast: false, matrix: { makine: [ubuntu-latest, ubuntu-24.04-arm], ad: '${{ fromJson(inputs.adlar) }}', ayar: '${{ fromJson(inputs.ayarlar) }}' } }
+    strategy: { fail-fast: false, matrix: { makine: '${{ fromJson(inputs.makineler) }}', ad: '${{ fromJson(inputs.adlar) }}', ayar: '${{ fromJson(inputs.ayarlar) }}' } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

@@ -28,15 +28,6 @@
    "yol": "canli/20261224-0402/g6.jpg"
   },
   {
-   "model": "Askerî helikopter",
-   "hareket": "Pervane dönüşü",
-   "kusur": "Ana pervane dönerken arka kuyruk pervanesi %0, %25, %50, %75 ve %100 karelerinin tümünde tamamen aynı açıda sabit duruyor, hiç dönmüyor.",
-   "onem": "dusuk",
-   "goruntu": "g22",
-   "durum": "acik",
-   "yol": "canli/20261224-0402/g22.jpg"
-  },
-  {
    "model": "Eski kırmızı traktör",
    "hareket": "Sürüş",
    "kusur": "Sürüş sırasında arka tekerlek jant göbeğinin ortasından geçen dikey sabit kesik çizgi tüm karelerde jantı iki uyumsuz parçaya bölmeye devam ediyor.",
@@ -71,15 +62,6 @@
    "goruntu": "g31, g35",
    "durum": "acik",
    "yol": "canli/20261224-0402/g31.jpg"
-  },
-  {
-   "model": "BMX bisiklet",
-   "hareket": "Sürüş",
-   "kusur": "Sürüş sırasında tekerlekler dairesel formunu koruyamıyor; hem ön hem arka lastik ve jant yüzeyi ezilmiş, içeri çökmüş patlak lastik gibi yamularak dönüyor.",
-   "onem": "yuksek",
-   "goruntu": "g45",
-   "durum": "acik",
-   "yol": "canli/20261224-0402/g45.jpg"
   },
   {
    "model": "Gri buzdolabı",
@@ -143,6 +125,24 @@
    "goruntu": "g3",
    "durum": "duzeldi",
    "yol": "canli/20261224-1128/g3.jpg"
+  },
+  {
+   "model": "BMX bisiklet",
+   "hareket": "Sürüş",
+   "kusur": "Ön ve arka lastik ile sarı jant çemberleri %0-%100 karelerinin tümünde düzgün dairesel biçimini koruyor; önceki ezilme/yamulma kusuru düzeldi.",
+   "onem": "yuksek",
+   "goruntu": "g31",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1128/g31.jpg"
+  },
+  {
+   "model": "Askerî helikopter",
+   "hareket": "Pervane dönüşü",
+   "kusur": "Arka kuyruk pervanesi %0, %25, %50, %75 ve %100 karelerinde açıkça farklı açılarda dönüyor; sabit kalma kusuru düzeldi.",
+   "onem": "dusuk",
+   "goruntu": "g33",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1128/g33.jpg"
   }
  ],
  "sha": "b90d420"

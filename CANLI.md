@@ -1,24 +1,24 @@
 # Gemini canlı takip
-Son yazı: **24.12 11:35** · sürüm `b90d420` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 11:36** · sürüm `b90d420` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 33 hareket ve 2 oyun denemesi yaptı. **0 kusur açık, 1 kusur düzelmiş.**
+Gemini bu turda 38 hareket ve 2 oyun denemesi yaptı. **0 kusur açık, 3 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 Henüz yok.
 
 ## Düzeldiğini gördükleri
 - 🔴 **Oymalı sandık · Kapak açılır:** Kapak açılırken arka menteşelerden koparak havaya yükselme kusuru giderilmiş, kapak sandığın arkasına bağlı olarak dönüyor. [görüntü](canli/20261224-1128/g3.jpg)
+- 🔴 **BMX bisiklet · Sürüş:** Ön ve arka lastik ile sarı jant çemberleri %0-%100 karelerinin tümünde düzgün dairesel biçimini koruyor; önceki ezilme/yamulma kusuru düzeldi. [görüntü](canli/20261224-1128/g31.jpg)
+- 🟡 **Askerî helikopter · Pervane dönüşü:** Arka kuyruk pervanesi %0, %25, %50, %75 ve %100 karelerinde açıkça farklı açılarda dönüyor; sabit kalma kusuru düzeldi. [görüntü](canli/20261224-1128/g33.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
 - 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan (%50) ve yandan (%25, %75) görünümlerde pencere boşluğunun iç duvar yüzeyi tek taraflı/yırtık görünüyor; koyu iç yüzey arkaya doğru taşarak boşluklar oluşturuyor. [görüntü](canli/20261224-0402/g6.jpg)
-- 🟡 **Askerî helikopter · Pervane dönüşü:** Ana pervane dönerken arka kuyruk pervanesi %0, %25, %50, %75 ve %100 karelerinin tümünde tamamen aynı açıda sabit duruyor, hiç dönmüyor. [görüntü](canli/20261224-0402/g22.jpg)
 - 🔴 **Eski kırmızı traktör · Sürüş:** Sürüş sırasında arka tekerlek jant göbeğinin ortasından geçen dikey sabit kesik çizgi tüm karelerde jantı iki uyumsuz parçaya bölmeye devam ediyor. [görüntü](canli/20261224-0402/g23.jpg)
 - 🔴 **Kırmızı spor araba · Sürüş:** Tekerlek dönerken jant kolları dairesel rijit dönüş yapmak yerine esneyip bükülerek ve kalınlık değiştirerek biçimsel bozulmaya uğruyor. [görüntü](canli/20261224-0402/g24.jpg)
 - 🔴 **Süslü deve · Dörtnala:** Dörtnala hareketinde devenin ön bacakları kauçuk gibi bükülüp uzuyor; %75 karesinde gövde öne yığılırken ayak bilekleri gövde altına kırışık şekilde katlanıyor. [görüntü](canli/20261224-0402/g25.jpg)
 - 🔴 **Kaplan · Yürüme:** 45 derece açıdan da (%0-%100) göğüs ve ön bacaklar arasında yırtılmış/siyah şerit halinde sarkan doku bozulması ve iç içe geçen arka bacak deformasyonu doğrulandı. [görüntü](canli/20261224-0402/g31.jpg)
-- 🔴 **BMX bisiklet · Sürüş:** Sürüş sırasında tekerlekler dairesel formunu koruyamıyor; hem ön hem arka lastik ve jant yüzeyi ezilmiş, içeri çökmüş patlak lastik gibi yamularak dönüyor. [görüntü](canli/20261224-0402/g45.jpg)
 - 🟡 **Gri buzdolabı · Üst kapı açılır:** Kapı açılırken %33 karesinde üst kapının ön yüzeyi aniden koyu siyaha dönüyor; kapı kulpu kanatla birlikte dönüyor ancak kapı içi de derinliksiz düz gri duvar olarak görünüyor. [görüntü](canli/20261224-0402/g52.jpg)
 - 🟡 **Klasik motosiklet · Viraja yatma:** Motosiklet sağa ve sola yatarken yan park ayağı (sehpa) kapalı konuma geçmek yerine açık kalıyor ve yatma anında zemine gömülüyor. [görüntü](canli/20261224-0402/g55.jpg)
 - 🔴 **Mağara trolü · Saldırı:** Saldırı animasyonunda sol kol ve el lastik şerit gibi uzayarak baş ve boyun etrafında bükülüyor, omzun ve başın içinden geçerek arkaya esniyor. [görüntü](canli/20261224-0402/g54.jpg)
@@ -27,6 +27,12 @@ Henüz yok.
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Jaguar Dörtnala · [görüntü](canli/20261224-1128/g40.jpg)
+  - ▶️ Süslü deve Dörtnala · [görüntü](canli/20261224-1128/g39.jpg)
+  - ▶️ Eski kırmızı traktör Sürüş · [görüntü](canli/20261224-1128/g38.jpg)
+  - ▶️ Kırmızı spor araba Sürüş · [görüntü](canli/20261224-1128/g37.jpg)
+  - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-1128/g36.jpg)
+- **11:36** BMX bisikletin lastik ve jantları yandan tamamen dairesel görünüyor, kusur düzeldi. Askerî helikopterin arka kuyruk pervanesi kareler arasında açıkça dönüyor, kusur düzeldi. Kaplumbağa oyun ekranında zıplama düğmesi yok (doğrulandı). Kırmızı spor araba kadraj kenarında kaldığı için daha geniş kadrajla tekrar isteniyor; Kaplan, Eski kırmızı traktör, Süslü deve ve Jaguar yandan inceleniyor.
   - 🎮 Kılıçlı şövalye  · [görüntü](canli/20261224-1128/g35.jpg)
   - 🎮 Kaplumbağa  · [görüntü](canli/20261224-1128/g34.jpg)
   - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-1128/g33.jpg)

@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 13:15** · sürüm `023fbe2` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 13:16** · sürüm `023fbe2` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 23 hareket ve 2 oyun denemesi yaptı. **4 kusur açık, 2 kusur düzelmiş.**
+Gemini bu turda 26 hareket ve 4 oyun denemesi yaptı. **4 kusur açık, 2 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · Saldırı:** %25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor. [görüntü](canli/20261224-1311/g8.jpg)
@@ -21,6 +21,12 @@ Gemini bu turda 23 hareket ve 2 oyun denemesi yaptı. **4 kusur açık, 2 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - 🎮 Kaplumbağa  · [görüntü](canli/20261224-1311/g30.jpg)
+  - 🎮 Kılıçlı şövalye  · [görüntü](canli/20261224-1311/g29.jpg)
+  - ▶️ Kadın şövalye Bekleme · [görüntü](canli/20261224-1311/g28.jpg)
+  - ▶️ Kemerli ahşap kapı Kapı açılır · [görüntü](canli/20261224-1311/g27.jpg)
+  - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-1311/g26.jpg)
+- **13:15** g21 Disi aslan Dortnala ve g23 BMX bisiklet janti temiz gorunuyor; g24 Kilicli sovalye Saldiri sirasinda kalkan kolu yuze girmiyor. g25 Askeri helikopterde ceyrek karelerde kuyruk pervanesi ayni acida gorundu (stroboskopik ortusme ihtimaline karsi ara karelerle tekrar bakacagiz). g22 Kemerli ahsap kapida acilan kanadin ust kemerinin cerceveyle iliskisini capraz acidan inceleyecegiz. Ayrica Kadin sovalye listesini ve Kilicli sovalye ile Kaplumbaga oyun dugmelerini aciyoruz.
   - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-1311/g25.jpg)
   - ▶️ Kılıçlı şövalye Saldırı · [görüntü](canli/20261224-1311/g24.jpg)
   - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-1311/g23.jpg)

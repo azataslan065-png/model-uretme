@@ -1,10 +1,10 @@
 # Gemini canlı takip
-Son yazı: **24.12 13:12** · sürüm `023fbe2` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 13:13** · sürüm `023fbe2` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 4 hareket ve 1 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 8 hareket ve 2 oyun denemesi yaptı. **1 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
-Henüz yok.
+- 🟡 **Kılıçlı şövalye · Kılıç sallama:** %50 ve %75 karelerinde sağ elin parmakları kılıç kabzasını kavramak yerine tamamen açık/düz uzanmış kalıyor; kılıç parmaklara değil avuç içi ve bilek hizasına yaslı duruyor. [görüntü](canli/20261224-1311/g3.jpg)
 
 ## Düzeldiğini gördükleri
 Henüz yok.
@@ -19,10 +19,15 @@ Henüz yok.
 - 🔴 **Süslü deve · Dörtnala:** Dörtnala hareketinde ön bacaklar kauçuk gibi bükülüp uzamaya devam ediyor; %75 karesinde gövde öne yığılırken ön bilekler gövde altına katlanıyor. [görüntü](canli/20261224-1128/g39.jpg)
 - 🟡 **Klasik motosiklet · Viraja yatma:** Motosiklet sola yattığında (%75) yan park ayağı açık kalmaya ve ucu zemine batmaya devam ediyor. [görüntü](canli/20261224-1128/g45.jpg)
 - 🔴 **Viking zırhı · Saldırı:** Saldırı animasyonunda (%25, %50, %75) sağ kol açılırken sağ göğüs/koltuk altı zırh dokusu kolla birlikte dışa doğru sivri biçimde uzayıp yırtılıyor; ayrıca boş sol el tüm karelerde miğfer/yüz hizasının önüne yapışık kalıyor. [görüntü](canli/20261224-1128/g56.jpg)
-- 🟡 **Kılıçlı şövalye · Kılıç sallama:** %25 ve %50 karelerinde sağ elin parmakları kılıç kabzasını kavramak yerine açık biçimde aşağıya sönük/sarkık duruyor; kılıç parmakların üstünde ve bileğe yaslı görünüyor. [görüntü](canli/20261224-1128/g68.jpg)
 - 🟠 **Ekskavatör · oyun:** SOL PALET ve SAĞ PALET kolları aynı anda eşit biçimde tam ileri konuma getirilmesine rağmen (6 km/s) araç düz gitmek yerine adım 1 ortasında sola (~90 derece), adım 1 sonunda sağa (~180 derece) dönüyor. [görüntü](canli/20261224-1128/g66.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Jaguar Dörtnala · [görüntü](canli/20261224-1311/g10.jpg)
+  - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-1311/g9.jpg)
+  - ▶️ Viking zırhı Saldırı · [görüntü](canli/20261224-1311/g8.jpg)
+  - ▶️ Eski kırmızı traktör Sürüş · [görüntü](canli/20261224-1311/g7.jpg)
+  - 🎮 Ekskavatör  · [görüntü](canli/20261224-1311/g6.jpg)
+- **13:12** g3 goruntusunde Kilicli sovalye Kilic sallama animasyonunda %50 ve %75 karelerinde sag el parmaklarinin kabzayi kavramayip acik kaldigi kusurunun surdugu goruldu. Bu turda Ekskavator oyun surusu, Eski kirmizi traktor arka tekerlek yan gorunumu, Viking zirhi Saldiri sag koltuk alti acisi, Kaplan Yurume yan acisi ve yeni eklenen Jaguar Dortnala hareketini istiyoruz.
   - ▶️ Eski kırmızı traktör Sürüş · [görüntü](canli/20261224-1311/g5.jpg)
   - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-1311/g4.jpg)
   - ▶️ Kılıçlı şövalye Kılıç sallama · [görüntü](canli/20261224-1311/g3.jpg)

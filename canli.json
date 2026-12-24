@@ -82,15 +82,6 @@
    "yol": "canli/20261224-1128/g56.jpg"
   },
   {
-   "model": "Kılıçlı şövalye",
-   "hareket": "Kılıç sallama",
-   "kusur": "%25 ve %50 karelerinde sağ elin parmakları kılıç kabzasını kavramak yerine açık biçimde aşağıya sönük/sarkık duruyor; kılıç parmakların üstünde ve bileğe yaslı görünüyor.",
-   "onem": "dusuk",
-   "goruntu": "g68",
-   "durum": "acik",
-   "yol": "canli/20261224-1128/g68.jpg"
-  },
-  {
    "model": "Ekskavatör",
    "hareket": "oyun",
    "kusur": "SOL PALET ve SAĞ PALET kolları aynı anda eşit biçimde tam ileri konuma getirilmesine rağmen (6 km/s) araç düz gitmek yerine adım 1 ortasında sola (~90 derece), adım 1 sonunda sağa (~180 derece) dönüyor.",
@@ -98,6 +89,15 @@
    "goruntu": "g66",
    "durum": "acik",
    "yol": "canli/20261224-1128/g66.jpg"
+  },
+  {
+   "model": "Kılıçlı şövalye",
+   "hareket": "Kılıç sallama",
+   "kusur": "%50 ve %75 karelerinde sağ elin parmakları kılıç kabzasını kavramak yerine tamamen açık/düz uzanmış kalıyor; kılıç parmaklara değil avuç içi ve bilek hizasına yaslı duruyor.",
+   "onem": "dusuk",
+   "goruntu": "g3",
+   "durum": "acik",
+   "yol": "canli/20261224-1311/g3.jpg"
   }
  ],
  "sha": "023fbe2"

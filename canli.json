@@ -118,15 +118,6 @@
    "yol": "canli/20261224-0402/g56.jpg"
   },
   {
-   "model": "Oymalı sandık",
-   "hareket": "Kapak açılır",
-   "kusur": "Kapak açılırken %66 ve %100 karelerinde kapak arka menteşelerden ve gövdeden tamamen koparak havaya yükseliyor, sandık üstü açık kalırken kapak havada asılı kalıyor.",
-   "onem": "yuksek",
-   "goruntu": "g68",
-   "durum": "acik",
-   "yol": "canli/20261224-0402/g68.jpg"
-  },
-  {
    "model": "Kadın şövalye",
    "hareket": "Kılıç sallama",
    "kusur": "Kılıç sallama hareketinde karakterin elleri hâlâ tamamen boş; kılıç modeli eklenmemiş.",
@@ -152,6 +143,15 @@
    "goruntu": "g13",
    "durum": "acik",
    "yol": "canli/20261224-0505/g13.jpg"
+  },
+  {
+   "model": "Oymalı sandık",
+   "hareket": "Kapak açılır",
+   "kusur": "Kapak açılırken %33, %66 ve %100 karelerinde arka menteşelerden ve gövdeden tamamen koparak havaya yükseliyor ve gövdeden bağımsız havada asılı kalıyor.",
+   "onem": "yuksek",
+   "goruntu": "g25",
+   "durum": "acik",
+   "yol": "canli/20261224-0505/g25.jpg"
   }
  ],
  "sha": "edb5d49"

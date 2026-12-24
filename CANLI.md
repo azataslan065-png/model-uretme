@@ -1,10 +1,11 @@
 # Gemini canlı takip
-Son yazı: **24.12 05:15** · sürüm `edb5d49` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 05:17** · sürüm `edb5d49` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 25 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 1 kusur düzelmiş.**
+Gemini bu turda 30 hareket ve 0 oyun denemesi yaptı. **2 kusur açık, 1 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
+- 🔴 **Oymalı sandık · Kapak açılır:** Kapak açılırken %33, %66 ve %100 karelerinde arka menteşelerden ve gövdeden tamamen koparak havaya yükseliyor ve gövdeden bağımsız havada asılı kalıyor. [görüntü](canli/20261224-0505/g25.jpg)
 
 ## Düzeldiğini gördükleri
 - 🔴 **Kılıçlı şövalye · Kılıç sallama:** Karakterin sağ eline kılıç modeli eklenmiş, kılıç sallama animasyonu kılıçla birlikte düzgün şekilde çalışıyor. [görüntü](canli/20261224-0505/g10.jpg)
@@ -23,10 +24,15 @@ Gemini bu turda 25 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 1 kusur 
 - 🟡 **Klasik motosiklet · Viraja yatma:** Motosiklet sağa ve sola yatarken yan park ayağı (sehpa) kapalı konuma geçmek yerine açık kalıyor ve yatma anında zemine gömülüyor. [görüntü](canli/20261224-0402/g55.jpg)
 - 🔴 **Mağara trolü · Saldırı:** Saldırı animasyonunda sol kol ve el lastik şerit gibi uzayarak baş ve boyun etrafında bükülüyor, omzun ve başın içinden geçerek arkaya esniyor. [görüntü](canli/20261224-0402/g54.jpg)
 - 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa doğru kıvrık duran kuyruk dokusu, öne adım atan sağ arka bacak ile iç içe girip bacağın etli kısmının içinden çıkıyor. [görüntü](canli/20261224-0402/g56.jpg)
-- 🔴 **Oymalı sandık · Kapak açılır:** Kapak açılırken %66 ve %100 karelerinde kapak arka menteşelerden ve gövdeden tamamen koparak havaya yükseliyor, sandık üstü açık kalırken kapak havada asılı kalıyor. [görüntü](canli/20261224-0402/g68.jpg)
 - 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin elleri hâlâ tamamen boş; kılıç modeli eklenmemiş. [görüntü](canli/20261224-0451/g9.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Leopar Bekleme · açılmadı
+  - ▶️ Süslü deve Dörtnala · [görüntü](canli/20261224-0505/g29.jpg)
+  - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-0505/g28.jpg)
+  - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-0505/g27.jpg)
+  - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-0505/g26.jpg)
+- **05:17** Oymalı sandık kapağının menteşelerden kopup havada asılı kaldığı g25 görüntüsüyle kesinleşti. Yan açı verilerini elde etmek için aci parametresi 90 olarak eklenerek Kaplan, BMX bisiklet, Askerî helikopter, Süslü deve ve açık kusur listesindeki Leopar yeniden isteniyor.
   - ▶️ Oymalı sandık Kapak açılır · [görüntü](canli/20261224-0505/g25.jpg)
   - ▶️ Süslü deve Dörtnala · [görüntü](canli/20261224-0505/g24.jpg)
   - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-0505/g23.jpg)

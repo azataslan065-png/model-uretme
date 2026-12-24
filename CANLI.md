@@ -1,11 +1,12 @@
 # Gemini canlı takip
-Son yazı: **24.12 11:42** · sürüm `b90d420` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 11:44** · sürüm `b90d420` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 57 hareket ve 3 oyun denemesi yaptı. **3 kusur açık, 8 kusur düzelmiş.**
+Gemini bu turda 60 hareket ve 5 oyun denemesi yaptı. **4 kusur açık, 8 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Eski kırmızı traktör · Sürüş:** Sürüş sırasında arka tekerlek jant göbeği ve lastiğin tam ortasından geçen sabit dikey kesik/ek çizgisi %0-%100 karelerinin tümünde jantı iki uyumsuz parçaya bölmeye devam ediyor. [görüntü](canli/20261224-1128/g38.jpg)
 - 🔴 **Süslü deve · Dörtnala:** Dörtnala hareketinde ön bacaklar kauçuk gibi bükülüp uzamaya devam ediyor; %75 karesinde gövde öne yığılırken ön bilekler gövde altına katlanıyor. [görüntü](canli/20261224-1128/g39.jpg)
+- 🔴 **Viking zırhı · Saldırı:** Saldırı animasyonunda (%25, %50, %75) sağ kol açılırken sağ göğüs/koltuk altı zırh dokusu kolla birlikte dışa doğru sivri biçimde uzayıp yırtılıyor; ayrıca boş sol el tüm karelerde miğfer/yüz hizasının önüne yapışık kalıyor. [görüntü](canli/20261224-1128/g56.jpg)
 - 🟡 **Klasik motosiklet · Viraja yatma:** Motosiklet sola yattığında (%75) yan park ayağı açık kalmaya ve ucu zemine batmaya devam ediyor. [görüntü](canli/20261224-1128/g45.jpg)
 
 ## Düzeldiğini gördükleri
@@ -26,6 +27,12 @@ Gemini bu turda 57 hareket ve 3 oyun denemesi yaptı. **3 kusur açık, 8 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Uçan kartal Süzülme · [görüntü](canli/20261224-1128/g65.jpg)
+  - ▶️ Kaplumbağa Yürüme · [görüntü](canli/20261224-1128/g64.jpg)
+  - ▶️ Süslü deve Yürüme · [görüntü](canli/20261224-1128/g63.jpg)
+  - 🎮 Ekskavatör  · [görüntü](canli/20261224-1128/g62.jpg)
+  - 🎮 Kılıçlı şövalye  · [görüntü](canli/20261224-1128/g61.jpg)
+- **11:42** T-Rex, Velociraptor, Zürafa ve Boz ayı yürüyüş/koşu animasyonları temiz; Velociraptor hızlı koşuyor, T-Rex ağır yürüyor. Viking zırhı Saldırı animasyonunda ise sağ kol kalkarken sağ göğüs/koltuk altı zırhı gövdeden dışa doğru sivri biçimde uzayıp yırtılıyor ve boş sol el yüz/miğfer hizasına giriyor. Bu turda Kılıçlı şövalye oyun modunda yürütme ve saldırıyı, Ekskavatör oyun ekranını, Süslü deve Yürüme, Kaplumbağa Yürüme ve Uçan kartal Süzülme hareketlerini test ediyoruz.
   - ▶️ Boz ayı Yürüme · [görüntü](canli/20261224-1128/g60.jpg)
   - ▶️ Zürafa Yürüme · [görüntü](canli/20261224-1128/g59.jpg)
   - ▶️ Velociraptor Koşu · [görüntü](canli/20261224-1128/g58.jpg)

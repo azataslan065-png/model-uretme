@@ -143,6 +143,15 @@
    "goruntu": "g45",
    "durum": "acik",
    "yol": "canli/20261224-1128/g45.jpg"
+  },
+  {
+   "model": "Viking zırhı",
+   "hareket": "Saldırı",
+   "kusur": "Saldırı animasyonunda (%25, %50, %75) sağ kol açılırken sağ göğüs/koltuk altı zırh dokusu kolla birlikte dışa doğru sivri biçimde uzayıp yırtılıyor; ayrıca boş sol el tüm karelerde miğfer/yüz hizasının önüne yapışık kalıyor.",
+   "onem": "yuksek",
+   "goruntu": "g56",
+   "durum": "acik",
+   "yol": "canli/20261224-1128/g56.jpg"
   }
  ],
  "sha": "b90d420"

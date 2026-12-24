@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 14:42** · sürüm `99a5916` · gemini-3.8-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 14:46** · sürüm `99a5916` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 42 hareket ve 3 oyun denemesi yaptı. **5 kusur açık, 9 kusur düzelmiş.**
+Gemini bu turda 45 hareket ve 5 oyun denemesi yaptı. **5 kusur açık, 9 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · El sallama:** %25, %50 ve %75 karelerinde sağ kol kalkıp sol kol bele/göğse giderken göğüs pul zırhının ortasında ve sol yanında dokular sivri üçgen şeritler hâlinde gerilip yırtılıyor; aynı karelerde sol el/eldiven göğüs zırhı ve çapraz deri kayışın içine gömülüyor. [görüntü](canli/20261224-1434/g20.jpg)
@@ -33,6 +33,12 @@ Gemini bu turda 42 hareket ve 3 oyun denemesi yaptı. **5 kusur açık, 9 kusur 
 - 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor. [görüntü](canli/20261224-1311/g73.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - 🎮 Fil  · [görüntü](canli/20261224-1434/g50.jpg)
+  - 🎮 Ekskavatör  · [görüntü](canli/20261224-1434/g49.jpg)
+  - ▶️ Kemerli ahşap kapı Kapı açılır · [görüntü](canli/20261224-1434/g48.jpg)
+  - ▶️ Askerî helikopter İleri uçuş · [görüntü](canli/20261224-1434/g47.jpg)
+  - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-1434/g46.jpg)
+- **14:45** g44'te Kılıçlı şövalye oyun düğmeleri görüldü. Önceki turlarda aci alanı eklenmediği için yan profiller alınamadı; bu turda aci değerini doğrudan ekleyerek BMX bisiklet jantını (aci: 90), Askerî helikopter kuyruk pervanesini (aci: 90) ve Kemerli ahşap kapının açılış açısını (aci: 60) doğruluyorum. Ayrıca Ekskavatör ve Fil oyun modlarını açıp düğme düzenlerini kontrol ediyorum.
   - ▶️ Boyalı ahşap dolap Alt çekmece açılır · açılmadı
   - 🎮 Kılıçlı şövalye  · [görüntü](canli/20261224-1434/g44.jpg)
   - ▶️ Askerî helikopter İleri uçuş · [görüntü](canli/20261224-1434/g43.jpg)

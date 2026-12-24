@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 03:25** · sürüm `5dd99d9` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 03:26** · sürüm `5dd99d9` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 33 hareket ve 5 oyun denemesi yaptı. **9 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 38 hareket ve 5 oyun denemesi yaptı. **9 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Pervazlı oda kapısı · Kapı açılır:** Kapı açılırken kapı kolu kanatla birlikte hareket etmeyip sağ pervazda havada asılı kalıyor, kanat üzerindeki kol kaybolup yerinde delik kalıyor. [görüntü](canli/20261224-0308/g7.jpg)
@@ -18,6 +18,12 @@ Gemini bu turda 33 hareket ve 5 oyun denemesi yaptı. **9 kusur açık, 0 kusur 
 Henüz yok.
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Gri buzdolabı Üst kapı açılır · [görüntü](canli/20261224-0308/g43.jpg)
+  - ▶️ Büyük beyaz köpek balığı Yüzme · [görüntü](canli/20261224-0308/g42.jpg)
+  - ▶️ Kanatlı ejderha Bekleme · [görüntü](canli/20261224-0308/g41.jpg)
+  - ▶️ Siyah örümcek Bekleme · [görüntü](canli/20261224-0308/g40.jpg)
+  - ▶️ Viking savaşçı Saldırı · [görüntü](canli/20261224-0308/g39.jpg)
+- **03:26** 11. tur: Viking savascidaki kalkan/el ic ice gecmesi yakin acidan dogrulaniyor; Siyah orumcek, Kanatli ejderha, Buyuk beyaz kopek baligi ve Gri buzdolabi ile yeni kategoriler taraniyor.
   - ▶️ Kamyon dorsesi Sürüş · [görüntü](canli/20261224-0308/g38.jpg)
   - ▶️ Boyalı ahşap dolap Üst sol çekmece açılır · [görüntü](canli/20261224-0308/g37.jpg)
   - ▶️ Viking savaşçı Saldırı · [görüntü](canli/20261224-0308/g36.jpg)

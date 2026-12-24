@@ -8,6 +8,15 @@
    "goruntu": "g7",
    "durum": "acik",
    "yol": "canli/20261224-0308/g7.jpg"
+  },
+  {
+   "model": "Velociraptor",
+   "hareket": "Oyun modu",
+   "kusur": "BAK çemberi sağa kaydırıldığında zemin tamamen kayboluyor, ağaçlar ve dinozor havada görünüyor; Bakış düğmesine basılsa da zemin geri gelmiyor.",
+   "onem": "yuksek",
+   "goruntu": "g8",
+   "durum": "acik",
+   "yol": "canli/20261224-0308/g8.jpg"
   }
  ],
  "sha": "5dd99d9"

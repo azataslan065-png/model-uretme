@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 14:51** · sürüm `99a5916` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 14:57** · sürüm `99a5916` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 56 hareket ve 9 oyun denemesi yaptı. **6 kusur açık, 11 kusur düzelmiş.**
+Gemini bu turda 60 hareket ve 10 oyun denemesi yaptı. **6 kusur açık, 12 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · El sallama:** %25, %50 ve %75 karelerinde sağ kol kalkıp sol kol bele/göğse giderken göğüs pul zırhının ortasında ve sol yanında dokular sivri üçgen şeritler hâlinde gerilip yırtılıyor; aynı karelerde sol el/eldiven göğüs zırhı ve çapraz deri kayışın içine gömülüyor. [görüntü](canli/20261224-1434/g20.jpg)
@@ -23,6 +23,7 @@ Gemini bu turda 56 hareket ve 9 oyun denemesi yaptı. **6 kusur açık, 11 kusur
 - 🔴 **Oymalı sandık · Kapak açılır:** Menteşe ekseni düzeltilmiş; sandık kapağı arka kenarından sandık gövdesine bağlı olarak düzgünce yukarı açılıyor, gövdeden ayrılmıyor. [görüntü](canli/20261224-1434/g37.jpg)
 - 🟡 **Fil · Zıplama:** Fil oyun modunda tüzüğe uygun olarak Zıplama düğmesi bulunmuyor; arayüzde sadece Hortum kaldırma, Hortumla yeme ve Hızlan seçenekleri yer alıyor. [görüntü](canli/20261224-1434/g50.jpg)
 - 🟡 **Süslü deve · Dörtnala:** Süslü deve hareket listesinden gerçeğe aykırı olan Dörtnala hareketi kaldırılmış. [görüntü](canli/20261224-1434/g53.jpg)
+- 🟠 **Oyuncak tank · Sürüş:** Oyun modunda her iki palet kolu ileri itildiğinde tank 32 km/s hıza ulaşarak zemin üzerinde düz hat boyunca ilerliyor. [görüntü](canli/20261224-1434/g61.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
@@ -36,6 +37,12 @@ Gemini bu turda 56 hareket ve 9 oyun denemesi yaptı. **6 kusur açık, 11 kusur
 - 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor. [görüntü](canli/20261224-1311/g73.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - 🎮 Yeşil savaş tankı  · [görüntü](canli/20261224-1434/g70.jpg)
+  - ▶️ Kükreyen T-Rex Yürüme · [görüntü](canli/20261224-1434/g69.jpg)
+  - ▶️ T-Rex Yürüme · [görüntü](canli/20261224-1434/g68.jpg)
+  - ▶️ Cehennem kurdu Koşu · [görüntü](canli/20261224-1434/g67.jpg)
+  - ▶️ Kaplan Dörtnala · [görüntü](canli/20261224-1434/g66.jpg)
+- **14:56** g61'de Oyuncak tank oyun modunda palet kolları itilince aracın 32 km/s hıza ulaşıp düzgün ilerlediği doğrulandı. Önceki turda aci parametresi belirtilmediği için ön açılar gelen Kaplan, Cehennem kurdu, T-Rex ve Kükreyen T-Rex modellerini yan açıdan (aci: 90) incelemek üzere tekrar talep ediyorum. Ayrıca Yeşil savaş tankı oyun modunu denetliyorum.
   - ▶️ T-Rex Yürüme · [görüntü](canli/20261224-1434/g65.jpg)
   - ▶️ Kükreyen T-Rex Yürüme · [görüntü](canli/20261224-1434/g64.jpg)
   - ▶️ Cehennem kurdu Koşu · [görüntü](canli/20261224-1434/g63.jpg)

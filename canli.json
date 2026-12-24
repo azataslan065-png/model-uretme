@@ -233,6 +233,15 @@
    "goruntu": "g53",
    "durum": "duzeldi",
    "yol": "canli/20261224-1434/g53.jpg"
+  },
+  {
+   "model": "Oyuncak tank",
+   "hareket": "Sürüş",
+   "kusur": "Oyun modunda her iki palet kolu ileri itildiğinde tank 32 km/s hıza ulaşarak zemin üzerinde düz hat boyunca ilerliyor.",
+   "onem": "orta",
+   "goruntu": "g61",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1434/g61.jpg"
   }
  ],
  "sha": "99a5916"

@@ -127,15 +127,6 @@
    "yol": "canli/20261224-0402/g68.jpg"
   },
   {
-   "model": "Kemerli ahşap kapı",
-   "hareket": "Kapı açılır",
-   "kusur": "Kapı açılırken iki kanat simetrik ve bağımsız şekilde iki yana doğru düzgünce açılıyor.",
-   "onem": "orta",
-   "goruntu": "g4",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-0451/g4.jpg"
-  },
-  {
    "model": "Kadın şövalye",
    "hareket": "Kılıç sallama",
    "kusur": "Kılıç sallama hareketinde karakterin elleri hâlâ tamamen boş; kılıç modeli eklenmemiş.",
@@ -154,5 +145,5 @@
    "yol": "canli/20261224-0451/g17.jpg"
   }
  ],
- "sha": "5170864"
+ "sha": "edb5d49"
 }

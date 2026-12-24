@@ -53,6 +53,33 @@
    "goruntu": "g27",
    "durum": "acik",
    "yol": "canli/20261224-0308/g27.jpg"
+  },
+  {
+   "model": "Büyük demir kapı",
+   "hareket": "Sol kapı açılır",
+   "kusur": "Sol kapı kanadı açıldığında kapı ortasındaki kilit ve sürgü mekanizması kanatla birlikte dönmeyip iki kapı arasında havada asılı kalıyor.",
+   "onem": "yuksek",
+   "goruntu": "g30",
+   "durum": "acik",
+   "yol": "canli/20261224-0308/g30.jpg"
+  },
+  {
+   "model": "Kadın şövalye",
+   "hareket": "Kılıç",
+   "kusur": "Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor.",
+   "onem": "yuksek",
+   "goruntu": "g32",
+   "durum": "acik",
+   "yol": "canli/20261224-0308/g32.jpg"
+  },
+  {
+   "model": "Eski kırmızı traktör",
+   "hareket": "Sürüş",
+   "kusur": "Tekerlekler dönerken ön ve arka jant göbeklerinin ortasından diklemesine kesik çizgi geçiyor ve jant yüzeyi ikiye bölünerek deforme oluyor.",
+   "onem": "yuksek",
+   "goruntu": "g28",
+   "durum": "acik",
+   "yol": "canli/20261224-0308/g28.jpg"
   }
  ],
  "sha": "5dd99d9"

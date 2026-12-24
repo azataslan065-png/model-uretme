@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 03:23** · sürüm `5dd99d9` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 03:25** · sürüm `5dd99d9` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 28 hareket ve 5 oyun denemesi yaptı. **6 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 33 hareket ve 5 oyun denemesi yaptı. **9 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Pervazlı oda kapısı · Kapı açılır:** Kapı açılırken kapı kolu kanatla birlikte hareket etmeyip sağ pervazda havada asılı kalıyor, kanat üzerindeki kol kaybolup yerinde delik kalıyor. [görüntü](canli/20261224-0308/g7.jpg)
@@ -10,11 +10,20 @@ Gemini bu turda 28 hareket ve 5 oyun denemesi yaptı. **6 kusur açık, 0 kusur 
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
 - 🔴 **Kırmızı spor araba · Sürüş:** Tekerlek dönerken metalik jant yüzeyi ve kolları dalgalanıp bükülerek şekli bozuluyor. [görüntü](canli/20261224-0308/g26.jpg)
 - 🔴 **Camlı giriş kapısı · Kapı açılır:** Kapı kanadı açılırken üst pencere camı ve çerçevesi, pencere altı rafı ile kapı kolu/kilidi kanatla dönmeyip kapı boşluğunda havada asılı kalıyor. [görüntü](canli/20261224-0308/g27.jpg)
+- 🔴 **Büyük demir kapı · Sol kapı açılır:** Sol kapı kanadı açıldığında kapı ortasındaki kilit ve sürgü mekanizması kanatla birlikte dönmeyip iki kapı arasında havada asılı kalıyor. [görüntü](canli/20261224-0308/g30.jpg)
+- 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
+- 🔴 **Eski kırmızı traktör · Sürüş:** Tekerlekler dönerken ön ve arka jant göbeklerinin ortasından diklemesine kesik çizgi geçiyor ve jant yüzeyi ikiye bölünerek deforme oluyor. [görüntü](canli/20261224-0308/g28.jpg)
 
 ## Düzeldiğini gördükleri
 Henüz yok.
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Kamyon dorsesi Sürüş · [görüntü](canli/20261224-0308/g38.jpg)
+  - ▶️ Boyalı ahşap dolap Üst sol çekmece açılır · [görüntü](canli/20261224-0308/g37.jpg)
+  - ▶️ Viking savaşçı Saldırı · [görüntü](canli/20261224-0308/g36.jpg)
+  - ▶️ Triceratops Koşu · [görüntü](canli/20261224-0308/g35.jpg)
+  - ▶️ Yarış arabası Sürüş · [görüntü](canli/20261224-0308/g34.jpg)
+- **03:25** 6. tur: Büyük demir kapıda kilit mekanizmasının havada asılı kalması (g30), Kadın şövalyede kılıç hareketinde kılıcın olmaması (g32) ve Eski kırmızı traktörde tekerlek jantının bölünmesi (g28) bulgulara eklendi. Yeni turlarda Yarış arabası, Triceratops, Viking savaşçı, Boyalı ahşap dolap ve Kamyon dorsesi inceleniyor.
   - ▶️ Sarı motosiklet Sürüş · [görüntü](canli/20261224-0308/g33.jpg)
   - ▶️ Kadın şövalye Kılıç · [görüntü](canli/20261224-0308/g32.jpg)
   - ▶️ Çizgi film zebrası Dörtnala · [görüntü](canli/20261224-0308/g31.jpg)

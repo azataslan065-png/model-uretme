@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 04:30** · sürüm `8c473a6` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 04:31** · sürüm `8c473a6` · gemini-3.6-flash · tur bitti
 
-Gemini bu turda 65 hareket ve 6 oyun denemesi yaptı. **14 kusur açık, 7 kusur düzelmiş.**
+Gemini bu turda 65 hareket ve 6 oyun denemesi yaptı. **15 kusur açık, 7 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin avuçlarında kılıç modeli bulunmuyor; tüm karelerde boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0402/g15.jpg)
@@ -12,6 +12,7 @@ Gemini bu turda 65 hareket ve 6 oyun denemesi yaptı. **14 kusur açık, 7 kusur
 - 🔴 **Kaplan · Yürüme:** 45 derece açıdan da (%0-%100) göğüs ve ön bacaklar arasında yırtılmış/siyah şerit halinde sarkan doku bozulması ve iç içe geçen arka bacak deformasyonu doğrulandı. [görüntü](canli/20261224-0402/g31.jpg)
 - 🔴 **BMX bisiklet · Sürüş:** Sürüş sırasında tekerlekler dairesel formunu koruyamıyor; hem ön hem arka lastik ve jant yüzeyi ezilmiş, içeri çökmüş patlak lastik gibi yamularak dönüyor. [görüntü](canli/20261224-0402/g45.jpg)
 - 🔴 **Mağara trolü · Saldırı:** Saldırı animasyonunda sol kol ve el lastik şerit gibi uzayarak baş ve boyun etrafında bükülüyor, omzun ve başın içinden geçerek arkaya esniyor. [görüntü](canli/20261224-0402/g54.jpg)
+- 🔴 **Oymalı sandık · Kapak açılır:** Kapak açılırken %66 ve %100 karelerinde kapak arka menteşelerden ve gövdeden tamamen koparak havaya yükseliyor, sandık üstü açık kalırken kapak havada asılı kalıyor. [görüntü](canli/20261224-0402/g68.jpg)
 - 🟠 **Kemerli ahşap kapı · Kapı açılır:** Ortada iki ayrı kulp ve dikey bölme bulunan çift kanatlı görünümlü kapı hâlâ iki ayrı kanat gibi açılmak yerine tek parça halinde sol menteşeden açılıyor. [görüntü](canli/20261224-0402/g5.jpg)
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan (%50) ve yandan (%25, %75) görünümlerde pencere boşluğunun iç duvar yüzeyi tek taraflı/yırtık görünüyor; koyu iç yüzey arkaya doğru taşarak boşluklar oluşturuyor. [görüntü](canli/20261224-0402/g6.jpg)
 - 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa doğru kıvrık duran kuyruk dokusu, öne adım atan sağ arka bacak ile iç içe girip bacağın etli kısmının içinden çıkıyor. [görüntü](canli/20261224-0402/g56.jpg)
@@ -33,6 +34,7 @@ Gemini bu turda 65 hareket ve 6 oyun denemesi yaptı. **14 kusur açık, 7 kusur
 - 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+- **04:31** Son tur incelemelerinde Aynalı gardırop (g67), Korsan gemisi (g69), Kırmızı ekmek kızartma makinesi (g70) ve Triceratops (g71) sorunsuz çalıştı. Ancak Oymalı sandık kapak açılışı hareketinde (g68) sandık kapağının menteşelerden ve gövdeden tamamen koparak havaya yükseldiği net bir kusur olarak tespit edildi. Tüm denetim turları tamamlandı.
   - ▶️ Triceratops Yürüme · [görüntü](canli/20261224-0402/g71.jpg)
   - ▶️ Kırmızı ekmek kızartma makinesi Vitrin dönüşü · [görüntü](canli/20261224-0402/g70.jpg)
   - ▶️ Korsan gemisi Dalgada yüzme · [görüntü](canli/20261224-0402/g69.jpg)

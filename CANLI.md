@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 04:15** · sürüm `8c473a6` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 04:23** · sürüm `8c473a6` · gemini-3.7-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 37 hareket ve 4 oyun denemesi yaptı. **9 kusur açık, 7 kusur düzelmiş.**
+Gemini bu turda 42 hareket ve 4 oyun denemesi yaptı. **9 kusur açık, 7 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin avuçlarında kılıç modeli bulunmuyor; tüm karelerde boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0402/g15.jpg)
@@ -28,6 +28,12 @@ Gemini bu turda 37 hareket ve 4 oyun denemesi yaptı. **9 kusur açık, 7 kusur 
 - 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Ferforje bahçe kapısı Kapı açılır · [görüntü](canli/20261224-0402/g46.jpg)
+  - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-0402/g45.jpg)
+  - ▶️ Zürafa Dörtnala · [görüntü](canli/20261224-0402/g44.jpg)
+  - ▶️ Beyaz kartal Süzülme · [görüntü](canli/20261224-0402/g43.jpg)
+  - ▶️ Dev kara kaplumbağası Yürüme · [görüntü](canli/20261224-0402/g42.jpg)
+- **04:23** Ördeğin yalpalaması (g39), tavuğun baş atması (g40) ve zürafanın rahvan yürüyüşü (g37) doğal görünüyor. Kaplumbağa modelinin ise canlı kaplumbağa değil mekanik robot kaplumbağa olduğu anlaşıldı. 6. turda canlı türü olan Dev kara kaplumbağasını, Beyaz kartal süzülmesini, Zürafa dörtnala koşusunu, BMX bisiklet tekerleklerini ve Ferforje bahçe kapısı açılışını denetliyorum.
   - ▶️ Kahverengi yengeç Yürüme · [görüntü](canli/20261224-0402/g41.jpg)
   - ▶️ Tavuk Yürüme · [görüntü](canli/20261224-0402/g40.jpg)
   - ▶️ Yeşilbaş ördek Yürüme · [görüntü](canli/20261224-0402/g39.jpg)

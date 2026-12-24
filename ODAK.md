@@ -13,3 +13,5 @@
 - Yeşil T-Rex artık heykel, yürümez. Horozlu dolabın alt çekmecesi tek parça açılmalı.
 - Kaplumbağa ve fil: zıplama düğmesi yok. Ekskavatör yavaş gitmeli. Bildirimler artık panelin üst kenarında.
 - Ekskavatör ve tank: iki palet kolu eşit ileri itilince düz gitmeli. Süslü devede dörtnala kaldırıldı. Viking zırhı Saldırı: sol kol yüzde kalmamalı.
+- YENİ (24.12 öğleden sonra): Eski buzdolabının ön yüzü düzeltildi (kulplu yüz önde, kapı menteşe tarafından açılır). Çamaşır makinesinin kapağı yuvarlak kesilir. Aynalı gardırobun aynası kapıyla gider. Antika kasada kol kapıyla gider. Araçlarda direksiyon açısı küçüldü. Terk edilmiş otobüs sürülmez. Beyaz kartal hep uçar, bekleme hareketi yok. Viking zırhında saldırı kaldırıldı.
+- Eski kırmızı traktörün jantındaki çizgi, dönerken değişen ışıktır; kusur sayma.

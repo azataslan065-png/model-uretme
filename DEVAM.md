@@ -67,3 +67,8 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 - Bilinen sınır: tek fotoğrafta hiç görünmeyen yüz tahmindir; yazılar aynada ters çıkar; önden amblem bazen çift
 - Sınama: `tools/akis.mjs`, `akis2.mjs`, `tur.mjs`, `oyn.mjs`, `lab.mjs`; APK: `apk-sina.yml`
 - Köke alma: `node build.mjs kok` → kök dosyalar + `apk.yml kanal=kok` (yalnız AZAT onayıyla)
+
+## 24.12.2026 öğleden sonra
+- [x] Canlı denetimden doğrulanan 8 kusur: buzdolabı yönü, çamaşır makinesi yuvarlak kapak (kes'in 11. alanı `yuv`), gardırop aynası, kasa kolu, direksiyon 15°, otobüs, kartal bekleme, Viking zırhı
+- [x] Fotoğrafta iki ayrı nesne varsa uyarı (`fotoUyari`)
+- [ ] Sonraki tam ve canlı Gemini raporu, APK sınaması; kök AZAT onayı bekliyor

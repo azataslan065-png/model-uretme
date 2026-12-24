@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 04:54** · sürüm `5170864` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 04:54** · sürüm `5170864` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 15 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 1 kusur düzelmiş.**
+Gemini bu turda 20 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 1 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin elleri hâlâ tamamen boş; kılıç modeli eklenmemiş. [görüntü](canli/20261224-0451/g9.jpg)
@@ -27,6 +27,12 @@ Gemini bu turda 15 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 1 kusur 
 - 🔴 **Oymalı sandık · Kapak açılır:** Kapak açılırken %66 ve %100 karelerinde kapak arka menteşelerden ve gövdeden tamamen koparak havaya yükseliyor, sandık üstü açık kalırken kapak havada asılı kalıyor. [görüntü](canli/20261224-0402/g68.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Kırmızı spor araba Sürüş · [görüntü](canli/20261224-0451/g20.jpg)
+  - ▶️ Eski kırmızı traktör Sürüş · [görüntü](canli/20261224-0451/g19.jpg)
+  - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-0451/g18.jpg)
+  - ▶️ Viking savaşçı Saldırı · [görüntü](canli/20261224-0451/g17.jpg)
+  - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-0451/g16.jpg)
+- **04:54** Önceki turda aci parametresini eklemeyi unuttuğum için modeller önden görüntülendi. Şimdi açık kusurları olan Kaplan, Viking savaşçı, Askerî helikopter, Eski kırmızı traktör ve Kırmızı spor araba modellerini doğrudan yandan (aci: 90) ve odaklı inceliyorum.
   - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-0451/g15.jpg)
   - ▶️ Dişi aslan Dörtnala · [görüntü](canli/20261224-0451/g14.jpg)
   - ▶️ Jaguar Dörtnala · [görüntü](canli/20261224-0451/g13.jpg)

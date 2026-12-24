@@ -12,3 +12,5 @@ from PIL import Image
 f=Image.open('/tmp/lab/$a.webp').convert('RGBA');z=Image.new('RGBA',f.size,(90,90,90,255));z.alpha_composite(f);f=z.convert('RGB');m=Image.open('out/lab/$a.jpg');f.thumbnail((420,m.height));S=Image.new('RGB',(f.width+m.width,m.height));S.paste(f,(0,(m.height-f.height)//2));S.paste(m,(f.width,0));S.save('$2/levha/yeni_motor_$a.jpg',quality=84)"
 done
 rm -rf out/tur; mv /tmp/tur_yedek out/tur 2>/dev/null; true
+# toz animasyonu: açılış logosu, kırpılan nesnenin tozu, modele bırakma
+P=$(ls /tmp/lab/{araba,kopek3,aslan6}*.webp 2>/dev/null | head -1); [ -n "$P" ] && timeout 280 node tools/toz.mjs "$P" >> "$2/1b_yeni_motor.txt" 2>&1; ls out/toz/t7.png >/dev/null 2>&1 && montage out/toz/{logo1,s1,s2,t1,t2,t4,t5,t7}.png -crop 780x810+0+0 +repage -tile 4x2 -geometry 390x405+4+4 -background '#111' "$2/levha/toz_animasyonu.jpg"; true

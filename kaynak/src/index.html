@@ -101,6 +101,7 @@ details{border-top:1px solid var(--c)}summary{padding:14px 0;font-weight:650;cur
 .testb{background:#e9b93a;color:#221a02;text-align:center;font-size:12px;font-weight:700;padding:calc(3px + env(safe-area-inset-top)) 8px 3px}.testb+#govde .ust{padding-top:10px}.testb+#govde .acilir{top:10px}
 #govde{flex:1;display:flex;flex-direction:column;min-height:0}
 @media(min-width:860px){#govde{flex-direction:row-reverse}#panel,#panel.genis,#panel.kapali{width:390px;height:auto;border-top:0;border-right:1px solid var(--c);flex-direction:column-reverse}#panel.kapali #icerik{display:block}nav{border-top:0;border-bottom:1px solid var(--c)}}
+.ilr{display:flex;align-items:center;gap:10px}.ilr progress{flex:1;min-width:60px}#isd{font-style:normal;font-size:13px;font-weight:600;color:var(--v);min-width:104px;text-align:right;white-space:nowrap;transition:opacity .18s}#isd.sol{opacity:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -115,7 +116,7 @@ details{border-top:1px solid var(--c)}summary{padding:14px 0;font-weight:650;cur
   </div></div>
  <div class="acilir" id="mGor" hidden></div>
  <div id="oynat" hidden><b id="oynAd"></b><button class="ik" id="bOyn" aria-label="Oynat veya durdur"></button><input type="range" id="zaman" min="0" max="1" step=".001" aria-label="Animasyon zamanı"><button id="bHiz" aria-label="Hız"></button></div>
- <div id="is" hidden role="status"><div><p></p><progress max="1"></progress></div><button class="iki" style="width:auto;padding:9px 13px" id="iptal">Vazgeç</button></div>
+ <div id="is" hidden role="status"><div><p></p><span class="ilr"><progress max="1"></progress><em id="isd" aria-hidden="true"></em></span></div><button class="iki" style="width:auto;padding:9px 13px" id="iptal">Vazgeç</button></div>
 </main>
 <section id="panel"><button id="tut" aria-label="Paneli büyüt veya küçült"></button><div id="pb" hidden></div><div id="icerik"></div>
  <nav role="tablist"></nav></section>

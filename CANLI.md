@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 16:36** · sürüm `bf2609e` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 16:37** · sürüm `bf2609e` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 28 hareket ve 2 oyun denemesi yaptı. **8 kusur açık, 5 kusur düzelmiş.**
+Gemini bu turda 33 hareket ve 2 oyun denemesi yaptı. **8 kusur açık, 5 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Ekskavatör · Sürüş:** Oyun modunda her iki palet kolu en üst seviyeye itilmesine karşın araç ilerlemiyor; hız 0 km/s göstergesinde sabit kalıyor. [görüntü](canli/20261224-1612/g14.jpg)
@@ -25,6 +25,12 @@ Gemini bu turda 28 hareket ve 2 oyun denemesi yaptı. **8 kusur açık, 5 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Horoz Yürüme · [görüntü](canli/20261224-1612/g35.jpg)
+  - ▶️ Kahverengi yengeç Yürüme · [görüntü](canli/20261224-1612/g34.jpg)
+  - ▶️ Kambur balina Yüzme · [görüntü](canli/20261224-1612/g33.jpg)
+  - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-1612/g32.jpg)
+  - ▶️ Kadın şövalye Bekleme · [görüntü](canli/20261224-1612/g31.jpg)
+- **16:37** g26'da Viking teknesi su üzerinde sorunsuz sallanıyor. g27'de Çekmeceli dolap üst çekmecesi kulplu ve düzgün açılıyor. g28'de Gümüş spor araba direksiyon açısı doğal sınırda. g29'da Zürafa koşuda aynı taraf bacaklarını birlikte atarak (rahvan) gerçekçi ilerliyor. g30'da Yeşilbaş ördek adımlarında belirgin şekilde yalpalarayak yürüyor.
   - ▶️ Yeşilbaş ördek Yürüme · [görüntü](canli/20261224-1612/g30.jpg)
   - ▶️ Zürafa Koşu · [görüntü](canli/20261224-1612/g29.jpg)
   - ▶️ Gümüş spor araba Direksiyon · [görüntü](canli/20261224-1612/g28.jpg)

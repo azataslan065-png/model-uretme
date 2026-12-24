@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 14:39** · sürüm `99a5916` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 14:40** · sürüm `99a5916` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 24 hareket ve 1 oyun denemesi yaptı. **2 kusur açık, 7 kusur düzelmiş.**
+Gemini bu turda 28 hareket ve 2 oyun denemesi yaptı. **2 kusur açık, 7 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · El sallama:** %25, %50 ve %75 karelerinde sağ kol kalkıp sol kol bele/göğse giderken göğüs pul zırhının ortasında ve sol yanında dokular sivri üçgen şeritler hâlinde gerilip yırtılıyor; aynı karelerde sol el/eldiven göğüs zırhı ve çapraz deri kayışın içine gömülüyor. [görüntü](canli/20261224-1434/g20.jpg)
@@ -28,6 +28,12 @@ Gemini bu turda 24 hareket ve 1 oyun denemesi yaptı. **2 kusur açık, 7 kusur 
 - 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor. [görüntü](canli/20261224-1311/g73.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - 🎮 Kaplan  · [görüntü](canli/20261224-1434/g30.jpg)
+  - ▶️ Beyaz kartal Yürüme · [görüntü](canli/20261224-1434/g29.jpg)
+  - ▶️ Klasik motosiklet Viraja yatma · [görüntü](canli/20261224-1434/g28.jpg)
+  - ▶️ Sarı taksi Direksiyon · [görüntü](canli/20261224-1434/g27.jpg)
+  - ▶️ Kırmızı spor araba Direksiyon · [görüntü](canli/20261224-1434/g26.jpg)
+- **14:39** g25 ile Kaplan oyun modunun yeni duruşu ve düğme yerleri görüldü; bu turda Kaplan yürütme, koşma, zıplama ve kükreme ile deneniyor. Ayrıca önceki turlarda unutulan aci alanı eklenerek Kırmızı spor araba (aci 60), Sarı taksi (aci 60), Klasik motosiklet (aci 90) ve Beyaz kartal Yürüme (aci 90) inceleniyor.
   - 🎮 Kaplan  · [görüntü](canli/20261224-1434/g25.jpg)
   - ▶️ Beyaz kartal Yürüme · [görüntü](canli/20261224-1434/g24.jpg)
   - ▶️ Klasik motosiklet Viraja yatma · [görüntü](canli/20261224-1434/g23.jpg)

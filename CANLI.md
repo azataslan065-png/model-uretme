@@ -1,15 +1,17 @@
 # Gemini canlı takip
-Son yazı: **24.12 16:45** · sürüm `bf2609e` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 16:53** · sürüm `bf2609e` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 52 hareket ve 3 oyun denemesi yaptı. **9 kusur açık, 5 kusur düzelmiş.**
+Gemini bu turda 57 hareket ve 3 oyun denemesi yaptı. **11 kusur açık, 5 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
-- 🔴 **Büyük yelkenli gemi · Dalgada yüzme:** Görüntü boş/gri olarak işleniyor, gemi modeli kadrajda görünmüyor. [görüntü](canli/20261224-1612/g42.jpg)
+- 🔴 **Alevli kas arabası · Kaput açılır:** Kaput açılır hareketi seçildiğinde kaput yerine aracın bütün gövdesi tekerleklerden tamamen koparak dikine havaya kalkıyor; tekerlekler yerde tek başına kalıyor. [görüntü](canli/20261224-1612/g52.jpg)
+- 🔴 **Pinas yelkenli · Dalgada yüzme:** Dalgada yüzme hareketi seçildiğinde model görüntülenmiyor, tüm kareler boş gri ekran olarak işleniyor. [görüntü](canli/20261224-1612/g53.jpg)
+- 🔴 **Büyük yelkenli gemi · Dalgada yüzme:** Dalgada yüzme hareketi seçildiğinde model görüntülenmiyor, tüm kareler boş gri ekran olarak işleniyor. [görüntü](canli/20261224-1612/g42.jpg)
 - 🔴 **Ekskavatör · Sürüş:** Oyun modunda her iki palet kolu en üst seviyeye itilmesine karşın araç ilerlemiyor; hız 0 km/s göstergesinde sabit kalıyor. [görüntü](canli/20261224-1612/g14.jpg)
 - 🟠 **Leopar · Bekleme:** Bekleme pozunda leopar tek ön patisi üzerinde donuk kalıyor; Dörtnala hareketinde arka ayaklar yere basmıyor.
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan ve yandan açılarda pencere boşluğunun iç duvar yüzeyinde yırtılmalar oluşuyor. [görüntü](canli/20261224-1612/g6.jpg)
 - 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa kıvrık kuyruk, öne adım atan sağ arka bacağın içinden geçiyor.
-- 🟠 **Kılıçlı şövalye · Kılıç sallama:** %75 karesinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası parmaklarla kavranmıyor, kabza el ayasına yapışık duruyor. [görüntü](canli/20261224-1612/g47.jpg)
+- 🟠 **Kılıçlı şövalye · Kılıç sallama:** %75 karesinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası parmaklarla kavranmıyor, kabza el ayasına yapışık duruyor. [görüntü](canli/20261224-1612/g15.jpg)
 - 🟠 **Beyaz kartal · Kanat çırpma:** %42 karesinde kanat uçları sırtta birleşerek halka oluşturuyor; %57-%99 arasında ise kanatlar neredeyse tamamen hareketsiz kalıyor. [görüntü](canli/20261224-1612/g5.jpg)
 - 🟠 **Dişi aslan · Dörtnala:** Dörtnala hareketi seçildiğinde dörtnala sıçrama yapmayıp yavaş adım atıyor, ağız sürekli açık ve donuk kalıyor. [görüntü](canli/20261224-1612/g12.jpg)
 - 🟠 **Jaguar · Dörtnala:** Dörtnala hareketi seçildiğinde sıçrama ve bacak itiş dinamiği olmaksızın sadece öne doğru yavaş adım atıyor. [görüntü](canli/20261224-1612/g13.jpg)
@@ -26,6 +28,12 @@ Gemini bu turda 52 hareket ve 3 oyun denemesi yaptı. **9 kusur açık, 5 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Pullu zırhlı savaşçı Saldırı · [görüntü](canli/20261224-1612/g60.jpg)
+  - ▶️ Antika araba Kaput açılır · açılmadı
+  - ▶️ Kırmızı spor araba Kaput açılır · açılmadı
+  - ▶️ Yelkenli viking gemisi Dalgada yüzme · [görüntü](canli/20261224-1612/g57.jpg)
+  - ▶️ Korsan gemisi Dalgada yüzme · [görüntü](canli/20261224-1612/g56.jpg)
+- **16:53** g51'de Büyük yelkenli gemi ve g53'te Pinas yelkenli modelleri görünmeyip boş/gri ekran olarak çıkıyor; gemi kategorisindeki modellerde render/kamera hatası var. g52'de Alevli kas arabası Kaput açılır hareketinde kaput yerine tüm araç gövdesi tekerleklerden kopup havaya kalkıyor. g54'te Zombi yürümesi ve g55'te Taş fırın dönüşü sorunsuz.
   - ▶️ Taş fırın Vitrin dönüşü · [görüntü](canli/20261224-1612/g55.jpg)
   - ▶️ Zombi Yürüme · [görüntü](canli/20261224-1612/g54.jpg)
   - ▶️ Pinas yelkenli Dalgada yüzme · [görüntü](canli/20261224-1612/g53.jpg)

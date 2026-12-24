@@ -107,6 +107,24 @@
    "goruntu": "g50, g51",
    "durum": "acik",
    "yol": "canli/20261224-1311/g50.jpg"
+  },
+  {
+   "model": "Antika çelik kasa",
+   "hareket": "Kapı açılır",
+   "kusur": "Kapı sağa açıldığında (%50, %100), kapalıyken sol kenara denk gelen metal kol/pim parçası kapıyla birlikte dönmek yerine kasanın sol ön kenarında dışarı taşmış hâlde sabit/kopuk kalıyor.",
+   "onem": "orta",
+   "goruntu": "g60, g61",
+   "durum": "acik",
+   "yol": "canli/20261224-1311/g60.jpg"
+  },
+  {
+   "model": "Beyaz kartal",
+   "hareket": "Bekleme",
+   "kusur": "8 saniyelik Bekleme döngüsü boyunca (%0-%100) kartal kanatları dik ve gövdesi yere/gölgeye yapışık şekilde duruyor; baş, kanat, kuyruk veya gövdede hiçbir nefes/hareket belirtisi yok.",
+   "onem": "orta",
+   "goruntu": "g64",
+   "durum": "acik",
+   "yol": "canli/20261224-1311/g64.jpg"
   }
  ],
  "sha": "023fbe2"

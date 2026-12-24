@@ -1,12 +1,14 @@
 # Gemini canlı takip
-Son yazı: **24.12 13:26** · sürüm `023fbe2` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 13:28** · sürüm `023fbe2` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 55 hareket ve 10 oyun denemesi yaptı. **5 kusur açık, 2 kusur düzelmiş.**
+Gemini bu turda 60 hareket ve 10 oyun denemesi yaptı. **7 kusur açık, 2 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · Saldırı:** %25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor. [görüntü](canli/20261224-1311/g8.jpg)
 - 🔴 **Eski kırmızı traktör · Sürüş:** Sürüş sırasında arka tekerlek (ve daha hafif şekilde ön tekerlek) jant göbeği ve lastik tam ortadan geçen sabit dikey kesik/ek çizgisi ile %0, %50 ve %100 karelerinde keskin biçimde iki uyumsuz aydınlık/koyu parçaya bölünmeye devam ediyor. [görüntü](canli/20261224-1311/g16.jpg)
 - 🔴 **Eski buzdolabı · Kapı açılır:** Kapı açılırken (%25-%100) yalnızca kapak değil, buzdolabının üst, sol, sağ ve ön dış metal gövdesi tek blok hâlinde sağa dönüp açılıyor; geride düz arka duvar ile yırtık/çapraz beyaz iç kaplama yüzeyi kalıyor. [görüntü](canli/20261224-1311/g50.jpg)
+- 🟠 **Antika çelik kasa · Kapı açılır:** Kapı sağa açıldığında (%50, %100), kapalıyken sol kenara denk gelen metal kol/pim parçası kapıyla birlikte dönmek yerine kasanın sol ön kenarında dışarı taşmış hâlde sabit/kopuk kalıyor. [görüntü](canli/20261224-1311/g60.jpg)
+- 🟠 **Beyaz kartal · Bekleme:** 8 saniyelik Bekleme döngüsü boyunca (%0-%100) kartal kanatları dik ve gövdesi yere/gölgeye yapışık şekilde duruyor; baş, kanat, kuyruk veya gövdede hiçbir nefes/hareket belirtisi yok. [görüntü](canli/20261224-1311/g64.jpg)
 - 🟡 **Kılıçlı şövalye · Kılıç sallama:** %50 ve %75 karelerinde sağ elin parmakları kılıç kabzasını kavramak yerine tamamen açık/düz uzanmış kalıyor; kılıç parmaklara değil avuç içi ve bilek hizasına yaslı duruyor. [görüntü](canli/20261224-1311/g3.jpg)
 - 🟡 **Klasik motosiklet · Viraja yatma:** Yan park ayağı viraja yatma boyunca açık kalıyor; motosiklet sola yattığında (%75) ayak ucu tekerlek taban çizgisinin altına inerek zemine batıyor. [görüntü](canli/20261224-1311/g14.jpg)
 
@@ -22,6 +24,12 @@ Gemini bu turda 55 hareket ve 10 oyun denemesi yaptı. **5 kusur açık, 2 kusur
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Çamaşır makinesi Kapak açılır · [görüntü](canli/20261224-1311/g70.jpg)
+  - ▶️ Aynalı gardırop Büyük kapı açılır · [görüntü](canli/20261224-1311/g69.jpg)
+  - ▶️ Korsan gemisi Dalgada yüzme · [görüntü](canli/20261224-1311/g68.jpg)
+  - ▶️ Kırmızı spor araba Direksiyon · [görüntü](canli/20261224-1311/g67.jpg)
+  - ▶️ Beyaz kartal Süzülme · [görüntü](canli/20261224-1311/g66.jpg)
+- **13:28** g61 yakin cekimde Antika celik kasa Kapi acilir animasyonunda kapi saga donerken sol kenardaki gumus pim/kol ucunun kasada sabit kaldigi kesinlesmistir. g64 Beyaz kartal Bekleme pozunda 8 saniye boyunca hic kipirdamadan kanatlari dik halde donuk duruyor. g62 Kirmizi spor araba jant bicimleri saglam (yalniz isik yansimasi degisiyor), g65 Cift kanatli eski ucak Ucus hareketi duzgun. Bu turda Beyaz kartal Suzulme, Kirmizi spor araba Direksiyon, Korsan gemisi, Aynali gardirop ve Camasir makinesi modellerini inceliyoruz.
   - ▶️ Çift kanatlı eski uçak Uçuş · [görüntü](canli/20261224-1311/g65.jpg)
   - ▶️ Beyaz kartal Bekleme · [görüntü](canli/20261224-1311/g64.jpg)
   - ▶️ Terk edilmiş otobüs Sürüş · [görüntü](canli/20261224-1311/g63.jpg)

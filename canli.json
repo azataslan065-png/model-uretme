@@ -1,13 +1,76 @@
 {
  "bulgular": [
   {
+   "model": "Büyük kale kapısı",
+   "hareket": "Sol kapı açılır",
+   "kusur": "Sol kapı kanadı açılırken kapının üstündeki kemerli dış ahşap çerçeve bloğu kanada yapışık şekilde kanatla birlikte dönerek açılıyor; çerçeve ortadan ikiye bölünüyor.",
+   "onem": "yuksek",
+   "goruntu": "g14",
+   "durum": "acik",
+   "yol": "canli/20261224-0308/g14.jpg"
+  },
+  {
    "model": "Pervazlı oda kapısı",
    "hareket": "Kapı açılır",
-   "kusur": "Kapı açılırken kapı kolu kanatla birlikte hareket etmeyip sağ pervazda havada asılı kalıyor, kanat üzerindeki kol kaybolup yerinde delik kalıyor.",
+   "kusur": "Kapı kanadı açılırken kapı kolu ve kilit rozeti kanatla birlikte hareket etmeyip sağ pervazda havada asılı kalıyor; kanat üzerindeki kol kaybolup yerinde delik kalıyor.",
    "onem": "yuksek",
-   "goruntu": "g7",
+   "goruntu": "g2, g7",
    "durum": "acik",
-   "yol": "canli/20261224-0308/g7.jpg"
+   "yol": "canli/20261224-0308/g2.jpg"
+  },
+  {
+   "model": "Camlı giriş kapısı",
+   "hareket": "Kapı açılır",
+   "kusur": "Kapı kanadı açılırken üst pencere camı/kafesi, pencere altı rafı ve kapı kolu/kilidi kanatla dönmeyip kapı boşluğunda havada asılı kalıyor.",
+   "onem": "yuksek",
+   "goruntu": "g27",
+   "durum": "acik",
+   "yol": "canli/20261224-0308/g27.jpg"
+  },
+  {
+   "model": "Büyük demir kapı",
+   "hareket": "Sol kapı açılır",
+   "kusur": "Sol kapı kanadı açıldığında kapı ortasındaki kilit ve sürgü mekanizması kanatla birlikte dönmeyip iki kapı arasında havada asılı kalıyor.",
+   "onem": "yuksek",
+   "goruntu": "g30",
+   "durum": "acik",
+   "yol": "canli/20261224-0308/g30.jpg"
+  },
+  {
+   "model": "Kemerli ahşap kapı",
+   "hareket": "Kapı açılır",
+   "kusur": "Ortada iki ayrı kulp ve bölme bulunan çift kanatlı görünümlü kapı, iki kanat ayrı açılmak yerine tek parça halinde sol menteşeden açılıyor.",
+   "onem": "orta",
+   "goruntu": "g59",
+   "durum": "acik",
+   "yol": "canli/20261224-0308/g59.jpg"
+  },
+  {
+   "model": "Taş çerçeveli eski pencere",
+   "hareket": "Vitrin dönüşü",
+   "kusur": "Arkadan görünümde (%50) pencere boşluğunun iç yanları ve arka duvar yüzeyi bozuk/tek taraflı görünüyor; koyu iç yüzey çerçeveden dışarı taşıyor.",
+   "onem": "orta",
+   "goruntu": "g63",
+   "durum": "acik",
+   "yol": "canli/20261224-0308/g63.jpg"
+  },
+  {
+   "model": "Kırmızı spor araba",
+   "hareket": "Sürüş",
+   "kusur": "Tekerlek dönerken metalik jant yüzeyi ve kolları dalgalanıp bükülerek şekli bozuluyor.",
+   "onem": "yuksek",
+   "goruntu": "g26",
+   "durum": "acik",
+   "yol": "canli/20261224-0308/g26.jpg"
+  },
+  {
+   "model": "Eski kırmızı traktör",
+   "hareket": "Sürüş",
+   "kusur": "Tekerlekler dönerken ön ve arka jant göbeklerinin ortasından diklemesine sabit bir kesik çizgi geçiyor ve jant yüzeyi iki uyumsuz yarıya bölünüyor.",
+   "onem": "yuksek",
+   "goruntu": "g28",
+   "durum": "acik",
+   "yol": "canli/20261224-0308/g28.jpg"
   },
   {
    "model": "Velociraptor",
@@ -17,6 +80,15 @@
    "goruntu": "g8",
    "durum": "acik",
    "yol": "canli/20261224-0308/g8.jpg"
+  },
+  {
+   "model": "Velociraptor",
+   "hareket": "Bekleme",
+   "kusur": "8 saniyelik Bekleme hareketinde %0 ve %50 kareleri tamamen aynı; baş, kuyruk, kollar ve gölgede hiçbir hareket yok.",
+   "onem": "orta",
+   "goruntu": "g48",
+   "durum": "acik",
+   "yol": "canli/20261224-0308/g48.jpg"
   },
   {
    "model": "Kükreyen T-Rex",
@@ -37,31 +109,13 @@
    "yol": "canli/20261224-0308/g23.jpg"
   },
   {
-   "model": "Kırmızı spor araba",
-   "hareket": "Sürüş",
-   "kusur": "Tekerlek dönerken metalik jant yüzeyi ve kolları dalgalanıp bükülerek şekli bozuluyor.",
+   "model": "Süslü deve",
+   "hareket": "Dörtnala",
+   "kusur": "Dörtnala koşuda devenin ön bacakları ve bilekleri kauçuk gibi bükülüp uzuyor, %75 karesinde gövde öne eğilip bacaklar gövde altına katlanıyor.",
    "onem": "yuksek",
-   "goruntu": "g26",
+   "goruntu": "g56",
    "durum": "acik",
-   "yol": "canli/20261224-0308/g26.jpg"
-  },
-  {
-   "model": "Camlı giriş kapısı",
-   "hareket": "Kapı açılır",
-   "kusur": "Kapı kanadı açılırken üst pencere camı ve çerçevesi, pencere altı rafı ile kapı kolu/kilidi kanatla dönmeyip kapı boşluğunda havada asılı kalıyor.",
-   "onem": "yuksek",
-   "goruntu": "g27",
-   "durum": "acik",
-   "yol": "canli/20261224-0308/g27.jpg"
-  },
-  {
-   "model": "Büyük demir kapı",
-   "hareket": "Sol kapı açılır",
-   "kusur": "Sol kapı kanadı açıldığında kapı ortasındaki kilit ve sürgü mekanizması kanatla birlikte dönmeyip iki kapı arasında havada asılı kalıyor.",
-   "onem": "yuksek",
-   "goruntu": "g30",
-   "durum": "acik",
-   "yol": "canli/20261224-0308/g30.jpg"
+   "yol": "canli/20261224-0308/g56.jpg"
   },
   {
    "model": "Kadın şövalye",
@@ -73,15 +127,6 @@
    "yol": "canli/20261224-0308/g32.jpg"
   },
   {
-   "model": "Eski kırmızı traktör",
-   "hareket": "Sürüş",
-   "kusur": "Tekerlekler dönerken ön ve arka jant göbeklerinin ortasından diklemesine kesik çizgi geçiyor ve jant yüzeyi ikiye bölünerek deforme oluyor.",
-   "onem": "yuksek",
-   "goruntu": "g28",
-   "durum": "acik",
-   "yol": "canli/20261224-0308/g28.jpg"
-  },
-  {
    "model": "Viking savaşçı",
    "hareket": "Saldırı",
    "kusur": "Saldırı sırasında sol kol ve metal kolçak ahşap kalkanın içinden geçerek ön yüzüne çıkıyor, kalkan gövdeyle iç içe giriyor ve balta sağ omuz arkasına saplı şekilde sabit kalıyor.",
@@ -91,15 +136,6 @@
    "yol": "canli/20261224-0308/g36.jpg"
   },
   {
-   "model": "Velociraptor",
-   "hareket": "Bekleme",
-   "kusur": "8 saniyelik Bekleme hareketinde %0 ve %50 kareleri tamamen aynı; baş, kuyruk, kollar ve bacaklarda hiçbir canlılık hareketi yok.",
-   "onem": "orta",
-   "goruntu": "g48",
-   "durum": "acik",
-   "yol": "canli/20261224-0308/g48.jpg"
-  },
-  {
    "model": "Askerî helikopter",
    "hareket": "Pervane dönüşü",
    "kusur": "Ana pervane dönerken arka kuyruk pervanesi tüm karelerde tamamen sabit kalıyor.",
@@ -107,24 +143,6 @@
    "goruntu": "g52",
    "durum": "acik",
    "yol": "canli/20261224-0308/g52.jpg"
-  },
-  {
-   "model": "Büyük kale kapısı",
-   "hareket": "Sol kapı açılır",
-   "kusur": "Sol kapı kanadı açılırken kapının üstündeki kemerli dış ahşap çerçeve bloğu kanada yapışık şekilde kanatla birlikte dönerek açılıyor; çerçeve ortadan ikiye bölünüyor.",
-   "onem": "yuksek",
-   "goruntu": "g14",
-   "durum": "acik",
-   "yol": "canli/20261224-0308/g14.jpg"
-  },
-  {
-   "model": "Süslü deve",
-   "hareket": "Dörtnala",
-   "kusur": "Dörtnala koşuda devenin ön bacakları ve bilekleri kauçuk gibi bükülüp uzuyor, %75 karesinde deve öne doğru kapaklanarak bacakları gövde altına katlanıyor.",
-   "onem": "yuksek",
-   "goruntu": "g56",
-   "durum": "acik",
-   "yol": "canli/20261224-0308/g56.jpg"
   }
  ],
  "sha": "5dd99d9"

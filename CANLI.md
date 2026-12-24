@@ -1,28 +1,31 @@
 # Gemini canlı takip
-Son yazı: **24.12 03:33** · sürüm `5dd99d9` · gemini-3.8-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 03:40** · sürüm `5dd99d9` · gemini-4-helium · tur bitti
 
-Gemini bu turda 58 hareket ve 5 oyun denemesi yaptı. **14 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 58 hareket ve 5 oyun denemesi yaptı. **16 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
-- 🔴 **Pervazlı oda kapısı · Kapı açılır:** Kapı açılırken kapı kolu kanatla birlikte hareket etmeyip sağ pervazda havada asılı kalıyor, kanat üzerindeki kol kaybolup yerinde delik kalıyor. [görüntü](canli/20261224-0308/g7.jpg)
+- 🔴 **Büyük kale kapısı · Sol kapı açılır:** Sol kapı kanadı açılırken kapının üstündeki kemerli dış ahşap çerçeve bloğu kanada yapışık şekilde kanatla birlikte dönerek açılıyor; çerçeve ortadan ikiye bölünüyor. [görüntü](canli/20261224-0308/g14.jpg)
+- 🔴 **Pervazlı oda kapısı · Kapı açılır:** Kapı kanadı açılırken kapı kolu ve kilit rozeti kanatla birlikte hareket etmeyip sağ pervazda havada asılı kalıyor; kanat üzerindeki kol kaybolup yerinde delik kalıyor. [görüntü](canli/20261224-0308/g2.jpg)
+- 🔴 **Camlı giriş kapısı · Kapı açılır:** Kapı kanadı açılırken üst pencere camı/kafesi, pencere altı rafı ve kapı kolu/kilidi kanatla dönmeyip kapı boşluğunda havada asılı kalıyor. [görüntü](canli/20261224-0308/g27.jpg)
+- 🔴 **Büyük demir kapı · Sol kapı açılır:** Sol kapı kanadı açıldığında kapı ortasındaki kilit ve sürgü mekanizması kanatla birlikte dönmeyip iki kapı arasında havada asılı kalıyor. [görüntü](canli/20261224-0308/g30.jpg)
+- 🔴 **Kırmızı spor araba · Sürüş:** Tekerlek dönerken metalik jant yüzeyi ve kolları dalgalanıp bükülerek şekli bozuluyor. [görüntü](canli/20261224-0308/g26.jpg)
+- 🔴 **Eski kırmızı traktör · Sürüş:** Tekerlekler dönerken ön ve arka jant göbeklerinin ortasından diklemesine sabit bir kesik çizgi geçiyor ve jant yüzeyi iki uyumsuz yarıya bölünüyor. [görüntü](canli/20261224-0308/g28.jpg)
 - 🔴 **Velociraptor · Oyun modu:** BAK çemberi sağa kaydırıldığında zemin tamamen kayboluyor, ağaçlar ve dinozor havada görünüyor; Bakış düğmesine basılsa da zemin geri gelmiyor. [görüntü](canli/20261224-0308/g8.jpg)
 - 🔴 **Kükreyen T-Rex · Oyun modu:** BAK çemberi sağa kaydırıldığında zemin tamamen kayboluyor, T-Rex ve ağaçlar gökyüzünde havada görünüyor; BAK yukarı kaydırılsa da zemin geri gelmiyor. [görüntü](canli/20261224-0308/g22.jpg)
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
-- 🔴 **Kırmızı spor araba · Sürüş:** Tekerlek dönerken metalik jant yüzeyi ve kolları dalgalanıp bükülerek şekli bozuluyor. [görüntü](canli/20261224-0308/g26.jpg)
-- 🔴 **Camlı giriş kapısı · Kapı açılır:** Kapı kanadı açılırken üst pencere camı ve çerçevesi, pencere altı rafı ile kapı kolu/kilidi kanatla dönmeyip kapı boşluğunda havada asılı kalıyor. [görüntü](canli/20261224-0308/g27.jpg)
-- 🔴 **Büyük demir kapı · Sol kapı açılır:** Sol kapı kanadı açıldığında kapı ortasındaki kilit ve sürgü mekanizması kanatla birlikte dönmeyip iki kapı arasında havada asılı kalıyor. [görüntü](canli/20261224-0308/g30.jpg)
+- 🔴 **Süslü deve · Dörtnala:** Dörtnala koşuda devenin ön bacakları ve bilekleri kauçuk gibi bükülüp uzuyor, %75 karesinde gövde öne eğilip bacaklar gövde altına katlanıyor. [görüntü](canli/20261224-0308/g56.jpg)
 - 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
-- 🔴 **Eski kırmızı traktör · Sürüş:** Tekerlekler dönerken ön ve arka jant göbeklerinin ortasından diklemesine kesik çizgi geçiyor ve jant yüzeyi ikiye bölünerek deforme oluyor. [görüntü](canli/20261224-0308/g28.jpg)
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı sırasında sol kol ve metal kolçak ahşap kalkanın içinden geçerek ön yüzüne çıkıyor, kalkan gövdeyle iç içe giriyor ve balta sağ omuz arkasına saplı şekilde sabit kalıyor. [görüntü](canli/20261224-0308/g36.jpg)
-- 🔴 **Büyük kale kapısı · Sol kapı açılır:** Sol kapı kanadı açılırken kapının üstündeki kemerli dış ahşap çerçeve bloğu kanada yapışık şekilde kanatla birlikte dönerek açılıyor; çerçeve ortadan ikiye bölünüyor. [görüntü](canli/20261224-0308/g14.jpg)
-- 🔴 **Süslü deve · Dörtnala:** Dörtnala koşuda devenin ön bacakları ve bilekleri kauçuk gibi bükülüp uzuyor, %75 karesinde deve öne doğru kapaklanarak bacakları gövde altına katlanıyor. [görüntü](canli/20261224-0308/g56.jpg)
-- 🟠 **Velociraptor · Bekleme:** 8 saniyelik Bekleme hareketinde %0 ve %50 kareleri tamamen aynı; baş, kuyruk, kollar ve bacaklarda hiçbir canlılık hareketi yok. [görüntü](canli/20261224-0308/g48.jpg)
+- 🟠 **Kemerli ahşap kapı · Kapı açılır:** Ortada iki ayrı kulp ve bölme bulunan çift kanatlı görünümlü kapı, iki kanat ayrı açılmak yerine tek parça halinde sol menteşeden açılıyor. [görüntü](canli/20261224-0308/g59.jpg)
+- 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan görünümde (%50) pencere boşluğunun iç yanları ve arka duvar yüzeyi bozuk/tek taraflı görünüyor; koyu iç yüzey çerçeveden dışarı taşıyor. [görüntü](canli/20261224-0308/g63.jpg)
+- 🟠 **Velociraptor · Bekleme:** 8 saniyelik Bekleme hareketinde %0 ve %50 kareleri tamamen aynı; baş, kuyruk, kollar ve gölgede hiçbir hareket yok. [görüntü](canli/20261224-0308/g48.jpg)
 - 🟡 **Askerî helikopter · Pervane dönüşü:** Ana pervane dönerken arka kuyruk pervanesi tüm karelerde tamamen sabit kalıyor. [görüntü](canli/20261224-0308/g52.jpg)
 
 ## Düzeldiğini gördükleri
 Henüz yok.
 
 ## Adım adım ne yaptı (en yeni üstte)
+- **03:40** Son tur özeti: Farklı türlerden (dört ayaklılar, dinozorlar, arabalar, kapılar/pencereler, insanlar, örümcek, kuş, balık, tank, helikopter, motosiklet) çok sayıda model test edildi. İstek hakkı bittiği için yeni istek verilmedi; tüm açık bulgular aşağıda toplandı.
   - ▶️ Taş çerçeveli eski pencere Vitrin dönüşü · [görüntü](canli/20261224-0308/g63.jpg)
   - ▶️ Beyaz at Dörtnala · [görüntü](canli/20261224-0308/g62.jpg)
   - ▶️ Alevli kas arabası Sürüş · [görüntü](canli/20261224-0308/g61.jpg)

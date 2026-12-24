@@ -10,9 +10,13 @@ im=Image.open(foto).convert('RGBA');w,h=im.size;q=1024/min(w,h);im=im.resize((ro
 a=np.asarray(im.getchannel(3));ys,xs=np.nonzero(a);cx,cy=(xs.min()+xs.max())/2,(ys.min()+ys.max())/2;y=max(xs.max()-xs.min(),ys.max()-ys.min())/2*1.2
 im=im.crop((int(cx-y),int(cy-y),int(cx+y),int(cy+y))).resize((1024,1024),Image.LANCZOS);b=Image.new('RGB',(1024,1024));b.paste(im,mask=im.split()[3]);x=(np.asarray(b).astype('f4')/255).transpose(2,0,1)[None]
 f1=kos(f'goz_{gb}',{'x':(x-np.array([.485,.456,.406],'f4')[:,None,None])/np.array([.229,.224,.225],'f4')[:,None,None]})[0];f2=kos('renk_8',{'x':x})[0];gc.collect()
-m=(x[0].max(0).reshape(64,16,64,16).max((1,3))>6/255);m=np.pad(m,1);m=np.max([m[i:i+64,j:j+64] for i in range(3) for j in range(3)],0);al=np.r_[np.ones(5,bool),m.ravel()];nk=al.size;f1,f2=f1[:,al],f2[:,al];n=int(al.sum());print('parça',n)
-s=ac('kosul_8');k1=s.run(None,dict(f1=f1,f2=f2,yan=np.zeros((1,n),'f4')))[0];lg=math.log(n);k0=s.run(None,dict(f1=f1[:,:1]*0,f2=f2[:,:1]*0,yan=np.array([[lg]],'f4')))[0];del s
-r=np.random.default_rng(42);z=r.standard_normal((1,N,16)).astype('f4');cam=r.standard_normal((1,1,5)).astype('f4');T=np.linspace(1,0,AD+1);T=3*T/(1+2*T);y1=np.zeros((1,N+n+1),'f4');y0=np.zeros((1,N+2),'f4');y0[0,N]=lg
+m=(x[0].max(0).reshape(64,16,64,16).max((1,3))>6/255);m=np.pad(m,1);m=np.max([m[i:i+64,j:j+64] for i in range(3) for j in range(3)],0);ad_=int(''.join(q for q in (ayar.split('-')+['16'])[3] if q.isdigit()) or 16)
+# siyah zemin parçaları atılmaz: ad_'da biri, atılanların ağırlığını taşıyarak kalır (dikkat dağılımı aynı kalsın)
+al=np.r_[np.ones(5,bool),m.ravel()];ze=np.nonzero(~al)[0];se=ze[ad_//2::ad_] if ad_>0 else ze[:0];top_=al.size;ag=np.zeros(top_,'f4')
+if len(se):ag[se]=math.log(len(ze)/len(se));al[se]=True
+yn=ag[al][None];f1,f2=f1[:,al],f2[:,al];n=int(al.sum());print('parça',n,'zemin',len(se),'/',len(ze))
+s=ac('kosul_8');k1=s.run(None,dict(f1=f1,f2=f2,yan=yn))[0];lg=math.log(top_ if ad_>0 else n);k0=s.run(None,dict(f1=f1[:,:1]*0,f2=f2[:,:1]*0,yan=np.array([[lg]],'f4')))[0];del s
+r=np.random.default_rng(42);z=r.standard_normal((1,N,16)).astype('f4');cam=r.standard_normal((1,1,5)).astype('f4');T=np.linspace(1,0,AD+1);T=3*T/(1+2*T);y1=np.zeros((1,N+n+1),'f4');y1[0,N:N+n]=yn;y0=np.zeros((1,N+2),'f4');y0[0,N]=lg
 t=time.time();s=ac(f'adim_{ab}');t0=time.time();S['adim_ac']=round(t0-t,1);sr=[]
 for i in range(AD):
     g=dict(z=z,cam=cam,t=np.array([1000*T[i]],'f4'));t=time.time();p=s.run(None,dict(g,kos=k1,yan=y1));t1=time.time();u=s.run(None,dict(g,kos=k0,yan=y0));sr.append([round(t1-t,1),round(time.time()-t1,1)]);print(i,sr[-1],flush=True);d=float(T[i]-T[i+1]);z=z-(3*p[0]-2*u[0])*d;cam=cam-(3*p[1]-2*u[1])*d

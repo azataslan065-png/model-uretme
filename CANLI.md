@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 03:31** · sürüm `5dd99d9` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 03:33** · sürüm `5dd99d9` · gemini-3.8-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 53 hareket ve 5 oyun denemesi yaptı. **12 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 58 hareket ve 5 oyun denemesi yaptı. **14 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Pervazlı oda kapısı · Kapı açılır:** Kapı açılırken kapı kolu kanatla birlikte hareket etmeyip sağ pervazda havada asılı kalıyor, kanat üzerindeki kol kaybolup yerinde delik kalıyor. [görüntü](canli/20261224-0308/g7.jpg)
@@ -14,6 +14,8 @@ Gemini bu turda 53 hareket ve 5 oyun denemesi yaptı. **12 kusur açık, 0 kusur
 - 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
 - 🔴 **Eski kırmızı traktör · Sürüş:** Tekerlekler dönerken ön ve arka jant göbeklerinin ortasından diklemesine kesik çizgi geçiyor ve jant yüzeyi ikiye bölünerek deforme oluyor. [görüntü](canli/20261224-0308/g28.jpg)
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı sırasında sol kol ve metal kolçak ahşap kalkanın içinden geçerek ön yüzüne çıkıyor, kalkan gövdeyle iç içe giriyor ve balta sağ omuz arkasına saplı şekilde sabit kalıyor. [görüntü](canli/20261224-0308/g36.jpg)
+- 🔴 **Büyük kale kapısı · Sol kapı açılır:** Sol kapı kanadı açılırken kapının üstündeki kemerli dış ahşap çerçeve bloğu kanada yapışık şekilde kanatla birlikte dönerek açılıyor; çerçeve ortadan ikiye bölünüyor. [görüntü](canli/20261224-0308/g14.jpg)
+- 🔴 **Süslü deve · Dörtnala:** Dörtnala koşuda devenin ön bacakları ve bilekleri kauçuk gibi bükülüp uzuyor, %75 karesinde deve öne doğru kapaklanarak bacakları gövde altına katlanıyor. [görüntü](canli/20261224-0308/g56.jpg)
 - 🟠 **Velociraptor · Bekleme:** 8 saniyelik Bekleme hareketinde %0 ve %50 kareleri tamamen aynı; baş, kuyruk, kollar ve bacaklarda hiçbir canlılık hareketi yok. [görüntü](canli/20261224-0308/g48.jpg)
 - 🟡 **Askerî helikopter · Pervane dönüşü:** Ana pervane dönerken arka kuyruk pervanesi tüm karelerde tamamen sabit kalıyor. [görüntü](canli/20261224-0308/g52.jpg)
 
@@ -21,6 +23,12 @@ Gemini bu turda 53 hareket ve 5 oyun denemesi yaptı. **12 kusur açık, 0 kusur
 Henüz yok.
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Taş çerçeveli eski pencere Vitrin dönüşü · [görüntü](canli/20261224-0308/g63.jpg)
+  - ▶️ Beyaz at Dörtnala · [görüntü](canli/20261224-0308/g62.jpg)
+  - ▶️ Alevli kas arabası Sürüş · [görüntü](canli/20261224-0308/g61.jpg)
+  - ▶️ Polis arabası Sürüş · [görüntü](canli/20261224-0308/g60.jpg)
+  - ▶️ Kemerli ahşap kapı Kapı açılır · [görüntü](canli/20261224-0308/g59.jpg)
+- **03:33** 15. tur: Büyük kale kapısında kemerli dış çerçevenin kapı kanadıyla birlikte açılıp ikiye bölünmesi (g14) ve Süslü deve dörtnalasında bacakların kauçuk gibi bükülüp devenin öne kapaklanması (g56) bulgulara eklendi. Kemerli ahşap kapı, Polis arabası, Alevli kas arabası, Beyaz at ve Taş çerçeveli eski pencere inceleniyor.
   - ▶️ Siyah konsept araba Sürüş · [görüntü](canli/20261224-0308/g58.jpg)
   - ▶️ İnsan iskeleti Koşu · [görüntü](canli/20261224-0308/g57.jpg)
   - ▶️ Süslü deve Dörtnala · [görüntü](canli/20261224-0308/g56.jpg)

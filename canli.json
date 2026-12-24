@@ -107,6 +107,24 @@
    "goruntu": "g52",
    "durum": "acik",
    "yol": "canli/20261224-0308/g52.jpg"
+  },
+  {
+   "model": "Büyük kale kapısı",
+   "hareket": "Sol kapı açılır",
+   "kusur": "Sol kapı kanadı açılırken kapının üstündeki kemerli dış ahşap çerçeve bloğu kanada yapışık şekilde kanatla birlikte dönerek açılıyor; çerçeve ortadan ikiye bölünüyor.",
+   "onem": "yuksek",
+   "goruntu": "g14",
+   "durum": "acik",
+   "yol": "canli/20261224-0308/g14.jpg"
+  },
+  {
+   "model": "Süslü deve",
+   "hareket": "Dörtnala",
+   "kusur": "Dörtnala koşuda devenin ön bacakları ve bilekleri kauçuk gibi bükülüp uzuyor, %75 karesinde deve öne doğru kapaklanarak bacakları gövde altına katlanıyor.",
+   "onem": "yuksek",
+   "goruntu": "g56",
+   "durum": "acik",
+   "yol": "canli/20261224-0308/g56.jpg"
   }
  ],
  "sha": "5dd99d9"

@@ -93,11 +93,11 @@
   {
    "model": "Kılıçlı şövalye",
    "hareket": "Kılıç sallama",
-   "kusur": "%60 ve %75 karelerinde sağ el açık kalıyor, kılıç kabzası parmaklarla kavranmıyor.",
-   "onem": "dusuk",
+   "kusur": "%75 karesinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası kavranmıyor, kılıç bel yanında serbest yüzüyor.",
+   "onem": "orta",
    "goruntu": "g15",
    "durum": "acik",
-   "yol": ""
+   "yol": "canli/20261224-1612/g15.jpg"
   },
   {
    "model": "Viking zırhı",
@@ -111,29 +111,29 @@
   {
    "model": "Dişi aslan",
    "hareket": "Dörtnala",
-   "kusur": "Dörtnala koşu yerine yavaş adım atıyor; sol arka bacak karnın altına aşırı bükülüyor.",
+   "kusur": "Dörtnala hareketi seçildiğinde dörtnala sıçrama yapmayıp yavaş adım atıyor, ağız sürekli açık ve donuk kalıyor.",
    "onem": "orta",
-   "goruntu": "g34, g40",
+   "goruntu": "g12",
    "durum": "acik",
-   "yol": ""
+   "yol": "canli/20261224-1612/g12.jpg"
   },
   {
    "model": "Jaguar",
    "hareket": "Dörtnala",
-   "kusur": "Dörtnala sıçrama dinamiği yok, hantal ve yavaş adımlar atıyor.",
+   "kusur": "Dörtnala hareketi seçildiğinde sıçrama ve bacak itiş dinamiği olmaksızın sadece öne doğru yavaş adım atıyor.",
    "onem": "orta",
-   "goruntu": "g33, g39",
+   "goruntu": "g13",
    "durum": "acik",
-   "yol": ""
+   "yol": "canli/20261224-1612/g13.jpg"
   },
   {
    "model": "Ekskavatör",
    "hareket": "Sürüş",
-   "kusur": "Palet kolları itilmesine karşın hız 0 km/s kalıyor ve araç ilerlemiyor.",
-   "onem": "orta",
-   "goruntu": "g51",
+   "kusur": "Oyun modunda her iki palet kolu en üst seviyeye itilmesine karşın araç ilerlemiyor; hız 0 km/s göstergesinde sabit kalıyor.",
+   "onem": "yuksek",
+   "goruntu": "g14",
    "durum": "acik",
-   "yol": ""
+   "yol": "canli/20261224-1612/g14.jpg"
   }
  ],
  "sha": "bf2609e"

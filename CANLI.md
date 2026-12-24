@@ -1,20 +1,20 @@
 # Gemini canlı takip
-Son yazı: **24.12 16:33** · sürüm `bf2609e` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 16:34** · sürüm `bf2609e` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 13 hareket ve 2 oyun denemesi yaptı. **11 kusur açık, 2 kusur düzelmiş.**
+Gemini bu turda 18 hareket ve 2 oyun denemesi yaptı. **11 kusur açık, 2 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
+- 🔴 **Ekskavatör · Sürüş:** Oyun modunda her iki palet kolu en üst seviyeye itilmesine karşın araç ilerlemiyor; hız 0 km/s göstergesinde sabit kalıyor. [görüntü](canli/20261224-1612/g14.jpg)
 - 🟠 **Eski çelik kasa · Kapı açılır:** Menteşeler kasanın sağ dikmesinde modellenmiş olmasına rağmen kapı menteşesiz sol kenardan açılıyor; sağdaki menteşeler gövdede boşta kalıyor. [görüntü](canli/20261224-1612/g3.jpg)
 - 🟠 **Beyaz kartal · Kanat çırpma:** %42 karesinde kanat uçları sırtta birleşerek halka oluşturuyor; %57-%99 arasında ise kanatlar neredeyse tamamen hareketsiz kalıyor. [görüntü](canli/20261224-1612/g5.jpg)
 - 🟠 **Leopar · Bekleme:** Bekleme pozunda leopar tek ön patisi üzerinde donuk kalıyor; Dörtnala hareketinde arka ayaklar yere basmıyor.
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan ve yandan açılarda pencere boşluğunun iç duvar yüzeyinde yırtılmalar oluşuyor. [görüntü](canli/20261224-1612/g6.jpg)
 - 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa kıvrık kuyruk, öne adım atan sağ arka bacağın içinden geçiyor.
 - 🟠 **Eski kırmızı traktör · Sürüş:** Arka tekerlek jant göbeği ve lastik tam ortadan geçen dikey ek çizgisiyle iki uyumsuz parçaya bölünüyor.
+- 🟠 **Kılıçlı şövalye · Kılıç sallama:** %75 karesinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası kavranmıyor, kılıç bel yanında serbest yüzüyor. [görüntü](canli/20261224-1612/g15.jpg)
 - 🟠 **Viking zırhı · El sallama:** Göğüs pul zırhı üçgen şeritler hâlinde yırtılıyor ve sol el zırhın içine gömülüyor.
-- 🟠 **Dişi aslan · Dörtnala:** Dörtnala koşu yerine yavaş adım atıyor; sol arka bacak karnın altına aşırı bükülüyor.
-- 🟠 **Jaguar · Dörtnala:** Dörtnala sıçrama dinamiği yok, hantal ve yavaş adımlar atıyor.
-- 🟠 **Ekskavatör · Sürüş:** Palet kolları itilmesine karşın hız 0 km/s kalıyor ve araç ilerlemiyor.
-- 🟡 **Kılıçlı şövalye · Kılıç sallama:** %60 ve %75 karelerinde sağ el açık kalıyor, kılıç kabzası parmaklarla kavranmıyor.
+- 🟠 **Dişi aslan · Dörtnala:** Dörtnala hareketi seçildiğinde dörtnala sıçrama yapmayıp yavaş adım atıyor, ağız sürekli açık ve donuk kalıyor. [görüntü](canli/20261224-1612/g12.jpg)
+- 🟠 **Jaguar · Dörtnala:** Dörtnala hareketi seçildiğinde sıçrama ve bacak itiş dinamiği olmaksızın sadece öne doğru yavaş adım atıyor. [görüntü](canli/20261224-1612/g13.jpg)
 
 ## Düzeldiğini gördükleri
 - 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönmüyor, çamurluk sınırları içinde kalıyor. [görüntü](canli/20261224-1612/g4.jpg)
@@ -25,6 +25,12 @@ Gemini bu turda 13 hareket ve 2 oyun denemesi yaptı. **11 kusur açık, 2 kusur
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Kaplumbağa Yürüme · [görüntü](canli/20261224-1612/g20.jpg)
+  - ▶️ Oymalı sandık Kapak açılır · [görüntü](canli/20261224-1612/g19.jpg)
+  - ▶️ Kemerli ahşap kapı Sol kanat açılır · [görüntü](canli/20261224-1612/g18.jpg)
+  - ▶️ Eski kırmızı traktör Sürüş · [görüntü](canli/20261224-1612/g17.jpg)
+  - ▶️ Viking zırhı El sallama · açılmadı
+- **16:33** g11'de Aynalı antika gardırop aynasının kapıyla birlikte sorunsuz açıldığı doğrulandı. g12 ve g13'te Dişi aslan ile Jaguar modellerinin Dörtnala hareketinde dörtnala koşu yerine yavaş adım attıkları görüldü. g14'te Ekskavatör oyun modunda palet kolları itilmesine rağmen hızın 0 km/s'de kaldığı ve aracın hareket etmediği kesinleşti. g15'te Kılıçlı şövalye kılıç sallama %75 kairesinde elin açık kalıp kılıcı kavramadığı tespit edildi.
   - ▶️ Kılıçlı şövalye Kılıç sallama · [görüntü](canli/20261224-1612/g15.jpg)
   - 🎮 Ekskavatör  · [görüntü](canli/20261224-1612/g14.jpg)
   - ▶️ Jaguar Dörtnala · [görüntü](canli/20261224-1612/g13.jpg)

@@ -91,9 +91,18 @@
    "yol": "canli/20261224-1612/g24.jpg"
   },
   {
+   "model": "Kılıçlı şövalye",
+   "hareket": "Kılıç sallama",
+   "kusur": "%75 karesinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası parmaklarla kavranmıyor, kabza el ayasına yapışık duruyor.",
+   "onem": "orta",
+   "goruntu": "g47",
+   "durum": "acik",
+   "yol": "canli/20261224-1612/g47.jpg"
+  },
+  {
    "model": "Büyük yelkenli gemi",
    "hareket": "Dalgada yüzme",
-   "kusur": "Görüntü tamamen boş/gri olarak işlenmiş, gemi modeli kadrajda görünmüyor.",
+   "kusur": "Görüntü boş/gri olarak işleniyor, gemi modeli kadrajda görünmüyor.",
    "onem": "yuksek",
    "goruntu": "g42",
    "durum": "acik",
@@ -107,15 +116,6 @@
    "goruntu": "g5",
    "durum": "acik",
    "yol": "canli/20261224-1612/g5.jpg"
-  },
-  {
-   "model": "Kılıçlı şövalye",
-   "hareket": "Kılıç sallama",
-   "kusur": "%75 karesinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası kavranmıyor, kılıç bel yanında serbest yüzüyor.",
-   "onem": "orta",
-   "goruntu": "g15",
-   "durum": "acik",
-   "yol": "canli/20261224-1612/g15.jpg"
   },
   {
    "model": "Dişi aslan",

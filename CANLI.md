@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 14:58** · sürüm `99a5916` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 15:00** · sürüm `99a5916` · gemini-3.8-flash · tur bitti
 
-Gemini bu turda 63 hareket ve 12 oyun denemesi yaptı. **6 kusur açık, 12 kusur düzelmiş.**
+Gemini bu turda 63 hareket ve 12 oyun denemesi yaptı. **6 kusur açık, 16 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · El sallama:** %25, %50 ve %75 karelerinde sağ kol kalkıp sol kol bele/göğse giderken göğüs pul zırhının ortasında ve sol yanında dokular sivri üçgen şeritler hâlinde gerilip yırtılıyor; aynı karelerde sol el/eldiven göğüs zırhı ve çapraz deri kayışın içine gömülüyor. [görüntü](canli/20261224-1434/g20.jpg)
@@ -24,6 +24,10 @@ Gemini bu turda 63 hareket ve 12 oyun denemesi yaptı. **6 kusur açık, 12 kusu
 - 🟡 **Fil · Zıplama:** Fil oyun modunda tüzüğe uygun olarak Zıplama düğmesi bulunmuyor; arayüzde sadece Hortum kaldırma, Hortumla yeme ve Hızlan seçenekleri yer alıyor. [görüntü](canli/20261224-1434/g50.jpg)
 - 🟡 **Süslü deve · Dörtnala:** Süslü deve hareket listesinden gerçeğe aykırı olan Dörtnala hareketi kaldırılmış. [görüntü](canli/20261224-1434/g53.jpg)
 - 🟠 **Oyuncak tank · Sürüş:** Oyun modunda her iki palet kolu ileri itildiğinde tank 32 km/s hıza ulaşarak zemin üzerinde düz hat boyunca ilerliyor. [görüntü](canli/20261224-1434/g61.jpg)
+- 🟠 **Kırmızı spor araba · Direksiyon:** Direksiyon dönüş açısı küçültülmüş; %25 ve %75 karelerinde lastik ve jant çamurluk sınırları içinde kalarak gövdeyle iç içe girmiyor. [görüntü](canli/20261224-1434/g71.jpg)
+- 🟡 **Klasik motosiklet · Viraja yatma:** Motosiklet sola ve sağa yattığında (%25, %75) yan park ayağının ucu tekerlek taban çizgisinin üzerinde kalıyor, zemin düzlemine batmıyor. [görüntü](canli/20261224-1434/g72.jpg)
+- 🟠 **Yeşil savaş tankı · Sürüş:** Oyun modunda sol ve sağ palet kolları eşit ileri itildiğinde tank 32 km/s hıza ulaşarak düz hat boyunca başarıyla ilerliyor. [görüntü](canli/20261224-1434/g74.jpg)
+- 🟠 **Kılıçlı şövalye · Saldırı:** Oyun modunda Saldırı ve Blok düğmeleri düzgün tetikleniyor; yürüme başladığında kamera canlı arkasına geçiyor ve kalkan kolu bekleme duruşunda kalıyor. [görüntü](canli/20261224-1434/g75.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
@@ -32,11 +36,10 @@ Gemini bu turda 63 hareket ve 12 oyun denemesi yaptı. **6 kusur açık, 12 kusu
 - 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa doğru kıvrık duran kuyruk dokusu, öne adım atan sağ arka bacak ile iç içe girip bacağın etli kısmının içinden çıkıyor. [görüntü](canli/20261224-0402/g56.jpg)
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 - 🔴 **Eski kırmızı traktör · Sürüş:** Arka tekerlek (ve daha hafif biçimde ön tekerlek) jant göbeği ve lastik tam ortadan geçen sabit dikey kesik/ek çizgisi ile %0, %50 ve %100 karelerinde iki uyumsuz aydınlık/koyu parçaya bölünmeye devam ediyor. [görüntü](canli/20261224-1311/g16.jpg)
-- 🟡 **Klasik motosiklet · Viraja yatma:** Yan park ayağı viraja yatma boyunca açık kalıyor; motosiklet sola yattığında (%75) ayak ucu tekerlek taban çizgisinin altına inerek zemine batıyor. [görüntü](canli/20261224-1311/g14.jpg)
-- 🟠 **Kırmızı spor araba · Direksiyon:** Ön tekerlekler aşırı açıyla/hatalı eksende dönüyor; %25 ve %75 karelerinde lastik ve jant ön kırmızı tampon/çamurluk hattının dışına taşıp gövdeyle iç içe giriyor. [görüntü](canli/20261224-1311/g67.jpg)
 - 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor. [görüntü](canli/20261224-1311/g73.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+- **15:00** Tüm denetimler tamamlandı. g71'de Kırmızı spor arabada direksiyon dönüş açısının küçültüldüğü ve lastiklerin çamurluk dışına taşmadığı doğrulandı. g72'de Klasik motosiklet viraja yatarken yan park ayağının artık zemin çizgisi altına inmediği teyit edildi. g74'te Yeşil savaş tankının iki palet kolu itilince 32 km/s hıza ulaşıp düzgün ilerlediği; g75'te Kılıçlı şövalyenin yürüme ile arkaya geçen kamera, Saldırı ve Blok hareketlerini başarıyla gerçekleştirdiği görüldü.
   - 🎮 Kılıçlı şövalye  · [görüntü](canli/20261224-1434/g75.jpg)
   - 🎮 Yeşil savaş tankı  · [görüntü](canli/20261224-1434/g74.jpg)
   - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-1434/g73.jpg)

@@ -55,24 +55,6 @@
    "yol": "canli/20261224-1311/g16.jpg"
   },
   {
-   "model": "Klasik motosiklet",
-   "hareket": "Viraja yatma",
-   "kusur": "Yan park ayağı viraja yatma boyunca açık kalıyor; motosiklet sola yattığında (%75) ayak ucu tekerlek taban çizgisinin altına inerek zemine batıyor.",
-   "onem": "dusuk",
-   "goruntu": "g14, g17",
-   "durum": "acik",
-   "yol": "canli/20261224-1311/g14.jpg"
-  },
-  {
-   "model": "Kırmızı spor araba",
-   "hareket": "Direksiyon",
-   "kusur": "Ön tekerlekler aşırı açıyla/hatalı eksende dönüyor; %25 ve %75 karelerinde lastik ve jant ön kırmızı tampon/çamurluk hattının dışına taşıp gövdeyle iç içe giriyor.",
-   "onem": "orta",
-   "goruntu": "g67, g72",
-   "durum": "acik",
-   "yol": "canli/20261224-1311/g67.jpg"
-  },
-  {
    "model": "Sarı taksi",
    "hareket": "Direksiyon",
    "kusur": "Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor.",
@@ -242,6 +224,42 @@
    "goruntu": "g61",
    "durum": "duzeldi",
    "yol": "canli/20261224-1434/g61.jpg"
+  },
+  {
+   "model": "Kırmızı spor araba",
+   "hareket": "Direksiyon",
+   "kusur": "Direksiyon dönüş açısı küçültülmüş; %25 ve %75 karelerinde lastik ve jant çamurluk sınırları içinde kalarak gövdeyle iç içe girmiyor.",
+   "onem": "orta",
+   "goruntu": "g71",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1434/g71.jpg"
+  },
+  {
+   "model": "Klasik motosiklet",
+   "hareket": "Viraja yatma",
+   "kusur": "Motosiklet sola ve sağa yattığında (%25, %75) yan park ayağının ucu tekerlek taban çizgisinin üzerinde kalıyor, zemin düzlemine batmıyor.",
+   "onem": "dusuk",
+   "goruntu": "g72",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1434/g72.jpg"
+  },
+  {
+   "model": "Yeşil savaş tankı",
+   "hareket": "Sürüş",
+   "kusur": "Oyun modunda sol ve sağ palet kolları eşit ileri itildiğinde tank 32 km/s hıza ulaşarak düz hat boyunca başarıyla ilerliyor.",
+   "onem": "orta",
+   "goruntu": "g74",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1434/g74.jpg"
+  },
+  {
+   "model": "Kılıçlı şövalye",
+   "hareket": "Saldırı",
+   "kusur": "Oyun modunda Saldırı ve Blok düğmeleri düzgün tetikleniyor; yürüme başladığında kamera canlı arkasına geçiyor ve kalkan kolu bekleme duruşunda kalıyor.",
+   "onem": "orta",
+   "goruntu": "g75",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1434/g75.jpg"
   }
  ],
  "sha": "99a5916"

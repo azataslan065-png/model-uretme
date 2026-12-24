@@ -1,0 +1,314 @@
+{
+ "sartlar": [
+  {
+   "sart": "1. Görev: Hareket kütüphanesi (Mixamo karşılığı serbest kütüphane ve kendi dosyasını yükleme)",
+   "durum": "gecti",
+   "kanit": "0_ekranlar_1 (Kütüphane 403 ve 'Mixamo dosyanı yükle' düğmesi), 5_cubuk_hareket_ayari_indirme_secenekleri.txt (CMU ekleme ve T duruşlu FBX yükleme TAMAM), 9c_yazi_ve_kutuphane_hareketleri.txt (19 tür için kütüphane hareketleri), kutupsay.js (human:403, dort:33, kus:8, dino:8, balik:6, orumcek:9)."
+  },
+  {
+   "sart": "2. Görev: Fotoğraftan modelde kafa/yüz çift çizilmesi ve biçim hatalarının giderilmesi",
+   "durum": "kaldi",
+   "kanit": "taze_kopek 180° ve 225° açılarında kafanın arkasında ikinci tam yüz var; kopek3 90°/135° ve z_godot_oyna_bolumu 3. karede boyun-göğüs şişkin ve bozuk; aslan6 135°/180° yelede lekeli yüz izi; taze_ordek 270° yüzünde beyaz leke; c_firin1 135°–225° arkasında büyük siyah dikdörtgen; fincan tüm açılarda erimiş ve eğik.",
+   "duzeltme": "Kesik veya portre fotoğrafları tam canlı/nesne sayıp ayna/arka yüz üretmek yerine uyar ya da kırp; çift yüzü engellemek için kafa bölgesinde arka yüzü nötr tonda doldur; c_firin1 arka UV/yüzey boşluğunu düzelt."
+  },
+  {
+   "sart": "3a. Görev: Sade, açılır kapanır menü tasarımı",
+   "durum": "kaldi",
+   "kanit": "0_ekranlar_0/1/2 sade ve düzenli ancak 1_cansiz_ve_hazir_2 (4-5. kareler), 3_her_tur_kutuphane_0 ve 3_her_tur_kutuphane_1 görüntülerinde beyaz bildirim kutusu (#tost) sarı TEST SÜRÜMÜ bandını ve model adını kapatıyor; 3_her_tur_kutuphane_0 alt 4. karede motosikletin ön tekerini örtüyor.",
+   "duzeltme": "index.html içindeki #tost konumunu üst bant ve model başlığının altına ya da panelin üst kenarına taşı."
+  },
+  {
+   "sart": "3b. Görev: Ayar çubuklarının istemeden kayıp ayarı bozmaması",
+   "durum": "gecti",
+   "kanit": "0_ekranlar_0/1 (-/+ düğmeleri ve tıklanıp sayı yazılabilen değer alanı), 5_cubuk_hareket_ayari_indirme_secenekleri.txt (dikey kaydırma, çapraz hareket, dokununca sıçramama, yatay çekme, geri/ileri al, + düğmesi ve sayı yazma testlerinin hepsi TAMAM)."
+  },
+  {
+   "sart": "4. Görev: Hareket hız ayarı ve Mixamo indirme seçenekleri",
+   "durum": "gecti",
+   "kanit": "0_ekranlar_1 (oynatıcıda 1x düğmesi ve Hareket ayarlarında Hız çubuğu), 0_ekranlar_2 (Görünüm Skin, FPS, Keyframe Reduction), 5_cubuk_hareket_ayari_indirme_secenekleri.txt (hız 2x, görünümsüz FBX 250 KB, 24/60 FPS, kare azaltma, T duruşu, Unity FBX), 9b_collada_glb_geri_acma_ek_ayarlar.txt (Collada .dae sapma 0.00000)."
+  },
+  {
+   "sart": "5. Görev: Ek ayarlar ve iyileştirmeler",
+   "durum": "gecti",
+   "kanit": "5_cubuk_hareket_ayari_indirme_secenekleri.txt (kol açıklığı, baştan/sondan kırpma, ayna, yerinde, tekrar anahtarı, sıfırla), 9b_collada_glb_geri_acma_ek_ayarlar.txt (hareket birleştirme, poz sabitleme, PNG, MP4 video), 1_cansiz_ve_hazir_0 (yüzey hazır ayarları, kaynak bilgisi), app.js (geri/ileri al, kapak bulma, hazır benzer önerisi)."
+  },
+  {
+   "sart": "6. Görev: Daha fazla hazır ve detaylı model",
+   "durum": "gecti",
+   "kanit": "1_cansiz_ve_hazir_0 ('584 modelde ara', gruplar ve arama; Kraliyet tacı, Gotik dolap), 1_cansiz_ve_hazir_1 (Turuncu kas arabası, Kaplan), 7_hazir_modeller_kapi_tac_dolap_araba.txt (kaydet/aç hareket ve kaynak adı korundu)."
+  },
+  {
+   "sart": "Cansız nesneler: kapı, dolap, taç, araba detaylı inceleme",
+   "durum": "kaldi",
+   "kanit": "c_kapi2 ve golfA iyi; ancak 2_kapaklari_acik_c_dolap1 ve 9_fotograftan_dolapta_kapi_cekmece_bulma.txt çıktısında kulpsuz boş orta parça '3. çekmece açılır' diye kesilip çekilmiş; 2_kapaklari_acik_c_dolap2 kapağın kemerli tepesini düz kesip içeride beyaz boşluk bırakmış; c_tac2 üst haçı eriyip kaybolmuş ve taç kapalı kutu gibi olmuş; otobus4 teker:0; c_firin1 arkasında siyah dikdörtgen.",
+   "duzeltme": "bulkap.js içinde kulp/çerçeve kontrolü ekle ve kemerli kapak üstünü düz kesme; otobus4 teker algılamasını koyu gövdeler için iyileştir; torna.js içinde taç gibi tepesi açık veya haçlı nesnelerde kapalı yumurta biçimi yerine üstü açık kenar/haç koruması ekle."
+  },
+  {
+   "sart": "Canlıların kendi temposunda, duruşunda ve bakışında hareket etmesi (24.12 03:08)",
+   "durum": "bakilamadi",
+   "kanit": "turler.js ve canli.js içinde çok sayıda tür için yürüyüş, koşu, dörtnala, bekleme, kafa/kulak/kuyruk verileri yazılmış; fakat farklı türlerin yürüyüş ve koşu anlarını gösteren çok kareli görüntü, video veya doğrulama testi yok."
+  },
+  {
+   "sart": "Arka bacakların yürümesi ve ön sağ ayakta yırtılma olmaması (24.12 03:31)",
+   "durum": "bakilamadi",
+   "kanit": "bacak.js ile bacak izleme ve ağırlık kodu eklenmiş; ancak yürüyüş sırasında arka bacakların oynadığını ve ön sağ ayakta yırtılma olmadığını gösteren çok kareli görüntü veya test çıktısı yok. Ayrıca aslan6 ve taze_kopek modellerinde arka bacaklar zaten eksik."
+  },
+  {
+   "sart": "Filin zıplamaması ve türe göre oyun kontrol düğmeleri (24.12 03:31)",
+   "durum": "bakilamadi",
+   "kanit": "4_oyun_kontrolleri_0/1/2 ve 4_godot.txt içinde araba, motosiklet, tren, tank, uçak, helikopter, gemi, balık, adam, yavru köpek, ördek ve kapı kontrolleri çalışıyor. Kodda (turler.js ziplamaz, godot/ana.gd sicra) fil için zıplama gizleniyor ama Godot testinde fil veya zıplamayan başka hiçbir hayvan denenmemiş."
+  },
+  {
+   "sart": "Hesap/sınır yok, ücretsiz ve önce test",
+   "durum": "gecti",
+   "kanit": "Kod farkında hesap, ücretli API veya kota yok; 2_hatalar.txt boş; hazır modeller ve hareket kütüphanesi GitHub Pages üzerinden ücretsiz alınıyor."
+  }
+ ],
+ "goruntuler": [
+  {
+   "ad": "0_ekranlar_0",
+   "puan": 9,
+   "kusur": "Genel yerleşim temiz; Metin, Görsel, Çizim ve Düzenle açılır başlıkları ve -/+ çubukları telefona uygun."
+  },
+  {
+   "ad": "0_ekranlar_1",
+   "puan": 9,
+   "kusur": "Sayı girişi, hareket ayarları, 1x hız düğmesi ve 403 hareketlik kütüphane düzenli ve anlaşılır."
+  },
+  {
+   "ad": "0_ekranlar_2",
+   "puan": 9,
+   "kusur": "Aktar FBX/Mixamo seçenekleri, boş Modellerim ekranı ve göz menüsü temiz görünüyor."
+  },
+  {
+   "ad": "1_cansiz_ve_hazir_0",
+   "puan": 9,
+   "kusur": "584 hazır model, arama/gruplar, Kraliyet tacı ve Gotik dolap oldukça detaylı ve temiz."
+  },
+  {
+   "ad": "1_cansiz_ve_hazir_1",
+   "puan": 8,
+   "kusur": "Gotik dolap kapağı açık içi düzgün, araba drift ve kaplan iyi; yalnız üstte sarı şerit varken başlıklar normal."
+  },
+  {
+   "ad": "1_cansiz_ve_hazir_2",
+   "puan": 6,
+   "kusur": "4. ve 5. karede beyaz bildirim ('4 parça bulundu', '1 parça bulundu') model adını ve sarı şeridi kapatıyor."
+  },
+  {
+   "ad": "2_kapaklari_acik_c_dolap1",
+   "puan": 5,
+   "kusur": "Fotoğrafta kulpsuz boş orta parça 3. çekmece sanılıp dışarı çekilmiş; üst sol çekmecenin yan kalınlığı zayıf."
+  },
+  {
+   "ad": "2_kapaklari_acik_c_dolap2",
+   "puan": 5,
+   "kusur": "Kapağın sivri/kemerli üstü düz kesilmiş, üstte beyaz-açık parça ve iç gövdede eski kabartma izi kalmış; yan ahşap bulanık."
+  },
+  {
+   "ad": "3_her_tur_kutuphane_0",
+   "puan": 6,
+   "kusur": "Hareketler türlere uyumlu ama her karede beyaz bildirim model adını kapatıyor; motosiklette 2 satırlık bildirim ön tekeri örtüyor."
+  },
+  {
+   "ad": "3_her_tur_kutuphane_1",
+   "puan": 6,
+   "kusur": "Beyaz bildirim her karede model adını kapatıyor; yeşil T-Rex heykeli için 'Havada süzülme' gereksiz duruyor."
+  },
+  {
+   "ad": "4_oyun_kontrolleri_0",
+   "puan": 8,
+   "kusur": "Direksiyon, gidon, tren rayı ve palet kontrolleri güzel; ekskavatörün 23 km/s hızı gerçek dışı yüksek; üst beyaz yazı açık gökyüzünde hafif karışıyor."
+  },
+  {
+   "ad": "4_oyun_kontrolleri_1",
+   "puan": 9,
+   "kusur": "Uçak, helikopter, Viking teknesi (içi kuru) ve köpek balığı su altı sahnesi ve kontrolleri çok başarılı."
+  },
+  {
+   "ad": "4_oyun_kontrolleri_2",
+   "puan": 8,
+   "kusur": "Adam, köpek, ördek ve kapı kontrolleri iyi; kapının açık 2. karesinde kamera kapıya fazla yaklaşıp sağdan kesmiş."
+  },
+  {
+   "ad": "aslan6",
+   "puan": 2,
+   "kusur": "Arka bacaklar tüm açılarda kopuk güdük (fotoğrafta da eksik); 90°/135°/180° yele erimiş ve yan yüzde lekeli iz var."
+  },
+  {
+   "ad": "c_araba2",
+   "puan": 5,
+   "kusur": "Fotoğraf yönü iyi; 135°/270° tekerlekler ezik ve erimiş; 180°/225° ön yüz tamamen düz kutu ve dikdörtgen far tahmini."
+  },
+  {
+   "ad": "c_canta1",
+   "puan": 5,
+   "kusur": "Saplar kurtarılmış ama 45°/90°/270° açılarda ince, dalgalı ve sap diplerinde yukarı dikilen diken gibi çıkıntılar var."
+  },
+  {
+   "ad": "c_dolap1",
+   "puan": 6,
+   "kusur": "Ön yüz net; 90°/270° yanlarda erimiş kulp lekeleri var; 180° arka yüze ön çekmecelerin ve horozun bulanık gölgesi yansımış."
+  },
+  {
+   "ad": "c_dolap2",
+   "puan": 5,
+   "kusur": "Ön yüz iyi; 90°/270° yan ahşap çok bulanık ve üst kısımda çıkıntılı erimiş yumru var; 180° arka yüz öndeki kemerin koyu kopyası."
+  },
+  {
+   "ad": "c_firin1",
+   "puan": 3,
+   "kusur": "90°/270° gövde çarpık yamuk; 135°, 180° ve 225° arka yüzde kocaman siyah/koyu gri dikdörtgen yama/boşluk var."
+  },
+  {
+   "ad": "c_gramofon1",
+   "puan": 8,
+   "kusur": "Tüm açılardan oldukça düzgün ve inandırıcı; yalnız sağdaki çevirme kolu kaybolmuş ve pirinç renk fotoğrafa göre mat."
+  },
+  {
+   "ad": "c_kapi2",
+   "puan": 8,
+   "kusur": "Düz kanat ve kasa çok temiz çalışıyor ve açılıyor; 180° arka yüz önün birebir aynası ve alt ortada fotoğraftan kalan koyu leke var."
+  },
+  {
+   "ad": "c_koltuk1",
+   "puan": 8,
+   "kusur": "4 ayak, kolçaklar ve boşluklu sırtlık 8 açıdan da sağlam; yalnız ahşap doku arkada biraz lekeli ve minder soluk."
+  },
+  {
+   "ad": "c_lamba1",
+   "puan": 7,
+   "kusur": "Görünümü düzgün ve simetrik ama köşeli fener silindirik şişeye dönmüş; üst halka dolu tıpa gibi görünüyor."
+  },
+  {
+   "ad": "c_tac2",
+   "puan": 4,
+   "kusur": "Üstteki altın haç eriyip küçük yumruya dönmüş; taç kapalı bir kutu/yumurta gibi duruyor ve ortada belirgin ek yeri çizgisi var."
+  },
+  {
+   "ad": "c_telefon1",
+   "puan": 3,
+   "kusur": "Soldaki ahize tamamen kaybolmuş; ağızlık yassı siyah topa dönmüş; üst ziller erimiş tümsek; arka/yanlar çok karanlık blok."
+  },
+  {
+   "ad": "fincan",
+   "puan": 2,
+   "kusur": "Fincan tüm açılarda yana devrilmiş erimiş kek gibi; kaşık yan tarafta şekilsiz metal topa, kulp ise gövdeye kaynamış."
+  },
+  {
+   "ad": "golfA",
+   "puan": 7,
+   "kusur": "Genel biçim ve tekerler (4 adet) gayet iyi; camlar biraz buzlu/bulutlu ve 225° arka kapak sade düz."
+  },
+  {
+   "ad": "heli6",
+   "puan": 4,
+   "kusur": "90°/135° kuyruk ve arka pervane çok bozuk/erimiş; ana pervaneler yamuk/eksik palalı; iniş kızakları eriyip kaybolmuş."
+  },
+  {
+   "ad": "insan4",
+   "puan": 7,
+   "kusur": "8 açıdan oranlar düzgün; orta karede bekleme pozunda kol açısı hafif sert; tepedeki sivri uç asıl fotoğraftan geliyor."
+  },
+  {
+   "ad": "kamyon2",
+   "puan": 5,
+   "kusur": "135°/180° karşı yanda 'MTC plus' yazısı ayna nedeniyle ters ('CTM'); 45°/90° ön cam lekeli; 225°/270° arka kapak bulanık."
+  },
+  {
+   "ad": "kopek3",
+   "puan": 4,
+   "kusur": "90°/135° ön göğüs ve boyun çok şişkin/erimiş yumru gibi; 180°/225° baş yönü tuhaf; 90°/270° bacaklar çok ince çubuk gibi."
+  },
+  {
+   "ad": "minibus5",
+   "puan": 2,
+   "kusur": "Fotoğrafta ön kısım kesik olduğu için aracın ön yarısı ve ön tekerleri (teker:2) yok; 90°–180° kesik yüzde dikey çizgili sahte cam çıkmış."
+  },
+  {
+   "ad": "otobus4",
+   "puan": 6,
+   "kusur": "Görüntü olarak oldukça temiz (arka 90°/135° koyu bulanık); fakat teker:0 çıktığı için tekerlekler hiç dönmüyor."
+  },
+  {
+   "ad": "rex4",
+   "puan": 5,
+   "kusur": "Ayakların altındaki dikdörtgen oyuncak kaidesi modele yapışmış; kuyruk ucunda pembe-beyaz leke/saçak var; kollar erimiş."
+  },
+  {
+   "ad": "taze_kamera",
+   "puan": 5,
+   "kusur": "Ön yüz (Canon EOS 70D) çok net; 90°–270° arka ve yan yüzler ekran/düğme olmayan çok koyu, şekilsiz bir blok."
+  },
+  {
+   "ad": "taze_kedi",
+   "puan": 3,
+   "kusur": "Gerçek kişi 'Çizgi film karakteri' sanılmış; alttaki beyaz yuvarlak sehpa ayaklara yapışmış ve bekleme pozunda havada eğik sallanıyor; kollar tek gri topak."
+  },
+  {
+   "ad": "taze_kopek",
+   "puan": 1,
+   "kusur": "Gövde ve arka bacaklar yok (sadece kafa ve iki ön pati), buna rağmen 4 ayaklı köpek iskeleti kurulmuş; 180° ve 225° arkada ikinci tam yüz var!"
+  },
+  {
+   "ad": "taze_ordek",
+   "puan": 4,
+   "kusur": "135°–225° karşı taraf beyaz yerine metalik yeşil-kahve çamura dönmüş; 270° ön yüzde beyaz hayalet lekesi var; ayaklarda fazladan çıkıntı/parmak karmaşası."
+  },
+  {
+   "ad": "trex35",
+   "puan": 4,
+   "kusur": "Kuyruk kesik kısa ve iki ayağın tabanları bilekten kesilmiş (havada güdük); kollar gövdeye erimiş."
+  },
+  {
+   "ad": "ucak3",
+   "puan": 5,
+   "kusur": "180°/225° karşı yanda 'UNITED' yazısı ters ve mavi lekeli; 90°/270° kanat/gövde hafif eğri ve iniş takımları erimiş."
+  },
+  {
+   "ad": "z_godot_oyna_bolumu",
+   "puan": 6,
+   "kusur": "Araba arkadan hafif eğri ve bulanık ama sürülebilir; köpekte (3. kare) boyun/göğüs çok şişkin ve yüz dokusu gerilmiş."
+  }
+ ],
+ "ek_bulgular": [
+  {
+   "onem": "yuksek",
+   "bulgu": "Bildirim kutusu (#tost) sarı TEST SÜRÜMÜ bandını, model başlığını ve bazı durumlarda modelin üstünü kapatıyor.",
+   "kanit": "index.html (#tost top:calc(6px + env(safe-area-inset-top))); 1_cansiz_ve_hazir_2 (4-5. kareler), 3_her_tur_kutuphane_0 ve 3_her_tur_kutuphane_1 tüm kareler."
+  },
+  {
+   "onem": "yuksek",
+   "bulgu": "Kesik veya portre fotoğraflar uyarıya rağmen tam canlı/araç gibi iskeletleniyor; çift yüz ve kopuk gövde çıkıyor.",
+   "kanit": "taze_kopek (tur:dort, 31 kemik, 180°/225° çift yüz), aslan6 (arka bacaklar yok, tur:dort, 27 kemik), minibus5 (ön yarısı yok, teker:2), taze_kedi (sehpa ayaklara yapışık ve eğik havada dönüyor, 'çizgi film karakteri' olarak sınıflanmış)."
+  },
+  {
+   "onem": "orta",
+   "bulgu": "Ekskavatör aşırı hızlı (23 km/s üzeri) ve otobüste tekerlekler hiç bulunamadığı için dönmüyor.",
+   "kanit": "4_oyun_kontrolleri_0 (Ekskavatör 23 km/s; godot/ana.gd tank üst hız 9.0 m/s), 1_tanima_ve_hareket.txt (otobus4 teker:0)."
+  },
+  {
+   "onem": "orta",
+   "bulgu": "Kendi hareket dosyasını yükleme düğmesi yalnız insan iskeletine açık; ayrıca .dae/.zip desteklendiği hâlde düğme metninde yazmıyor.",
+   "kanit": "kaynak/src/app.js (u.rig==='human' koşulu ve 'Mixamo dosyanı yükle (FBX, GLB, BVH)' etiketi)."
+  },
+  {
+   "onem": "orta",
+   "bulgu": "AZAT'ın 03:08 ve 03:31 sözlerindeki fil, arka bacak yürüyüşü ve ön sağ ayak yırtılması için çok kareli görsel/video kanıtı eksik.",
+   "kanit": "4_godot.txt, 1_tanima_ve_hareket.txt ve verilen tüm levhalarda fil testi veya yürüyüş kare dizisi yok."
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "Kaydet/geri aç testlerinde ufak tutarsızlık ve konsol uyarıları var.",
+   "kanit": "3_kaydet_ac_tur_degistir_disa_aktar.txt (kopek3 31→27 kemik), 9b_collada_glb_geri_acma_ek_ayarlar.txt (Turuncu kas arabası 4→5 hareket; Three.js Multiple instances ve ColladaLoader uyarıları)."
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "Sayı giriş kutusunda Türkçe virgül (ör. 1,5) girilirse ondalık kısım atılabilir.",
+   "kanit": "kaynak/src/cubuk.js içinde parseFloat(n.value)/c kullanılıyor."
+  }
+ ],
+ "ozet": "Arayüz, açılır kapanır menüler, kaymayan çubuklar, 403 hareketlik kütüphane, Mixamo indirme seçenekleri, 584 hazır model ve oyun alanı kontrolleri çok iyi ilerlemiş. Ancak önemli kusurlar sürüyor: bildirim kutusu model adını kapatıyor; kesik/taze fotoğraflarda çift yüz (taze_kopek), siyah arka yama (c_firin1), erimiş şekiller (fincan, c_tac2, c_telefon1, heli6), sehpanın havada dönmesi (taze_kedi) ve eksik teker (otobus4) var. Dolap kapak/çekmece bulmada da hata var (c_dolap1 boş orta parça, c_dolap2 düz kesilen kemer). Ayrıca AZAT'ın özellikle sorduğu filin zıplamaması, arka bacak hareketi ve ayak yırtılması için çok kareli yürüyüş testi ve fil ekran görüntüsü henüz üretilmemiş.",
+ "model": "gemini-helium",
+ "jeton": 345597
+}

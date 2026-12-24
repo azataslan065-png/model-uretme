@@ -289,3 +289,14 @@ Kota denemesi: yalnızca TAMAM yaz.
 ## 🔵 Gemini · 24.12 06:20 · gemini-4-helium
 
 TAMAM
+
+
+---
+
+## 🔵 Gemini denetledi · 24.12 07:26
+
+**6 geçti, 3 kaldı, 3 bakılamadı**
+
+Arayüz, açılır kapanır menüler, kaymayan çubuklar, 403 hareketlik kütüphane, Mixamo indirme seçenekleri, 584 hazır model ve oyun alanı kontrolleri çok iyi ilerlemiş. Ancak önemli kusurlar sürüyor: bildirim kutusu model adını kapatıyor; kesik/taze fotoğraflarda çift yüz (taze_kopek), siyah arka yama (c_firin1), erimiş şekiller (fincan, c_tac2, c_telefon1, heli6), sehpanın havada dönmesi (taze_kedi) ve eksik teker (otobus4) var. Dolap kapak/çekmece bulmada da hata var (c_dolap1 boş orta parça, c_dolap2 düz kesilen kemer). Ayrıca AZAT'ın özellikle sorduğu filin zıplamaması, arka bacak hareketi ve ayak yırtılması için çok kareli yürüyüş testi ve fil ekran görüntüsü henüz üretilmemiş.
+
+[Ayrıntılı rapor ve görüntüler](20261224-0726-bdb188e)

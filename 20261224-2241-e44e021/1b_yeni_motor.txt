@@ -1,0 +1,63 @@
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+aslan6 11487 ms {"h":null,"tur":"dort","et":"aslan","rig":"dort","kemik":27,"tost":""} Duruş, Bekleme, Yürüme, Sinsi yürüyüş, Koşu, Dörtnala, Koklama, Kükreme parça düğmesi: false
+sayfa hatası yok
+c_canta1 9606 ms {"h":null,"tur":"esya","et":"çanta","rig":"ozel","disk":[0.19,0.62,-89],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+c_dolap2 16699 ms {"h":null,"tur":"kapili","et":"dolap","rig":"ozel","yon":[0.66,-2,-2],"ustE":[0.064,0],"disk":[0.28,0.46,-81],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+c_firin1 11937 ms {"h":null,"tur":"kapili","et":"mikrodalga","rig":"ozel","yon":[0.56,-3,-3],"egik":[0.115,0],"disk":[0.15,0.42,-83],"kemik":2,"tost":""} Duruş, Vitrin dönüşü7,0 sn, Kapak açılır1,2 sn parça düğmesi: true
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+c_gramofon1 10846 ms {"h":null,"tur":"esya","et":"gramofon","rig":"ozel","yon":[0.09,-45,-45],"disk":[0.31,0.38,-76],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+c_kapi2 11399 ms {"h":null,"tur":"kapili","et":"kapı","rig":"ozel","yon":[0.31,2,2],"egik":[-0.132,0],"disk":[0.19,0.33,-82],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+c_koltuk1 10898 ms {"h":null,"tur":"esya","et":"sandalye","rig":"ozel","yon":[0.15,-19,-19],"disk":[0.42,0.53,52],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+c_lamba1 12116 ms {"h":null,"tur":"esya","et":"lamba","rig":"ozel","agr":0.2,"disk":[0.17,0.17,88],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+c_tac2 10474 ms {"h":null,"tur":"esya","et":"taç","rig":"ozel","disk":[0.73,0.92,-12],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+c_telefon1 9107 ms {"h":null,"tur":"esya","et":"telefon","rig":"ozel","yon":[0.51,1,1],"disk":[0.72,0.85,70],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+fincan 9057 ms {"h":null,"tur":"esya","et":"fincan","rig":"ozel","disk":[0.29,0.59,-23],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+golfA 12727 ms {"h":null,"tur":"araba","et":"araba","rig":"ozel","teker":4,"uz":1.13,"kemik":5,"tost":""} Duruş, Sürüş0,5 sn, Geri gitme0,8 sn, Direksiyon2,4 sn, Motor titreşimi0,5 sn parça düğmesi: true
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+heli6 11804 ms {"h":null,"tur":"heli","et":"helikopter","rig":"ozel","kemik":2,"tost":""} Duruş, Pervane dönüşü2,0 sn, Havada asılı durma4,0 sn, İleri uçuş3,0 sn, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+insan4 12987 ms {"h":null,"tur":"insan","et":"insansı robot","rig":"human","kemik":67,"tost":""} Duruş, Bekleme3,1 sn, Yürüme1,6 sn, Koşu1,2 sn, Depar0,8 sn, Zıplama1,7 sn, Düşme1,5 sn, Oturma1,6 sn, Kalkma1,3 sn, Saldırı1,2 sn, Blok0,9 sn, Ölme4,6 sn, Dans2,3 sn, El sallama4,9 sn, Dönme2,5 sn, Yerden alma2,3 sn, İtme3,3 sn, Çekme1,3 sn, Oturarak bekleme2,0 sn, Tekme1,3 sn, Alkış1,5 sn, Zafer1,8 sn, Konuşma3,6 sn, Çömelerek yürüme2,5 sn parça düğmesi: false
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+kamyon2 17511 ms {"h":null,"tur":"araba","et":"kamyon","rig":"ozel","teker":6,"uz":1.6,"kemik":7,"tost":""} Duruş, Sürüş0,5 sn, Geri gitme0,8 sn, Direksiyon2,4 sn, Motor titreşimi0,5 sn parça düğmesi: true
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+kopek3 13688 ms {"h":null,"tur":"dort","et":"köpek","rig":"dort","kemik":31,"tost":""} Duruş, Bekleme, Yürüme, Koşu, Dörtnala, Koklama, Havlama parça düğmesi: false
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+minibus5 17617 ms {"h":null,"tur":"araba","et":"minibüs","rig":"ozel","teker":2,"kemik":3,"tost":""} Duruş, Sürüş0,5 sn, Geri gitme0,8 sn, Direksiyon2,4 sn, Motor titreşimi0,5 sn parça düğmesi: true
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+otobus4 14374 ms {"h":null,"tur":"araba","et":"otobüs","rig":"ozel","teker":0,"uz":1.23,"kemik":1,"tost":""} Duruş, Sürüş0,9 sn, Motor titreşimi0,5 sn parça düğmesi: true
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+rex4 13292 ms {"h":null,"tur":"dino","et":"tyrannosaurus","rig":"dino","kemik":25,"tost":""} Duruş, Bekleme, Yürüme, Koşu, Kükreme, Isırma parça düğmesi: false
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+taze_kopek 11989 ms {"h":null,"tur":"dort","et":"köpek","rig":"dort","kemik":31,"tost":""} Duruş, Bekleme, Yürüme, Koşu, Dörtnala, Koklama, Havlama parça düğmesi: false
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+trex35 14044 ms {"h":null,"tur":"dino","et":"tyrannosaurus","rig":"dino","kemik":25,"tost":""} Duruş, Bekleme, Yürüme, Koşu, Kükreme, Isırma parça düğmesi: false
+sayfa hatası yok
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+ucak3 11326 ms {"h":null,"tur":"ucak","et":"uçak","rig":"ozel","kemik":1,"tost":""} Duruş, Uçuş5,0 sn, Takla3,0 sn, Kalkış3,0 sn, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok

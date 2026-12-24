@@ -1,0 +1,16 @@
+[k] Failed to load resource: the server responded with a status of 404 (Not Found)
+#{"hazir":1,"n":577}
+#{"model":"Fil","tur":"dort","ad":"Fil","hareket":"Yürüme","sure":1.9,"hepsi":["Bekleme","Yürüme","Koşu","Otlama","Kükreme"],"cik":"/tmp/yy0.jpg","sayfa_hatasi":[]}
+#{"model":"Fil","tur":"dort","ad":"Fil","hareket":"Yürüme","sure":1.9,"hepsi":["Bekleme","Yürüme","Koşu","Otlama","Kükreme"],"cik":"/tmp/yy1.jpg","sayfa_hatasi":[]}
+#{"model":"Kaplan","tur":"dort","ad":"Kaplan","hareket":"Yürüme","sure":1.08,"hepsi":["Bekleme","Yürüme","Sinsi yürüyüş","Koşu","Dörtnala","Otlama","Kükreme"],"cik":"/tmp/yy2.jpg","sayfa_hatasi":[]}
+#{"model":"Zürafa","tur":"dort","ad":"Zürafa","hareket":"Yürüme","sure":2,"hepsi":["Bekleme","Yürüme","Koşu","Dörtnala","Otlama","Kükreme"],"cik":"/tmp/yy3.jpg","sayfa_hatasi":[]}
+#{"model":"Süslü deve","tur":"dort","ad":"Süslü deve","hareket":"Yürüme","sure":1.5,"hepsi":["Bekleme","Yürüme","Koşu","Otlama","Kükreme"],"cik":"/tmp/yy4.jpg","sayfa_hatasi":[]}
+#{"model":"Kaplumbağa","tur":"dort","ad":"Kaplumbağa","hareket":"Yürüme","sure":3,"hepsi":["Bekleme","Yürüme","Koşu","Otlama","Kükreme"],"cik":"/tmp/yy5.jpg","sayfa_hatasi":[]}
+#{"model":"Fil","tur":"dort","ad":"Fil","hareket":"Koşu","sure":1,"hepsi":["Bekleme","Yürüme","Koşu","Otlama","Kükreme"],"cik":"/tmp/yy6.jpg","sayfa_hatasi":[]}
+#{"model":"Kaplan","tur":"dort","ad":"Kaplan","hareket":"Dörtnala","sure":0.48,"hepsi":["Bekleme","Yürüme","Sinsi yürüyüş","Koşu","Dörtnala","Otlama","Kükreme"],"cik":"/tmp/yy7.jpg","sayfa_hatasi":[]}
+#{"model":"Jaguar","tur":"dort","ad":"Jaguar","hareket":"Dörtnala","sure":0.48,"hepsi":["Bekleme","Yürüme","Sinsi yürüyüş","Koşu","Dörtnala","Otlama","Kükreme"],"cik":"/tmp/yy8.jpg","sayfa_hatasi":[]}
+#{"model":"Tavuk","tur":"kus","ad":"Tavuk","hareket":"Yürüme","sure":0.62,"hepsi":["Bekleme","Kanat çırpma","Yürüme","Gagalama"],"cik":"/tmp/yy9.jpg","sayfa_hatasi":[]}
+#{"model":"Yeşilbaş ördek","tur":"kus","ad":"Yeşilbaş ördek","hareket":"Yürüme","sure":0.62,"hepsi":["Bekleme","Kanat çırpma","Süzülme","Yürüme","Gagalama"],"cik":"/tmp/yy10.jpg","sayfa_hatasi":[]}
+#{"model":"Kükreyen T-Rex","tur":"dino","ad":"Kükreyen T-Rex","hareket":"Yürüme","sure":2.3,"hepsi":["Bekleme","Yürüme","Koşu","Kükreme","Isırma"],"cik":"/tmp/yy11.jpg","sayfa_hatasi":[]}
+#{"model":"Fil","tur":"dort","oyun":1,"cik":"/tmp/yo_F.jpg","sayfa_hatasi":[]}
+#{"model":"Kaplumbağa","tur":"dort","oyun":1,"cik":"/tmp/yo_K.jpg","sayfa_hatasi":[]}

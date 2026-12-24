@@ -366,3 +366,14 @@ GENEL KARAR: KALDI. En kötü 10 model: 1) taze_dinozor (erimış halka/kaos), 2
 EN KÖTÜ 10 MODEL: 1) taze_dinozor (1/10, bitkiler gövdeye kaynamış, bacaklar yok) 2) taze_araba (1/10, iki araba ezilip birleşmiş) 3) aslan6 (2/10, arka bacak ve kuyruk eksik, yandan kâğıt gibi) 4) fincan (2/10, yana devrik, içi düz, kaşık erimiş) 5) minibus5 (3/10, ön tekerlekler yok, ön cam erimiş) 6) c_tac2 (3/10, taç yerine kapalı yumurta gibi) 7) c_telefon1 (3/10, ahize silinmiş, çanlar erimiş) 8) c_firin1 (4/10, yanlar yamuk, arka buruşuk) 9) taze_kamera (4/10, arkada ters nonaC yazısı ve ikinci objektif) 10) trex35 (4/10, ayaklar kesik). Olumlu ilerlemeler: 577 hazır model, Mixamo/indirme ayarları, çubuk koruması, Fırlat düğmesinin tamamen kaldırılması ve fil/kaplumbağa/kaplan/zürafa arka bacak yürüyüşü çalışıyor. Ancak kritik görsel kusurlar, tost bildiriminin düğmeyi kapatması, Hamburger/Satranç/Dürbün oyun eksikleri, 5c yanlış alarmları, otobüs/lokomotif eksikleri ve 404/kemik kaybı hataları nedeniyle genel sonuç KALDI.
 
 [Ayrıntılı rapor ve görüntüler](20261224-2020-4ab5c6d)
+
+
+---
+
+## 🔵 Gemini denetledi · 24.12 22:41
+
+**4 geçti, 8 kaldı, 1 bakılamadı**
+
+EN KÖTÜ 10 MODEL: 1) yeni_motor_taze_kopek (1/10, yatan erimiş kahverengi yavru köpek yığını); 2) yeni_motor_heli6 (1/10, çift kabinli erimiş helikopter kaosu); 3) taze_at (1/10, ince kağıt levha, hayvan sanıldı); 4) yeni_motor_aslan6 (2/10, ördek gagalı yüz, yapışık ön bacaklar); 5) yeni_motor_c_kapi2 (2/10, kapı yerine içi boş kalın taş kutu); 6) yeni_motor_insan4 (2/10, yapışık mumya uzuvlar, başta boynuz); 7) taze_dinozor (2/10, balık sanılıp yüzme verildi); 8) taze_ucak (2/10, ezilmiş enkaz, savaş uçağı sanıldı); 9) taze_kopek (3/10, Hızlı ayarda karnından sarkan 5. bacak); 10) kopek3 / yeni_motor_kopek3 (3-4/10, baş kalıcı yana dönük ve bir tarafı boş bulanık leke; oyunda da böyle yürüyor). — GENEL DURUM: Hareket kütüphanesi (403 insan + türe özel hareketler), hız/kırpma/ayna/kol açıklığı, Mixamo uyumlu FBX/DAE/GLB/OBJ/STL/USDZ indirme, çubuk korumaları, Fırlat düğmesinin kaldırılması ve nesneye özel oyun denemelerinin büyük bölümü (top, kılıç, bardak, lamba, gitar, dürbün, söndürücü, hamburger, dart, zar, saat, TV) başarıyla çalışıyor. Fil artık zıplamıyor ve dört ayaklıların arka bacakları yürüyor. Ancak fotoğraf motoru (özellikle Claude'un önceden görmediği taze_köpek/taze_at/taze_dinozor/taze_uçak ve yüksek ayardaki heli6/aslan6/kapi2/insan4) hâlâ ciddi kusurlu; Kapı/Dolap açılışındaki boş sahne, otobüsün dönmeyen tekerleri, filin oyunda birbirine değen arka bacakları ve kapkara bazı hazır modeller düzeltilmeden iş geçmiş sayılmaz.
+
+[Ayrıntılı rapor ve görüntüler](20261224-2241-e44e021)

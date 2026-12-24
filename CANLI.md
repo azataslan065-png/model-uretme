@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 03:10** · sürüm `5dd99d9` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 03:11** · sürüm `5dd99d9` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 6 hareket ve 4 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 7 hareket ve 4 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 Henüz yok.
@@ -10,6 +10,8 @@ Henüz yok.
 Henüz yok.
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Eyerli at Dörtnala · [görüntü](canli/20261224-0308/g11.jpg)
+- **03:11** 3. tur: Pervazli oda kapisi kusuru kaydedildi. Eyerli at yandan dortnala, Turuncu kas arabasi tekerlek/hareketleri, Velociraptor hareket listesi, Kukreyen T-Rex oyun kamerasi ve Kemerli ahsap kapi inceleniyor.
   - ▶️ Kükreyen T-Rex Bekleme · [görüntü](canli/20261224-0308/g10.jpg)
   - 🎮 Turuncu kas arabası  · [görüntü](canli/20261224-0308/g9.jpg)
   - 🎮 Velociraptor  · [görüntü](canli/20261224-0308/g8.jpg)

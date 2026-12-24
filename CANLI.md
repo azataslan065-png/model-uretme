@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 11:40** · sürüm `b90d420` · gemini-3.7-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 11:41** · sürüm `b90d420` · gemini-3.8-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 47 hareket ve 3 oyun denemesi yaptı. **3 kusur açık, 8 kusur düzelmiş.**
+Gemini bu turda 52 hareket ve 3 oyun denemesi yaptı. **3 kusur açık, 8 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Eski kırmızı traktör · Sürüş:** Sürüş sırasında arka tekerlek jant göbeği ve lastiğin tam ortasından geçen sabit dikey kesik/ek çizgisi %0-%100 karelerinin tümünde jantı iki uyumsuz parçaya bölmeye devam ediyor. [görüntü](canli/20261224-1128/g38.jpg)
@@ -26,6 +26,12 @@ Gemini bu turda 47 hareket ve 3 oyun denemesi yaptı. **3 kusur açık, 8 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Ekskavatör İlerleme sarsıntısı · [görüntü](canli/20261224-1128/g55.jpg)
+  - ▶️ Balina Yüzme · [görüntü](canli/20261224-1128/g54.jpg)
+  - ▶️ Kahverengi yengeç Yürüme · [görüntü](canli/20261224-1128/g53.jpg)
+  - ▶️ Horoz Yürüme · [görüntü](canli/20261224-1128/g52.jpg)
+  - ▶️ Yeşilbaş ördek Yürüme · [görüntü](canli/20261224-1128/g51.jpg)
+- **11:41** Fil modelinde 'Dörtnala' hareketi kaldırılmış ve oyun panelinde zıplama düğmesi bulunmuyor, fil yürüyüşü ve kontrolleri gerçeğe uygun. Yeşilbaş ördek ve Horoz kadraja tam sığmadığı için daha geniş açıyla yeniden isteniyor. Kahverengi yengeç ve Balina kuyruk/yürüyüş dinamikleri ile Ekskavatör ilerleme hareketi test ediliyor.
   - ▶️ Fil Yürüme · [görüntü](canli/20261224-1128/g50.jpg)
   - ▶️ Horoz Yürüme · [görüntü](canli/20261224-1128/g49.jpg)
   - ▶️ Yeşilbaş ördek Yürüme · [görüntü](canli/20261224-1128/g48.jpg)

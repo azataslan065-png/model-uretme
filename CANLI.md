@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 11:44** · sürüm `b90d420` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 11:45** · sürüm `b90d420` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 60 hareket ve 5 oyun denemesi yaptı. **4 kusur açık, 8 kusur düzelmiş.**
+Gemini bu turda 64 hareket ve 6 oyun denemesi yaptı. **4 kusur açık, 8 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Eski kırmızı traktör · Sürüş:** Sürüş sırasında arka tekerlek jant göbeği ve lastiğin tam ortasından geçen sabit dikey kesik/ek çizgisi %0-%100 karelerinin tümünde jantı iki uyumsuz parçaya bölmeye devam ediyor. [görüntü](canli/20261224-1128/g38.jpg)
@@ -27,6 +27,12 @@ Gemini bu turda 60 hareket ve 5 oyun denemesi yaptı. **4 kusur açık, 8 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Dişi aslan Yürüme · [görüntü](canli/20261224-1128/g70.jpg)
+  - ▶️ Büyük kale kapısı Sol kapı açılır · [görüntü](canli/20261224-1128/g69.jpg)
+  - ▶️ Kılıçlı şövalye Kılıç sallama · [görüntü](canli/20261224-1128/g68.jpg)
+  - ▶️ Horozlu dolap  · açılmadı
+  - 🎮 Ekskavatör  · [görüntü](canli/20261224-1128/g66.jpg)
+- **11:44** Kılıçlı şövalye oyun modunda kamera arkaya geçiyor, yürüyüş ve kılıç saldırısı temiz. Süslü deve Yürüme rahvan, Kaplumbağa Yürüme ve Uçan kartal Süzülme animasyonları tutarlı. Bu turda Ekskavatör sürüş hızı için oyun adımı, Horozlu dolap, Kılıçlı şövalye (Kılıç sallama), Büyük kale kapısı ve Dişi aslan (Yürüme) inceleniyor.
   - ▶️ Uçan kartal Süzülme · [görüntü](canli/20261224-1128/g65.jpg)
   - ▶️ Kaplumbağa Yürüme · [görüntü](canli/20261224-1128/g64.jpg)
   - ▶️ Süslü deve Yürüme · [görüntü](canli/20261224-1128/g63.jpg)

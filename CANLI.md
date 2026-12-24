@@ -1,20 +1,24 @@
 # Gemini canlı takip
-Son yazı: **24.12 13:29** · sürüm `023fbe2` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 13:29** · sürüm `023fbe2` · gemini-4-helium · tur bitti
 
-Gemini bu turda 65 hareket ve 10 oyun denemesi yaptı. **8 kusur açık, 2 kusur düzelmiş.**
+Gemini bu turda 65 hareket ve 10 oyun denemesi yaptı. **12 kusur açık, 2 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
-- 🔴 **Viking zırhı · Saldırı:** %25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor. [görüntü](canli/20261224-1311/g8.jpg)
-- 🔴 **Eski kırmızı traktör · Sürüş:** Sürüş sırasında arka tekerlek (ve daha hafif şekilde ön tekerlek) jant göbeği ve lastik tam ortadan geçen sabit dikey kesik/ek çizgisi ile %0, %50 ve %100 karelerinde keskin biçimde iki uyumsuz aydınlık/koyu parçaya bölünmeye devam ediyor. [görüntü](canli/20261224-1311/g16.jpg)
+- 🔴 **Viking zırhı · Saldırı:** %25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor. [görüntü](canli/20261224-1311/g1.jpg)
+- 🔴 **Eski kırmızı traktör · Sürüş:** Arka tekerlek (ve daha hafif biçimde ön tekerlek) jant göbeği ve lastik tam ortadan geçen sabit dikey kesik/ek çizgisi ile %0, %50 ve %100 karelerinde iki uyumsuz aydınlık/koyu parçaya bölünmeye devam ediyor. [görüntü](canli/20261224-1311/g16.jpg)
 - 🔴 **Eski buzdolabı · Kapı açılır:** Kapı açılırken (%25-%100) yalnızca kapak değil, buzdolabının üst, sol, sağ ve ön dış metal gövdesi tek blok hâlinde sağa dönüp açılıyor; geride düz arka duvar ile yırtık/çapraz beyaz iç kaplama yüzeyi kalıyor. [görüntü](canli/20261224-1311/g50.jpg)
-- 🟠 **Antika çelik kasa · Kapı açılır:** Kapı sağa açıldığında (%50, %100), kapalıyken sol kenara denk gelen metal kol/pim parçası kapıyla birlikte dönmek yerine kasanın sol ön kenarında dışarı taşmış hâlde sabit/kopuk kalıyor. [görüntü](canli/20261224-1311/g60.jpg)
+- 🔴 **Aynalı gardırop · Büyük kapı açılır:** Büyük kapı açıldığında (%50, %100) kapıdaki oval ayna camı kapıyla birlikte dönmüyor; dolabın içinde rafın önünde havada asılı kalıyor ve kapının ortası boş oval delik olarak açılıyor. [görüntü](canli/20261224-1311/g69.jpg)
+- 🟠 **Antika çelik kasa · Kapı açılır:** Kapı sağa açıldığında (%50, %100), kapalıyken sol kenara denk gelen gümüş metal pim/kol parçası kapıyla birlikte dönmek yerine kasanın sol ön kenarında dışarı taşmış hâlde sabit/kopuk kalıyor. [görüntü](canli/20261224-1311/g60.jpg)
+- 🟠 **Çamaşır makinesi · Kapak açılır:** Yuvarlak kapak açılırken (%25-%100) yalnızca camlı kapak halkası değil, etrafındaki dikdörtgen ön gövde paneli de tek parça hâlinde dışa dönüp ön yüzde büyük bir kare boşluk bırakıyor. [görüntü](canli/20261224-1311/g70.jpg)
+- 🟠 **Kırmızı spor araba · Direksiyon:** Ön tekerlekler aşırı açıyla/hatalı eksende dönüyor; %25 ve %75 karelerinde lastik ve jant ön kırmızı tampon/çamurluk hattının dışına taşıp gövdeyle iç içe giriyor. [görüntü](canli/20261224-1311/g67.jpg)
+- 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor. [görüntü](canli/20261224-1311/g73.jpg)
 - 🟠 **Beyaz kartal · Bekleme:** 8 saniyelik Bekleme döngüsü boyunca (%0-%100) kartal kanatları dik ve gövdesi yere/gölgeye yapışık şekilde duruyor; baş, kanat, kuyruk veya gövdede hiçbir nefes/hareket belirtisi yok. [görüntü](canli/20261224-1311/g64.jpg)
-- 🟠 **Çamaşır makinesi · Kapak açılır:** Yuvarlak kapak açılırken (%25-%100) yalnızca camlı kapak halkası değil, kapağın etrafındaki dikdörtgen ön gövde paneli de tek parça hâlinde dışa dönüp makinenin ön yüzünde büyük bir kare boşluk bırakıyor. [görüntü](canli/20261224-1311/g70.jpg)
-- 🟡 **Kılıçlı şövalye · Kılıç sallama:** %50 ve %75 karelerinde sağ elin parmakları kılıç kabzasını kavramak yerine tamamen açık/düz uzanmış kalıyor; kılıç parmaklara değil avuç içi ve bilek hizasına yaslı duruyor. [görüntü](canli/20261224-1311/g3.jpg)
+- 🟡 **Kılıçlı şövalye · Kılıç sallama:** %50 ve %75 karelerinde sağ elin parmakları kılıç kabzasını kavramak yerine açık/düz uzanmış kalıyor; kılıç parmaklara değil avuç içi ve bilek hizasına yaslı duruyor. [görüntü](canli/20261224-1311/g3.jpg)
 - 🟡 **Klasik motosiklet · Viraja yatma:** Yan park ayağı viraja yatma boyunca açık kalıyor; motosiklet sola yattığında (%75) ayak ucu tekerlek taban çizgisinin altına inerek zemine batıyor. [görüntü](canli/20261224-1311/g14.jpg)
+- 🟡 **Terk edilmiş otobüs · Sürüş:** Otobüsün tekerlekleri yok ancak listede Sürüş hareketi bulunuyor ve %0-%100 karelerinde tekerleksiz gövde yerde hareketsiz/değişimsiz duruyor. [görüntü](canli/20261224-1311/g63.jpg)
 
 ## Düzeldiğini gördükleri
-- 🟠 **Ekskavatör · oyun:** İki palet kolu (SOL PALET ve SAĞ PALET) aynı anda tam ileri itildiğinde araç 6 km/s hızda dönmeden düz ilerliyor; önceki sola/sağa dönme sorunu giderilmiş. [görüntü](canli/20261224-1311/g6.jpg)
+- 🟠 **Ekskavatör · oyun:** İki palet kolu (SOL PALET ve SAĞ PALET) aynı anda tam ileri itildiğinde araç 6 km/s hızda dönmeden düz ilerliyor; önceki dönme sorunu giderilmiş. [görüntü](canli/20261224-1311/g6.jpg)
 - 🔴 **Süslü deve · Dörtnala:** Süslü deve modelinin hareket listesinden (Bekleme, Yürüme, Koşu, Otlama, Kükreme) Dörtnala hareketi kaldırılmış. [görüntü](canli/20261224-1311/g13.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
@@ -25,6 +29,7 @@ Gemini bu turda 65 hareket ve 10 oyun denemesi yaptı. **8 kusur açık, 2 kusur
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+- **13:29** 16 turluk denetim tamamlandi. Eski kusurlardan Ekskavator oyun (g6) ve Suslu deve Dortnala (g13, kaldirildi) duzeltildi; Leopar ve Tas cerceveli eski pencere artik uygulamada yok (g19, g20). Yesil savas tanki (g36), Kukreyen T-Rex oyun (g56), Askeri helikopter ara karelerle kuyruk pervanesi (g26), Kemerli ahsap kapi (g27), Oymali sandik (g15), Kadin sovalye (g28), Kaplumbaga (g30, g34), Fil (g32), Suslu deve Yurume (g35), Boz ayi (g41), Tavuk (g42), Yesilbas ordek (g38), Kambur balina (g43), Kahverengi yengec (g40), Velociraptor (g45), BMX bisiklet (g23), Kilicli sovalye Saldiri ve oyun (g24, g31) kontrollerinde ciddi kusur gorulmedi. Toplam 4 eski acik kusurun surdugu ve 8 yeni kusur tespit edildigi raporlandi.
   - ▶️ Çekmeceli dolap 1. sıra çekmece açılır · [görüntü](canli/20261224-1311/g75.jpg)
   - ▶️ Aynalı antika gardırop Sol kapı açılır · [görüntü](canli/20261224-1311/g74.jpg)
   - ▶️ Sarı taksi Direksiyon · [görüntü](canli/20261224-1311/g73.jpg)

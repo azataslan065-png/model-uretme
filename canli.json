@@ -46,31 +46,13 @@
    "yol": "canli/20261224-0505/g13.jpg"
   },
   {
-   "model": "Kılıçlı şövalye",
-   "hareket": "Kılıç sallama",
-   "kusur": "%50 ve %75 karelerinde sağ elin parmakları kılıç kabzasını kavramak yerine tamamen açık/düz uzanmış kalıyor; kılıç parmaklara değil avuç içi ve bilek hizasına yaslı duruyor.",
-   "onem": "dusuk",
-   "goruntu": "g3",
-   "durum": "acik",
-   "yol": "canli/20261224-1311/g3.jpg"
-  },
-  {
    "model": "Ekskavatör",
    "hareket": "oyun",
-   "kusur": "İki palet kolu (SOL PALET ve SAĞ PALET) aynı anda tam ileri itildiğinde araç 6 km/s hızda dönmeden düz ilerliyor; önceki sola/sağa dönme sorunu giderilmiş.",
+   "kusur": "İki palet kolu (SOL PALET ve SAĞ PALET) aynı anda tam ileri itildiğinde araç 6 km/s hızda dönmeden düz ilerliyor; önceki dönme sorunu giderilmiş.",
    "onem": "orta",
    "goruntu": "g6",
    "durum": "duzeldi",
    "yol": "canli/20261224-1311/g6.jpg"
-  },
-  {
-   "model": "Viking zırhı",
-   "hareket": "Saldırı",
-   "kusur": "%25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor.",
-   "onem": "yuksek",
-   "goruntu": "g8",
-   "durum": "acik",
-   "yol": "canli/20261224-1311/g8.jpg"
   },
   {
    "model": "Süslü deve",
@@ -82,13 +64,31 @@
    "yol": "canli/20261224-1311/g13.jpg"
   },
   {
+   "model": "Viking zırhı",
+   "hareket": "Saldırı",
+   "kusur": "%25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor.",
+   "onem": "yuksek",
+   "goruntu": "g1, g8",
+   "durum": "acik",
+   "yol": "canli/20261224-1311/g1.jpg"
+  },
+  {
    "model": "Eski kırmızı traktör",
    "hareket": "Sürüş",
-   "kusur": "Sürüş sırasında arka tekerlek (ve daha hafif şekilde ön tekerlek) jant göbeği ve lastik tam ortadan geçen sabit dikey kesik/ek çizgisi ile %0, %50 ve %100 karelerinde keskin biçimde iki uyumsuz aydınlık/koyu parçaya bölünmeye devam ediyor.",
+   "kusur": "Arka tekerlek (ve daha hafif biçimde ön tekerlek) jant göbeği ve lastik tam ortadan geçen sabit dikey kesik/ek çizgisi ile %0, %50 ve %100 karelerinde iki uyumsuz aydınlık/koyu parçaya bölünmeye devam ediyor.",
    "onem": "yuksek",
    "goruntu": "g16",
    "durum": "acik",
    "yol": "canli/20261224-1311/g16.jpg"
+  },
+  {
+   "model": "Kılıçlı şövalye",
+   "hareket": "Kılıç sallama",
+   "kusur": "%50 ve %75 karelerinde sağ elin parmakları kılıç kabzasını kavramak yerine açık/düz uzanmış kalıyor; kılıç parmaklara değil avuç içi ve bilek hizasına yaslı duruyor.",
+   "onem": "dusuk",
+   "goruntu": "g3",
+   "durum": "acik",
+   "yol": "canli/20261224-1311/g3.jpg"
   },
   {
    "model": "Klasik motosiklet",
@@ -109,13 +109,49 @@
    "yol": "canli/20261224-1311/g50.jpg"
   },
   {
+   "model": "Aynalı gardırop",
+   "hareket": "Büyük kapı açılır",
+   "kusur": "Büyük kapı açıldığında (%50, %100) kapıdaki oval ayna camı kapıyla birlikte dönmüyor; dolabın içinde rafın önünde havada asılı kalıyor ve kapının ortası boş oval delik olarak açılıyor.",
+   "onem": "yuksek",
+   "goruntu": "g69, g71",
+   "durum": "acik",
+   "yol": "canli/20261224-1311/g69.jpg"
+  },
+  {
    "model": "Antika çelik kasa",
    "hareket": "Kapı açılır",
-   "kusur": "Kapı sağa açıldığında (%50, %100), kapalıyken sol kenara denk gelen metal kol/pim parçası kapıyla birlikte dönmek yerine kasanın sol ön kenarında dışarı taşmış hâlde sabit/kopuk kalıyor.",
+   "kusur": "Kapı sağa açıldığında (%50, %100), kapalıyken sol kenara denk gelen gümüş metal pim/kol parçası kapıyla birlikte dönmek yerine kasanın sol ön kenarında dışarı taşmış hâlde sabit/kopuk kalıyor.",
    "onem": "orta",
    "goruntu": "g60, g61",
    "durum": "acik",
    "yol": "canli/20261224-1311/g60.jpg"
+  },
+  {
+   "model": "Çamaşır makinesi",
+   "hareket": "Kapak açılır",
+   "kusur": "Yuvarlak kapak açılırken (%25-%100) yalnızca camlı kapak halkası değil, etrafındaki dikdörtgen ön gövde paneli de tek parça hâlinde dışa dönüp ön yüzde büyük bir kare boşluk bırakıyor.",
+   "onem": "orta",
+   "goruntu": "g70",
+   "durum": "acik",
+   "yol": "canli/20261224-1311/g70.jpg"
+  },
+  {
+   "model": "Kırmızı spor araba",
+   "hareket": "Direksiyon",
+   "kusur": "Ön tekerlekler aşırı açıyla/hatalı eksende dönüyor; %25 ve %75 karelerinde lastik ve jant ön kırmızı tampon/çamurluk hattının dışına taşıp gövdeyle iç içe giriyor.",
+   "onem": "orta",
+   "goruntu": "g67, g72",
+   "durum": "acik",
+   "yol": "canli/20261224-1311/g67.jpg"
+  },
+  {
+   "model": "Sarı taksi",
+   "hareket": "Direksiyon",
+   "kusur": "Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor.",
+   "onem": "orta",
+   "goruntu": "g73",
+   "durum": "acik",
+   "yol": "canli/20261224-1311/g73.jpg"
   },
   {
    "model": "Beyaz kartal",
@@ -127,13 +163,13 @@
    "yol": "canli/20261224-1311/g64.jpg"
   },
   {
-   "model": "Çamaşır makinesi",
-   "hareket": "Kapak açılır",
-   "kusur": "Yuvarlak kapak açılırken (%25-%100) yalnızca camlı kapak halkası değil, kapağın etrafındaki dikdörtgen ön gövde paneli de tek parça hâlinde dışa dönüp makinenin ön yüzünde büyük bir kare boşluk bırakıyor.",
-   "onem": "orta",
-   "goruntu": "g70",
+   "model": "Terk edilmiş otobüs",
+   "hareket": "Sürüş",
+   "kusur": "Otobüsün tekerlekleri yok ancak listede Sürüş hareketi bulunuyor ve %0-%100 karelerinde tekerleksiz gövde yerde hareketsiz/değişimsiz duruyor.",
+   "onem": "dusuk",
+   "goruntu": "g63",
    "durum": "acik",
-   "yol": "canli/20261224-1311/g70.jpg"
+   "yol": "canli/20261224-1311/g63.jpg"
   }
  ],
  "sha": "023fbe2"

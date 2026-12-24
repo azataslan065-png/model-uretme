@@ -1,7 +1,7 @@
 # Gemini canlı takip
 Son yazı: **24.12 11:45** · sürüm `b90d420` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 64 hareket ve 6 oyun denemesi yaptı. **4 kusur açık, 8 kusur düzelmiş.**
+Gemini bu turda 69 hareket ve 6 oyun denemesi yaptı. **4 kusur açık, 8 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Eski kırmızı traktör · Sürüş:** Sürüş sırasında arka tekerlek jant göbeği ve lastiğin tam ortasından geçen sabit dikey kesik/ek çizgisi %0-%100 karelerinin tümünde jantı iki uyumsuz parçaya bölmeye devam ediyor. [görüntü](canli/20261224-1128/g38.jpg)
@@ -27,6 +27,12 @@ Gemini bu turda 64 hareket ve 6 oyun denemesi yaptı. **4 kusur açık, 8 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Boyalı ahşap dolap Üst sol çekmece açılır · [görüntü](canli/20261224-1128/g75.jpg)
+  - ▶️ Çift kanatlı eski uçak Uçuş · [görüntü](canli/20261224-1128/g74.jpg)
+  - ▶️ Korsan gemisi Dalgada yüzme · [görüntü](canli/20261224-1128/g73.jpg)
+  - ▶️ Buharlı lokomotif Sürüş · [görüntü](canli/20261224-1128/g72.jpg)
+  - ▶️ Polis arabası Direksiyon · [görüntü](canli/20261224-1128/g71.jpg)
+- **11:45** Ekskavatör oyun modunda 6 km/s hızla yavaş ilerliyor. Kılıçlı şövalye Kılıç sallama hareketi incelendi; Büyük kale kapısı kanadı çerçeveden bağımsız düzgün açılıyor ve Dişi aslan Yürüme temiz. Kalan turlarda araç direksiyonu, tren, gemi, uçak ve boyalı dolap kategorilerini tarıyoruz.
   - ▶️ Dişi aslan Yürüme · [görüntü](canli/20261224-1128/g70.jpg)
   - ▶️ Büyük kale kapısı Sol kapı açılır · [görüntü](canli/20261224-1128/g69.jpg)
   - ▶️ Kılıçlı şövalye Kılıç sallama · [görüntü](canli/20261224-1128/g68.jpg)

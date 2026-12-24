@@ -1,24 +1,6 @@
 {
  "bulgular": [
   {
-   "model": "Kırmızı spor araba",
-   "hareket": "Sürüş",
-   "kusur": "Tekerlek dönerken metalik jant yüzeyi ve kolları dalgalanıp bükülerek şekli bozuluyor.",
-   "onem": "yuksek",
-   "goruntu": "g26",
-   "durum": "acik",
-   "yol": "canli/20261224-0308/g26.jpg"
-  },
-  {
-   "model": "Eski kırmızı traktör",
-   "hareket": "Sürüş",
-   "kusur": "Tekerlekler dönerken ön ve arka jant göbeklerinin ortasından diklemesine sabit bir kesik çizgi geçiyor ve jant yüzeyi iki uyumsuz yarıya bölünüyor.",
-   "onem": "yuksek",
-   "goruntu": "g28",
-   "durum": "acik",
-   "yol": "canli/20261224-0308/g28.jpg"
-  },
-  {
    "model": "Velociraptor",
    "hareket": "Oyun modu",
    "kusur": "BAK çemberi sağa kaydırıldığında zemin tamamen kayboluyor, ağaçlar ve dinozor havada görünüyor; Bakış düğmesine basılsa da zemin geri gelmiyor.",
@@ -26,15 +8,6 @@
    "goruntu": "g8",
    "durum": "acik",
    "yol": "canli/20261224-0308/g8.jpg"
-  },
-  {
-   "model": "Velociraptor",
-   "hareket": "Bekleme",
-   "kusur": "8 saniyelik Bekleme hareketinde %0 ve %50 kareleri tamamen aynı; baş, kuyruk, kollar ve gölgede hiçbir hareket yok.",
-   "onem": "orta",
-   "goruntu": "g48",
-   "durum": "acik",
-   "yol": "canli/20261224-0308/g48.jpg"
   },
   {
    "model": "Kükreyen T-Rex",
@@ -55,15 +28,6 @@
    "yol": "canli/20261224-0308/g23.jpg"
   },
   {
-   "model": "Süslü deve",
-   "hareket": "Dörtnala",
-   "kusur": "Dörtnala koşuda devenin ön bacakları ve bilekleri kauçuk gibi bükülüp uzuyor, %75 karesinde gövde öne eğilip bacaklar gövde altına katlanıyor.",
-   "onem": "yuksek",
-   "goruntu": "g56",
-   "durum": "acik",
-   "yol": "canli/20261224-0308/g56.jpg"
-  },
-  {
    "model": "Kadın şövalye",
    "hareket": "Kılıç",
    "kusur": "Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor.",
@@ -71,15 +35,6 @@
    "goruntu": "g32",
    "durum": "acik",
    "yol": "canli/20261224-0308/g32.jpg"
-  },
-  {
-   "model": "Askerî helikopter",
-   "hareket": "Pervane dönüşü",
-   "kusur": "Ana pervane dönerken arka kuyruk pervanesi tüm karelerde tamamen sabit kalıyor.",
-   "onem": "dusuk",
-   "goruntu": "g52",
-   "durum": "acik",
-   "yol": "canli/20261224-0308/g52.jpg"
   },
   {
    "model": "Büyük kale kapısı",
@@ -152,6 +107,51 @@
    "goruntu": "g14",
    "durum": "acik",
    "yol": "canli/20261224-0402/g14.jpg"
+  },
+  {
+   "model": "Velociraptor",
+   "hareket": "Bekleme",
+   "kusur": "Bekleme hareketinde dinozorun başı kalkıp iniyor, çenesi açılıp kapanıyor ve kuyruk ucu hareket ediyor; donukluk giderilmiş.",
+   "onem": "orta",
+   "goruntu": "g26",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-0402/g26.jpg"
+  },
+  {
+   "model": "Askerî helikopter",
+   "hareket": "Pervane dönüşü",
+   "kusur": "Ana pervane dönerken arka kuyruk pervanesi %0, %25, %50, %75 ve %100 karelerinin tümünde tamamen aynı açıda sabit duruyor, hiç dönmüyor.",
+   "onem": "dusuk",
+   "goruntu": "g22",
+   "durum": "acik",
+   "yol": "canli/20261224-0402/g22.jpg"
+  },
+  {
+   "model": "Eski kırmızı traktör",
+   "hareket": "Sürüş",
+   "kusur": "Sürüş sırasında arka tekerlek jant göbeğinin ortasından geçen dikey sabit kesik çizgi tüm karelerde jantı iki uyumsuz parçaya bölmeye devam ediyor.",
+   "onem": "yuksek",
+   "goruntu": "g23",
+   "durum": "acik",
+   "yol": "canli/20261224-0402/g23.jpg"
+  },
+  {
+   "model": "Kırmızı spor araba",
+   "hareket": "Sürüş",
+   "kusur": "Tekerlek dönerken jant kolları dairesel rijit dönüş yapmak yerine esneyip bükülerek ve kalınlık değiştirerek biçimsel bozulmaya uğruyor.",
+   "onem": "yuksek",
+   "goruntu": "g24",
+   "durum": "acik",
+   "yol": "canli/20261224-0402/g24.jpg"
+  },
+  {
+   "model": "Süslü deve",
+   "hareket": "Dörtnala",
+   "kusur": "Dörtnala hareketinde devenin ön bacakları kauçuk gibi bükülüp uzuyor; %75 karesinde gövde öne yığılırken ayak bilekleri gövde altına kırışık şekilde katlanıyor.",
+   "onem": "yuksek",
+   "goruntu": "g25",
+   "durum": "acik",
+   "yol": "canli/20261224-0402/g25.jpg"
   }
  ],
  "sha": "8c473a6"

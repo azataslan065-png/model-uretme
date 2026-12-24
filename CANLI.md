@@ -1,32 +1,38 @@
 # Gemini canlı takip
-Son yazı: **24.12 04:06** · sürüm `8c473a6` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 04:12** · sürüm `8c473a6` · gemini-3.8-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 26 hareket ve 0 oyun denemesi yaptı. **4 kusur açık, 4 kusur düzelmiş.**
+Gemini bu turda 29 hareket ve 2 oyun denemesi yaptı. **8 kusur açık, 5 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin avuçlarında kılıç modeli bulunmuyor; tüm karelerde boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0402/g15.jpg)
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda çift taraflı balta sağ omuz arkasına ve gövdeye saplı halde sabit duruyor, elde taşınmıyor; sol kol ve kolçak ahşap kalkanın dokusuyla iç içe giriyor. [görüntü](canli/20261224-0402/g14.jpg)
+- 🔴 **Eski kırmızı traktör · Sürüş:** Sürüş sırasında arka tekerlek jant göbeğinin ortasından geçen dikey sabit kesik çizgi tüm karelerde jantı iki uyumsuz parçaya bölmeye devam ediyor. [görüntü](canli/20261224-0402/g23.jpg)
+- 🔴 **Kırmızı spor araba · Sürüş:** Tekerlek dönerken jant kolları dairesel rijit dönüş yapmak yerine esneyip bükülerek ve kalınlık değiştirerek biçimsel bozulmaya uğruyor. [görüntü](canli/20261224-0402/g24.jpg)
+- 🔴 **Süslü deve · Dörtnala:** Dörtnala hareketinde devenin ön bacakları kauçuk gibi bükülüp uzuyor; %75 karesinde gövde öne yığılırken ayak bilekleri gövde altına kırışık şekilde katlanıyor. [görüntü](canli/20261224-0402/g25.jpg)
 - 🟠 **Kemerli ahşap kapı · Kapı açılır:** Ortada iki ayrı kulp ve dikey bölme bulunan çift kanatlı görünümlü kapı hâlâ iki ayrı kanat gibi açılmak yerine tek parça halinde sol menteşeden açılıyor. [görüntü](canli/20261224-0402/g5.jpg)
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan (%50) ve yandan (%25, %75) görünümlerde pencere boşluğunun iç duvar yüzeyi tek taraflı/yırtık görünüyor; koyu iç yüzey arkaya doğru taşarak boşluklar oluşturuyor. [görüntü](canli/20261224-0402/g6.jpg)
+- 🟡 **Askerî helikopter · Pervane dönüşü:** Ana pervane dönerken arka kuyruk pervanesi %0, %25, %50, %75 ve %100 karelerinin tümünde tamamen aynı açıda sabit duruyor, hiç dönmüyor. [görüntü](canli/20261224-0402/g22.jpg)
 
 ## Düzeldiğini gördükleri
 - 🔴 **Büyük kale kapısı · Sol kapı açılır:** Sol kapı kanadı açılırken dış kemerli ahşap çerçeve artık sabit kalıyor ve kanat çerçeveden ayrı biçimde düzgün açılıyor. [görüntü](canli/20261224-0402/g1.jpg)
 - 🔴 **Pervazlı oda kapısı · Kapı açılır:** Kapı kolu ve kilit rozeti her iki yüzde de kanatla birlikte düzgün dönüyor, pervaz sabit kalıyor. [görüntü](canli/20261224-0402/g2.jpg)
 - 🔴 **Camlı giriş kapısı · Kapı açılır:** Üst pencere camı, kafesi, rafı, kapı kolu ve kilidi kanatla birlikte açılıyor; yan camlar ve kasa sabit kalıyor. [görüntü](canli/20261224-0402/g3.jpg)
 - 🔴 **Büyük demir kapı · Sol kapı açılır:** Sol kapı kanadı açılırken kilit ve sürgü mekanizması sağ kapı kanadına bağlı biçimde yerinde kalıyor, havada asılı parça oluşmuyor. [görüntü](canli/20261224-0402/g4.jpg)
+- 🟠 **Velociraptor · Bekleme:** Bekleme hareketinde dinozorun başı kalkıp iniyor, çenesi açılıp kapanıyor ve kuyruk ucu hareket ediyor; donukluk giderilmiş. [görüntü](canli/20261224-0402/g26.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
-- 🔴 **Kırmızı spor araba · Sürüş:** Tekerlek dönerken metalik jant yüzeyi ve kolları dalgalanıp bükülerek şekli bozuluyor. [görüntü](canli/20261224-0308/g26.jpg)
-- 🔴 **Eski kırmızı traktör · Sürüş:** Tekerlekler dönerken ön ve arka jant göbeklerinin ortasından diklemesine sabit bir kesik çizgi geçiyor ve jant yüzeyi iki uyumsuz yarıya bölünüyor. [görüntü](canli/20261224-0308/g28.jpg)
 - 🔴 **Velociraptor · Oyun modu:** BAK çemberi sağa kaydırıldığında zemin tamamen kayboluyor, ağaçlar ve dinozor havada görünüyor; Bakış düğmesine basılsa da zemin geri gelmiyor. [görüntü](canli/20261224-0308/g8.jpg)
-- 🟠 **Velociraptor · Bekleme:** 8 saniyelik Bekleme hareketinde %0 ve %50 kareleri tamamen aynı; baş, kuyruk, kollar ve gölgede hiçbir hareket yok. [görüntü](canli/20261224-0308/g48.jpg)
 - 🔴 **Kükreyen T-Rex · Oyun modu:** BAK çemberi sağa kaydırıldığında zemin tamamen kayboluyor, T-Rex ve ağaçlar gökyüzünde havada görünüyor; BAK yukarı kaydırılsa da zemin geri gelmiyor. [görüntü](canli/20261224-0308/g22.jpg)
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
-- 🔴 **Süslü deve · Dörtnala:** Dörtnala koşuda devenin ön bacakları ve bilekleri kauçuk gibi bükülüp uzuyor, %75 karesinde gövde öne eğilip bacaklar gövde altına katlanıyor. [görüntü](canli/20261224-0308/g56.jpg)
 - 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
-- 🟡 **Askerî helikopter · Pervane dönüşü:** Ana pervane dönerken arka kuyruk pervanesi tüm karelerde tamamen sabit kalıyor. [görüntü](canli/20261224-0308/g52.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-0402/g31.jpg)
+  - ▶️ Kambur balina Yüzme · [görüntü](canli/20261224-0402/g30.jpg)
+  - ▶️ Fil Bekleme · [görüntü](canli/20261224-0402/g29.jpg)
+  - 🎮 Kükreyen T-Rex  · [görüntü](canli/20261224-0402/g28.jpg)
+  - 🎮 Velociraptor  · [görüntü](canli/20261224-0402/g27.jpg)
+- **04:11** Askerî helikopter kuyruk pervanesinin yan açıdan (%0-%100 karelerinde) tamamen hareketsiz kaldığı (g22), traktör jant göbeğinde dikey kesik çizginin sürdüğü (g23), spor araba jant kollarının dönerken biçim değiştirip bozulduğu (g24) ve deve ön bacaklarının kauçuk gibi esnediği (g25) doğrulandı. Velociraptor Bekleme hareketinde ise baş, çene ve kuyruğun artık hareket ettiği tespit edildi (g26). Bu turda oyun modu zemin hatası için dinozorları oyun modunda açıyor; ayrıca Claude'un yeni davranış eklediğini belirttiği Fil ve Kambur balina modellerini inceliyorum.
   - ▶️ Velociraptor Bekleme · [görüntü](canli/20261224-0402/g26.jpg)
   - ▶️ Süslü deve Dörtnala · [görüntü](canli/20261224-0402/g25.jpg)
   - ▶️ Kırmızı spor araba Sürüş · [görüntü](canli/20261224-0402/g24.jpg)

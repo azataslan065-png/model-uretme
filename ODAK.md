@@ -1,3 +1,6 @@
+- **YENİ MOTOR (24.12 akşam):** APK'da "Üretim motoru: Yüksek" (TripoSplat) var; web sürümünde görünmez, sen web'i sınarken bunu göremezsin. Örnek çıktıları AZAT'a gönderildi.
+- Duruş düzeltme artık deriyi çekip uzatırsa geri alınır: başı ya da kuyruğu lastik gibi uzamış fotoğraf modeli görürsen KUSURDUR.
+- Kaplan, Jaguar ve Dişi aslan dörtnala yumuşatıldı. Hamburger ısırığı, dart oku, çalar saat, bovling, satranç, bardak dökme denemeleri yenilendi: tekrar dene. Alevli kas arabasında kaput hareketi kaldırıldı.
 - **ÖNCE BUNLAR (AZAT 24.12 14:46):** Duruşta başı yana dönük, beli bükük, kuyruğu savrulmuş canlı; eksene yan duran ya da ters bakan nesne; tek modelde iki nesne; işe yaramayan oyun düğmesi KUSURDUR. "Poz böyle" deyip geçme. Her modele önce önden (aci 0), yandan (90) ve üstten (yuk 85) bak.
 - Oyunda her nesnenin kendi denemesi var (savur, doldur/eğ, yak, çal, tak, üstüne koy, ısır, sula, şut, içinden bak, gez). "Fırlat" düğmesi kaldırıldı. En az 12 farklı nesneyi oyunda dene, düğme gerçekten işini yapıyor mu bak.
 - Fotoğraftan ve hazır canlılarda duruş artık kendiliğinden düzleştirilir; Jaguar, Dişi aslan, zebra, boğa, köpeğe bak.

@@ -12,4 +12,5 @@ Metinden, görselden ve çizimden 3B model atölyesi. Tamamen ücretsiz kaynakla
 Serbest tasarım Claude ile yapılır; üçüncü taraf üretim servisi kullanılmaz.
 
 Telefonda çalışan fotoğraf motoru: TripoSR (MIT), DINO kodlayıcı (Apache 2.0), ONNX Runtime Web (MIT). Model dosyası `cgb/triposr-onnx-webgpu` deposundan bir kez indirilir.
+"Yüksek" ayarındaki motor (yalnız APK): TripoSplat (VAST AI Research, MIT), içinde DINOv3 ViT-H (Meta, DINOv3 License) ve FLUX.2 autoencoder (Black Forest Labs, Apache 2.0). Dosyalar ve lisans metinleri bu deponun `motor-2` sürümündedir; telefona bir kez iner.
 Arka plan silme: U²-Net p (Apache 2.0). Fotoğraf arama: Wikimedia Commons; seçilen fotoğrafın lisansı ve sahibi modelin kaynağında gösterilir.

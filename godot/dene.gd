@@ -24,6 +24,7 @@ var dokme: CPUParticles3D
 var doluyor := 0.0
 var atilan := []
 var isir := []
+var isir_n := PackedVector3Array()
 var sm := []
 var ruzgar := 0.0
 var ruz_h := 0.0
@@ -87,7 +88,9 @@ func kur() -> void:
 			akis.initial_velocity_max = 1.5
 			akis.position = Vector3(0, a.yuk * 1.55, 0)
 			g.add_child(akis)
-			dokme = _parca(Color(0.45, 0.72, 0.92, 0.85), 130, 0.9)
+			dokme = _parca(Color(0.45, 0.72, 0.92, 0.85), 260, 1.0)
+			(dokme.mesh as SphereMesh).radius = 0.045
+			(dokme.mesh as SphereMesh).height = 0.10
 			dokme.direction = Vector3(0, 0, 1)
 			dokme.spread = 5.0
 			dokme.initial_velocity_min = 0.7
@@ -105,6 +108,8 @@ func kur() -> void:
 			_ag_carpma()
 		"yemek", "bitki":
 			_govde_malz()
+			if tip == "yemek":
+				_isir_nokta()
 		"gez":
 			_gez_bas()
 		"bakma":
@@ -205,6 +210,57 @@ func _bilye(r: float, c: Color, p: Vector3, kutle := 0.6) -> RigidBody3D:
 		if is_instance_valid(e):
 			e.queue_free()
 	return k
+
+# çalma halkası: nesnenin üstünden dışa açılıp sönen iki yay
+func _halka() -> void:
+	for i in 2:
+		var m := MeshInstance3D.new()
+		var t := TorusMesh.new()
+		t.inner_radius = 0.93
+		t.outer_radius = 1.0
+		t.rings = 40
+		t.ring_segments = 6
+		var mt := StandardMaterial3D.new()
+		mt.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mt.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mt.albedo_color = Color(1.0, 0.72, 0.30, 0.0)
+		t.material = mt
+		m.mesh = t
+		m.rotation.x = PI / 2
+		m.position = Vector3(0, a.yuk * 0.55, 0)
+		var r0: float = max(a.eni, a.yuk) * 0.5
+		m.scale = Vector3.ONE * r0
+		g.add_child(m)
+		var w := m.create_tween()
+		w.tween_interval(0.02 + i * 0.3)
+		w.tween_property(mt, "albedo_color:a", 0.85, 0.05)
+		w.tween_property(m, "scale", Vector3.ONE * r0 * 1.9, 0.75)
+		w.parallel().tween_property(mt, "albedo_color:a", 0.0, 0.75)
+		w.tween_callback(m.queue_free)
+
+func _ok_mesh(k: Node3D, c: Color, b: float) -> void:
+	# gerçek dart oku: ince uç, metal gövde, sap ve dört kanat; ucu -z yönünde, nokta kökende
+	for e in [[0.0, 0.010, 0.22, 0.11, Color(0.78, 0.80, 0.83)], [0.035, 0.035, 0.34, 0.39, Color(0.55, 0.57, 0.60)], [0.016, 0.016, 0.30, 0.71, c]]:
+		var m := MeshInstance3D.new()
+		var s := CylinderMesh.new()
+		s.bottom_radius = e[0] * b
+		s.top_radius = e[1] * b
+		s.height = e[2] * b
+		s.radial_segments = 10
+		m.mesh = s
+		m.material_override = a._mat(e[4], 0.35)
+		m.rotation.x = PI / 2
+		m.position.z = e[3] * b
+		k.add_child(m)
+	for i in 2:
+		var f := MeshInstance3D.new()
+		var q := BoxMesh.new()
+		q.size = Vector3(0.24, 0.012, 0.26) * b
+		f.mesh = q
+		f.material_override = a._mat(c, 0.6)
+		f.rotation.z = i * PI / 2 + PI / 4
+		f.position.z = 0.85 * b
+		k.add_child(f)
 
 func _temizle() -> void:
 	for e in atilan:
@@ -521,6 +577,8 @@ func arayuz() -> float:
 			a._ek("kol", "kol", "SÜR", Vector2(0, 1), Vector2(40, -330), Vector2(260, 260))
 		_:
 			a._ek("kol", "kol", "TAŞI", Vector2(0, 1), Vector2(40, -330), Vector2(260, 260))
+	if tip == "top" and "bovling" in str(a.bilgi.get("ad", "")).to_lower():
+		D["top"] = [["d:sut", "Yuvarla"], ["d:bas", "Lobutları diz"]]
 	for d in D.get(tip, []):
 		a._ek(d[0], "bas", d[1], Vector2(1, 1), Vector2(-256, y), Vector2(228, 88))
 		y -= 100
@@ -570,6 +628,10 @@ func bas_(t: String) -> void:
 			if tip == "dart":
 				r.gravity_scale = 1.0
 				r.set_meta("sap", sn)
+				r.get_child(0).queue_free()
+				_ok_mesh(r, RENK[randi() % 4], max(a.eni, a.yuk) * 0.34)
+				r.rotation.y = g.rotation.y
+				r.lock_rotation = true
 		"savur", "vur":
 			if savur_t < 0:
 				savur_t = 0.0
@@ -670,12 +732,23 @@ func bas_(t: String) -> void:
 		"comel":
 			say = 1 - say
 
+func _isir_nokta() -> void:
+	# yüzeyden seyrek örnek noktalar bir kez alınır; ısırık anında beklenmez
+	var l := []
+	_yuzler(a.kap, l)
+	var ters: Transform3D = g.global_transform.affine_inverse()
+	for m in l:
+		var mi := m as MeshInstance3D
+		var t: Transform3D = ters * mi.global_transform
+		for i in mi.mesh.get_surface_count():
+			var p: PackedVector3Array = mi.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+			for q in range(0, p.size(), maxi(1, p.size() / 1500)):
+				isir_n.append(t * p[q])
+
 func _isir() -> void:
 	# ekrandan bakılan yüzde yeni bir ısırık: kameradan nesneye ışın atıp yüzeye küre oyuk açar
 	if isir.size() >= 8:
 		isir.clear()
-	var l := []
-	_yuzler(a.kap, l)
 	var c: Vector3 = g.global_position + Vector3.UP * a.yuk * 0.5
 	var bk: Vector3 = (c - a.kam.global_position).normalized()
 	var sg: Vector3 = bk.cross(Vector3.UP).normalized()
@@ -685,16 +758,13 @@ func _isir() -> void:
 	var he: Vector3 = c + sg * yer.x * en + ust * yer.y * max(a.yuk * 0.5, en * 0.35)
 	var iyi := 1e9
 	var no := he
-	for m in l:
-		var mi := m as MeshInstance3D
-		var yz := mi.mesh.get_faces()
-		for q in range(0, yz.size(), maxi(1, yz.size() / 2500)):
-			var v := yz[q]
-			var w: Vector3 = mi.global_transform * v
-			var d: float = (w - he).length() + max(0.0, (w - c).dot(bk)) * 0.4
-			if d < iyi:
-				iyi = d
-				no = w
+	var td: Transform3D = g.global_transform
+	for v in isir_n:
+		var w: Vector3 = td * v
+		var d: float = (w - he).length() + max(0.0, (w - c).dot(bk)) * 0.4
+		if d < iyi:
+			iyi = d
+			no = w
 	isir.append(Vector4(no.x, no.y, no.z, max(en * 0.34, a.yuk * 0.16)))
 	_isir_yaz()
 	_cal(1500, 0.25, "cirp")
@@ -746,6 +816,9 @@ func adim(dt: float) -> void:
 					r.set_meta("sap", s)
 					if s <= 0.0:
 						r.freeze = true
+						var yz: Vector3 = Vector3(0, 0, 1).rotated(Vector3.UP, g.rotation.y)
+						r.global_position += yz * (a.boy * 0.5 - (r.global_position - g.global_position).dot(yz))      # ucu tahtanın yüzünde
+						r.reparent(g)
 						r.remove_meta("sap")
 						_cal(500, 0.12, "vurma")
 		"savur", "yay", "kalkan", "tekerli":
@@ -778,7 +851,7 @@ func adim(dt: float) -> void:
 		kaldir = move_toward(kaldir, kaldir_h, dt * 1.6)
 		var k := smoothstep(0.0, 1.0, kaldir)
 		a.kap.position = Vector3(0, a.yuk * 0.5 + k * (a.yuk * 0.6 + 0.5), 0) + a.kap.basis * Vector3(0, -a.yuk * 0.5, 0)
-		a.kap.rotation.x = k * (0.9 + sin(Time.get_ticks_msec() * 0.0009) * 0.9)
+		a.kap.rotation.x = k * (0.32 + sin(Time.get_ticks_msec() * 0.0009) * 0.30)
 		if donuyor:
 			g.rotation.y += dt * 0.8
 	_kap(dt)
@@ -805,8 +878,9 @@ func adim(dt: float) -> void:
 		if gec <= 0:
 			if alarm:
 				_cal(1250 if tip == "telefon" else 1600, 0.8, "zil")
-				tut = 0.8
-				gec = 1.5
+				_halka()
+				tut = 0.85
+				gec = 0.85
 			else:
 				say = 1 - say
 				_cal(2600 if say else 2000, 0.05, "cirp")
@@ -816,7 +890,13 @@ func adim(dt: float) -> void:
 		kare.material.set_shader_parameter("k", clamp(gec / 0.35, 0.0, 1.0))
 	if tut > 0:
 		tut -= dt
-		a.kap.rotation.z = sin(tut * 90.0) * 0.022 if tut > 0 else 0.0
+		var gz := 0.022
+		if alarm:       # çalar saat ve telefon çalarken gözle görülür titrer, hafifçe zıplar
+			gz = 0.075
+			a.kap.position.y = abs(sin(tut * 38.0)) * a.yuk * 0.035 if tut > 0 else 0.0
+			a.kap.rotation.z = sin(tut * 55.0) * gz if tut > 0 else 0.0
+		else:
+			a.kap.rotation.z = sin(tut * 90.0) * gz if tut > 0 else 0.0
 
 func _savur(dt: float) -> void:
 	var dur := Vector3(-0.3, 0, -0.18)
@@ -880,7 +960,7 @@ func _kap(dt: float) -> void:
 	var ak := dolu > 0.0 and rz > es
 	dokme.emitting = ak
 	if ak:
-		dolu = max(0.0, dolu - dt * (0.25 + (rz - es) * 0.5))
+		dolu = max(0.0, dolu - min(dt, 0.1) * (0.20 + (rz - es) * 0.22))
 		var ag: Vector3 = a.kap.global_transform * Vector3(0, a.yuk * 0.93, a.boy * 0.42)
 		dokme.global_position = ag
 		dokme.direction = Vector3(0, 0, 1)

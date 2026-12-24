@@ -783,7 +783,7 @@ func _physics_process(dt: float) -> void:
 		govde.position = Vector3(0, 2, 0)
 	zipla = false
 	if tur in ["araba", "ikiteker", "tren", "tank", "ucak", "gemi"]:
-		gosterge.text = str(int(round(abs(hiz) * 3.6))) + " km/s" + ("  ·  " + ("R" if _d("vites") < 0 else "D") if tur in ["araba", "ikiteker", "tren"] else "") + ("  ·  " + str(int(govde.position.y)) + " m" if tur == "ucak" else "")
+		gosterge.text = str(int(round(abs(hiz) * 3.6))) + " km/sa" + ("  ·  " + ("R" if _d("vites") < 0 else "D") if tur in ["araba", "ikiteker", "tren"] else "") + ("  ·  " + str(int(govde.position.y)) + " m" if tur == "ucak" else "")
 	elif tur == "heli":
 		gosterge.text = str(int(govde.position.y)) + " m"
 

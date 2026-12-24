@@ -72,3 +72,6 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 - [x] Canlı denetimden doğrulanan 8 kusur: buzdolabı yönü, çamaşır makinesi yuvarlak kapak (kes'in 11. alanı `yuv`), gardırop aynası, kasa kolu, direksiyon 15°, otobüs, kartal bekleme, Viking zırhı
 - [x] Fotoğrafta iki ayrı nesne varsa uyarı (`fotoUyari`)
 - [ ] Sonraki tam ve canlı Gemini raporu, APK sınaması; kök AZAT onayı bekliyor
+
+- [x] 13. YENİ MOTOR (24.12): TripoSplat 4 bit, 4096 parça, 10 adım (helikopter/uçak/motosiklet 16). Ağ dosyaları: sürüm `motor-2` (`motor2-yayin.yml`). Android: `Motor2.java`; sayfa: `yerel3b.js` (kal 'yuksek'), `nokta.js` (nokta bulutu → hacim, kamera uzaklığı ve bakışım eşleme). Emülatörde uçtan uca geçti (1455 sn, 2,5 GB). Dolap/fırın/otobüs/kamyon/tren → Hızlı motor.
+- [ ] 13b. Gerçek telefonda süre ve bellek ölçümü (AZAT). 8192 parçalı başvuru: Splat çalıştırması 51615737164 → `veri-splat`

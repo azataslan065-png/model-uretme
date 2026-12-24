@@ -14,6 +14,9 @@ on:
       yeni_anahtar:
         description: "Yalnizca bilerek: evet yazilirsa sifreli anahtar yoksa YENI imza anahtari uretilir (telefonlarda yeniden kurulum gerekir)"
         default: hayir
+      acik_anahtar:
+        description: 'Yalniz test: APK bu acik anahtarla sifrelenip gecici veri-apk dalina konur'
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -71,6 +74,13 @@ jobs:
         if: ${{ (github.event.inputs.kanal || 'kok') != 'kok' }}
         uses: actions/upload-artifact@v4
         with: { name: model-uretme-test-apk, path: 'android/app/build/outputs/apk/release/*.apk', retention-days: 2 }
+      - name: Sifreli gecici kopya
+        if: ${{ github.event.inputs.kanal == 'test' && github.event.inputs.acik_anahtar != '' }}
+        env: { ACIK: '${{ github.event.inputs.acik_anahtar }}' }
+        run: |
+          mkdir s; echo "$ACIK" | base64 -d > a.pem; openssl rand -hex 32 > k; A=$(ls android/app/build/outputs/apk/release/*.apk); sha256sum $A | cut -d' ' -f1 > s/ozet
+          openssl enc -aes-256-cbc -pbkdf2 -in $A -pass file:k | split -b 45M - s/p_; openssl pkeyutl -encrypt -pubin -inkey a.pem -in k -out s/k.enc; rm k
+          cd s; git init -q; git checkout -q -b v; git config user.name ci; git config user.email a@b.c; git add -A; git commit -qm gecici; git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/veri-apk
       - name: Yayinla
         if: ${{ (github.event.inputs.kanal || 'kok') == 'kok' }}
         env:

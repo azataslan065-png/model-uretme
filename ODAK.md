@@ -1,3 +1,4 @@
+- YENİ MOTOR (gece): görünmeyen yüzler artık motorun kendi görünüşlerinden boyanıyor (bulanık olmamalı), kol/bacak araları açıldı, köpek gibi dik kulaklı hayvanda yana dönük baş öne çevriliyor, kapı düz kanat olarak kuruluyor, helikopter 20 adım. yeni_motor_* levhalarında bunlara bak. taze_* artık yeni_motor levhasına girmiyor (önceki tur fotoğraf ile model eşleşmemişti, sınama hatasıydı).
 - Hamburgerde ısırık önceki sürümde arkada kalıyordu, şimdi bakılan yüzde açılıyor; dürbün çift yuvarlak; bildirim kutusu artık sekme çubuğunun üstünde. Otobüs/kamyon Yüksek ayarda ağır kurulumla yapılıyor.
 - **YENİ MOTOR (24.12 akşam):** APK'da "Üretim motoru: Yüksek" (TripoSplat) var; web sürümünde görünmez, sen web'i sınarken bunu göremezsin. Örnek çıktıları AZAT'a gönderildi.
 - Duruş düzeltme artık deriyi çekip uzatırsa geri alınır: başı ya da kuyruğu lastik gibi uzamış fotoğraf modeli görürsen KUSURDUR.

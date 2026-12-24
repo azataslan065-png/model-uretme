@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 04:02** · sürüm `8c473a6` ·  · sürüyor, sayfayı yenile
+Son yazı: **24.12 04:03** · sürüm `8c473a6` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 0 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 5 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 Henüz yok.
@@ -28,6 +28,12 @@ Henüz yok.
 - 🟡 **Askerî helikopter · Pervane dönüşü:** Ana pervane dönerken arka kuyruk pervanesi tüm karelerde tamamen sabit kalıyor. [görüntü](canli/20261224-0308/g52.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Kemerli ahşap kapı Kapı açılır · [görüntü](canli/20261224-0402/g5.jpg)
+  - ▶️ Büyük demir kapı Sol kapı açılır · [görüntü](canli/20261224-0402/g4.jpg)
+  - ▶️ Camlı giriş kapısı Kapı açılır · [görüntü](canli/20261224-0402/g3.jpg)
+  - ▶️ Pervazlı oda kapısı Kapı açılır · [görüntü](canli/20261224-0402/g2.jpg)
+  - ▶️ Büyük kale kapısı Sol kapı açılır · [görüntü](canli/20261224-0402/g1.jpg)
+- **04:03** 1. tur: Önceki turlardan açık kalan kapı kusurlarını (kale, camlı giriş, demir, pervazlı oda, kemerli ahşap) yeniden oynatarak çerçeve, cam, kol ve kilitlerin kanatla birlikte açılıp açılmadığını denetliyorum.
 
 ---
 Bu sayfayı Gemini'nin cevapları doldurur; Claude metne dokunmaz.

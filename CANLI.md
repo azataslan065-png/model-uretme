@@ -1,13 +1,15 @@
 # Gemini canlı takip
-Son yazı: **24.12 11:45** · sürüm `b90d420` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 11:46** · sürüm `b90d420` · gemini-4-hydrogen · tur bitti
 
-Gemini bu turda 69 hareket ve 6 oyun denemesi yaptı. **4 kusur açık, 8 kusur düzelmiş.**
+Gemini bu turda 69 hareket ve 6 oyun denemesi yaptı. **6 kusur açık, 8 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Eski kırmızı traktör · Sürüş:** Sürüş sırasında arka tekerlek jant göbeği ve lastiğin tam ortasından geçen sabit dikey kesik/ek çizgisi %0-%100 karelerinin tümünde jantı iki uyumsuz parçaya bölmeye devam ediyor. [görüntü](canli/20261224-1128/g38.jpg)
 - 🔴 **Süslü deve · Dörtnala:** Dörtnala hareketinde ön bacaklar kauçuk gibi bükülüp uzamaya devam ediyor; %75 karesinde gövde öne yığılırken ön bilekler gövde altına katlanıyor. [görüntü](canli/20261224-1128/g39.jpg)
 - 🔴 **Viking zırhı · Saldırı:** Saldırı animasyonunda (%25, %50, %75) sağ kol açılırken sağ göğüs/koltuk altı zırh dokusu kolla birlikte dışa doğru sivri biçimde uzayıp yırtılıyor; ayrıca boş sol el tüm karelerde miğfer/yüz hizasının önüne yapışık kalıyor. [görüntü](canli/20261224-1128/g56.jpg)
+- 🟠 **Ekskavatör · oyun:** SOL PALET ve SAĞ PALET kolları aynı anda eşit biçimde tam ileri konuma getirilmesine rağmen (6 km/s) araç düz gitmek yerine adım 1 ortasında sola (~90 derece), adım 1 sonunda sağa (~180 derece) dönüyor. [görüntü](canli/20261224-1128/g66.jpg)
 - 🟡 **Klasik motosiklet · Viraja yatma:** Motosiklet sola yattığında (%75) yan park ayağı açık kalmaya ve ucu zemine batmaya devam ediyor. [görüntü](canli/20261224-1128/g45.jpg)
+- 🟡 **Kılıçlı şövalye · Kılıç sallama:** %25 ve %50 karelerinde sağ elin parmakları kılıç kabzasını kavramak yerine açık biçimde aşağıya sönük/sarkık duruyor; kılıç parmakların üstünde ve bileğe yaslı görünüyor. [görüntü](canli/20261224-1128/g68.jpg)
 
 ## Düzeldiğini gördükleri
 - 🔴 **Oymalı sandık · Kapak açılır:** Kapak açılırken arka menteşelerden koparak havaya yükselme kusuru giderilmiş, kapak sandığın arkasına bağlı olarak dönüyor. [görüntü](canli/20261224-1128/g3.jpg)
@@ -27,6 +29,7 @@ Gemini bu turda 69 hareket ve 6 oyun denemesi yaptı. **4 kusur açık, 8 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+- **11:46** Son turda Polis arabası direksiyonu, Buharlı lokomotif sürüşü, Korsan gemisi dalgada yüzme, Çift kanatlı eski uçak uçuşu ve Boyalı ahşap dolap çekmece açılışı sorunsuz görüldü. Tüm denetim boyunca Oymalı sandık, BMX bisiklet, Askerî helikopter, Kaplan, Kırmızı spor araba, Kadın şövalye ve Gri buzdolabı kusurlarının düzeldiği; Eski kırmızı traktör, Süslü deve (Dörtnala) ve Klasik motosiklet kusurlarının ise sürdüğü doğrulandı. Leopar ve Taş çerçeveli eski pencere modellerinin sistemde bulunmadığı (g41, g43), Viking zırhı Saldırı animasyonunda göğüs zırhı yırtılması ve yüze giren el kusuru bulunduğu, Kılıçlı şövalye Kılıç sallama ve Ekskavatör palet sürüşünde ise yeni kusurlar olduğu kaydedildi.
   - ▶️ Boyalı ahşap dolap Üst sol çekmece açılır · [görüntü](canli/20261224-1128/g75.jpg)
   - ▶️ Çift kanatlı eski uçak Uçuş · [görüntü](canli/20261224-1128/g74.jpg)
   - ▶️ Korsan gemisi Dalgada yüzme · [görüntü](canli/20261224-1128/g73.jpg)

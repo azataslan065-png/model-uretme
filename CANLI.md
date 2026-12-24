@@ -1,5 +1,5 @@
 # Gemini canlı takip
-Son yazı: **24.12 05:17** · sürüm `edb5d49` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 05:29** · sürüm `edb5d49` · gemini-3.6-flash · Gemini cevap vermedi, sonraki kayıtta yeniden denenecek
 
 Gemini bu turda 30 hareket ve 0 oyun denemesi yaptı. **2 kusur açık, 1 kusur düzelmiş.**
 

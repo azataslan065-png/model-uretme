@@ -73,24 +73,6 @@
    "yol": "canli/20261224-1128/g45.jpg"
   },
   {
-   "model": "Viking zırhı",
-   "hareket": "Saldırı",
-   "kusur": "Saldırı animasyonunda (%25, %50, %75) sağ kol açılırken sağ göğüs/koltuk altı zırh dokusu kolla birlikte dışa doğru sivri biçimde uzayıp yırtılıyor; ayrıca boş sol el tüm karelerde miğfer/yüz hizasının önüne yapışık kalıyor.",
-   "onem": "yuksek",
-   "goruntu": "g56",
-   "durum": "acik",
-   "yol": "canli/20261224-1128/g56.jpg"
-  },
-  {
-   "model": "Ekskavatör",
-   "hareket": "oyun",
-   "kusur": "SOL PALET ve SAĞ PALET kolları aynı anda eşit biçimde tam ileri konuma getirilmesine rağmen (6 km/s) araç düz gitmek yerine adım 1 ortasında sola (~90 derece), adım 1 sonunda sağa (~180 derece) dönüyor.",
-   "onem": "orta",
-   "goruntu": "g66",
-   "durum": "acik",
-   "yol": "canli/20261224-1128/g66.jpg"
-  },
-  {
    "model": "Kılıçlı şövalye",
    "hareket": "Kılıç sallama",
    "kusur": "%50 ve %75 karelerinde sağ elin parmakları kılıç kabzasını kavramak yerine tamamen açık/düz uzanmış kalıyor; kılıç parmaklara değil avuç içi ve bilek hizasına yaslı duruyor.",
@@ -98,6 +80,24 @@
    "goruntu": "g3",
    "durum": "acik",
    "yol": "canli/20261224-1311/g3.jpg"
+  },
+  {
+   "model": "Ekskavatör",
+   "hareket": "oyun",
+   "kusur": "İki palet kolu (SOL PALET ve SAĞ PALET) aynı anda tam ileri itildiğinde araç 6 km/s hızda dönmeden düz ilerliyor; önceki sola/sağa dönme sorunu giderilmiş.",
+   "onem": "orta",
+   "goruntu": "g6",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1311/g6.jpg"
+  },
+  {
+   "model": "Viking zırhı",
+   "hareket": "Saldırı",
+   "kusur": "%25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor.",
+   "onem": "yuksek",
+   "goruntu": "g8",
+   "durum": "acik",
+   "yol": "canli/20261224-1311/g8.jpg"
   }
  ],
  "sha": "023fbe2"

@@ -55,15 +55,6 @@
    "yol": "canli/20261224-1612/g60.jpg"
   },
   {
-   "model": "Alevli kas arabası",
-   "hareket": "Kaput açılır",
-   "kusur": "Kaput açılır hareketi seçildiğinde kaput yerine aracın bütün gövdesi tekerleklerden tamamen koparak dikine havaya kalkıyor; tekerlekler yerde tek başına kalıyor.",
-   "onem": "yuksek",
-   "goruntu": "g52",
-   "durum": "acik",
-   "yol": "canli/20261224-1612/g52.jpg"
-  },
-  {
    "model": "Pinas yelkenli",
    "hareket": "Dalgada yüzme",
    "kusur": "Dalgada yüzme hareketi seçildiğinde model görüntülenmiyor, tüm kareler boş gri ekran olarak işleniyor.",
@@ -71,24 +62,6 @@
    "goruntu": "g53",
    "durum": "acik",
    "yol": "canli/20261224-1612/g53.jpg"
-  },
-  {
-   "model": "Büyük yelkenli gemi",
-   "hareket": "Dalgada yüzme",
-   "kusur": "Dalgada yüzme hareketi seçildiğinde model görüntülenmiyor, tüm kareler boş gri ekran olarak işleniyor.",
-   "onem": "yuksek",
-   "goruntu": "g42, g51",
-   "durum": "acik",
-   "yol": "canli/20261224-1612/g42.jpg"
-  },
-  {
-   "model": "Kılıçlı şövalye",
-   "hareket": "Kılıç sallama",
-   "kusur": "%75 karesinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası parmaklarla kavranmıyor, kabza el ayasına yapışık duruyor.",
-   "onem": "orta",
-   "goruntu": "g15, g47",
-   "durum": "acik",
-   "yol": "canli/20261224-1612/g15.jpg"
   },
   {
    "model": "Beyaz kartal",
@@ -125,6 +98,33 @@
    "goruntu": "g14",
    "durum": "acik",
    "yol": "canli/20261224-1612/g14.jpg"
+  },
+  {
+   "model": "Alevli kas arabası",
+   "hareket": "Kaput açılır",
+   "kusur": "Kaput açılır animasyonunda kaput yerine tüm araç gövdesi tekerleklerden koparak dik açıyla yukarı kalkıyor.",
+   "onem": "yuksek",
+   "goruntu": "g1",
+   "durum": "acik",
+   "yol": "canli/20261224-1742/g1.jpg"
+  },
+  {
+   "model": "Büyük yelkenli gemi",
+   "hareket": "Dalgada yüzme",
+   "kusur": "Dalgada yüzme hareketi seçildiğinde model görüntülenmiyor, gri ekran kalıyordu.",
+   "onem": "yuksek",
+   "goruntu": "g2",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1742/g2.jpg"
+  },
+  {
+   "model": "Kılıçlı şövalye",
+   "hareket": "Kılıç sallama",
+   "kusur": "%50 ve %75 karelerinde sağ el parmakları açık ve gergin duruyor; kılıç kabzası kavranmıyor, ayaya yapışık kalıyor.",
+   "onem": "orta",
+   "goruntu": "g3",
+   "durum": "acik",
+   "yol": "canli/20261224-1742/g3.jpg"
   }
  ],
  "sha": "f199cfb"

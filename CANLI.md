@@ -1,13 +1,14 @@
 # Gemini canlı takip
-Son yazı: **24.12 17:42** · sürüm `f199cfb` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 17:49** · sürüm `f199cfb` · gemini-3.7-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 4 hareket ve 1 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 8 hareket ve 2 oyun denemesi yaptı. **2 kusur açık, 1 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
-Henüz yok.
+- 🔴 **Alevli kas arabası · Kaput açılır:** Kaput açılır animasyonunda kaput yerine tüm araç gövdesi tekerleklerden koparak dik açıyla yukarı kalkıyor. [görüntü](canli/20261224-1742/g1.jpg)
+- 🟠 **Kılıçlı şövalye · Kılıç sallama:** %50 ve %75 karelerinde sağ el parmakları açık ve gergin duruyor; kılıç kabzası kavranmıyor, ayaya yapışık kalıyor. [görüntü](canli/20261224-1742/g3.jpg)
 
 ## Düzeldiğini gördükleri
-Henüz yok.
+- 🔴 **Büyük yelkenli gemi · Dalgada yüzme:** Dalgada yüzme hareketi seçildiğinde model görüntülenmiyor, gri ekran kalıyordu. [görüntü](canli/20261224-1742/g2.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
 - 🔴 **Mağara trolü · Saldırı:** Saldırı animasyonunda sol kol ve el lastik şerit gibi uzayarak baş ve boyun etrafında bükülüyor, omzun ve başın içinden geçerek arkaya esniyor. [görüntü](canli/20261224-0402/g54.jpg)
@@ -16,16 +17,19 @@ Henüz yok.
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan ve yandan açılarda pencere boşluğunun iç duvar yüzeyinde yırtılmalar oluşuyor. [görüntü](canli/20261224-1612/g6.jpg)
 - 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa kıvrık kuyruk, öne adım atan sağ arka bacağın içinden geçiyor.
 - 🟠 **Pullu zırhlı savaşçı · Saldırı:** Saldırı animasyonunda kollar ve eller sürekli miğfer ve yüz alanının içinde kalıyor; zırhlı eldivenler miğfer dokusunun içinden geçiyor. [görüntü](canli/20261224-1612/g60.jpg)
-- 🔴 **Alevli kas arabası · Kaput açılır:** Kaput açılır hareketi seçildiğinde kaput yerine aracın bütün gövdesi tekerleklerden tamamen koparak dikine havaya kalkıyor; tekerlekler yerde tek başına kalıyor. [görüntü](canli/20261224-1612/g52.jpg)
 - 🔴 **Pinas yelkenli · Dalgada yüzme:** Dalgada yüzme hareketi seçildiğinde model görüntülenmiyor, tüm kareler boş gri ekran olarak işleniyor. [görüntü](canli/20261224-1612/g53.jpg)
-- 🔴 **Büyük yelkenli gemi · Dalgada yüzme:** Dalgada yüzme hareketi seçildiğinde model görüntülenmiyor, tüm kareler boş gri ekran olarak işleniyor. [görüntü](canli/20261224-1612/g42.jpg)
-- 🟠 **Kılıçlı şövalye · Kılıç sallama:** %75 karesinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası parmaklarla kavranmıyor, kabza el ayasına yapışık duruyor. [görüntü](canli/20261224-1612/g15.jpg)
 - 🟠 **Beyaz kartal · Kanat çırpma:** %42 karesinde kanat uçları sırtta birleşerek halka oluşturuyor; %57-%99 arasında ise kanatlar neredeyse tamamen hareketsiz kalıyor. [görüntü](canli/20261224-1612/g5.jpg)
 - 🟠 **Dişi aslan · Dörtnala:** Dörtnala hareketi seçildiğinde dörtnala sıçrama yapmayıp yavaş adım atıyor, ağız sürekli açık ve donuk kalıyor. [görüntü](canli/20261224-1612/g12.jpg)
 - 🟠 **Jaguar · Dörtnala:** Dörtnala hareketi seçildiğinde sıçrama ve bacak itiş dinamiği olmaksızın sadece öne doğru yavaş adım atıyor. [görüntü](canli/20261224-1612/g13.jpg)
 - 🔴 **Ekskavatör · Sürüş:** Oyun modunda her iki palet kolu en üst seviyeye itilmesine karşın araç ilerlemiyor; hız 0 km/s göstergesinde sabit kalıyor. [görüntü](canli/20261224-1612/g14.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Dişi aslan Dörtnala · [görüntü](canli/20261224-1742/g10.jpg)
+  - ▶️ Jaguar Dörtnala · [görüntü](canli/20261224-1742/g9.jpg)
+  - ▶️ Eski buzdolabı Kapak açılır · açılmadı
+  - ▶️ Pinas yelkenli Dalgada yüzme · [görüntü](canli/20261224-1742/g7.jpg)
+  - 🎮 Ekskavatör  · [görüntü](canli/20261224-1742/g6.jpg)
+- **17:48** Alevli kas arabasında kaput açılırken gövdenin tekerleklerden kopması devam ediyor. Büyük yelkenli gemide gri ekran hatası düzeldi. Kılıçlı şövalyede el kılıcı kavramıyor. Ekskavatör paletleri deneniyor; Pinas yelkenli, Eski buzdolabı ve Jaguar inceleniyor.
   - 🎮 Ekskavatör  · [görüntü](canli/20261224-1742/g5.jpg)
   - ▶️ Pullu zırhlı savaşçı Saldırı · [görüntü](canli/20261224-1742/g4.jpg)
   - ▶️ Kılıçlı şövalye Kılıç sallama · [görüntü](canli/20261224-1742/g3.jpg)

@@ -1,0 +1,21 @@
+# 8192 parçalı kurulumun küçük ek dosyalarını sınar ve motor-2 sürümüne koyar (yalnız ağ dosyaları; APK değil).
+name: Motor2 8192 dosyaları
+on: { workflow_dispatch: { inputs: { is_no: { required: true, description: 'Motor2 8192 çalıştırması' } } } }
+permissions: { contents: write, actions: read }
+jobs:
+  koy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: motor2b, path: b, github-token: '${{ github.token }}', run-id: '${{ inputs.is_no }}' }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          pip install -q onnx onnxruntime numpy; mkdir e; for u in onnx onnx.data; do curl -sfL --retry 5 -o e/adim_4.$u https://github.com/${{ github.repository }}/releases/download/motor-2/adim_4.$u; done
+          python kaynak/tools/lab/motor2/ortak8.py; ln -s ../e/adim_4.onnx.data k/adim_4.onnx.data; cp e/adim_4.onnx.data k/x && rm k/adim_4.onnx.data && mv k/x k/adim_4.onnx.data
+          python - <<'P'
+          import onnxruntime as O,numpy as np
+          r=np.random.default_rng(1);n=40;g=dict(z=r.standard_normal((1,8192,16)).astype('f4'),cam=r.standard_normal((1,1,5)).astype('f4'),t=np.array([500.],'f4'),kos=r.standard_normal((1,n,1024)).astype('f4'),yan=np.zeros((1,8192+n+1),'f4'))
+          a=O.InferenceSession('b/adim_4_b.onnx').run(None,g);b=O.InferenceSession('k/adim_4_b.onnx').run(None,g);f=max(abs(x-y).max() for x,y in zip(a,b));print('fark',f);assert f==0
+          P
+          rm k/adim_4.onnx.data; cp b/agac_8_b.onnx b/nokta_8_b.onnx k/; ls -la k; gh release upload motor-2 k/* --clobber

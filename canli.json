@@ -19,15 +19,6 @@
    "yol": "canli/20261224-0308/g32.jpg"
   },
   {
-   "model": "Kemerli ahşap kapı",
-   "hareket": "Kapı açılır",
-   "kusur": "Ortada iki ayrı kulp ve dikey bölme bulunan çift kanatlı görünümlü kapı hâlâ iki ayrı kanat gibi açılmak yerine tek parça halinde sol menteşeden açılıyor.",
-   "onem": "orta",
-   "goruntu": "g5",
-   "durum": "acik",
-   "yol": "canli/20261224-0402/g5.jpg"
-  },
-  {
    "model": "Taş çerçeveli eski pencere",
    "hareket": "Vitrin dönüşü",
    "kusur": "Arkadan (%50) ve yandan (%25, %75) görünümlerde pencere boşluğunun iç duvar yüzeyi tek taraflı/yırtık görünüyor; koyu iç yüzey arkaya doğru taşarak boşluklar oluşturuyor.",
@@ -152,6 +143,15 @@
    "goruntu": "g68",
    "durum": "acik",
    "yol": "canli/20261224-0402/g68.jpg"
+  },
+  {
+   "model": "Kemerli ahşap kapı",
+   "hareket": "Kapı açılır",
+   "kusur": "Kapı açılırken iki kanat simetrik ve bağımsız şekilde iki yana doğru düzgünce açılıyor.",
+   "onem": "orta",
+   "goruntu": "g4",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-0451/g4.jpg"
   }
  ],
  "sha": "5170864"

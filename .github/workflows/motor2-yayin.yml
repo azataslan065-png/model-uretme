@@ -1,0 +1,21 @@
+# Fotoğraf motorunun ağ dosyalarını (yalnız ağırlıklar; APK değil) uygulamanın indirebileceği yere koyar.
+name: Motor2 dosyaları
+on: { workflow_dispatch: { inputs: { is_no: { description: 'dosyaları üreten Motor2 çalıştırması', required: true } } } }
+permissions: { contents: write, actions: read }
+jobs:
+  koy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'motor2-*', merge-multiple: true, path: cik, github-token: '${{ github.token }}', run-id: '${{ inputs.is_no }}' }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir y; for a in goz_4 kosul_8 adim_4 agac_8 nokta_8; do mv cik/$a.onnx cik/$a.onnx.data y/; done; mv cik/renk_8.onnx y/
+          cp kaynak/tools/lab/motor2/LISANS.md y/LISANS.md
+          curl -sfL -o y/LICENSE-DINOv3.md https://raw.githubusercontent.com/facebookresearch/dinov3/main/LICENSE.md
+          curl -sfL -o y/LICENSE-TripoSplat.txt https://raw.githubusercontent.com/VAST-AI-Research/TripoSplat/main/LICENSE
+          curl -sfL -o y/LICENSE-Apache-2.0.txt https://www.apache.org/licenses/LICENSE-2.0.txt
+          (cd y; sha256sum * > ../SHA256.txt; mv ../SHA256.txt .; ls -la)
+          gh release view motor-2 >/dev/null 2>&1 || gh release create motor-2 --prerelease --latest=false --title "Fotoğraf motoru 2 (ağ dosyaları)" --notes-file y/LISANS.md
+          gh release upload motor-2 y/* --clobber

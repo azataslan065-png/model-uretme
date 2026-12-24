@@ -31,6 +31,7 @@ android {
         resValue 'string', 'app_name', ON + 'Model Üretme'
         buildConfigField 'String', 'YOL', KANAL == 'test' ? '"/model-uretme/test/"' : '"/model-uretme/"'
         buildConfigField 'String', 'SAYFA', '"index.html"'
+        buildConfigField 'String', 'MOTOR2', '"https://github.com/azataslan065-png/model-uretme/releases/download/motor-2/"'
         buildConfigField 'boolean', 'SINA', SINA ? 'true' : 'false'
         ndk { abiFilters.addAll(SINA ? ['x86_64'] : ['arm64-v8a']) }
     }

@@ -31,6 +31,7 @@ public class Ana extends Activity {
     private static final int DOSYA = 41;
     private WebView w;
     private Motor motor;
+    private Motor2 motor2;
     private ValueCallback<Uri[]> dosyaGeri;
     private Uri cekilen;
 
@@ -55,6 +56,7 @@ public class Ana extends Activity {
         w.addJavascriptInterface(new Oyna(this), "ModelOyna");   // Godot sahnesi
         w.addJavascriptInterface(new Dosya(this), "ModelDosya");   // model dosyalarını kaydetme
         w.addJavascriptInterface(motor = new Motor(this, w), "ModelMotor");   // fotoğraftan 3B hesabı
+        w.addJavascriptInterface(motor2 = new Motor2(this, w), "ModelMotor2");   // yüksek kalite fotoğraf motoru
         if (BuildConfig.SINA) WebView.setWebContentsDebuggingEnabled(true);   // yalnız GitHub'daki deneme derlemesi
 
         w.setWebViewClient(new WebViewClient() {
@@ -127,10 +129,10 @@ public class Ana extends Activity {
             if (ad.isEmpty()) ad = BuildConfig.SAYFA;
             if (ad.contains("..") || ad.startsWith("/")) return null;
             if (ad.equals("sw.js")) return new WebResourceResponse("text/javascript", "utf-8", 404, "Yok", new HashMap<String, String>(), new java.io.ByteArrayInputStream(new byte[0]));
-            if (ad.equals("motor-sonuc") || ad.equals("motor-ag")) {   // yerel motorun sonucu ve ağ dosyası
+            if (ad.equals("motor-sonuc") || ad.equals("motor-ag") || ad.equals("motor2-sonuc")) {   // yerel motorun sonucu ve ağ dosyası
                 InputStream m = null;
                 if (ad.equals("motor-ag")) m = new java.io.FileInputStream(motor.ag());
-                else { byte[] s = motor.sonucAl(); if (s != null) m = new java.io.ByteArrayInputStream(s); }
+                else { byte[] s = ad.equals("motor2-sonuc") ? motor2.sonucAl() : motor.sonucAl(); if (s != null) m = new java.io.ByteArrayInputStream(s); }
                 if (m == null) return new WebResourceResponse("text/plain", "utf-8", 404, "Yok", new HashMap<String, String>(), new java.io.ByteArrayInputStream(new byte[0]));
                 Map<String, String> h = new HashMap<>(); h.put("Cache-Control", "no-store");
                 return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, m);
@@ -148,5 +150,5 @@ public class Ana extends Activity {
     @Override protected void onPause() { super.onPause(); w.onPause(); }
     @Override protected void onResume() { super.onResume(); w.onResume(); Magaza.denetle(this); }
     @Override public void onTrimMemory(int s) { super.onTrimMemory(s); if (motor != null && s >= TRIM_MEMORY_BACKGROUND) motor.hafifle(); }
-    @Override protected void onDestroy() { if (motor != null) motor.kapat(); if (w != null) w.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() { if (motor != null) motor.kapat(); if (motor2 != null) motor2.kapat(); if (w != null) w.destroy(); super.onDestroy(); }
 }

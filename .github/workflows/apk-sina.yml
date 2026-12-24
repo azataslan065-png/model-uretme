@@ -3,7 +3,7 @@ name: APK dene
 on:
   workflow_dispatch:
     inputs:
-      kanal: { description: 'bos ya da oyna', default: '' }
+      kanal: { description: 'bos, oyna ya da yuksek', default: '' }
       gpu: { description: 'emulator gpu', default: 'swangle_indirect' }
 permissions:
   contents: read
@@ -41,7 +41,7 @@ jobs:
           cores: 4
           ram-size: 7168M
           heap-size: 1024M
-          disk-size: 8G
+          disk-size: 10G
           emulator-options: -no-window -gpu ${{ inputs.gpu }} -noaudio -no-boot-anim -camera-back none
           script: |
             adb install -r android/app/build/outputs/apk/release/app-release.apk

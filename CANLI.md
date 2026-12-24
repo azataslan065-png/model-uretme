@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 16:37** · sürüm `bf2609e` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 16:39** · sürüm `bf2609e` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 33 hareket ve 2 oyun denemesi yaptı. **8 kusur açık, 5 kusur düzelmiş.**
+Gemini bu turda 37 hareket ve 3 oyun denemesi yaptı. **8 kusur açık, 5 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Ekskavatör · Sürüş:** Oyun modunda her iki palet kolu en üst seviyeye itilmesine karşın araç ilerlemiyor; hız 0 km/s göstergesinde sabit kalıyor. [görüntü](canli/20261224-1612/g14.jpg)
@@ -25,6 +25,12 @@ Gemini bu turda 33 hareket ve 2 oyun denemesi yaptı. **8 kusur açık, 5 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Pervaneli küçük uçak Uçuş · [görüntü](canli/20261224-1612/g40.jpg)
+  - 🎮 Yeşil savaş tankı  · [görüntü](canli/20261224-1612/g39.jpg)
+  - ▶️ Kılıçlı şövalye Saldırı · [görüntü](canli/20261224-1612/g38.jpg)
+  - ▶️ Jaguar Koşu · [görüntü](canli/20261224-1612/g37.jpg)
+  - ▶️ Dişi aslan Koşu · [görüntü](canli/20261224-1612/g36.jpg)
+- **16:37** g31'de Kadın şövalye modelinde kılıç hareketi listede yok (kılıçsız zırh modeli). g32'de BMX bisiklet jant telleri düzgün. g33'te Kambur balina dikey kuyruk vuruşuyla yüzüyor. g34'te Kahverengi yengeç yan yürüyor. g35'te Horoz yürürken baş atma hareketini doğru yapıyor.
   - ▶️ Horoz Yürüme · [görüntü](canli/20261224-1612/g35.jpg)
   - ▶️ Kahverengi yengeç Yürüme · [görüntü](canli/20261224-1612/g34.jpg)
   - ▶️ Kambur balina Yüzme · [görüntü](canli/20261224-1612/g33.jpg)

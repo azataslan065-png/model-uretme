@@ -206,6 +206,15 @@
    "goruntu": "g33, g39",
    "durum": "acik",
    "yol": "canli/20261224-1434/g33.jpg"
+  },
+  {
+   "model": "Fil",
+   "hareket": "Zıplama",
+   "kusur": "Fil oyun modunda tüzüğe uygun olarak Zıplama düğmesi bulunmuyor; arayüzde sadece Hortum kaldırma, Hortumla yeme ve Hızlan seçenekleri yer alıyor.",
+   "onem": "dusuk",
+   "goruntu": "g50",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1434/g50.jpg"
   }
  ],
  "sha": "99a5916"

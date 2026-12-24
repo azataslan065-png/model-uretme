@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 14:46** · sürüm `99a5916` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 14:48** · sürüm `99a5916` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 45 hareket ve 5 oyun denemesi yaptı. **5 kusur açık, 9 kusur düzelmiş.**
+Gemini bu turda 48 hareket ve 7 oyun denemesi yaptı. **5 kusur açık, 10 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · El sallama:** %25, %50 ve %75 karelerinde sağ kol kalkıp sol kol bele/göğse giderken göğüs pul zırhının ortasında ve sol yanında dokular sivri üçgen şeritler hâlinde gerilip yırtılıyor; aynı karelerde sol el/eldiven göğüs zırhı ve çapraz deri kayışın içine gömülüyor. [görüntü](canli/20261224-1434/g20.jpg)
@@ -20,6 +20,7 @@ Gemini bu turda 45 hareket ve 5 oyun denemesi yaptı. **5 kusur açık, 9 kusur 
 - 🔴 **Viking zırhı · Saldırı:** Viking zırhı hareket listesinden Saldırı kaldırılmış; koltuk altı zırh yırtılmasına yol açan saldırı animasyonu artık bulunmuyor. [görüntü](canli/20261224-1434/g13.jpg)
 - 🟠 **Kemerli ahşap kapı · Kapı açılır:** Kapı artık sağ ve sol olmak üzere iki kanat hâlinde açılıyor; menteşeler yerinde kalıyor ve taş kemer kasası sabit duruyor. [görüntü](canli/20261224-1434/g36.jpg)
 - 🔴 **Oymalı sandık · Kapak açılır:** Menteşe ekseni düzeltilmiş; sandık kapağı arka kenarından sandık gövdesine bağlı olarak düzgünce yukarı açılıyor, gövdeden ayrılmıyor. [görüntü](canli/20261224-1434/g37.jpg)
+- 🟡 **Fil · Zıplama:** Fil oyun modunda tüzüğe uygun olarak Zıplama düğmesi bulunmuyor; arayüzde sadece Hortum kaldırma, Hortumla yeme ve Hızlan seçenekleri yer alıyor. [görüntü](canli/20261224-1434/g50.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
@@ -33,6 +34,12 @@ Gemini bu turda 45 hareket ve 5 oyun denemesi yaptı. **5 kusur açık, 9 kusur 
 - 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor. [görüntü](canli/20261224-1311/g73.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Çekmeceli dolap 1. sıra çekmece açılır · [görüntü](canli/20261224-1434/g55.jpg)
+  - ▶️ Kadın şövalye Bekleme · [görüntü](canli/20261224-1434/g54.jpg)
+  - ▶️ Süslü deve Bekleme · [görüntü](canli/20261224-1434/g53.jpg)
+  - 🎮 Fil  · [görüntü](canli/20261224-1434/g52.jpg)
+  - 🎮 Ekskavatör  · [görüntü](canli/20261224-1434/g51.jpg)
+- **14:47** g49'da Ekskavatör palet kolları ve g50'de Fil oyun düğmeleri (zıplama olmadan) doğrulandı. Bu turda Ekskavatör'de iki palet kolu eşit öne itilerek düz gidiş simülasyonu, Fil'de yürüme ve hortum kaldırma tepkisi, Süslü deve ve Kadın şövalye hareket listeleri ile Çekmeceli dolap inceleniyor.
   - 🎮 Fil  · [görüntü](canli/20261224-1434/g50.jpg)
   - 🎮 Ekskavatör  · [görüntü](canli/20261224-1434/g49.jpg)
   - ▶️ Kemerli ahşap kapı Kapı açılır · [görüntü](canli/20261224-1434/g48.jpg)

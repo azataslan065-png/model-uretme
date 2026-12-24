@@ -1,7 +1,7 @@
 # Gemini canlı takip
 Son yazı: **24.12 13:26** · sürüm `023fbe2` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 50 hareket ve 10 oyun denemesi yaptı. **5 kusur açık, 2 kusur düzelmiş.**
+Gemini bu turda 55 hareket ve 10 oyun denemesi yaptı. **5 kusur açık, 2 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · Saldırı:** %25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor. [görüntü](canli/20261224-1311/g8.jpg)
@@ -22,6 +22,12 @@ Gemini bu turda 50 hareket ve 10 oyun denemesi yaptı. **5 kusur açık, 2 kusur
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Çift kanatlı eski uçak Uçuş · [görüntü](canli/20261224-1311/g65.jpg)
+  - ▶️ Beyaz kartal Bekleme · [görüntü](canli/20261224-1311/g64.jpg)
+  - ▶️ Terk edilmiş otobüs Sürüş · [görüntü](canli/20261224-1311/g63.jpg)
+  - ▶️ Kırmızı spor araba Sürüş · [görüntü](canli/20261224-1311/g62.jpg)
+  - ▶️ Antika çelik kasa Kapı açılır · [görüntü](canli/20261224-1311/g61.jpg)
+- **13:26** g56 Kukreyen T-Rex oyununda yururken kameranin arkaya gectigi ve BAK kolunun kamerayi serbestce dondurdugu goruldu. g57 Gri buzdolabi ve g59 Siginak kapisi temiz aciliyor. g60 Antika celik kasa Kapi acilir animasyonunda kapi saga donerken sol kenardaki bir metal kol/cubuk parcasinin kasada asili kaldigi goruldu; bunu aci=315 yakin cekimde dogruluyoruz. Ayrica Kirmizi spor araba, Terk edilmis otobus, Beyaz kartal ve Cift kanatli eski ucak modellerini inceliyoruz.
   - ▶️ Antika çelik kasa Kapı açılır · [görüntü](canli/20261224-1311/g60.jpg)
   - ▶️ Sığınak kapısı Kapı açılır · [görüntü](canli/20261224-1311/g59.jpg)
   - ▶️ Buharlı lokomotif Sürüş · [görüntü](canli/20261224-1311/g58.jpg)

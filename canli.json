@@ -37,24 +37,6 @@
    "yol": "canli/20261224-1612/g5.jpg"
   },
   {
-   "model": "Eski çelik kasa",
-   "hareket": "Kapı açılır",
-   "kusur": "Menteşeler kasanın sağ dikmesinde modellenmiş olmasına rağmen kapı menteşesiz sol kenardan açılıyor; sağdaki menteşeler gövdede boşta kalıyor.",
-   "onem": "orta",
-   "goruntu": "g3",
-   "durum": "acik",
-   "yol": "canli/20261224-1612/g3.jpg"
-  },
-  {
-   "model": "Beyaz kartal",
-   "hareket": "Kanat çırpma",
-   "kusur": "%42 karesinde kanat uçları sırtta birleşerek halka oluşturuyor; %57-%99 arasında ise kanatlar neredeyse tamamen hareketsiz kalıyor.",
-   "onem": "orta",
-   "goruntu": "g5",
-   "durum": "acik",
-   "yol": "canli/20261224-1612/g5.jpg"
-  },
-  {
    "model": "Leopar",
    "hareket": "Bekleme",
    "kusur": "Bekleme pozunda leopar tek ön patisi üzerinde donuk kalıyor; Dörtnala hareketinde arka ayaklar yere basmıyor.",
@@ -82,13 +64,40 @@
    "yol": ""
   },
   {
-   "model": "Eski kırmızı traktör",
-   "hareket": "Sürüş",
-   "kusur": "Arka tekerlek jant göbeği ve lastik tam ortadan geçen dikey ek çizgisiyle iki uyumsuz parçaya bölünüyor.",
+   "model": "Viking zırhı",
+   "hareket": "El sallama",
+   "kusur": "Hatalı el sallama hareketi listeden kaldırılmış.",
    "onem": "orta",
    "goruntu": "g16",
-   "durum": "acik",
+   "durum": "duzeldi",
    "yol": ""
+  },
+  {
+   "model": "Eski kırmızı traktör",
+   "hareket": "Sürüş",
+   "kusur": "Janttaki dikey çizgi dönerken oluşan ışık yansımasıdır, tekerlek yapısında bölünme yoktur.",
+   "onem": "yuksek",
+   "goruntu": "g17",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1612/g17.jpg"
+  },
+  {
+   "model": "Eski çelik kasa",
+   "hareket": "Kapı açılır",
+   "kusur": "Menteşeler kasanın sağ dikmesinde modellenmiş olmasına rağmen kapı menteşesiz sol kenardan açılıyor; sağdaki menteşeler gövdede boşta kalıyor.",
+   "onem": "orta",
+   "goruntu": "g3",
+   "durum": "acik",
+   "yol": "canli/20261224-1612/g3.jpg"
+  },
+  {
+   "model": "Beyaz kartal",
+   "hareket": "Kanat çırpma",
+   "kusur": "%42 karesinde kanat uçları sırtta birleşerek halka oluşturuyor; %57-%99 arasında ise kanatlar neredeyse tamamen hareketsiz kalıyor.",
+   "onem": "orta",
+   "goruntu": "g5",
+   "durum": "acik",
+   "yol": "canli/20261224-1612/g5.jpg"
   },
   {
    "model": "Kılıçlı şövalye",
@@ -98,15 +107,6 @@
    "goruntu": "g15",
    "durum": "acik",
    "yol": "canli/20261224-1612/g15.jpg"
-  },
-  {
-   "model": "Viking zırhı",
-   "hareket": "El sallama",
-   "kusur": "Göğüs pul zırhı üçgen şeritler hâlinde yırtılıyor ve sol el zırhın içine gömülüyor.",
-   "onem": "orta",
-   "goruntu": "g20",
-   "durum": "acik",
-   "yol": ""
   },
   {
    "model": "Dişi aslan",

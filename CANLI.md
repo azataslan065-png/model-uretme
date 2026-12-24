@@ -1,30 +1,36 @@
 # Gemini canlı takip
 Son yazı: **24.12 16:34** · sürüm `bf2609e` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 18 hareket ve 2 oyun denemesi yaptı. **11 kusur açık, 2 kusur düzelmiş.**
+Gemini bu turda 23 hareket ve 2 oyun denemesi yaptı. **9 kusur açık, 4 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Ekskavatör · Sürüş:** Oyun modunda her iki palet kolu en üst seviyeye itilmesine karşın araç ilerlemiyor; hız 0 km/s göstergesinde sabit kalıyor. [görüntü](canli/20261224-1612/g14.jpg)
-- 🟠 **Eski çelik kasa · Kapı açılır:** Menteşeler kasanın sağ dikmesinde modellenmiş olmasına rağmen kapı menteşesiz sol kenardan açılıyor; sağdaki menteşeler gövdede boşta kalıyor. [görüntü](canli/20261224-1612/g3.jpg)
-- 🟠 **Beyaz kartal · Kanat çırpma:** %42 karesinde kanat uçları sırtta birleşerek halka oluşturuyor; %57-%99 arasında ise kanatlar neredeyse tamamen hareketsiz kalıyor. [görüntü](canli/20261224-1612/g5.jpg)
 - 🟠 **Leopar · Bekleme:** Bekleme pozunda leopar tek ön patisi üzerinde donuk kalıyor; Dörtnala hareketinde arka ayaklar yere basmıyor.
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan ve yandan açılarda pencere boşluğunun iç duvar yüzeyinde yırtılmalar oluşuyor. [görüntü](canli/20261224-1612/g6.jpg)
 - 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa kıvrık kuyruk, öne adım atan sağ arka bacağın içinden geçiyor.
-- 🟠 **Eski kırmızı traktör · Sürüş:** Arka tekerlek jant göbeği ve lastik tam ortadan geçen dikey ek çizgisiyle iki uyumsuz parçaya bölünüyor.
+- 🟠 **Eski çelik kasa · Kapı açılır:** Menteşeler kasanın sağ dikmesinde modellenmiş olmasına rağmen kapı menteşesiz sol kenardan açılıyor; sağdaki menteşeler gövdede boşta kalıyor. [görüntü](canli/20261224-1612/g3.jpg)
+- 🟠 **Beyaz kartal · Kanat çırpma:** %42 karesinde kanat uçları sırtta birleşerek halka oluşturuyor; %57-%99 arasında ise kanatlar neredeyse tamamen hareketsiz kalıyor. [görüntü](canli/20261224-1612/g5.jpg)
 - 🟠 **Kılıçlı şövalye · Kılıç sallama:** %75 karesinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası kavranmıyor, kılıç bel yanında serbest yüzüyor. [görüntü](canli/20261224-1612/g15.jpg)
-- 🟠 **Viking zırhı · El sallama:** Göğüs pul zırhı üçgen şeritler hâlinde yırtılıyor ve sol el zırhın içine gömülüyor.
 - 🟠 **Dişi aslan · Dörtnala:** Dörtnala hareketi seçildiğinde dörtnala sıçrama yapmayıp yavaş adım atıyor, ağız sürekli açık ve donuk kalıyor. [görüntü](canli/20261224-1612/g12.jpg)
 - 🟠 **Jaguar · Dörtnala:** Dörtnala hareketi seçildiğinde sıçrama ve bacak itiş dinamiği olmaksızın sadece öne doğru yavaş adım atıyor. [görüntü](canli/20261224-1612/g13.jpg)
 
 ## Düzeldiğini gördükleri
 - 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönmüyor, çamurluk sınırları içinde kalıyor. [görüntü](canli/20261224-1612/g4.jpg)
 - 🟠 **Beyaz kartal · Yürüme:** Hatalı yürüme hareketi listeden kaldırılmış, uçuş hareketleri bırakılmış. [görüntü](canli/20261224-1612/g5.jpg)
+- 🟠 **Viking zırhı · El sallama:** Hatalı el sallama hareketi listeden kaldırılmış.
+- 🔴 **Eski kırmızı traktör · Sürüş:** Janttaki dikey çizgi dönerken oluşan ışık yansımasıdır, tekerlek yapısında bölünme yoktur. [görüntü](canli/20261224-1612/g17.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
 - 🔴 **Mağara trolü · Saldırı:** Saldırı animasyonunda sol kol ve el lastik şerit gibi uzayarak baş ve boyun etrafında bükülüyor, omzun ve başın içinden geçerek arkaya esniyor. [görüntü](canli/20261224-0402/g54.jpg)
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-1612/g25.jpg)
+  - ▶️ Eski çelik kasa Kapı açılır · [görüntü](canli/20261224-1612/g24.jpg)
+  - ▶️ Süslü deve Bekleme · [görüntü](canli/20261224-1612/g23.jpg)
+  - ▶️ Fil Koşu · [görüntü](canli/20261224-1612/g22.jpg)
+  - ▶️ T-Rex Bekleme · [görüntü](canli/20261224-1612/g21.jpg)
+- **16:34** g16'da Viking zırhı modelinden El sallama hareketi kaldırılmış. g17'de Eski kırmızı traktör tekerlek dönerken ışık yansıması düzgün görünüyor, ek çizgisi kusuru düzelmiş. g18'de Kemerli ahşap kapı kanadı düzgün açılıyor. g19'da Oymalı sandık kapağı menteşeye bağlı açılıyor. g20'de Kaplumbağa 3 ayağı yere basarak gerçekçi yürüyor.
   - ▶️ Kaplumbağa Yürüme · [görüntü](canli/20261224-1612/g20.jpg)
   - ▶️ Oymalı sandık Kapak açılır · [görüntü](canli/20261224-1612/g19.jpg)
   - ▶️ Kemerli ahşap kapı Sol kanat açılır · [görüntü](canli/20261224-1612/g18.jpg)

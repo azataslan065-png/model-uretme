@@ -170,6 +170,42 @@
    "goruntu": "g29",
    "durum": "acik",
    "yol": "canli/20261224-1434/g29.jpg"
+  },
+  {
+   "model": "Kemerli ahşap kapı",
+   "hareket": "Kapı açılır",
+   "kusur": "Kapı artık sağ ve sol olmak üzere iki kanat hâlinde açılıyor; menteşeler yerinde kalıyor ve taş kemer kasası sabit duruyor.",
+   "onem": "orta",
+   "goruntu": "g36",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1434/g36.jpg"
+  },
+  {
+   "model": "Oymalı sandık",
+   "hareket": "Kapak açılır",
+   "kusur": "Menteşe ekseni düzeltilmiş; sandık kapağı arka kenarından sandık gövdesine bağlı olarak düzgünce yukarı açılıyor, gövdeden ayrılmıyor.",
+   "onem": "yuksek",
+   "goruntu": "g37",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1434/g37.jpg"
+  },
+  {
+   "model": "Dişi aslan",
+   "hareket": "Dörtnala",
+   "kusur": "Dörtnala hareketi seçildiğinde aslan dörtnala koşmak yerine yavaş adım atıyor; %25 ve %50 karelerinde sol arka bacak karnın altına aşırı bükülüp havada asılı kalırken ağız sürekli açık ve donuk duruyor.",
+   "onem": "orta",
+   "goruntu": "g34, g40",
+   "durum": "acik",
+   "yol": "canli/20261224-1434/g34.jpg"
+  },
+  {
+   "model": "Jaguar",
+   "hareket": "Dörtnala",
+   "kusur": "Dörtnala hareketi seçildiğinde jaguar dörtnala koşu yapmıyor; %25-%75 karelerinde öne doğru yavaş ve hantal adımlar atıyor, dörtnala sıçrama ve bacak itiş dinamiği bulunmuyor.",
+   "onem": "orta",
+   "goruntu": "g33, g39",
+   "durum": "acik",
+   "yol": "canli/20261224-1434/g33.jpg"
   }
  ],
  "sha": "99a5916"

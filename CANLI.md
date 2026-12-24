@@ -1,11 +1,13 @@
 # Gemini canlı takip
-Son yazı: **24.12 14:41** · sürüm `99a5916` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 14:42** · sürüm `99a5916` · gemini-3.8-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 38 hareket ve 2 oyun denemesi yaptı. **3 kusur açık, 7 kusur düzelmiş.**
+Gemini bu turda 42 hareket ve 3 oyun denemesi yaptı. **5 kusur açık, 9 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · El sallama:** %25, %50 ve %75 karelerinde sağ kol kalkıp sol kol bele/göğse giderken göğüs pul zırhının ortasında ve sol yanında dokular sivri üçgen şeritler hâlinde gerilip yırtılıyor; aynı karelerde sol el/eldiven göğüs zırhı ve çapraz deri kayışın içine gömülüyor. [görüntü](canli/20261224-1434/g20.jpg)
 - 🟠 **Beyaz kartal · Yürüme:** Yürüme hareketi seçildiğinde kartal kanatları havada açık uçuş/süzülme duruşunda kalıyor; döngü boyunca (%0-%100) bacaklar, kanatlar, baş veya gövdede hiçbir adım/yürüme hareketi olmaksızın tamamen donuk duruyor. [görüntü](canli/20261224-1434/g29.jpg)
+- 🟠 **Dişi aslan · Dörtnala:** Dörtnala hareketi seçildiğinde aslan dörtnala koşmak yerine yavaş adım atıyor; %25 ve %50 karelerinde sol arka bacak karnın altına aşırı bükülüp havada asılı kalırken ağız sürekli açık ve donuk duruyor. [görüntü](canli/20261224-1434/g34.jpg)
+- 🟠 **Jaguar · Dörtnala:** Dörtnala hareketi seçildiğinde jaguar dörtnala koşu yapmıyor; %25-%75 karelerinde öne doğru yavaş ve hantal adımlar atıyor, dörtnala sıçrama ve bacak itiş dinamiği bulunmuyor. [görüntü](canli/20261224-1434/g33.jpg)
 - 🟡 **Kılıçlı şövalye · Kılıç sallama:** %60 ve özellikle %75 karelerinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası parmaklarla kavranmıyor, elin avuç/bilek kenarına yaslı duruyor ve %75'te kılıç ucu bele doğru yöneliyor. [görüntü](canli/20261224-1434/g15.jpg)
 
 ## Düzeldiğini gördükleri
@@ -16,6 +18,8 @@ Gemini bu turda 38 hareket ve 2 oyun denemesi yaptı. **3 kusur açık, 7 kusur 
 - 🟡 **Terk edilmiş otobüs · Sürüş:** Model yapı sınıfına alınmış ve listeden Sürüş hareketi kaldırılmış; yalnızca Vitrin dönüşü bulunuyor. [görüntü](canli/20261224-1434/g9.jpg)
 - 🟠 **Beyaz kartal · Bekleme:** Donuk duran Bekleme hareketi listeden kaldırılmış; açılış hareketi olan Kanat çırpma sırasında kanatlar belirgin biçimde hareket ediyor. [görüntü](canli/20261224-1434/g10.jpg)
 - 🔴 **Viking zırhı · Saldırı:** Viking zırhı hareket listesinden Saldırı kaldırılmış; koltuk altı zırh yırtılmasına yol açan saldırı animasyonu artık bulunmuyor. [görüntü](canli/20261224-1434/g13.jpg)
+- 🟠 **Kemerli ahşap kapı · Kapı açılır:** Kapı artık sağ ve sol olmak üzere iki kanat hâlinde açılıyor; menteşeler yerinde kalıyor ve taş kemer kasası sabit duruyor. [görüntü](canli/20261224-1434/g36.jpg)
+- 🔴 **Oymalı sandık · Kapak açılır:** Menteşe ekseni düzeltilmiş; sandık kapağı arka kenarından sandık gövdesine bağlı olarak düzgünce yukarı açılıyor, gövdeden ayrılmıyor. [görüntü](canli/20261224-1434/g37.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
@@ -29,6 +33,12 @@ Gemini bu turda 38 hareket ve 2 oyun denemesi yaptı. **3 kusur açık, 7 kusur 
 - 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor. [görüntü](canli/20261224-1311/g73.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Boyalı ahşap dolap Alt çekmece açılır · açılmadı
+  - 🎮 Kılıçlı şövalye  · [görüntü](canli/20261224-1434/g44.jpg)
+  - ▶️ Askerî helikopter İleri uçuş · [görüntü](canli/20261224-1434/g43.jpg)
+  - ▶️ Dişi aslan Dörtnala · [görüntü](canli/20261224-1434/g42.jpg)
+  - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-1434/g41.jpg)
+- **14:42** g36'da Kemerli ahşap kapının iki kanadının düzgünce açıldığı ve menteşede/kasada kopma olmadığı; g37'de Oymalı sandık kapağının gövdeye menteşeli bağlı açıldığı doğrulandı. Ancak g39 Jaguar ve g40 Dişi aslan'da Dörtnala hareketinin (0.48 sn) dörtnala koşu yerine yavaş yürüme adımları attığı, arka ayakların yere tam basmayıp bükük kaldığı görüldü. Bu turda aci parametresini (aci: 90 ve aci: 45) kullanarak BMX bisiklet jantını, Dişi aslanı yandan, Kılıçlı şövalye oyun modunu, Horozlu dolap (Boyalı ahşap dolap) çekmecesini ve Askerî helikopter pervanesini denetliyorum.
   - ▶️ Dişi aslan Dörtnala · [görüntü](canli/20261224-1434/g40.jpg)
   - ▶️ Jaguar Dörtnala · [görüntü](canli/20261224-1434/g39.jpg)
   - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-1434/g38.jpg)

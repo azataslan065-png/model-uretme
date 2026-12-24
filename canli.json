@@ -1,24 +1,6 @@
 {
  "bulgular": [
   {
-   "model": "Velociraptor",
-   "hareket": "Oyun modu",
-   "kusur": "BAK çemberi sağa kaydırıldığında zemin tamamen kayboluyor, ağaçlar ve dinozor havada görünüyor; Bakış düğmesine basılsa da zemin geri gelmiyor.",
-   "onem": "yuksek",
-   "goruntu": "g8",
-   "durum": "acik",
-   "yol": "canli/20261224-0308/g8.jpg"
-  },
-  {
-   "model": "Kükreyen T-Rex",
-   "hareket": "Oyun modu",
-   "kusur": "BAK çemberi sağa kaydırıldığında zemin tamamen kayboluyor, T-Rex ve ağaçlar gökyüzünde havada görünüyor; BAK yukarı kaydırılsa da zemin geri gelmiyor.",
-   "onem": "yuksek",
-   "goruntu": "g22",
-   "durum": "acik",
-   "yol": "canli/20261224-0308/g22.jpg"
-  },
-  {
    "model": "Leopar",
    "hareket": "Bekleme",
    "kusur": "Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor.",
@@ -154,11 +136,29 @@
    "yol": "canli/20261224-0402/g25.jpg"
   },
   {
+   "model": "Velociraptor",
+   "hareket": "Oyun modu",
+   "kusur": "BAK çemberi sağa sürüklendiğinde zemin artık kaybolmuyor; ağaçlar ve dinozor zeminde sabit kalarak kamera düzgün dönüyor.",
+   "onem": "yuksek",
+   "goruntu": "g32",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-0402/g32.jpg"
+  },
+  {
+   "model": "Kükreyen T-Rex",
+   "hareket": "Oyun modu",
+   "kusur": "BAK çemberi sağa sürüklendiğinde zemin artık kaybolmuyor; T-Rex ve çevre zeminde kalıyor.",
+   "onem": "yuksek",
+   "goruntu": "g33",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-0402/g33.jpg"
+  },
+  {
    "model": "Kaplan",
    "hareket": "Yürüme",
-   "kusur": "Yürüme sırasında ön ve arka bacaklar karın ve göğüs kafesiyle iç içe geçiyor; karın altından siyah/koyu renkli deforme doku parçaları ve fazladan uzuv görünümü sarkıyor.",
+   "kusur": "45 derece açıdan da (%0-%100) göğüs ve ön bacaklar arasında yırtılmış/siyah şerit halinde sarkan doku bozulması ve iç içe geçen arka bacak deformasyonu doğrulandı.",
    "onem": "yuksek",
-   "goruntu": "g31",
+   "goruntu": "g31, g35",
    "durum": "acik",
    "yol": "canli/20261224-0402/g31.jpg"
   }

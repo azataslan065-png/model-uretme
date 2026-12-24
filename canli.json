@@ -46,24 +46,6 @@
    "yol": "canli/20261224-0505/g13.jpg"
   },
   {
-   "model": "Eski kırmızı traktör",
-   "hareket": "Sürüş",
-   "kusur": "Sürüş sırasında arka tekerlek jant göbeği ve lastiğin tam ortasından geçen sabit dikey kesik/ek çizgisi %0-%100 karelerinin tümünde jantı iki uyumsuz parçaya bölmeye devam ediyor.",
-   "onem": "yuksek",
-   "goruntu": "g38",
-   "durum": "acik",
-   "yol": "canli/20261224-1128/g38.jpg"
-  },
-  {
-   "model": "Klasik motosiklet",
-   "hareket": "Viraja yatma",
-   "kusur": "Motosiklet sola yattığında (%75) yan park ayağı açık kalmaya ve ucu zemine batmaya devam ediyor.",
-   "onem": "dusuk",
-   "goruntu": "g45",
-   "durum": "acik",
-   "yol": "canli/20261224-1128/g45.jpg"
-  },
-  {
    "model": "Kılıçlı şövalye",
    "hareket": "Kılıç sallama",
    "kusur": "%50 ve %75 karelerinde sağ elin parmakları kılıç kabzasını kavramak yerine tamamen açık/düz uzanmış kalıyor; kılıç parmaklara değil avuç içi ve bilek hizasına yaslı duruyor.",
@@ -98,6 +80,24 @@
    "goruntu": "g13",
    "durum": "duzeldi",
    "yol": "canli/20261224-1311/g13.jpg"
+  },
+  {
+   "model": "Eski kırmızı traktör",
+   "hareket": "Sürüş",
+   "kusur": "Sürüş sırasında arka tekerlek (ve daha hafif şekilde ön tekerlek) jant göbeği ve lastik tam ortadan geçen sabit dikey kesik/ek çizgisi ile %0, %50 ve %100 karelerinde keskin biçimde iki uyumsuz aydınlık/koyu parçaya bölünmeye devam ediyor.",
+   "onem": "yuksek",
+   "goruntu": "g16",
+   "durum": "acik",
+   "yol": "canli/20261224-1311/g16.jpg"
+  },
+  {
+   "model": "Klasik motosiklet",
+   "hareket": "Viraja yatma",
+   "kusur": "Yan park ayağı viraja yatma boyunca açık kalıyor; motosiklet sola yattığında (%75) ayak ucu tekerlek taban çizgisinin altına inerek zemine batıyor.",
+   "onem": "dusuk",
+   "goruntu": "g14, g17",
+   "durum": "acik",
+   "yol": "canli/20261224-1311/g14.jpg"
   }
  ],
  "sha": "023fbe2"

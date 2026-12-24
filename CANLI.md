@@ -1,11 +1,13 @@
 # Gemini canlı takip
-Son yazı: **24.12 13:14** · sürüm `023fbe2` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 13:15** · sürüm `023fbe2` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 18 hareket ve 2 oyun denemesi yaptı. **2 kusur açık, 2 kusur düzelmiş.**
+Gemini bu turda 23 hareket ve 2 oyun denemesi yaptı. **4 kusur açık, 2 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · Saldırı:** %25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor. [görüntü](canli/20261224-1311/g8.jpg)
+- 🔴 **Eski kırmızı traktör · Sürüş:** Sürüş sırasında arka tekerlek (ve daha hafif şekilde ön tekerlek) jant göbeği ve lastik tam ortadan geçen sabit dikey kesik/ek çizgisi ile %0, %50 ve %100 karelerinde keskin biçimde iki uyumsuz aydınlık/koyu parçaya bölünmeye devam ediyor. [görüntü](canli/20261224-1311/g16.jpg)
 - 🟡 **Kılıçlı şövalye · Kılıç sallama:** %50 ve %75 karelerinde sağ elin parmakları kılıç kabzasını kavramak yerine tamamen açık/düz uzanmış kalıyor; kılıç parmaklara değil avuç içi ve bilek hizasına yaslı duruyor. [görüntü](canli/20261224-1311/g3.jpg)
+- 🟡 **Klasik motosiklet · Viraja yatma:** Yan park ayağı viraja yatma boyunca açık kalıyor; motosiklet sola yattığında (%75) ayak ucu tekerlek taban çizgisinin altına inerek zemine batıyor. [görüntü](canli/20261224-1311/g14.jpg)
 
 ## Düzeldiğini gördükleri
 - 🟠 **Ekskavatör · oyun:** İki palet kolu (SOL PALET ve SAĞ PALET) aynı anda tam ileri itildiğinde araç 6 km/s hızda dönmeden düz ilerliyor; önceki sola/sağa dönme sorunu giderilmiş. [görüntü](canli/20261224-1311/g6.jpg)
@@ -17,10 +19,14 @@ Gemini bu turda 18 hareket ve 2 oyun denemesi yaptı. **2 kusur açık, 2 kusur 
 - 🔴 **Mağara trolü · Saldırı:** Saldırı animasyonunda sol kol ve el lastik şerit gibi uzayarak baş ve boyun etrafında bükülüyor, omzun ve başın içinden geçerek arkaya esniyor. [görüntü](canli/20261224-0402/g54.jpg)
 - 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa doğru kıvrık duran kuyruk dokusu, öne adım atan sağ arka bacak ile iç içe girip bacağın etli kısmının içinden çıkıyor. [görüntü](canli/20261224-0402/g56.jpg)
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
-- 🔴 **Eski kırmızı traktör · Sürüş:** Sürüş sırasında arka tekerlek jant göbeği ve lastiğin tam ortasından geçen sabit dikey kesik/ek çizgisi %0-%100 karelerinin tümünde jantı iki uyumsuz parçaya bölmeye devam ediyor. [görüntü](canli/20261224-1128/g38.jpg)
-- 🟡 **Klasik motosiklet · Viraja yatma:** Motosiklet sola yattığında (%75) yan park ayağı açık kalmaya ve ucu zemine batmaya devam ediyor. [görüntü](canli/20261224-1128/g45.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-1311/g25.jpg)
+  - ▶️ Kılıçlı şövalye Saldırı · [görüntü](canli/20261224-1311/g24.jpg)
+  - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-1311/g23.jpg)
+  - ▶️ Kemerli ahşap kapı Sol kanat açılır · [görüntü](canli/20261224-1311/g22.jpg)
+  - ▶️ Dişi aslan Dörtnala · [görüntü](canli/20261224-1311/g21.jpg)
+- **13:15** g16 goruntusunde Eski kirmizi traktor arka tekerlegindeki sabit dikey kesik/ek cizgisinin surdugu, g17 ve g14 goruntulerinde Klasik motosiklet Viraja yatma sirasinda park ayaginin acik kalip yere battigi dogrulandi. Leopar ve Tas cerceveli eski pencere modellerinin artik uygulamada olmadigi goruldu (g19, g20). Bu turda Disi aslan Dortnala, Kemerli ahsap kapi, BMX bisiklet janti, Kilicli sovalye Saldiri ve Askeri helikopter kuyruk pervanesini kontrol ediyoruz.
   - ▶️ Taş çerçeveli eski pencere Vitrin dönüşü · açılmadı
   - ▶️ Leopar Bekleme · açılmadı
   - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-1311/g18.jpg)

@@ -28,15 +28,6 @@
    "yol": "canli/20261224-0402/g6.jpg"
   },
   {
-   "model": "Viking savaşçı",
-   "hareket": "Saldırı",
-   "kusur": "Saldırı animasyonunda çift taraflı balta sağ omuz arkasına ve gövdeye saplı halde sabit duruyor, elde taşınmıyor; sol kol ve kolçak ahşap kalkanın dokusuyla iç içe giriyor.",
-   "onem": "yuksek",
-   "goruntu": "g14",
-   "durum": "acik",
-   "yol": "canli/20261224-0402/g14.jpg"
-  },
-  {
    "model": "Askerî helikopter",
    "hareket": "Pervane dönüşü",
    "kusur": "Ana pervane dönerken arka kuyruk pervanesi %0, %25, %50, %75 ve %100 karelerinin tümünde tamamen aynı açıda sabit duruyor, hiç dönmüyor.",
@@ -152,6 +143,15 @@
    "goruntu": "g9",
    "durum": "acik",
    "yol": "canli/20261224-0451/g9.jpg"
+  },
+  {
+   "model": "Viking savaşçı",
+   "hareket": "Saldırı",
+   "kusur": "Saldırı animasyonunda yuvarlak kalkan karakterin sol kolu yerine baş ve yüz bölgesinin içinden geçerek kafasını tamamen kapatıyor; sağ elde ise silah/balta taşınmıyor.",
+   "onem": "yuksek",
+   "goruntu": "g17",
+   "durum": "acik",
+   "yol": "canli/20261224-0451/g17.jpg"
   }
  ],
  "sha": "5170864"

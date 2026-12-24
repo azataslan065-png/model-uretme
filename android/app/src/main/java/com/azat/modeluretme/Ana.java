@@ -34,6 +34,7 @@ public class Ana extends Activity {
     private Motor2 motor2;
     private ValueCallback<Uri[]> dosyaGeri;
     private Uri cekilen;
+    private static long sonKurma;
 
 
     @Override protected void onCreate(Bundle b) {
@@ -56,7 +57,7 @@ public class Ana extends Activity {
         w.addJavascriptInterface(new Oyna(this), "ModelOyna");   // Godot sahnesi
         w.addJavascriptInterface(new Dosya(this), "ModelDosya");   // model dosyalarını kaydetme
         w.addJavascriptInterface(motor = new Motor(this, w), "ModelMotor");   // fotoğraftan 3B hesabı
-        w.addJavascriptInterface(motor2 = new Motor2(this, w), "ModelMotor2");   // yüksek kalite fotoğraf motoru
+        w.addJavascriptInterface(motor2 = new Motor2(this, w, motor), "ModelMotor2");   // yüksek kalite fotoğraf motoru
         if (BuildConfig.SINA) WebView.setWebContentsDebuggingEnabled(true);   // yalnız GitHub'daki deneme derlemesi
 
         w.setWebViewClient(new WebViewClient() {
@@ -68,6 +69,13 @@ public class Ana extends Activity {
                 if (EV.equals(u.getHost()) && p != null && p.startsWith(YOL)) return false;
                 try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
                 return true;
+            }
+            /* bellek daralınca telefon sayfanın sürecini kapatabilir; ele alınmazsa uygulama da kapanır. Ekran yeniden kurulur, süren hesaba bağlanılır. */
+            @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) {
+                android.util.Log.w("Model", "sayfa süreci kapandı, çökme=" + (Build.VERSION.SDK_INT >= 26 && d.didCrash()));
+                if (v != w) return true;
+                long z = System.currentTimeMillis(); if (motor2 != null) motor2.kapat(); WebView e = w; w = null; ((android.view.ViewGroup) e.getParent()).removeView(e); e.destroy();
+                if (z - sonKurma < 8000) finish(); else { sonKurma = z; recreate(); } return true;
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return ver(r); }
         });
@@ -132,7 +140,8 @@ public class Ana extends Activity {
             if (ad.equals("motor-sonuc") || ad.equals("motor-ag") || ad.equals("motor2-sonuc")) {   // yerel motorun sonucu ve ağ dosyası
                 InputStream m = null;
                 if (ad.equals("motor-ag")) m = new java.io.FileInputStream(motor.ag());
-                else { byte[] s = ad.equals("motor2-sonuc") ? motor2.sonucAl() : motor.sonucAl(); if (s != null) m = new java.io.ByteArrayInputStream(s); }
+                else if (ad.equals("motor2-sonuc")) { java.io.File f = motor2.sonuc(); if (f != null) m = new java.io.FileInputStream(f); }
+                else { byte[] s = motor.sonucAl(); if (s != null) m = new java.io.ByteArrayInputStream(s); }
                 if (m == null) return new WebResourceResponse("text/plain", "utf-8", 404, "Yok", new HashMap<String, String>(), new java.io.ByteArrayInputStream(new byte[0]));
                 Map<String, String> h = new HashMap<>(); h.put("Cache-Control", "no-store");
                 return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, m);
@@ -146,9 +155,9 @@ public class Ana extends Activity {
         } catch (Exception e) { return null; }
     }
 
-    @Override public void onBackPressed() { if (w.canGoBack()) w.goBack(); else finish(); }
-    @Override protected void onPause() { super.onPause(); w.onPause(); }
-    @Override protected void onResume() { super.onResume(); w.onResume(); Magaza.denetle(this); }
+    @Override public void onBackPressed() { if (w != null && w.canGoBack()) w.goBack(); else finish(); }
+    @Override protected void onPause() { super.onPause(); if (w != null) w.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (w != null) w.onResume(); Magaza.denetle(this); }
     @Override public void onTrimMemory(int s) { super.onTrimMemory(s); if (motor != null && s >= TRIM_MEMORY_BACKGROUND) motor.hafifle(); }
     @Override protected void onDestroy() { if (motor != null) motor.kapat(); if (motor2 != null) motor2.kapat(); if (w != null) w.destroy(); super.onDestroy(); }
 }

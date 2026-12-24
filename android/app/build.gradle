@@ -9,6 +9,8 @@ def SITE = ['index.html', 'uygulama.js', 'veri.bin', 'hareket.bin', 'icon.svg', 
             'motor.js', 'foto.js', 'magick.wasm', 'ort/ort.webgpu.min.mjs', 'ort/ort-wasm-simd-threaded.asyncify.mjs', 'ort/ort-wasm-simd-threaded.asyncify.wasm', 'ort/u2netp.onnx', 'ort/tani.onnx', 'ort/tani.json']
 def hedef = file('build/site'); hedef.deleteDir(); hedef.mkdirs()
 SITE.each { ad -> def k = file(KAYNAK + ad); if (k.exists()) { def f = new File(hedef, ad); f.parentFile.mkdirs(); f.bytes = k.bytes } }
+/* Yüksek motorun çizgeleri (küçük); ağırlıklar ilk kullanımda iner */
+new File(hedef, 'motor2').mkdirs(); file('../motor2').listFiles()?.each { new File(hedef, 'motor2/' + it.name).bytes = it.bytes }
 /* Godot sahnesi: web ile aynı paket, motoru kitaplıktan gelir */
 def pck = file(KAYNAK + 'oyna/index.pck'); if (pck.exists()) new File(hedef, 'oyna.pck').bytes = pck.bytes
 /* Test kapısı web adresindeki erişim içindir. Test APK'sı yalnız derleyenin eline geçer, dağıtılmaz; kapı betiği içine konmaz. */

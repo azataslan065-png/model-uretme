@@ -1,0 +1,20 @@
+# Az bellek çizgelerini (ağırlık değil) APK'ya gömülmek üzere android/motor2 klasörüne koyar.
+name: Motor2 çizgeleri depoya
+on: { workflow_dispatch: { inputs: { is_no: { required: true } } } }
+permissions: { contents: write, actions: read }
+jobs:
+  koy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: motor2c, path: /tmp/c, github-token: '${{ github.token }}', run-id: '${{ inputs.is_no }}' }
+      - run: |
+          mkdir -p android/motor2; cd android/motor2; for f in goz1 goz2 goz3 goz4 renk agac agac_b; do cp /tmp/c/$f.onnx .; done; cp /tmp/c/renk_d.json .
+          R=https://github.com/${{ github.repository }}/releases/download/motor-2; for c in kosul:kosul_8 adim:adim_4 adim_b:adim_4_b nokta:nokta_8 nokta_b:nokta_8_b; do curl -sfL --retry 5 -o ${c%%:*}.onnx $R/${c##*:}.onnx; done; ls -la
+          pip install -q onnx; python - <<'P'
+          import onnx,glob
+          for f in sorted(glob.glob('*.onnx')):
+              m=onnx.load(f,load_external_data=False);print(f,len(m.graph.node),{k.value for t in m.graph.initializer for k in t.external_data if k.key=='location'})
+          P
+          cd ../..; git config user.name lab; git config user.email a@b.c; git add android/motor2; git commit -qm "Yüksek motor: az bellek isteyen çizgeler"; git push -q

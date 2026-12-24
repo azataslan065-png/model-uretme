@@ -12,7 +12,7 @@ jobs:
       - run: |
           pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q safetensors pillow tqdm numpy
           git clone -q --depth 1 https://github.com/VAST-AI-Research/TripoSplat ts; mkdir -p ck cik; H=https://huggingface.co/VAST-AI/TripoSplat/resolve/main
-          curl -sfL -o ck/dino.safetensors $H/clip_vision/dino_v3_vit_h.safetensors; curl -sfL -o ck/vae.safetensors $H/vae/flux2-vae.safetensors; curl -sfL -o ck/dit.safetensors $H/diffusion_models/triposplat_fp16.safetensors; curl -sfL -o ck/dec.safetensors $H/vae/triposplat_vae_decoder_fp16.safetensors; ls -la ck
+          curl -fL --retry 5 --retry-all-errors --retry-delay 10 -sS -o ck/dino.safetensors $H/clip_vision/dino_v3_vit_h.safetensors; curl -fL --retry 5 --retry-all-errors --retry-delay 10 -sS -o ck/vae.safetensors $H/vae/flux2-vae.safetensors; curl -fL --retry 5 --retry-all-errors --retry-delay 10 -sS -o ck/dit.safetensors $H/diffusion_models/triposplat_fp16.safetensors; curl -fL --retry 5 --retry-all-errors --retry-delay 10 -sS -o ck/dec.safetensors $H/vae/triposplat_vae_decoder_fp16.safetensors; ls -la ck
           python kaynak/tools/lab/splat.py ${{ matrix.ad }} https://raw.githubusercontent.com/${{ github.repository }}/${{ inputs.kaynak }}/${{ matrix.ad }}.webp ${{ matrix.ayar }} cik
       - uses: actions/upload-artifact@v4
         with: { name: 's-${{ matrix.ad }}-${{ matrix.ayar }}', path: cik }

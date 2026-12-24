@@ -17,7 +17,11 @@ if 'b' in MOD:  # siyah arka plan parçalarını at: yalnız nesneyi ve hemen ç
 t=time.time();m=T.load_flow_model('ck/dit.safetensors',dtype=f);sure('yukle2',t)
 if N<8192:
     i=torch.arange(N) if 'p' in MOD else torch.randperm(8192,generator=torch.Generator().manual_seed(1))[:N].sort()[0];m.pos_pe=m.pos_pe[...,i,:].clone();m.q_token_length=N
-if 'q' in MOD:m=torch.ao.quantization.quantize_dynamic(m,{torch.nn.Linear},dtype=torch.qint8)
+if 'q' in MOD:  # nicemlenen Linear'da .weight bir işleve döner; mlp[0].weight.dtype okuyan gömücüler (zaman, seviye) özgün kalır
+    kor={n:s for n,s in m.named_modules() if n and type(s).__name__.endswith('Embedder')}
+    m=torch.ao.quantization.quantize_dynamic(m,{torch.nn.Linear},dtype=torch.qint8)
+    for n,s in sorted(kor.items(),key=lambda x:x[0].count('.')):
+        u,_,a=n.rpartition('.');setattr(m.get_submodule(u) if u else m,a,s)
 if 'y' in MOD:  # yönlendirme yalnız ilk yarıda: adım başına ikinci hesap kalkar
     es=T.FlowEulerCfgSampler._cfg_prediction;say=[0]
     def yari(self,mo,x,t,c,n,g):

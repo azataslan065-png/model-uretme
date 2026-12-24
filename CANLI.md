@@ -1,5 +1,5 @@
 # Gemini canlı takip
-Son yazı: **24.12 16:55** · sürüm `bf2609e` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 17:05** · sürüm `bf2609e` · gemini-3.6-flash · Gemini cevap vermedi, sonraki kayıtta yeniden denenecek
 
 Gemini bu turda 62 hareket ve 3 oyun denemesi yaptı. **12 kusur açık, 5 kusur düzelmiş.**
 

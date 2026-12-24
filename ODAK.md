@@ -1,3 +1,4 @@
+- Hamburgerde ısırık önceki sürümde arkada kalıyordu, şimdi bakılan yüzde açılıyor; dürbün çift yuvarlak; bildirim kutusu artık sekme çubuğunun üstünde. Otobüs/kamyon Yüksek ayarda ağır kurulumla yapılıyor.
 - **YENİ MOTOR (24.12 akşam):** APK'da "Üretim motoru: Yüksek" (TripoSplat) var; web sürümünde görünmez, sen web'i sınarken bunu göremezsin. Örnek çıktıları AZAT'a gönderildi.
 - Duruş düzeltme artık deriyi çekip uzatırsa geri alınır: başı ya da kuyruğu lastik gibi uzamış fotoğraf modeli görürsen KUSURDUR.
 - Kaplan, Jaguar ve Dişi aslan dörtnala yumuşatıldı. Hamburger ısırığı, dart oku, çalar saat, bovling, satranç, bardak dökme denemeleri yenilendi: tekrar dene. Alevli kas arabasında kaput hareketi kaldırıldı.

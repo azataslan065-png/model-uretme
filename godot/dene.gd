@@ -113,7 +113,9 @@ func kur() -> void:
 		"gez":
 			_gez_bas()
 		"bakma":
-			maske = _perde("shader_type canvas_item;uniform float en=0.5;void fragment(){vec2 p=(UV-vec2(.5,.42))*vec2(en,1.0);float d=length(p);COLOR=vec4(0,0,0,smoothstep(en*.44,en*.46,d));}")
+			maske = _perde("shader_type canvas_item;uniform float en=0.5;uniform float cift=0.0;void fragment(){vec2 p=(UV-vec2(.5,.42))*vec2(en,1.0);float r=en*mix(.46,.30,cift),d=min(length(p-vec2(cift*en*.18,0.0)),length(p+vec2(cift*en*.18,0.0)));COLOR=vec4(0,0,0,smoothstep(r*.96,r,d));}")
+			if "dürbün" in str(a.bilgi.get("ad", "")).to_lower():
+				maske.material.set_shader_parameter("cift", 1.0)
 			maske.visible = false
 			kare = _perde("shader_type canvas_item;uniform float k=0.0;void fragment(){COLOR=vec4(1,1,1,k);}")
 
@@ -745,6 +747,12 @@ func _isir_nokta() -> void:
 			for q in range(0, p.size(), maxi(1, p.size() / 1500)):
 				isir_n.append(t * p[q])
 
+func _isir_cevir(t: float) -> void:
+	for i in isir.size():
+		var w := Vector3(isir[i].x, isir[i].y, isir[i].z).rotated(Vector3.UP, t)
+		isir[i] = Vector4(w.x, w.y, w.z, isir[i].w)
+	_isir_yaz()
+
 func _isir() -> void:
 	# ekrandan bakılan yüzde yeni bir ısırık: kameradan nesneye ışın atıp yüzeye küre oyuk açar
 	if isir.size() >= 8:
@@ -753,7 +761,7 @@ func _isir() -> void:
 	var bk: Vector3 = (c - a.kam.global_position).normalized()
 	var sg: Vector3 = bk.cross(Vector3.UP).normalized()
 	var ust: Vector3 = sg.cross(bk)
-	var yer: Vector2 = [Vector2(0.72, 0.35), Vector2(-0.7, 0.3), Vector2(0.45, 0.62), Vector2(-0.35, 0.66), Vector2(0.1, 0.3), Vector2(0.8, -0.1), Vector2(-0.8, -0.1), Vector2(0, 0.7)][isir.size()]
+	var yer: Vector2 = [Vector2(0.55, 0.35), Vector2(-0.6, 0.3), Vector2(0.45, 0.62), Vector2(-0.35, 0.66), Vector2(0.1, 0.3), Vector2(0.8, -0.1), Vector2(-0.8, -0.1), Vector2(0, 0.7)][isir.size()]
 	var en: float = max(a.eni, a.boy) * 0.5
 	var he: Vector3 = c + sg * yer.x * en + ust * yer.y * max(a.yuk * 0.5, en * 0.35)
 	var iyi := 1e9
@@ -761,12 +769,15 @@ func _isir() -> void:
 	var td: Transform3D = g.global_transform
 	for v in isir_n:
 		var w: Vector3 = td * v
-		var d: float = (w - he).length() + max(0.0, (w - c).dot(bk)) * 0.4
+		var f: Vector3 = w - he
+		var dr: float = f.dot(bk)
+		var d: float = (f - bk * dr).length() * 1.6 + dr      # ışına yakın noktaların kameraya en yakını
 		if d < iyi:
 			iyi = d
 			no = w
 	isir.append(Vector4(no.x, no.y, no.z, max(en * 0.34, a.yuk * 0.16)))
 	_isir_yaz()
+	tut = 0.3
 	_cal(1500, 0.25, "cirp")
 
 # ---- her kare ----
@@ -800,10 +811,7 @@ func adim(dt: float) -> void:
 			g.rotation.y += v.x * dt * 2.2
 			if tip == "yemek":
 				if v.length() > 0.1 and isir.size():     # ısırıklar nesneyle döner
-					for i in isir.size():
-						var w := Vector3(isir[i].x, isir[i].y, isir[i].z).rotated(Vector3.UP, v.x * dt * 2.2)
-						isir[i] = Vector4(w.x, w.y, w.z, isir[i].w)
-					_isir_yaz()
+					_isir_cevir(v.x * dt * 2.2)
 			elif tip == "bitki":
 				ruzgar = lerp(ruzgar, ruz_h, dt * 1.6)
 				buyu = lerp(buyu, buyu_h, dt * 1.2)

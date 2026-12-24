@@ -36,7 +36,9 @@ final class Motor2 {
     private static final String KAYNAK = BuildConfig.MOTOR2;
     private static final String[] AG = { "goz_4", "renk_8", "kosul_8", "adim_4", "agac_8", "nokta_8" };
     private static final long[] MB = { 509, 132, 30, 249, 76, 257 };
-    private static final int N = 4096, P = 4096, B = 1024;
+    private static final int P = 4096, B = 1024;
+    private static final String[] AGB = { "adim_4_b", "agac_8_b", "nokta_8_b" };   // 8192 parçalı kurulum: yalnız çizge, ağırlıklar ortak
+    private int N = 4096;
     private final Activity a;
     private final WebView w;
     private final File k;
@@ -77,6 +79,16 @@ final class Motor2 {
             sonuc = null; env = OrtEnvironment.getEnvironment();
             JSONObject o = uret(g, Math.max(4, Math.min(20, adim)), tohum);
             bildir(o.put("t", "bitti"));
+        });
+    }
+    /* agir: 8192 parça. Süre ve bellek artar; kamyon, otobüs gibi iri ve ayrıntılı nesneler için. */
+    @JavascriptInterface public void hesaplaAgir(String b64, int adim, int tohum) {
+        baslat(() -> {
+            byte[] g = Base64.decode(b64, Base64.DEFAULT);
+            if (g.length != 3 * B * B) throw new Kul("Fotoğraf hazırlanamadı.");
+            for (String s : new String[]{ "adim_4_b.onnx", "adim_4_b.onnx.data", "agac_8_b.onnx", "nokta_8_b.onnx" }) al(s, -1, 0, 35);
+            sonuc = null; env = OrtEnvironment.getEnvironment(); N = 8192;
+            try { bildir(uret(g, Math.max(4, Math.min(20, adim)), tohum).put("t", "bitti")); } finally { N = 4096; }
         });
     }
     @JavascriptInterface public void iptal() { dur = true; synchronized (kilit) { if (kosu != null) try { kosu.setTerminate(true); } catch (Exception ignored) { } } }
@@ -206,7 +218,7 @@ final class Motor2 {
         try (OrtSession.SessionOptions o = new OrtSession.SessionOptions()) {
             o.setIntraOpNumThreads(Motor.cekirdek()); o.setInterOpNumThreads(1); o.setExecutionMode(OrtSession.SessionOptions.ExecutionMode.SEQUENTIAL);
             o.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT); o.setCPUArenaAllocator(false); o.setMemoryPatternOptimization(false);
-            return env.createSession(new File(k, AG[i] + ".onnx").getAbsolutePath(), o);
+            return env.createSession(new File(k, (N == 8192 && i > 2 ? AGB[i - 3] : AG[i]) + ".onnx").getAbsolutePath(), o);
         }
     }
 

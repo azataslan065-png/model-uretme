@@ -36,3 +36,8 @@ AZAT (24.12 14:46): "Tripo gibi uygulamalar bunu yapabiliyorken bizimki niye zay
 5. **Oyun denemesi:** her nesne kendi işini yapar (`6_nesne_denemesi_*.jpg`): kılıç savrulur, bardak dolup dökülür, lamba yanar, top şutlanır. İlgisiz ya da işe yaramayan düğme KUSUR. "Fırlat" düğmesi olmamalı.
 6. `5c_durus_ve_yon_olcumu.txt` içindeki her ŞÜPHELİ satırı levhada bul, tek tek doğru mu yanlış mı söyle.
 7. Raporun başına en kötü 10 modeli yaz. Hiç kusur bulamadıysan hangi levhalara baktığını say.
+
+## Fotoğraf motoru: iki ayar var
+- `yeni_motor_<ad>.jpg`: telefondaki APK'nın **Yüksek** ayarı (en solda fotoğraf, sonra 8 yön). Fotoğraftan üretim için asıl bunlara puan ver; AZAT'ın "Tripo gibi olsun" isteğinin karşılığı budur.
+- `<ad>.jpg`: **Hızlı** ayar (web ve eski telefonlar). Kusurlarını yaz ama iki ayarı birbirine karıştırma, ayrı ayrı değerlendir.
+- Fotoğrafta zaten kesik olan parçanın (ayak, ön teker) eksikliğini "fotoğrafta yok" diye belirt.

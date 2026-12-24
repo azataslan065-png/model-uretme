@@ -75,3 +75,4 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 
 - [x] 13. YENİ MOTOR (24.12): TripoSplat 4 bit, 4096 parça, 10 adım (helikopter/uçak/motosiklet 16). Ağ dosyaları: sürüm `motor-2` (`motor2-yayin.yml`). Android: `Motor2.java`; sayfa: `yerel3b.js` (kal 'yuksek'), `nokta.js` (nokta bulutu → hacim, kamera uzaklığı ve bakışım eşleme). Emülatörde uçtan uca geçti (1455 sn, 2,5 GB). Dolap/fırın/otobüs/kamyon/tren → Hızlı motor.
 - [ ] 13b. Gerçek telefonda süre ve bellek ölçümü (AZAT). 8192 parçalı başvuru: Splat çalıştırması 51615737164 → `veri-splat`
+- [x] 14. 8192 parçalı ağır kurulum (otobüs, kamyon, tren): `adim_4_b/agac_8_b/nokta_8_b` motor-2 sürümünde, ağırlıklar ortak (ek indirme 35 MB). ARM 4 çekirdek ~27 dk, 2,7 GB.

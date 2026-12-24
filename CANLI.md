@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 13:11** · sürüm `023fbe2` ·  · sürüyor, sayfayı yenile
+Son yazı: **24.12 13:12** · sürüm `023fbe2` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 0 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 4 hareket ve 1 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 Henüz yok.
@@ -23,6 +23,12 @@ Henüz yok.
 - 🟠 **Ekskavatör · oyun:** SOL PALET ve SAĞ PALET kolları aynı anda eşit biçimde tam ileri konuma getirilmesine rağmen (6 km/s) araç düz gitmek yerine adım 1 ortasında sola (~90 derece), adım 1 sonunda sağa (~180 derece) dönüyor. [görüntü](canli/20261224-1128/g66.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Eski kırmızı traktör Sürüş · [görüntü](canli/20261224-1311/g5.jpg)
+  - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-1311/g4.jpg)
+  - ▶️ Kılıçlı şövalye Kılıç sallama · [görüntü](canli/20261224-1311/g3.jpg)
+  - 🎮 Ekskavatör  · [görüntü](canli/20261224-1311/g2.jpg)
+  - ▶️ Viking zırhı Saldırı · [görüntü](canli/20261224-1311/g1.jpg)
+- **13:11** Ilk turda acik kusurlardan Viking zirhi Saldiri, Kilicli sovalye Kilic sallama, Eski kirmizi traktor Surus, Ekskavator oyun dugme duzeni ve yeni degistirilen Kaplan Yurume hareketlerini inceliyorum.
 
 ---
 Bu sayfayı Gemini'nin cevapları doldurur; Claude metne dokunmaz.

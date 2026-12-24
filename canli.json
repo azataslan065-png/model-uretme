@@ -46,51 +46,6 @@
    "yol": "canli/20261224-0505/g13.jpg"
   },
   {
-   "model": "Oymalı sandık",
-   "hareket": "Kapak açılır",
-   "kusur": "Kapak açılırken arka menteşelerden koparak havaya yükselme kusuru giderilmiş, kapak sandığın arkasına bağlı olarak dönüyor.",
-   "onem": "yuksek",
-   "goruntu": "g3",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1128/g3.jpg"
-  },
-  {
-   "model": "BMX bisiklet",
-   "hareket": "Sürüş",
-   "kusur": "Ön ve arka lastik ile sarı jant çemberleri %0-%100 karelerinin tümünde düzgün dairesel biçimini koruyor; önceki ezilme/yamulma kusuru düzeldi.",
-   "onem": "yuksek",
-   "goruntu": "g31",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1128/g31.jpg"
-  },
-  {
-   "model": "Askerî helikopter",
-   "hareket": "Pervane dönüşü",
-   "kusur": "Arka kuyruk pervanesi %0, %25, %50, %75 ve %100 karelerinde açıkça farklı açılarda dönüyor; sabit kalma kusuru düzeldi.",
-   "onem": "dusuk",
-   "goruntu": "g33",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1128/g33.jpg"
-  },
-  {
-   "model": "Kaplan",
-   "hareket": "Yürüme",
-   "kusur": "Yeni ayakta duran kaplan modelinde göğüs-ön bacak arasındaki siyah yırtık şerit ve iç içe geçen arka bacak deformasyonu giderilmiş.",
-   "onem": "yuksek",
-   "goruntu": "g36",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1128/g36.jpg"
-  },
-  {
-   "model": "Kırmızı spor araba",
-   "hareket": "Sürüş",
-   "kusur": "Geniş yan kadrajda jant kollarının dairesel rijit biçimini koruyarak döndüğü, değişimin yansıma/ışık kaynaklı olduğu doğrulandı; şekil bozulması yok.",
-   "onem": "yuksek",
-   "goruntu": "g37",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1128/g37.jpg"
-  },
-  {
    "model": "Eski kırmızı traktör",
    "hareket": "Sürüş",
    "kusur": "Sürüş sırasında arka tekerlek jant göbeği ve lastiğin tam ortasından geçen sabit dikey kesik/ek çizgisi %0-%100 karelerinin tümünde jantı iki uyumsuz parçaya bölmeye devam ediyor.",
@@ -107,33 +62,6 @@
    "goruntu": "g39",
    "durum": "acik",
    "yol": "canli/20261224-1128/g39.jpg"
-  },
-  {
-   "model": "Kadın şövalye",
-   "hareket": "Kılıç",
-   "kusur": "Modelin hareket listesinden 'Kılıç' ve 'Kılıç sallama' animasyonları tamamen kaldırılarak kılıçsız sallama hatası giderildi.",
-   "onem": "yuksek",
-   "goruntu": "g42",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1128/g42.jpg"
-  },
-  {
-   "model": "Kadın şövalye",
-   "hareket": "Kılıç sallama",
-   "kusur": "Modelin hareket listesinden 'Kılıç sallama' kaldırılmış; model artık boş elle kılıç sallamıyor.",
-   "onem": "yuksek",
-   "goruntu": "g42",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1128/g42.jpg"
-  },
-  {
-   "model": "Gri buzdolabı",
-   "hareket": "Üst kapı açılır",
-   "kusur": "Kapı açılırken aniden siyaha dönme ve yüzey hatası giderilmiş; kapı kanadı ve kulpu düzgün biçimde açılıyor.",
-   "onem": "dusuk",
-   "goruntu": "g44",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1128/g44.jpg"
   },
   {
    "model": "Klasik motosiklet",
@@ -172,5 +100,5 @@
    "yol": "canli/20261224-1128/g66.jpg"
   }
  ],
- "sha": "b90d420"
+ "sha": "023fbe2"
 }

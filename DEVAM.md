@@ -35,6 +35,11 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 - [ ] 11d. Telefonda kök APK denemesi: süre, açılıştaki insan yeşil mi (emülatörde yeşildi)
 - [ ] 9. Onaydan sonra kök ve APK güncellensin (köktekinde eski bulut bölümü duruyor)
 - [x] 8. Onayla kök sürüm ve APK (2026-12-22)
+- [x] 12. AZAT'ın 6 görevi (23.12 14:38): hareket kütüphanesi, yüz/kafa, yeni arayüz, hız ayarları, ek ayarlar, 584 hazır model; hepsi testte
+- [x] 12b. Türe özel yürüyüş, duruş, oyun düğmeleri (`turler.js`, `canli.js`); tankta tek namlu, ikinci yüz, sandık menteşesi, süslü geniş çekmece, DAE/GLTF hareket yükleme
+- [ ] 12c. Gemini denetimi: 24.12 05:52'de günlük kota doldu (429). Kota yenilenince `denetim.yml` ve `canli.yml` yeniden çalıştırılacak, bulgular görüntüden doğrulanacak
+- [ ] 12d. Kalan foto kusurları: tabaklı fincan yamuk, köşeli fener yuvarlak, kesik teker/ayak eksik, çanta sapı, telefon ahizesi
+- [ ] 12e. AZAT onaylarsa kök web + kök APK
 ## Notlar / kararlar
 - Hazır hayvan ve eşya modelleri kaldırıldı (AZAT istedi); canlıları Claude tasarlar.
 - AZAT'a tek başına HTML gönderme: Claude'a bağlanamıyor, yanlış sürümü denemesine yol açtı.

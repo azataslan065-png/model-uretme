@@ -55,7 +55,10 @@ public class MotorIs extends Service {
     private int N = 4096, seviye = 0;
     private File k, j;
     private final ExecutorService is = Executors.newSingleThreadExecutor();
-    private volatile boolean dur, mesgul;
+    private volatile boolean dur, mesgul, sonSoz;   // sonSoz: işin sonucu bildirildi, süreç kapanmak üzere
+    private String sirada;
+    private int sonNo;
+    private static int yasayan;
     private OrtSession.RunOptions kosu;
     private final Object kilit = new Object();
     private OrtEnvironment env;
@@ -72,31 +75,31 @@ public class MotorIs extends Service {
     static void koy(File f, byte[] b) throws IOException { File g = new File(f.getPath() + ".g"); try (FileOutputStream o = new FileOutputStream(g)) { o.write(b); } if (!g.renameTo(f)) throw new IOException("kayıt"); }
 
     @Override public void onCreate() {
-        super.onCreate(); k = kok(this); j = isk(this); j.mkdirs();
+        super.onCreate(); yasayan++; k = kok(this); j = isk(this); j.mkdirs();
         if (Build.VERSION.SDK_INT >= 26) { NotificationChannel c = new NotificationChannel("motor", "Model üretimi", NotificationManager.IMPORTANCE_LOW); c.setShowBadge(false); ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).createNotificationChannel(c); }
         Thread t = new Thread(() -> { while (true) { if (mesgul) try { File h = new File(j, "kalp"); if (!h.exists()) h.createNewFile(); h.setLastModified(System.currentTimeMillis()); } catch (Exception ignored) { } try { Thread.sleep(1500); } catch (InterruptedException e) { return; } } });
         t.setDaemon(true); t.start();
     }
     @Override public IBinder onBind(Intent i) { return new Binder(); }
     @Override public int onStartCommand(Intent i, int f, int no) {
-        String ne = i == null ? "" : String.valueOf(i.getStringExtra("ne"));
-        if (ne.equals("iptal")) { dur = true; synchronized (kilit) { if (kosu != null) try { kosu.setTerminate(true); } catch (Exception ignored) { } } if (!mesgul) son(); return START_NOT_STICKY; }
+        sonNo = no; String ne = i == null ? "" : String.valueOf(i.getStringExtra("ne"));
+        if (ne.equals("iptal")) { dur = true; synchronized (kilit) { if (kosu != null) try { kosu.setTerminate(true); } catch (Exception ignored) { } } sirada = null; if (!mesgul) son(); return START_NOT_STICKY; }
         try { Notification b = bildirim("Hazırlanıyor", 0); if (Build.VERSION.SDK_INT >= 34) startForeground(BILDIRIM, b, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE); else startForeground(BILDIRIM, b); } catch (Exception e) { Log.w("Motor2", "ön plan", e); }
-        if (mesgul) return START_NOT_STICKY;
-        mesgul = true; dur = false;
+        synchronized (this) { if (mesgul) { if (sonSoz) sirada = ne; return START_NOT_STICKY; } mesgul = true; sonSoz = false; dur = false; }
         try { uyan = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "model:uretim"); uyan.setReferenceCounted(false); uyan.acquire(3L * 3600000); } catch (Exception ignored) { }
-        is.execute(() -> { calis(ne); mesgul = false; new File(j, "kalp").delete(); try { uyan.release(); } catch (Exception ignored) { } son(); });
+        is.execute(() -> { for (String n = ne; n != null; ) { calis(n); synchronized (this) { n = sirada; sirada = null; if (n == null) mesgul = false; else { sonSoz = false; dur = false; } } } new File(j, "kalp").delete(); try { uyan.release(); } catch (Exception ignored) { } son(); });
         return START_NOT_STICKY;
     }
-    private void son() { try { if (Build.VERSION.SDK_INT >= 24) stopForeground(STOP_FOREGROUND_REMOVE); } catch (Exception ignored) { } stopSelf(); }
+    private void son() { try { if (Build.VERSION.SDK_INT >= 24) stopForeground(STOP_FOREGROUND_REMOVE); } catch (Exception ignored) { } stopSelf(sonNo); }
     /* süreç kapanınca kullandığı bellek hemen geri verilir */
-    @Override public void onDestroy() { super.onDestroy(); is.shutdownNow(); if (!mesgul) Process.killProcess(Process.myPid()); }
+    @Override public void onDestroy() { super.onDestroy(); yasayan--; is.shutdown(); new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> { if (yasayan == 0) Process.killProcess(Process.myPid()); }, 1200); }
 
     private void calis(String ne) {
         try {
             if (ne.equals("indir")) { indir(); bildir(new JSONObject().put("t", "indi")); }
             else {
-                JSONObject q = new JSONObject(String.valueOf(metin(new File(j, "istek.json"))));
+                String m = metin(new File(j, "istek.json")); if (m == null || new File(j, "bitti.json").exists()) return;   // iş bırakılmış ya da zaten bitmiş
+                JSONObject q = new JSONObject(m);
                 onceki(q);
                 N = q.getInt("n"); hazirla(N == 8192); env = OrtEnvironment.getEnvironment();
                 byte[] g = new byte[3 * B * B]; try (RandomAccessFile r = new RandomAccessFile(new File(j, "foto.rgb"), "r")) { r.readFully(g); }
@@ -367,7 +370,7 @@ public class MotorIs extends Service {
     private static String sure(long ms) { long s = ms / 1000; return s >= 90 ? Math.round(s / 60.0) + " dk" : s + " sn"; }
     private void ilerle(String m, double v) { try { bildir(new JSONObject().put("t", "is").put("m", m).put("v", v)); } catch (Exception ignored) { } long z = System.currentTimeMillis(); if (z - sonBildirim > 1500) { sonBildirim = z; try { ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).notify(BILDIRIM, bildirim(m, v)); } catch (Exception ignored) { } } }
     private void hata(String m, String ayr) { try { bildir(new JSONObject().put("t", "hata").put("kul", m).put("ayr", ayr)); } catch (Exception ignored) { } }
-    private void bildir(JSONObject o) { try { koy(new File(j, "durum.json"), o.put("no", System.nanoTime()).toString().getBytes(StandardCharsets.UTF_8)); } catch (Exception e) { Log.w("Motor2", "durum", e); } }
+    private void bildir(JSONObject o) { if (!"is".equals(o.optString("t"))) sonSoz = true; try { koy(new File(j, "durum.json"), o.put("no", System.nanoTime()).toString().getBytes(StandardCharsets.UTF_8)); } catch (Exception e) { Log.w("Motor2", "durum", e); } }
     private PendingIntent ac() { return PendingIntent.getActivity(this, 0, new Intent(this, Ana.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT); }
     @SuppressWarnings("deprecation") private Notification.Builder kur() { Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, "motor") : new Notification.Builder(this); return b.setSmallIcon(android.R.drawable.ic_menu_gallery).setContentIntent(ac()); }
     private Notification bildirim(String m, double v) { return kur().setContentTitle("Model üretiliyor").setContentText(m).setProgress(100, (int) (v * 100), v <= 0).setOngoing(true).setOnlyAlertOnce(true).build(); }

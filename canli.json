@@ -152,6 +152,15 @@
    "goruntu": "g15",
    "durum": "acik",
    "yol": "canli/20261224-1434/g15.jpg"
+  },
+  {
+   "model": "Viking zırhı",
+   "hareket": "El sallama",
+   "kusur": "%25, %50 ve %75 karelerinde sağ kol kalkıp sol kol bele/göğse giderken göğüs pul zırhının ortasında ve sol yanında dokular sivri üçgen şeritler hâlinde gerilip yırtılıyor; aynı karelerde sol el/eldiven göğüs zırhı ve çapraz deri kayışın içine gömülüyor.",
+   "onem": "yuksek",
+   "goruntu": "g20",
+   "durum": "acik",
+   "yol": "canli/20261224-1434/g20.jpg"
   }
  ],
  "sha": "99a5916"

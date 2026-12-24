@@ -1,9 +1,10 @@
 # Gemini canlı takip
-Son yazı: **24.12 14:38** · sürüm `99a5916` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 14:39** · sürüm `99a5916` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 20 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 7 kusur düzelmiş.**
+Gemini bu turda 24 hareket ve 1 oyun denemesi yaptı. **2 kusur açık, 7 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
+- 🔴 **Viking zırhı · El sallama:** %25, %50 ve %75 karelerinde sağ kol kalkıp sol kol bele/göğse giderken göğüs pul zırhının ortasında ve sol yanında dokular sivri üçgen şeritler hâlinde gerilip yırtılıyor; aynı karelerde sol el/eldiven göğüs zırhı ve çapraz deri kayışın içine gömülüyor. [görüntü](canli/20261224-1434/g20.jpg)
 - 🟡 **Kılıçlı şövalye · Kılıç sallama:** %60 ve özellikle %75 karelerinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası parmaklarla kavranmıyor, elin avuç/bilek kenarına yaslı duruyor ve %75'te kılıç ucu bele doğru yöneliyor. [görüntü](canli/20261224-1434/g15.jpg)
 
 ## Düzeldiğini gördükleri
@@ -27,6 +28,12 @@ Gemini bu turda 20 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 7 kusur 
 - 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor. [görüntü](canli/20261224-1311/g73.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - 🎮 Kaplan  · [görüntü](canli/20261224-1434/g25.jpg)
+  - ▶️ Beyaz kartal Yürüme · [görüntü](canli/20261224-1434/g24.jpg)
+  - ▶️ Klasik motosiklet Viraja yatma · [görüntü](canli/20261224-1434/g23.jpg)
+  - ▶️ Sarı taksi Direksiyon · [görüntü](canli/20261224-1434/g22.jpg)
+  - ▶️ Kırmızı spor araba Direksiyon · [görüntü](canli/20261224-1434/g21.jpg)
+- **14:38** g20'de Viking zırhı El sallama hareketinde (%25-%75) göğüs pul zırhının ortasında/solunda sivri şeritler halinde gerilme-yırtılma ve sol elin göğüs zırhı/kemer kayışı içine girdiği görüldü. g19 ile Taş çerçeveli eski pencerenin model listesinden çıkarıldığı doğrulandı. g16-g17'de aci alanı yazılmadığı için ön açı geldi; bu turda aci parametresini ekleyerek Kırmızı spor araba, Sarı taksi, Klasik motosiklet (yer düzlemi/yan ayak kontrolü), Beyaz kartal (Yürüme yan açı) ve Kaplan oyun modunu test ediyorum.
   - ▶️ Viking zırhı El sallama · [görüntü](canli/20261224-1434/g20.jpg)
   - ▶️ Taş çerçeveli eski pencere Vitrin dönüşü · açılmadı
   - ▶️ Klasik motosiklet Viraja yatma · [görüntü](canli/20261224-1434/g18.jpg)

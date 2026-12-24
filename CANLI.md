@@ -1,10 +1,11 @@
 # Gemini canlı takip
-Son yazı: **24.12 04:03** · sürüm `8c473a6` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 04:04** · sürüm `8c473a6` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 10 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 4 kusur düzelmiş.**
+Gemini bu turda 15 hareket ve 0 oyun denemesi yaptı. **2 kusur açık, 4 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🟠 **Kemerli ahşap kapı · Kapı açılır:** Ortada iki ayrı kulp ve dikey bölme bulunan çift kanatlı görünümlü kapı hâlâ iki ayrı kanat gibi açılmak yerine tek parça halinde sol menteşeden açılıyor. [görüntü](canli/20261224-0402/g5.jpg)
+- 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan (%50) ve yandan (%25, %75) görünümlerde pencere boşluğunun iç duvar yüzeyi tek taraflı/yırtık görünüyor; koyu iç yüzey arkaya doğru taşarak boşluklar oluşturuyor. [görüntü](canli/20261224-0402/g6.jpg)
 
 ## Düzeldiğini gördükleri
 - 🔴 **Büyük kale kapısı · Sol kapı açılır:** Sol kapı kanadı açılırken dış kemerli ahşap çerçeve artık sabit kalıyor ve kanat çerçeveden ayrı biçimde düzgün açılıyor. [görüntü](canli/20261224-0402/g1.jpg)
@@ -13,7 +14,6 @@ Gemini bu turda 10 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 4 kusur 
 - 🔴 **Büyük demir kapı · Sol kapı açılır:** Sol kapı kanadı açılırken kilit ve sürgü mekanizması sağ kapı kanadına bağlı biçimde yerinde kalıyor, havada asılı parça oluşmuyor. [görüntü](canli/20261224-0402/g4.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
-- 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan görünümde (%50) pencere boşluğunun iç yanları ve arka duvar yüzeyi bozuk/tek taraflı görünüyor; koyu iç yüzey çerçeveden dışarı taşıyor. [görüntü](canli/20261224-0308/g63.jpg)
 - 🔴 **Kırmızı spor araba · Sürüş:** Tekerlek dönerken metalik jant yüzeyi ve kolları dalgalanıp bükülerek şekli bozuluyor. [görüntü](canli/20261224-0308/g26.jpg)
 - 🔴 **Eski kırmızı traktör · Sürüş:** Tekerlekler dönerken ön ve arka jant göbeklerinin ortasından diklemesine sabit bir kesik çizgi geçiyor ve jant yüzeyi iki uyumsuz yarıya bölünüyor. [görüntü](canli/20261224-0308/g28.jpg)
 - 🔴 **Velociraptor · Oyun modu:** BAK çemberi sağa kaydırıldığında zemin tamamen kayboluyor, ağaçlar ve dinozor havada görünüyor; Bakış düğmesine basılsa da zemin geri gelmiyor. [görüntü](canli/20261224-0308/g8.jpg)
@@ -26,6 +26,12 @@ Gemini bu turda 10 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 4 kusur 
 - 🟡 **Askerî helikopter · Pervane dönüşü:** Ana pervane dönerken arka kuyruk pervanesi tüm karelerde tamamen sabit kalıyor. [görüntü](canli/20261224-0308/g52.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Kadın şövalye Kılıç sallama · [görüntü](canli/20261224-0402/g15.jpg)
+  - ▶️ Viking savaşçı Saldırı · [görüntü](canli/20261224-0402/g14.jpg)
+  - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-0402/g13.jpg)
+  - ▶️ Eski kırmızı traktör Sürüş · [görüntü](canli/20261224-0402/g12.jpg)
+  - ▶️ Kırmızı spor araba Sürüş · [görüntü](canli/20261224-0402/g11.jpg)
+- **04:04** Taş çerçeveli eski pencere arka/yan görünümlerde hâlâ bozuk. Önceki turda açı belirtmediğim araba, traktör ve helikopteri bu turda yan açıdan (90 derece) ve tekerlek/kuyruk pervanesi odaklı yakından istiyorum; ayrıca Viking savaşçıyı yan açıdan ve Kadın şövalye Kılıç hareketini kontrol ediyorum.
   - ▶️ Viking savaşçı Saldırı · [görüntü](canli/20261224-0402/g10.jpg)
   - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-0402/g9.jpg)
   - ▶️ Eski kırmızı traktör Sürüş · [görüntü](canli/20261224-0402/g8.jpg)

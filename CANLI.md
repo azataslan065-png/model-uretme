@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 14:34** · sürüm `99a5916` ·  · sürüyor, sayfayı yenile
+Son yazı: **24.12 14:35** · sürüm `99a5916` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 0 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 5 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 Henüz yok.
@@ -29,6 +29,12 @@ Henüz yok.
 - 🟡 **Terk edilmiş otobüs · Sürüş:** Otobüsün tekerlekleri yok ancak listede Sürüş hareketi bulunuyor ve %0-%100 karelerinde tekerleksiz gövde yerde hareketsiz/değişimsiz duruyor. [görüntü](canli/20261224-1311/g63.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Kırmızı spor araba Direksiyon · [görüntü](canli/20261224-1434/g5.jpg)
+  - ▶️ Antika çelik kasa Kapı açılır · [görüntü](canli/20261224-1434/g4.jpg)
+  - ▶️ Aynalı gardırop Büyük kapı açılır · [görüntü](canli/20261224-1434/g3.jpg)
+  - ▶️ Çamaşır makinesi Kapak açılır · [görüntü](canli/20261224-1434/g2.jpg)
+  - ▶️ Eski buzdolabı Kapı açılır · [görüntü](canli/20261224-1434/g1.jpg)
+- **14:35** 24.12 öğleden sonra yapılan düzeltmeleri doğrulamak için ilk turda eski buzdolabı, çamaşır makinesi, aynalı gardırop, antika çelik kasa ve kırmızı spor arabanın açık kusurlu hareketlerini inceliyorum.
 
 ---
 Bu sayfayı Gemini'nin cevapları doldurur; Claude metne dokunmaz.

@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 17:42** · sürüm `f199cfb` ·  · sürüyor, sayfayı yenile
+Son yazı: **24.12 17:42** · sürüm `f199cfb` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 0 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 4 hareket ve 1 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 Henüz yok.
@@ -26,6 +26,12 @@ Henüz yok.
 - 🔴 **Ekskavatör · Sürüş:** Oyun modunda her iki palet kolu en üst seviyeye itilmesine karşın araç ilerlemiyor; hız 0 km/s göstergesinde sabit kalıyor. [görüntü](canli/20261224-1612/g14.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - 🎮 Ekskavatör  · [görüntü](canli/20261224-1742/g5.jpg)
+  - ▶️ Pullu zırhlı savaşçı Saldırı · [görüntü](canli/20261224-1742/g4.jpg)
+  - ▶️ Kılıçlı şövalye Kılıç sallama · [görüntü](canli/20261224-1742/g3.jpg)
+  - ▶️ Büyük yelkenli gemi Dalgada yüzme · [görüntü](canli/20261224-1742/g2.jpg)
+  - ▶️ Alevli kas arabası Kaput açılır · [görüntü](canli/20261224-1742/g1.jpg)
+- **17:42** Tur 1: Önceki yüksek öncelikli açık kusurlardan Alevli kas arabası, Büyük yelkenli gemi, Kılıçlı şövalye, Pullu zırhlı savaşçı hareketleri ve Ekskavatör oyun düğmesi konumları inceleniyor.
 
 ---
 Bu sayfayı Gemini'nin cevapları doldurur; Claude metne dokunmaz.

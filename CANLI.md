@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 03:26** · sürüm `5dd99d9` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 03:30** · sürüm `5dd99d9` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 38 hareket ve 5 oyun denemesi yaptı. **9 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 43 hareket ve 5 oyun denemesi yaptı. **10 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Pervazlı oda kapısı · Kapı açılır:** Kapı açılırken kapı kolu kanatla birlikte hareket etmeyip sağ pervazda havada asılı kalıyor, kanat üzerindeki kol kaybolup yerinde delik kalıyor. [görüntü](canli/20261224-0308/g7.jpg)
@@ -13,11 +13,18 @@ Gemini bu turda 38 hareket ve 5 oyun denemesi yaptı. **9 kusur açık, 0 kusur 
 - 🔴 **Büyük demir kapı · Sol kapı açılır:** Sol kapı kanadı açıldığında kapı ortasındaki kilit ve sürgü mekanizması kanatla birlikte dönmeyip iki kapı arasında havada asılı kalıyor. [görüntü](canli/20261224-0308/g30.jpg)
 - 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
 - 🔴 **Eski kırmızı traktör · Sürüş:** Tekerlekler dönerken ön ve arka jant göbeklerinin ortasından diklemesine kesik çizgi geçiyor ve jant yüzeyi ikiye bölünerek deforme oluyor. [görüntü](canli/20261224-0308/g28.jpg)
+- 🔴 **Viking savaşçı · Saldırı:** Saldırı sırasında sol kol ve metal kolçak ahşap kalkanın içinden geçerek ön yüzüne çıkıyor, kalkan gövdeyle iç içe giriyor ve balta sağ omuz arkasına saplı şekilde sabit kalıyor. [görüntü](canli/20261224-0308/g36.jpg)
 
 ## Düzeldiğini gördükleri
 Henüz yok.
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Velociraptor Bekleme · [görüntü](canli/20261224-0308/g48.jpg)
+  - ▶️ Zürafa Dörtnala · [görüntü](canli/20261224-0308/g47.jpg)
+  - ▶️ Benekli inek Dörtnala · [görüntü](canli/20261224-0308/g46.jpg)
+  - ▶️ Ferforje bahçe kapısı Kapı açılır · [görüntü](canli/20261224-0308/g45.jpg)
+  - ▶️ Sığınak kapısı Kapı açılır · [görüntü](canli/20261224-0308/g44.jpg)
+- **03:29** 12. tur: Viking savascida kalkanin govde/kolla ic ice gecmesi ve baltanin omuzda sabit kalmasi bulgulara eklendi. Yeni turlarda Siginak kapisi, Ferforje bahce kapisi, Benekli inek ve Zurafa dortnala kosulari ile Velociraptor hareket listesi inceleniyor.
   - ▶️ Gri buzdolabı Üst kapı açılır · [görüntü](canli/20261224-0308/g43.jpg)
   - ▶️ Büyük beyaz köpek balığı Yüzme · [görüntü](canli/20261224-0308/g42.jpg)
   - ▶️ Kanatlı ejderha Bekleme · [görüntü](canli/20261224-0308/g41.jpg)

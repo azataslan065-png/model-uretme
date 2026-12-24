@@ -344,3 +344,14 @@ Arayüz, Mixamo hareket/indirme ayarları, hazır modeller, cansız parça bulma
 Arayüz, açılır kapanır menüler, çubuk koruması, hız/Mixamo indirme seçenekleri, ek ayarlar ve Godot türe göre kontroller büyük ölçüde geçmiş ve sağlam çalışıyor; fil ve kaplumbağadan Zıpla kaldırılmış, deve rahvan yürüyüşü ve farklı canlı tempoları uygulanmış. Ancak iş henüz bitmiş değil: tek fotoğraftan 3B üretimde ciddi kusurlar sürüyor (taç haçı kayıp/yumurta gibi, telefon ahizesi silinmiş, fener yuvarlak silindir olmuş, fincan eğik/erimiş, fırın ince/lekeli, aslan 90°/270° kâğıt gibi, taze_kamera arkası simsiyah, taze_ayakkabi arkası erimiş, otobus4 teker:0). Ayrıca dörtnala koşan kaplan/jaguarda arka bacak/karın ezilmesi, tüm canlıların yürüyüş karelerinin henüz kontrol edilmemiş olması, bozuk hazır modeller (Köknar ağacı, Muz), bildirim balonunun Oyunda dene düğmesini kapatması ve Godot üst yazı kontrastının zayıf olması düzeltilmeli.
 
 [Ayrıntılı rapor ve görüntüler](20261224-1532-99a5916)
+
+
+---
+
+## 🔵 Gemini denetledi · 24.12 17:22
+
+**5 geçti, 8 kaldı, 2 bakılamadı**
+
+GENEL KARAR: KALDI. En kötü 10 model: 1) taze_dinozor (erimış halka/kaos), 2) taze_tank (metal parça çizme sanıldı, ince levha), 3) fincan (yatık, kulp/kaşık erimiş, kahve taşıyor), 4) minibus5 (ön teker yok, ön pencereler diş gibi uzamış), 5) c_tac2 (haç kayıp, kapalı kutu), 6) Satranç takımı (oyunda Kaldır/bırak 90° dikey çeviriyor), 7) c_telefon1 (ahize kayıp, arka kömür), 8) Kaplan (dörtnala arka bacak/karın yırtılıyor), 9) heli6 (pervane kırık, iniş takımı yok), 10) taze_caydanlik (DIESEL PROPANE yazısı arkada tekrarlı ve yanlara sızmış). Olumlu yanlar: Fırlat düğmesi kaldırılmış, Mixamo/hız/indirme seçenekleri ve 577 hazır model çalışıyor, aslan6 da çift yüz sorunu çözülmüş, kamyon2 yazıları iki yanda düzgün, taze_koltuk çok temiz. Ancak fotoğraf kalite sorunları, donuk kuş/dinozor yürümeleri, Kaplan yırtılması, Fil bilek yamulması, Dambıl ve heykel yön kusurları, oyun denemesi hataları (Hamburger, Dart, Kupa, Bovling, Satranç) ve tost çakışması nedeniyle sürüm geçemez.
+
+[Ayrıntılı rapor ve görüntüler](20261224-1722-bf2609e)

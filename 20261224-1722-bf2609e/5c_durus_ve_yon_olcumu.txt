@@ -1,0 +1,77 @@
+Her satır: ad | tür | en simetrik dönüş açısı, o açıdaki ve şimdiki simetri | ayrı parça | boyun-baş ve kuyruk sapması. Boş liste = şüpheli yok.
+ŞÜPHELİ Fok heykeli | tas | [9, 0.98, 0.75] | gövde 9° yana dönük
+ŞÜPHELİ Kedi heykeli | tas | [-9, 0.94, 0.68] | gövde -9° yana dönük
+ŞÜPHELİ Kobra heykeli | tas | [-54, 0.95, 0.81] | 2 ayrı parça
+ŞÜPHELİ Mermer büst | tas | [27, 0.97, 0.57] | gövde 27° yana dönük
+ŞÜPHELİ Peçeli baykuş heykeli | tas | [45, 0.93, 0.46] | gövde 45° yana dönük
+ŞÜPHELİ Özgürlük Heykeli | tas | [48, 0.93, 0.42] | gövde 48° yana dönük
+ŞÜPHELİ Doğum günü pastası | yemek | [-87, 1, 0.91] | 2 ayrı parça
+ŞÜPHELİ Konserve ve süt | yemek | [-90, 1, 0.42] | 3 ayrı parça
+ŞÜPHELİ Ahşap hoparlör | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Ahşap kova | esya | [0, 1.03, 0.99] | 2 ayrı parça
+ŞÜPHELİ Ahşap kuyruklu piyano | esya | [0, 0.92, 0.88] | 2 ayrı parça
+ŞÜPHELİ Ahşap masa | esya | [0, 1.04, 1] | 4 ayrı parça
+ŞÜPHELİ Ahşap merdiven | esya | [-90, 0.99, 0.53] | 2 ayrı parça
+ŞÜPHELİ Ahşap radyo | esya | [0, 0.79, 0.75] | 4 ayrı parça
+ŞÜPHELİ Ahşap çekiç | esya | [-90, 1, 0.86] | 2 ayrı parça
+ŞÜPHELİ Ansiklopedi takımı | esya | [0, 1.04, 1] | 3 ayrı parça
+ŞÜPHELİ Antika meç | esya | [0, 1.01, 0.97] | 2 ayrı parça
+ŞÜPHELİ Arp | esya | [-90, 1, 0.57] | 2 ayrı parça
+ŞÜPHELİ Balta | esya | [0, 1.04, 1] | 3 ayrı parça
+ŞÜPHELİ Basketbol potası | esya | [0, 1.04, 1] | 3 ayrı parça
+ŞÜPHELİ Beyzbol sopası | esya | [0, 1.04, 1] | 3 ayrı parça
+ŞÜPHELİ Boru lamba | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Dambıl | esya | [-45, 1, 0.01] | gövde -45° yana dönük, 2 ayrı parça
+ŞÜPHELİ Dart tahtası | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Deri bar taburesi | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Deri evrak çantası | esya | [0, 1, 0.96] | 2 ayrı parça
+ŞÜPHELİ Desenli koltuk | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Döküm soba | esya | [-24, 0.71, 0.43] | 2 ayrı parça
+ŞÜPHELİ Dürbün | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ El feneri | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ El radyosu | esya | [0, 0.84, 0.8] | 2 ayrı parça
+ŞÜPHELİ Eski mikrofon | esya | [-18, 0.76, 0.4] | 2 ayrı parça
+ŞÜPHELİ Güvenlik kamerası | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Kaykay | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Kurbağacık anahtarı | esya | [-90, 1, 0.67] | 2 ayrı parça
+ŞÜPHELİ Kırmızı ekmek kızartma makinesi | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Lastik çizme | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Mavi ofis koltuğu | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Mektuplu şişe | esya | [-90, 1, 0.86] | 2 ayrı parça
+ŞÜPHELİ Metal çalışma masası | esya | [0, 1.04, 1] | 4 ayrı parça
+ŞÜPHELİ Mikrodalga fırın | esya | [87, 0.74, 0.29] | 2 ayrı parça
+ŞÜPHELİ Moka demliği | esya | [0, 0.67, 0.63] | 3 ayrı parça
+ŞÜPHELİ Mızrak | esya | [0, 1.01, 0.97] | 2 ayrı parça
+ŞÜPHELİ Ocak | esya | [0, 1.02, 0.98] | 2 ayrı parça
+ŞÜPHELİ Ofis yazıcısı | esya | [-90, 0.78, 0.41] | 2 ayrı parça
+ŞÜPHELİ Okul sırası | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Park bankı | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Pirinç masa lambası | esya | [-84, 0.93, 0.82] | 2 ayrı parça
+ŞÜPHELİ Pirinç vazo | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Satranç takımı | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Savaş çekici | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Silindir şapka | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Siyah kuyruklu piyano | esya | [0, 0.8, 0.76] | 2 ayrı parça
+ŞÜPHELİ Sokak lambası | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Su şişesi | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Süslü gürz | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Süslü hançer ve kını | esya | [-90, 1, 0.37] | 2 ayrı parça
+ŞÜPHELİ Süslü çerçeve | esya | [0, 1.04, 1] | 4 ayrı parça
+ŞÜPHELİ Tahta oyuncak tren | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Teyp | esya | [0, 0.87, 0.83] | 3 ayrı parça
+ŞÜPHELİ Ukulele | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Yangın musluğu | esya | [0, 0.96, 0.92] | 2 ayrı parça
+ŞÜPHELİ Yatık şarap fıçısı | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Yemek masası takımı | esya | [-90, 0.73, 0.54] | 3 ayrı parça
+ŞÜPHELİ Yeşil berjer | esya | [0, 1.04, 1] | 3 ayrı parça
+ŞÜPHELİ Yuvarlak metal gözlük | esya | [0, 1.04, 1] | 3 ayrı parça
+ŞÜPHELİ Yuvarlak yemek masası | esya | [0, 1.04, 1] | 3 ayrı parça
+ŞÜPHELİ Çay takımı | esya | [0, 0.79, 0.75] | 2 ayrı parça
+ŞÜPHELİ Çekmeceli ofis masası | esya | [-87, 0.76, 0.11] | 2 ayrı parça
+ŞÜPHELİ Çekmeceli çalışma masası | esya | [0, 0.99, 0.95] | 2 ayrı parça
+ŞÜPHELİ Çiçekli taç | esya | [-81, 0.95, 0.73] | gövde -81° yana dönük
+ŞÜPHELİ Çiçekli vazo | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Çöp kutusu | esya | [-90, 1, 0.15] | 3 ayrı parça
+ŞÜPHELİ Ödül kupası | esya | [0, 1.04, 1] | 2 ayrı parça
+ŞÜPHELİ Şömine saati | esya | [0, 1.04, 1] | 2 ayrı parça
+bakılan model: 577

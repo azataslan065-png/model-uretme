@@ -1,0 +1,46 @@
+  [k] OYNA tekerlek 4
+  [k] OYNA hazir tur=araba klip=["Direksiyon", "Geri gitme", "Motor titreşimi", "Sürüş"] boy=4.4
+golfA açıldı true 
+kapandı true
+  [k] OYNA tekerlek 0
+  [k] OYNA hazir tur=dort klip=["Bekleme", "Dörtnala", "Koşu", "Kükreme", "Otlama", "Yürüme"] boy=1.2
+kopek3 açıldı true 
+kapandı true
+== turune gore kontroller, iki parmakla
+  [k] OYNA tekerlek 4
+  [k] OYNA hazir tur=araba klip=["Direksiyon", "Geri gitme", "Motor titreşimi", "Sürüş"] boy=4.4
+araba açıldı ["Turuncu kas arabası","araba",4,2,[]]
+  [k] OYNA tekerlek 2
+  [k] OYNA hazir tur=ikiteker klip=["Geri gitme", "Motor titreşimi", "Sürüş", "Viraja yatma"] boy=2.2
+ikiteker açıldı ["Sarı motosiklet","ikiteker",2,1,[]]
+  [k] OYNA tekerlek 0
+  [k] OYNA hazir tur=tren klip=["Motor titreşimi", "Sürüş"] boy=9.0
+tren açıldı ["Buharlı lokomotif","tren",0,0,[]]
+  [k] OYNA tekerlek 0
+  [k] OYNA hazir tur=tank klip=["Vitrin dönüşü", "İlerleme sarsıntısı"] boy=6.0
+tank açıldı ["Ekskavatör","tank",0,0,[]]
+  [k] OYNA tekerlek 0
+  [k] OYNA hazir tur=ucak klip=["Kalkış", "Takla", "Uçuş", "Vitrin dönüşü"] boy=7.76273059844971
+ucak açıldı ["Çift kanatlı eski uçak","ucak",0,0,[]]
+  [k] OYNA kare hizi 5.0
+  [k] OYNA tekerlek 0
+  [k] OYNA hazir tur=heli klip=["Havada asılı durma", "Pervane dönüşü", "Vitrin dönüşü", "İleri uçuş"] boy=7.0
+heli açıldı ["Askerî helikopter","heli",0,0,[]]
+  [k] OYNA tekerlek 0
+  [k] OYNA hazir tur=gemi klip=["Dalgada yüzme", "Fırtınalı deniz", "Vitrin dönüşü"] boy=9.0
+gemi açıldı ["Viking teknesi","gemi",0,0,[]]
+  [k] OYNA tekerlek 0
+  [k] OYNA hazir tur=balik klip=["Dalgalı yüzme", "Hızlı yüzme", "Isırma", "Yüzme"] boy=4.5
+balik açıldı ["Kaplan köpek balığı","balik",0,0,["Isırma"]]
+  [k] OYNA tekerlek 0
+  [k] OYNA hazir tur=insan klip=["Dance", "Idle", "Jump", "Kick", "Run", "Walk", "Wave"] boy=0.50542742472515
+insan açıldı ["Adam","insan",0,0,["Dance","Wave","Kick"]]
+  [k] OYNA tekerlek 0
+  [k] OYNA hazir tur=dort klip=["Bekleme", "Dörtnala", "Koşu", "Kükreme", "Otlama", "Yürüme"] boy=0.7
+dort açıldı ["Yavru köpek","dort",0,0,["Otlama","Kükreme"]]
+  [k] OYNA tekerlek 0
+  [k] OYNA hazir tur=kus klip=["Bekleme", "Gagalama", "Kanat çırpma", "Süzülme", "Yürüme"] boy=0.9
+kus açıldı ["Yeşilbaş ördek","kus",0,0,["Gagalama"]]
+  [k] OYNA tekerlek 0
+  [k] OYNA hazir tur=kapili klip=["Kapı açılır", "Vitrin dönüşü"] boy=0.43001148014561
+kapili açıldı ["Pervazlı oda kapısı","kapili",0,0,["Kapı açılır"]]

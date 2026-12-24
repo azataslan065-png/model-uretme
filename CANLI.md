@@ -1,17 +1,26 @@
 # Gemini canlı takip
-Son yazı: **24.12 03:22** · sürüm `5dd99d9` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 03:23** · sürüm `5dd99d9` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 23 hareket ve 5 oyun denemesi yaptı. **3 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 28 hareket ve 5 oyun denemesi yaptı. **6 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Pervazlı oda kapısı · Kapı açılır:** Kapı açılırken kapı kolu kanatla birlikte hareket etmeyip sağ pervazda havada asılı kalıyor, kanat üzerindeki kol kaybolup yerinde delik kalıyor. [görüntü](canli/20261224-0308/g7.jpg)
 - 🔴 **Velociraptor · Oyun modu:** BAK çemberi sağa kaydırıldığında zemin tamamen kayboluyor, ağaçlar ve dinozor havada görünüyor; Bakış düğmesine basılsa da zemin geri gelmiyor. [görüntü](canli/20261224-0308/g8.jpg)
 - 🔴 **Kükreyen T-Rex · Oyun modu:** BAK çemberi sağa kaydırıldığında zemin tamamen kayboluyor, T-Rex ve ağaçlar gökyüzünde havada görünüyor; BAK yukarı kaydırılsa da zemin geri gelmiyor. [görüntü](canli/20261224-0308/g22.jpg)
+- 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
+- 🔴 **Kırmızı spor araba · Sürüş:** Tekerlek dönerken metalik jant yüzeyi ve kolları dalgalanıp bükülerek şekli bozuluyor. [görüntü](canli/20261224-0308/g26.jpg)
+- 🔴 **Camlı giriş kapısı · Kapı açılır:** Kapı kanadı açılırken üst pencere camı ve çerçevesi, pencere altı rafı ile kapı kolu/kilidi kanatla dönmeyip kapı boşluğunda havada asılı kalıyor. [görüntü](canli/20261224-0308/g27.jpg)
 
 ## Düzeldiğini gördükleri
 Henüz yok.
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Sarı motosiklet Sürüş · [görüntü](canli/20261224-0308/g33.jpg)
+  - ▶️ Kadın şövalye Kılıç · [görüntü](canli/20261224-0308/g32.jpg)
+  - ▶️ Çizgi film zebrası Dörtnala · [görüntü](canli/20261224-0308/g31.jpg)
+  - ▶️ Büyük demir kapı Sol kapı açılır · [görüntü](canli/20261224-0308/g30.jpg)
+  - ▶️ Açılır beyaz pencere Vitrin dönüşü · [görüntü](canli/20261224-0308/g29.jpg)
+- **03:23** 9. tur: Leopar Bekleme/Dortnala hatasi (g23, g24), Kirmizi spor araba tekerlek jant bozulmasi (g26) ve Camli giris kapisi cam/kolun havada asili kalmasi (g27) bulgulara eklendi. Yeni turlarda Acilir beyaz pencere, Buyuk demir kapi, Cizgi film zebrasi dortnalasi, Kadin sovalyenin kilic hareketi ve Sari motosiklet inceleniyor.
   - ▶️ Eski kırmızı traktör Sürüş · [görüntü](canli/20261224-0308/g28.jpg)
   - ▶️ Camlı giriş kapısı Kapı açılır · [görüntü](canli/20261224-0308/g27.jpg)
   - ▶️ Kırmızı spor araba Sürüş · [görüntü](canli/20261224-0308/g26.jpg)

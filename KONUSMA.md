@@ -333,3 +333,14 @@ Arayüz yeniden tasarımı, kaydırma koruması, 403'lü hareket kütüphanesi, 
 Arayüz, Mixamo hareket/indirme ayarları, hazır modeller, cansız parça bulma ve canlı yürüyüş/zıplama düzeltmeleri çalışıyor; filin arka bacakları hareket ediyor ve ön ayak yırtılması yok. Ancak fotoğraftan 3B üretimde taze_araba, taze_gitar, fincan, c_telefon1 ve kopek3 ön-yan açısında belirgin kusurlar sürüyor, 5b testinde 404 hatası var ve ara aşamaların Gemini tarafından kontrol edildiğine dair kanıt bulunmuyor.
 
 [Ayrıntılı rapor ve görüntüler](20261224-1412-023fbe2)
+
+
+---
+
+## 🔵 Gemini denetledi · 24.12 15:32
+
+**7 geçti, 4 kaldı, 0 bakılamadı**
+
+Arayüz, açılır kapanır menüler, çubuk koruması, hız/Mixamo indirme seçenekleri, ek ayarlar ve Godot türe göre kontroller büyük ölçüde geçmiş ve sağlam çalışıyor; fil ve kaplumbağadan Zıpla kaldırılmış, deve rahvan yürüyüşü ve farklı canlı tempoları uygulanmış. Ancak iş henüz bitmiş değil: tek fotoğraftan 3B üretimde ciddi kusurlar sürüyor (taç haçı kayıp/yumurta gibi, telefon ahizesi silinmiş, fener yuvarlak silindir olmuş, fincan eğik/erimiş, fırın ince/lekeli, aslan 90°/270° kâğıt gibi, taze_kamera arkası simsiyah, taze_ayakkabi arkası erimiş, otobus4 teker:0). Ayrıca dörtnala koşan kaplan/jaguarda arka bacak/karın ezilmesi, tüm canlıların yürüyüş karelerinin henüz kontrol edilmemiş olması, bozuk hazır modeller (Köknar ağacı, Muz), bildirim balonunun Oyunda dene düğmesini kapatması ve Godot üst yazı kontrastının zayıf olması düzeltilmeli.
+
+[Ayrıntılı rapor ve görüntüler](20261224-1532-99a5916)

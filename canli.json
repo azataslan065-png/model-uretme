@@ -84,11 +84,11 @@
   {
    "model": "Eski çelik kasa",
    "hareket": "Kapı açılır",
-   "kusur": "Menteşeler kasanın sağ dikmesinde modellenmiş olmasına rağmen kapı menteşesiz sol kenardan açılıyor; sağdaki menteşeler gövdede boşta kalıyor.",
+   "kusur": "Ön açı kontrolünde kapının sağ menteşelere sabitlenmiş şekilde sağa doğru açıldığı, kol ve kilit aksamının kapıyla birlikte hareket ettiği doğrulandı.",
    "onem": "orta",
-   "goruntu": "g3",
-   "durum": "acik",
-   "yol": "canli/20261224-1612/g3.jpg"
+   "goruntu": "g24",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1612/g24.jpg"
   },
   {
    "model": "Beyaz kartal",

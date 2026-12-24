@@ -1,14 +1,13 @@
 # Gemini canlı takip
-Son yazı: **24.12 16:34** · sürüm `bf2609e` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 16:36** · sürüm `bf2609e` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 23 hareket ve 2 oyun denemesi yaptı. **9 kusur açık, 4 kusur düzelmiş.**
+Gemini bu turda 28 hareket ve 2 oyun denemesi yaptı. **8 kusur açık, 5 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Ekskavatör · Sürüş:** Oyun modunda her iki palet kolu en üst seviyeye itilmesine karşın araç ilerlemiyor; hız 0 km/s göstergesinde sabit kalıyor. [görüntü](canli/20261224-1612/g14.jpg)
 - 🟠 **Leopar · Bekleme:** Bekleme pozunda leopar tek ön patisi üzerinde donuk kalıyor; Dörtnala hareketinde arka ayaklar yere basmıyor.
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan ve yandan açılarda pencere boşluğunun iç duvar yüzeyinde yırtılmalar oluşuyor. [görüntü](canli/20261224-1612/g6.jpg)
 - 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa kıvrık kuyruk, öne adım atan sağ arka bacağın içinden geçiyor.
-- 🟠 **Eski çelik kasa · Kapı açılır:** Menteşeler kasanın sağ dikmesinde modellenmiş olmasına rağmen kapı menteşesiz sol kenardan açılıyor; sağdaki menteşeler gövdede boşta kalıyor. [görüntü](canli/20261224-1612/g3.jpg)
 - 🟠 **Beyaz kartal · Kanat çırpma:** %42 karesinde kanat uçları sırtta birleşerek halka oluşturuyor; %57-%99 arasında ise kanatlar neredeyse tamamen hareketsiz kalıyor. [görüntü](canli/20261224-1612/g5.jpg)
 - 🟠 **Kılıçlı şövalye · Kılıç sallama:** %75 karesinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası kavranmıyor, kılıç bel yanında serbest yüzüyor. [görüntü](canli/20261224-1612/g15.jpg)
 - 🟠 **Dişi aslan · Dörtnala:** Dörtnala hareketi seçildiğinde dörtnala sıçrama yapmayıp yavaş adım atıyor, ağız sürekli açık ve donuk kalıyor. [görüntü](canli/20261224-1612/g12.jpg)
@@ -19,12 +18,19 @@ Gemini bu turda 23 hareket ve 2 oyun denemesi yaptı. **9 kusur açık, 4 kusur 
 - 🟠 **Beyaz kartal · Yürüme:** Hatalı yürüme hareketi listeden kaldırılmış, uçuş hareketleri bırakılmış. [görüntü](canli/20261224-1612/g5.jpg)
 - 🟠 **Viking zırhı · El sallama:** Hatalı el sallama hareketi listeden kaldırılmış.
 - 🔴 **Eski kırmızı traktör · Sürüş:** Janttaki dikey çizgi dönerken oluşan ışık yansımasıdır, tekerlek yapısında bölünme yoktur. [görüntü](canli/20261224-1612/g17.jpg)
+- 🟠 **Eski çelik kasa · Kapı açılır:** Ön açı kontrolünde kapının sağ menteşelere sabitlenmiş şekilde sağa doğru açıldığı, kol ve kilit aksamının kapıyla birlikte hareket ettiği doğrulandı. [görüntü](canli/20261224-1612/g24.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
 - 🔴 **Mağara trolü · Saldırı:** Saldırı animasyonunda sol kol ve el lastik şerit gibi uzayarak baş ve boyun etrafında bükülüyor, omzun ve başın içinden geçerek arkaya esniyor. [görüntü](canli/20261224-0402/g54.jpg)
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Yeşilbaş ördek Yürüme · [görüntü](canli/20261224-1612/g30.jpg)
+  - ▶️ Zürafa Koşu · [görüntü](canli/20261224-1612/g29.jpg)
+  - ▶️ Gümüş spor araba Direksiyon · [görüntü](canli/20261224-1612/g28.jpg)
+  - ▶️ Çekmeceli dolap 1. sıra çekmece açılır · [görüntü](canli/20261224-1612/g27.jpg)
+  - ▶️ Viking teknesi Dalgada yüzme · [görüntü](canli/20261224-1612/g26.jpg)
+- **16:36** g21'de T-Rex bekleme pozunda duruş ve hareket doğal. g22'de Fil koşu hareketinde zıplamayıp ağır adımlarla ilerliyor. g23'te Süslü deve modelinden hatalı Dörtnala hareketi kaldırılmış. g24 önden açı kontrolünde Eski çelik kasa kapısının sağ menteşelere bağlı olarak sağa doğru düzgün açıldığı ve kol/kilit takımının kapıyla gittiği doğrulandı. g25'te Askerî helikopter ana ve kuyruk pervaneleri birlikte dönüyor.
   - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-1612/g25.jpg)
   - ▶️ Eski çelik kasa Kapı açılır · [görüntü](canli/20261224-1612/g24.jpg)
   - ▶️ Süslü deve Bekleme · [görüntü](canli/20261224-1612/g23.jpg)

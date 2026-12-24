@@ -138,11 +138,11 @@
   {
    "model": "Oymalı sandık",
    "hareket": "Kapak açılır",
-   "kusur": "Kapak açılırken %33, %66 ve %100 karelerinde arka menteşelerden ve gövdeden tamamen koparak havaya yükseliyor ve gövdeden bağımsız havada asılı kalıyor.",
+   "kusur": "Kapak açılırken arka menteşelerden koparak havaya yükselme kusuru giderilmiş, kapak sandığın arkasına bağlı olarak dönüyor.",
    "onem": "yuksek",
-   "goruntu": "g25",
-   "durum": "acik",
-   "yol": "canli/20261224-0505/g25.jpg"
+   "goruntu": "g3",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1128/g3.jpg"
   }
  ],
  "sha": "b90d420"

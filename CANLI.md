@@ -1,13 +1,13 @@
 # Gemini canlı takip
-Son yazı: **24.12 11:28** · sürüm `b90d420` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 11:30** · sürüm `b90d420` · gemini-3.8-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 5 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 10 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 1 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 Henüz yok.
 
 ## Düzeldiğini gördükleri
-Henüz yok.
+- 🔴 **Oymalı sandık · Kapak açılır:** Kapak açılırken arka menteşelerden koparak havaya yükselme kusuru giderilmiş, kapak sandığın arkasına bağlı olarak dönüyor. [görüntü](canli/20261224-1128/g3.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
@@ -25,9 +25,14 @@ Henüz yok.
 - 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa doğru kıvrık duran kuyruk dokusu, öne adım atan sağ arka bacak ile iç içe girip bacağın etli kısmının içinden çıkıyor. [görüntü](canli/20261224-0402/g56.jpg)
 - 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin elleri hâlâ tamamen boş; kılıç modeli eklenmemiş. [görüntü](canli/20261224-0451/g9.jpg)
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
-- 🔴 **Oymalı sandık · Kapak açılır:** Kapak açılırken %33, %66 ve %100 karelerinde arka menteşelerden ve gövdeden tamamen koparak havaya yükseliyor ve gövdeden bağımsız havada asılı kalıyor. [görüntü](canli/20261224-0505/g25.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Dişi aslan Dörtnala · [görüntü](canli/20261224-1128/g10.jpg)
+  - ▶️ Kemerli ahşap kapı Kapı açılır · [görüntü](canli/20261224-1128/g9.jpg)
+  - ▶️ Jaguar Dörtnala · [görüntü](canli/20261224-1128/g8.jpg)
+  - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-1128/g7.jpg)
+  - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-1128/g6.jpg)
+- **11:30** Oymalı sandık menteşesi geniş kadrajda gövdeye bağlı açılıyor, kusur düzeldi. Kaplan, BMX ve Jaguar'ı net değerlendirmek için yandan (açı 90) inceleyip, Kemerli ahşap kapı ve Dişi aslan modellerini test ediyoruz.
   - ▶️ Jaguar Dörtnala · [görüntü](canli/20261224-1128/g5.jpg)
   - ▶️ Kılıçlı şövalye Saldırı · [görüntü](canli/20261224-1128/g4.jpg)
   - ▶️ Oymalı sandık Kapak açılır · [görüntü](canli/20261224-1128/g3.jpg)

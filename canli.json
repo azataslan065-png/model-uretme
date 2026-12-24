@@ -127,15 +127,6 @@
    "yol": "canli/20261224-0451/g9.jpg"
   },
   {
-   "model": "Kılıçlı şövalye",
-   "hareket": "Kılıç sallama",
-   "kusur": "Karakterin sağ eline kılıç modeli eklenmiş, kılıç sallama animasyonu kılıçla birlikte düzgün şekilde çalışıyor.",
-   "onem": "yuksek",
-   "goruntu": "g10",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-0505/g10.jpg"
-  },
-  {
    "model": "Viking savaşçı",
    "hareket": "Saldırı",
    "kusur": "Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor.",
@@ -154,5 +145,5 @@
    "yol": "canli/20261224-0505/g25.jpg"
   }
  ],
- "sha": "edb5d49"
+ "sha": "4060cf1"
 }

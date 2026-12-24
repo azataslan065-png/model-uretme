@@ -1,24 +1,6 @@
 {
  "bulgular": [
   {
-   "model": "Leopar",
-   "hareket": "Bekleme",
-   "kusur": "Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor.",
-   "onem": "yuksek",
-   "goruntu": "g23, g24",
-   "durum": "acik",
-   "yol": "canli/20261224-0308/g23.jpg"
-  },
-  {
-   "model": "Taş çerçeveli eski pencere",
-   "hareket": "Vitrin dönüşü",
-   "kusur": "Arkadan (%50) ve yandan (%25, %75) görünümlerde pencere boşluğunun iç duvar yüzeyi tek taraflı/yırtık görünüyor; koyu iç yüzey arkaya doğru taşarak boşluklar oluşturuyor.",
-   "onem": "orta",
-   "goruntu": "g6",
-   "durum": "acik",
-   "yol": "canli/20261224-0402/g6.jpg"
-  },
-  {
    "model": "Mağara trolü",
    "hareket": "Saldırı",
    "kusur": "Saldırı animasyonunda sol kol ve el lastik şerit gibi uzayarak baş ve boyun etrafında bükülüyor, omzun ve başın içinden geçerek arkaya esniyor.",
@@ -26,15 +8,6 @@
    "goruntu": "g54, g57",
    "durum": "acik",
    "yol": "canli/20261224-0402/g54.jpg"
-  },
-  {
-   "model": "Yeşil T-Rex",
-   "hareket": "Yürüme",
-   "kusur": "Yürüme sırasında sağa doğru kıvrık duran kuyruk dokusu, öne adım atan sağ arka bacak ile iç içe girip bacağın etli kısmının içinden çıkıyor.",
-   "onem": "orta",
-   "goruntu": "g56, g58",
-   "durum": "acik",
-   "yol": "canli/20261224-0402/g56.jpg"
   },
   {
    "model": "Viking savaşçı",
@@ -46,13 +19,40 @@
    "yol": "canli/20261224-0505/g13.jpg"
   },
   {
+   "model": "Leopar",
+   "hareket": "Bekleme",
+   "kusur": "Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor.",
+   "onem": "yuksek",
+   "goruntu": "g23, g24",
+   "durum": "acik",
+   "yol": ""
+  },
+  {
+   "model": "Taş çerçeveli eski pencere",
+   "hareket": "Vitrin dönüşü",
+   "kusur": "Arkadan (%50) ve yandan (%25, %75) görünümlerde pencere boşluğunun iç duvar yüzeyi tek taraflı/yırtık görünüyor; koyu iç yüzey arkaya doğru taşarak boşluklar oluşturuyor.",
+   "onem": "orta",
+   "goruntu": "g6",
+   "durum": "acik",
+   "yol": ""
+  },
+  {
+   "model": "Yeşil T-Rex",
+   "hareket": "Yürüme",
+   "kusur": "Yürüme sırasında sağa doğru kıvrık duran kuyruk dokusu, öne adım atan sağ arka bacak ile iç içe girip bacağın etli kısmının içinden çıkıyor.",
+   "onem": "orta",
+   "goruntu": "g56, g58",
+   "durum": "acik",
+   "yol": ""
+  },
+  {
    "model": "Eski kırmızı traktör",
    "hareket": "Sürüş",
    "kusur": "Arka tekerlek (ve daha hafif biçimde ön tekerlek) jant göbeği ve lastik tam ortadan geçen sabit dikey kesik/ek çizgisi ile %0, %50 ve %100 karelerinde iki uyumsuz aydınlık/koyu parçaya bölünmeye devam ediyor.",
    "onem": "yuksek",
    "goruntu": "g16",
    "durum": "acik",
-   "yol": "canli/20261224-1311/g16.jpg"
+   "yol": ""
   },
   {
    "model": "Sarı taksi",
@@ -61,7 +61,7 @@
    "onem": "orta",
    "goruntu": "g73",
    "durum": "acik",
-   "yol": "canli/20261224-1311/g73.jpg"
+   "yol": ""
   },
   {
    "model": "Kılıçlı şövalye",
@@ -70,7 +70,7 @@
    "onem": "dusuk",
    "goruntu": "g15",
    "durum": "acik",
-   "yol": "canli/20261224-1434/g15.jpg"
+   "yol": ""
   },
   {
    "model": "Viking zırhı",
@@ -79,7 +79,7 @@
    "onem": "yuksek",
    "goruntu": "g20",
    "durum": "acik",
-   "yol": "canli/20261224-1434/g20.jpg"
+   "yol": ""
   },
   {
    "model": "Beyaz kartal",
@@ -88,7 +88,7 @@
    "onem": "orta",
    "goruntu": "g29",
    "durum": "acik",
-   "yol": "canli/20261224-1434/g29.jpg"
+   "yol": ""
   },
   {
    "model": "Dişi aslan",
@@ -97,7 +97,7 @@
    "onem": "orta",
    "goruntu": "g34, g40",
    "durum": "acik",
-   "yol": "canli/20261224-1434/g34.jpg"
+   "yol": ""
   },
   {
    "model": "Jaguar",
@@ -106,7 +106,7 @@
    "onem": "orta",
    "goruntu": "g33, g39",
    "durum": "acik",
-   "yol": "canli/20261224-1434/g33.jpg"
+   "yol": ""
   },
   {
    "model": "Ekskavatör",
@@ -115,7 +115,7 @@
    "onem": "yuksek",
    "goruntu": "g51",
    "durum": "acik",
-   "yol": "canli/20261224-1434/g51.jpg"
+   "yol": ""
   }
  ],
  "sha": "bf2609e"

@@ -1,8 +1,9 @@
 # Telefon motorunun başvuru uygulaması: yalnız numpy + onnxruntime. kos.py fotoğraf.webp ad ayar(gözbit-adımbit-adım sayısı) çıktı
 import sys,os,time,json,math,gc,numpy as np,onnxruntime as O
 from PIL import Image,ImageFilter
-foto,ad,ayar,out=sys.argv[1:5];gb,ab,AD=[int(x) for x in ayar.split('-')[:3]];N=4096;S={}
+foto,ad,ayar,out=sys.argv[1:5];gb,ab,AD=[int(x) for x in ayar.split('-')[:3]];B8='b' in ''.join(ayar.split('-')[3:4]);N=8192 if B8 else 4096;S={}
 def ac(a):
+    if B8 and a.split('_')[0] in('adim','agac','nokta'):a+='_b'
     o=O.SessionOptions();o.intra_op_num_threads=os.cpu_count();o.enable_cpu_mem_arena=False;return O.InferenceSession(f'cik/{a}.onnx',o,providers=['CPUExecutionProvider'])
 def kos(a,g,k=None):
     t=time.time();s=ac(a);t1=time.time();r=s.run(None,g);S[k or a]=[round(t1-t,1),round(time.time()-t1,1)];print(a,S[k or a],flush=True);return r

@@ -1,0 +1,46 @@
+# Geliştirme aracı: yeni motorun 8192 parçalı kurulumunu dışa aktarır ve ARM işlemcide ölçer. Yayın yapmaz.
+name: Motor2 8192
+on: { workflow_dispatch: { inputs: { adlar: { default: '["otobus4","kamyon2","minibus5","aslan6"]' }, kaynak: { default: 'veri-lab5' }, eski: { default: '' } } } }
+permissions: { contents: write, actions: read }
+jobs:
+  aktar:
+    if: inputs.eski == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q safetensors pillow tqdm numpy onnx onnxruntime onnxscript onnx-ir
+          git clone -q --depth 1 https://github.com/VAST-AI-Research/TripoSplat ts; mkdir -p ck; H=https://huggingface.co/VAST-AI/TripoSplat/resolve/main; A='curl -sfL --retry 5 --retry-all-errors -o'
+          $A ck/dit.safetensors $H/diffusion_models/triposplat_fp16.safetensors; $A ck/dec.safetensors $H/vae/triposplat_vae_decoder_fp16.safetensors; $A SHA256.txt https://github.com/${{ github.repository }}/releases/download/motor-2/SHA256.txt
+          PYTHONPATH=kaynak/tools/lab/motor2 python kaynak/tools/lab/motor2/hazirla8.py 2>&1 | grep -v "INFO\|Warning"; ls -la son8
+      - uses: actions/upload-artifact@v4
+        with: { name: motor2b, path: son8, compression-level: 0, retention-days: 30 }
+  kos:
+    needs: aktar
+    if: always() && (needs.aktar.result == 'success' || inputs.eski != '')
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 200
+    strategy: { fail-fast: false, matrix: { ad: '${{ fromJson(inputs.adlar) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: motor2b, path: cik, github-token: '${{ github.token }}', run-id: '${{ inputs.eski || github.run_id }}' }
+      - run: |
+          for f in goz_4 kosul_8 adim_4 agac_8 nokta_8; do for u in onnx onnx.data; do curl -sfL --retry 5 -o cik/$f.$u https://github.com/${{ github.repository }}/releases/download/motor-2/$f.$u; done; done; curl -sfL --retry 5 -o cik/renk_8.onnx https://github.com/${{ github.repository }}/releases/download/motor-2/renk_8.onnx
+          pip install -q --break-system-packages numpy pillow onnxruntime
+          curl -sfL -o f.webp https://raw.githubusercontent.com/${{ github.repository }}/${{ inputs.kaynak }}/${{ matrix.ad }}.webp
+          python3 kaynak/tools/lab/motor2/kos.py f.webp ${{ matrix.ad }} 4-4-10-8b son
+      - uses: actions/upload-artifact@v4
+        with: { name: 's-${{ matrix.ad }}', path: son }
+  topla:
+    needs: kos
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: 's-*', merge-multiple: true, path: cik }
+      - run: |
+          cd cik; git init -q; git checkout -q -b v; git config user.name lab; git config user.email a@b.c; git remote add origin https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+          git fetch -q --depth 1 origin veri-splat && for f in $(git ls-tree --name-only FETCH_HEAD); do [ -e "$f" ] || git checkout -q FETCH_HEAD -- "$f"; done
+          git add -A; git commit -qm veri; git push -qf origin HEAD:refs/heads/veri-splat

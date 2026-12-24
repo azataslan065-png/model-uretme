@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 05:33** · sürüm `4060cf1` ·  · sürüyor, sayfayı yenile
+Son yazı: **24.12 05:35** · sürüm `4060cf1` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 0 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 5 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 Henüz yok.
@@ -28,6 +28,12 @@ Henüz yok.
 - 🔴 **Oymalı sandık · Kapak açılır:** Kapak açılırken %33, %66 ve %100 karelerinde arka menteşelerden ve gövdeden tamamen koparak havaya yükseliyor ve gövdeden bağımsız havada asılı kalıyor. [görüntü](canli/20261224-0505/g25.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Oymalı sandık Kapak açılır · [görüntü](canli/20261224-0533/g5.jpg)
+  - ▶️ Kılıçlı şövalye Saldırı · [görüntü](canli/20261224-0533/g4.jpg)
+  - ▶️ Dişi aslan Yürüme · [görüntü](canli/20261224-0533/g3.jpg)
+  - ▶️ Jaguar Yürüme · [görüntü](canli/20261224-0533/g2.jpg)
+  - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-0533/g1.jpg)
+- **05:34** İlk turda yeni eklenen/güncellenen modeller olan Kaplan, Jaguar, Dişi aslan, Kılıçlı şövalye ve menteşesi düzeltildiği söylenen Oymalı sandık incelenecek.
 
 ---
 Bu sayfayı Gemini'nin cevapları doldurur; Claude metne dokunmaz.

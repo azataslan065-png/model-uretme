@@ -1,11 +1,12 @@
 # Gemini canlı takip
-Son yazı: **24.12 11:37** · sürüm `b90d420` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 11:40** · sürüm `b90d420` · gemini-3.7-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 43 hareket ve 2 oyun denemesi yaptı. **2 kusur açık, 5 kusur düzelmiş.**
+Gemini bu turda 47 hareket ve 3 oyun denemesi yaptı. **3 kusur açık, 8 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Eski kırmızı traktör · Sürüş:** Sürüş sırasında arka tekerlek jant göbeği ve lastiğin tam ortasından geçen sabit dikey kesik/ek çizgisi %0-%100 karelerinin tümünde jantı iki uyumsuz parçaya bölmeye devam ediyor. [görüntü](canli/20261224-1128/g38.jpg)
 - 🔴 **Süslü deve · Dörtnala:** Dörtnala hareketinde ön bacaklar kauçuk gibi bükülüp uzamaya devam ediyor; %75 karesinde gövde öne yığılırken ön bilekler gövde altına katlanıyor. [görüntü](canli/20261224-1128/g39.jpg)
+- 🟡 **Klasik motosiklet · Viraja yatma:** Motosiklet sola yattığında (%75) yan park ayağı açık kalmaya ve ucu zemine batmaya devam ediyor. [görüntü](canli/20261224-1128/g45.jpg)
 
 ## Düzeldiğini gördükleri
 - 🔴 **Oymalı sandık · Kapak açılır:** Kapak açılırken arka menteşelerden koparak havaya yükselme kusuru giderilmiş, kapak sandığın arkasına bağlı olarak dönüyor. [görüntü](canli/20261224-1128/g3.jpg)
@@ -13,19 +14,24 @@ Gemini bu turda 43 hareket ve 2 oyun denemesi yaptı. **2 kusur açık, 5 kusur 
 - 🟡 **Askerî helikopter · Pervane dönüşü:** Arka kuyruk pervanesi %0, %25, %50, %75 ve %100 karelerinde açıkça farklı açılarda dönüyor; sabit kalma kusuru düzeldi. [görüntü](canli/20261224-1128/g33.jpg)
 - 🔴 **Kaplan · Yürüme:** Yeni ayakta duran kaplan modelinde göğüs-ön bacak arasındaki siyah yırtık şerit ve iç içe geçen arka bacak deformasyonu giderilmiş. [görüntü](canli/20261224-1128/g36.jpg)
 - 🔴 **Kırmızı spor araba · Sürüş:** Geniş yan kadrajda jant kollarının dairesel rijit biçimini koruyarak döndüğü, değişimin yansıma/ışık kaynaklı olduğu doğrulandı; şekil bozulması yok. [görüntü](canli/20261224-1128/g37.jpg)
+- 🔴 **Kadın şövalye · Kılıç:** Modelin hareket listesinden 'Kılıç' ve 'Kılıç sallama' animasyonları tamamen kaldırılarak kılıçsız sallama hatası giderildi. [görüntü](canli/20261224-1128/g42.jpg)
+- 🔴 **Kadın şövalye · Kılıç sallama:** Modelin hareket listesinden 'Kılıç sallama' kaldırılmış; model artık boş elle kılıç sallamıyor. [görüntü](canli/20261224-1128/g42.jpg)
+- 🟡 **Gri buzdolabı · Üst kapı açılır:** Kapı açılırken aniden siyaha dönme ve yüzey hatası giderilmiş; kapı kanadı ve kulpu düzgün biçimde açılıyor. [görüntü](canli/20261224-1128/g44.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
-- 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan (%50) ve yandan (%25, %75) görünümlerde pencere boşluğunun iç duvar yüzeyi tek taraflı/yırtık görünüyor; koyu iç yüzey arkaya doğru taşarak boşluklar oluşturuyor. [görüntü](canli/20261224-0402/g6.jpg)
-- 🟡 **Gri buzdolabı · Üst kapı açılır:** Kapı açılırken %33 karesinde üst kapının ön yüzeyi aniden koyu siyaha dönüyor; kapı kulpu kanatla birlikte dönüyor ancak kapı içi de derinliksiz düz gri duvar olarak görünüyor. [görüntü](canli/20261224-0402/g52.jpg)
-- 🟡 **Klasik motosiklet · Viraja yatma:** Motosiklet sağa ve sola yatarken yan park ayağı (sehpa) kapalı konuma geçmek yerine açık kalıyor ve yatma anında zemine gömülüyor. [görüntü](canli/20261224-0402/g55.jpg)
 - 🔴 **Mağara trolü · Saldırı:** Saldırı animasyonunda sol kol ve el lastik şerit gibi uzayarak baş ve boyun etrafında bükülüyor, omzun ve başın içinden geçerek arkaya esniyor. [görüntü](canli/20261224-0402/g54.jpg)
 - 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa doğru kıvrık duran kuyruk dokusu, öne adım atan sağ arka bacak ile iç içe girip bacağın etli kısmının içinden çıkıyor. [görüntü](canli/20261224-0402/g56.jpg)
-- 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin elleri hâlâ tamamen boş; kılıç modeli eklenmemiş. [görüntü](canli/20261224-0451/g9.jpg)
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Fil Yürüme · [görüntü](canli/20261224-1128/g50.jpg)
+  - ▶️ Horoz Yürüme · [görüntü](canli/20261224-1128/g49.jpg)
+  - ▶️ Yeşilbaş ördek Yürüme · [görüntü](canli/20261224-1128/g48.jpg)
+  - ▶️ Ekskavatör Sürüş · açılmadı
+  - 🎮 Fil  · [görüntü](canli/20261224-1128/g46.jpg)
+- **11:39** Kadın şövalye modelinden kılıç/kılıç sallama hareketleri kaldırılmış, kusur düzeldi. Klasik motosiklet viraja yatarken park ayağının açık kalarak zemine batması kusuru sürüyor. Gri buzdolabında üst kapı açılışı normal. Fil oyun düğmeleri ve diğer canlı türlerinin özgün yürüyüşleri (Fil, Ekskavatör, Yeşilbaş ördek, Horoz) test ediliyor.
   - ▶️ Klasik motosiklet Viraja yatma · [görüntü](canli/20261224-1128/g45.jpg)
   - ▶️ Gri buzdolabı Üst kapı açılır · [görüntü](canli/20261224-1128/g44.jpg)
   - ▶️ Taş çerçeveli eski pencere Vitrin dönüşü · açılmadı

@@ -10,15 +10,6 @@
    "yol": "canli/20261224-0308/g23.jpg"
   },
   {
-   "model": "Kadın şövalye",
-   "hareket": "Kılıç",
-   "kusur": "Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor.",
-   "onem": "yuksek",
-   "goruntu": "g32",
-   "durum": "acik",
-   "yol": "canli/20261224-0308/g32.jpg"
-  },
-  {
    "model": "Taş çerçeveli eski pencere",
    "hareket": "Vitrin dönüşü",
    "kusur": "Arkadan (%50) ve yandan (%25, %75) görünümlerde pencere boşluğunun iç duvar yüzeyi tek taraflı/yırtık görünüyor; koyu iç yüzey arkaya doğru taşarak boşluklar oluşturuyor.",
@@ -26,24 +17,6 @@
    "goruntu": "g6",
    "durum": "acik",
    "yol": "canli/20261224-0402/g6.jpg"
-  },
-  {
-   "model": "Gri buzdolabı",
-   "hareket": "Üst kapı açılır",
-   "kusur": "Kapı açılırken %33 karesinde üst kapının ön yüzeyi aniden koyu siyaha dönüyor; kapı kulpu kanatla birlikte dönüyor ancak kapı içi de derinliksiz düz gri duvar olarak görünüyor.",
-   "onem": "dusuk",
-   "goruntu": "g52",
-   "durum": "acik",
-   "yol": "canli/20261224-0402/g52.jpg"
-  },
-  {
-   "model": "Klasik motosiklet",
-   "hareket": "Viraja yatma",
-   "kusur": "Motosiklet sağa ve sola yatarken yan park ayağı (sehpa) kapalı konuma geçmek yerine açık kalıyor ve yatma anında zemine gömülüyor.",
-   "onem": "dusuk",
-   "goruntu": "g55",
-   "durum": "acik",
-   "yol": "canli/20261224-0402/g55.jpg"
   },
   {
    "model": "Mağara trolü",
@@ -62,15 +35,6 @@
    "goruntu": "g56, g58",
    "durum": "acik",
    "yol": "canli/20261224-0402/g56.jpg"
-  },
-  {
-   "model": "Kadın şövalye",
-   "hareket": "Kılıç sallama",
-   "kusur": "Kılıç sallama hareketinde karakterin elleri hâlâ tamamen boş; kılıç modeli eklenmemiş.",
-   "onem": "yuksek",
-   "goruntu": "g9",
-   "durum": "acik",
-   "yol": "canli/20261224-0451/g9.jpg"
   },
   {
    "model": "Viking savaşçı",
@@ -143,6 +107,42 @@
    "goruntu": "g39",
    "durum": "acik",
    "yol": "canli/20261224-1128/g39.jpg"
+  },
+  {
+   "model": "Kadın şövalye",
+   "hareket": "Kılıç",
+   "kusur": "Modelin hareket listesinden 'Kılıç' ve 'Kılıç sallama' animasyonları tamamen kaldırılarak kılıçsız sallama hatası giderildi.",
+   "onem": "yuksek",
+   "goruntu": "g42",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1128/g42.jpg"
+  },
+  {
+   "model": "Kadın şövalye",
+   "hareket": "Kılıç sallama",
+   "kusur": "Modelin hareket listesinden 'Kılıç sallama' kaldırılmış; model artık boş elle kılıç sallamıyor.",
+   "onem": "yuksek",
+   "goruntu": "g42",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1128/g42.jpg"
+  },
+  {
+   "model": "Gri buzdolabı",
+   "hareket": "Üst kapı açılır",
+   "kusur": "Kapı açılırken aniden siyaha dönme ve yüzey hatası giderilmiş; kapı kanadı ve kulpu düzgün biçimde açılıyor.",
+   "onem": "dusuk",
+   "goruntu": "g44",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1128/g44.jpg"
+  },
+  {
+   "model": "Klasik motosiklet",
+   "hareket": "Viraja yatma",
+   "kusur": "Motosiklet sola yattığında (%75) yan park ayağı açık kalmaya ve ucu zemine batmaya devam ediyor.",
+   "onem": "dusuk",
+   "goruntu": "g45",
+   "durum": "acik",
+   "yol": "canli/20261224-1128/g45.jpg"
   }
  ],
  "sha": "b90d420"

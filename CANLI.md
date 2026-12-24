@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 14:57** · sürüm `99a5916` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 14:58** · sürüm `99a5916` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 60 hareket ve 10 oyun denemesi yaptı. **6 kusur açık, 12 kusur düzelmiş.**
+Gemini bu turda 63 hareket ve 12 oyun denemesi yaptı. **6 kusur açık, 12 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · El sallama:** %25, %50 ve %75 karelerinde sağ kol kalkıp sol kol bele/göğse giderken göğüs pul zırhının ortasında ve sol yanında dokular sivri üçgen şeritler hâlinde gerilip yırtılıyor; aynı karelerde sol el/eldiven göğüs zırhı ve çapraz deri kayışın içine gömülüyor. [görüntü](canli/20261224-1434/g20.jpg)
@@ -37,6 +37,12 @@ Gemini bu turda 60 hareket ve 10 oyun denemesi yaptı. **6 kusur açık, 12 kusu
 - 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor. [görüntü](canli/20261224-1311/g73.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - 🎮 Kılıçlı şövalye  · [görüntü](canli/20261224-1434/g75.jpg)
+  - 🎮 Yeşil savaş tankı  · [görüntü](canli/20261224-1434/g74.jpg)
+  - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-1434/g73.jpg)
+  - ▶️ Klasik motosiklet Viraja yatma · [görüntü](canli/20261224-1434/g72.jpg)
+  - ▶️ Kırmızı spor araba Direksiyon · [görüntü](canli/20261224-1434/g71.jpg)
+- **14:57** Son 2 turda aci parametresini doğru biçimde vererek (yuk:10, aci:55/90) Kırmızı spor araba Direksiyon, Klasik motosiklet Viraja yatma (yan ayak) ve BMX bisiklet Sürüş (yeni jant) hareketlerini yan açıdan kesinleştiriyorum; ayrıca Yeşil savaş tankı ve Kılıçlı şövalye oyun modlarını adımlarla test ediyorum.
   - 🎮 Yeşil savaş tankı  · [görüntü](canli/20261224-1434/g70.jpg)
   - ▶️ Kükreyen T-Rex Yürüme · [görüntü](canli/20261224-1434/g69.jpg)
   - ▶️ T-Rex Yürüme · [görüntü](canli/20261224-1434/g68.jpg)

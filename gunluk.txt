@@ -1,0 +1,42 @@
+yazıldı rex4.webp 89990
+SURE rex4 16.458388090133667 (1, 3, 40, 64, 64)
+yazıldı rex4.tp 983040
+yazıldı trex35.webp 42198
+SURE trex35 17.538487911224365 (1, 3, 40, 64, 64)
+yazıldı trex35.tp 983040
+yazıldı kopek3.webp 85968
+SURE kopek3 8.435473918914795 (1, 3, 40, 64, 64)
+yazıldı kopek3.tp 983040
+yazıldı aslan6.webp 32694
+SURE aslan6 8.369258165359497 (1, 3, 40, 64, 64)
+yazıldı aslan6.tp 983040
+yazıldı golfA.webp 62118
+SURE golfA 8.405100345611572 (1, 3, 40, 64, 64)
+yazıldı golfA.tp 983040
+yazıldı otobus4.webp 67756
+SURE otobus4 8.432600975036621 (1, 3, 40, 64, 64)
+yazıldı otobus4.tp 983040
+yazıldı kamyon2.webp 73950
+SURE kamyon2 12.332128047943115 (1, 3, 40, 64, 64)
+yazıldı kamyon2.tp 983040
+yazıldı heli6.webp 57894
+SURE heli6 8.411227703094482 (1, 3, 40, 64, 64)
+yazıldı heli6.tp 983040
+yazıldı ucak3.webp 41496
+SURE ucak3 17.78904128074646 (1, 3, 40, 64, 64)
+yazıldı ucak3.tp 983040
+yazıldı minibus5.webp 72824
+SURE minibus5 8.254085063934326 (1, 3, 40, 64, 64)
+yazıldı minibus5.tp 983040
+yazıldı fincan.webp 25808
+SURE fincan 9.17282223701477 (1, 3, 40, 64, 64)
+yazıldı fincan.tp 983040
+yazıldı insan4.webp 20698
+SURE insan4 18.224547624588013 (1, 3, 40, 64, 64)
+yazıldı insan4.tp 983040
+yazıldı taze_caydanlik.webp 47248
+SURE taze_caydanlik 17.948591232299805 (1, 3, 40, 64, 64)
+yazıldı taze_caydanlik.tp 983040
+yazıldı taze_kopek.webp 72686
+SURE taze_kopek 18.174606561660767 (1, 3, 40, 64, 64)
+yazıldı taze_kopek.tp 983040

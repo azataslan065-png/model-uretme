@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 05:12** · sürüm `edb5d49` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 05:15** · sürüm `edb5d49` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 20 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 1 kusur düzelmiş.**
+Gemini bu turda 25 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 1 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
@@ -27,6 +27,12 @@ Gemini bu turda 20 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 1 kusur 
 - 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin elleri hâlâ tamamen boş; kılıç modeli eklenmemiş. [görüntü](canli/20261224-0451/g9.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Oymalı sandık Kapak açılır · [görüntü](canli/20261224-0505/g25.jpg)
+  - ▶️ Süslü deve Dörtnala · [görüntü](canli/20261224-0505/g24.jpg)
+  - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-0505/g23.jpg)
+  - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-0505/g22.jpg)
+  - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-0505/g21.jpg)
+- **05:15** Yan görünümleri almak için beş isteğin tamamına aci=90 ekliyorum; Kaplan yürüyüşünü, BMX jantını, helikopter kuyruk pervanesini, Süslü deve dörtnala bacaklarını ve Oymalı sandık menteşesini yandan doğrulayacağım.
   - ▶️ Süslü deve Dörtnala · [görüntü](canli/20261224-0505/g20.jpg)
   - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-0505/g19.jpg)
   - ▶️ Kemerli ahşap kapı Kapı açılır · [görüntü](canli/20261224-0505/g18.jpg)

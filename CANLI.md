@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 13:19** · sürüm `023fbe2` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 13:23** · sürüm `023fbe2` · gemini-3.8-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 28 hareket ve 7 oyun denemesi yaptı. **4 kusur açık, 2 kusur düzelmiş.**
+Gemini bu turda 32 hareket ve 8 oyun denemesi yaptı. **4 kusur açık, 2 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · Saldırı:** %25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor. [görüntü](canli/20261224-1311/g8.jpg)
@@ -21,6 +21,12 @@ Gemini bu turda 28 hareket ve 7 oyun denemesi yaptı. **4 kusur açık, 2 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Kahverengi yengeç Yürüme · [görüntü](canli/20261224-1311/g40.jpg)
+  - ▶️ Tavuk Yürüme · [görüntü](canli/20261224-1311/g39.jpg)
+  - ▶️ Yeşilbaş ördek Yürüme · [görüntü](canli/20261224-1311/g38.jpg)
+  - ▶️ Boz ayı Yürüme · [görüntü](canli/20261224-1311/g37.jpg)
+  - 🎮 Yeşil savaş tankı  · [görüntü](canli/20261224-1311/g36.jpg)
+- **13:22** g31'de Kılıçlı şövalyenin yürüdükçe kameranın arkaya geçtiği ve Saldırı düğmesinin tepki verdiği; g32'de Fil modelinde Zıpla düğmesinin bulunmadığı; g34'te Kaplumbağanın her adımda üç ayağının yerde olduğu; g35'te Süslü devenin aynı taraf bacaklarını senkron hareket ettirerek rahvan yürüdüğü görüldü. Bu turda Yeşil savaş tankında iki palet kolu eşit itilince düz gitme durumunu, Boz ayı taban basışını, Yeşilbaş ördek yalpalamasını, Tavuk baş hareketini ve Kahverengi yengeç yan yürüyüşünü denetliyoruz.
   - ▶️ Süslü deve Yürüme · [görüntü](canli/20261224-1311/g35.jpg)
   - ▶️ Kaplumbağa Yürüme · [görüntü](canli/20261224-1311/g34.jpg)
   - 🎮 Yeşil savaş tankı  · [görüntü](canli/20261224-1311/g33.jpg)

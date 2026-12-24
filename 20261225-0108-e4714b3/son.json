@@ -1,0 +1,264 @@
+{
+ "sartlar": [
+  {
+   "sart": "Mixamo hareketleri, hız ayarı ve indirme seçenekleri",
+   "durum": "gecti",
+   "kanit": "5_cubuk_hareket_ayari_indirme_secenekleri.txt (hız 2x, kütüphane 403 hareket, FBX/Collada/GLB dışa aktarma) ve 0_ekranlar_1.jpg"
+  },
+  {
+   "sart": "Arayüzün yenilenmesi ve ayar çubuklarının kazara kaymasının önlenmesi",
+   "durum": "gecti",
+   "kanit": "5_cubuk_hareket_ayari_indirme_secenekleri.txt (dikey kaydırmada ayar değişmez, dokununca sıçramaz) ve 0_ekranlar_0.jpg açılır menüler"
+  },
+  {
+   "sart": "Cansız nesnelerin modellenmesi ve oynar parçaları (kapı, dolap, taç, araba)",
+   "durum": "gecti",
+   "kanit": "9_fotograftan_dolapta_kapi_cekmece_bulma.txt (çekmece ve kapı algılama), 1_cansiz_ve_hazir_0.jpg, 2_kapaklari_acik_c_dolap1.jpg"
+  },
+  {
+   "sart": "Canlıların doğal temposu, filin zıplamaması, yürüyüş davranışları",
+   "durum": "gecti",
+   "kanit": "5b_yuruyus_ve_fil_testi.txt (fil adım 1.9 sn, zıplama yok; kaplumbağa 3.0 sn; jaguar dörtnala 0.48 sn), 5_fil_ve_kaplumbaga_oyunda.jpg"
+  },
+  {
+   "sart": "Oyun kontrollerinde nesneye özel işlevler ve Fırlat düğmesinin kaldırılması",
+   "durum": "gecti",
+   "kanit": "6_nesne_denemesi_0.jpg (top şutla, kılıç savur, kupa doldur/boşalt, lamba yak, gitar çal); Fırlat düğmesi bulunmuyor"
+  },
+  {
+   "sart": "Yön ve duruş düzgünlüğü (canlı ve cansızların eksene paralelliği)",
+   "durum": "kaldi",
+   "kanit": "5c_durus_ve_yon_olcumu.txt ve 5_durus levhaları: Özgürlük Heykeli 48°, Çiçekli taç -81°, Mermer büst 27° yana eğik ve dönük duruyor",
+   "duzeltme": "Modellerin merkez eksen tespiti iyileştirilmeli, 5c listesindeki heykeller ve taçlar ana eksene döndürülmeli"
+  },
+  {
+   "sart": "Bütünlük ve tek nesne kuralı (kopuk, fazladan parça veya birleşik modeller olmaması)",
+   "durum": "kaldi",
+   "kanit": "5c_durus_ve_yon_olcumu.txt: Konserve ve süt 3 parça, Yemek masası takımı 3 parça, Kobra heykeli 2 parça; yeni_motor_c_telefon1 ahize havada asılı",
+   "duzeltme": "Çoklu nesne içeren fotoğraflar tekil parçaya bölünmeli veya ana nesne haricindekiler elenmeli; telefon ahizesi gövdeye bağlanmalı"
+  },
+  {
+   "sart": "Fotoğraftan üretimde kafa, yüz ve görünmeyen yüzlerin hatasız çizilmesi",
+   "durum": "kaldi",
+   "kanit": "taze_dinozor.jpg (sadece kafa var, balik teshisi koyulup yuzdurulmus), trex35.jpg (yarim govde erimis), yeni_motor_minibus5.jpg (on taraf parcalanmis)",
+   "duzeltme": "Eksik ve kesik fotoğraflar için gövde tamamlama veya kullanıcıya uyarı verme mekanizması getirilmeli; sınıflandırma eşiği yükseltilmeli"
+  }
+ ],
+ "goruntuler": [
+  {
+   "ad": "taze_dinozor",
+   "puan": 1,
+   "kusur": "Gövdesiz kopuk kafa; balık türü atanmış ve yüzme hareketi verilmiş."
+  },
+  {
+   "ad": "trex35",
+   "puan": 2,
+   "kusur": "Gövdenin altı ve bacaklar tamamen erimiş ve kesik; arkası deforme."
+  },
+  {
+   "ad": "yeni_motor_minibus5",
+   "puan": 2,
+   "kusur": "Ön ve sağ yan yüzey tamamen çökmüş, yırtılmış ve erimiş."
+  },
+  {
+   "ad": "yeni_motor_otobus4",
+   "puan": 2,
+   "kusur": "Tekerlekler algılanamamış (0 teker), gövdenin sağ yanı ve tavanı delik deşik."
+  },
+  {
+   "ad": "rex4",
+   "puan": 3,
+   "kusur": "Fotoğraftaki ahşap kaide/ayaklık dinozorun ayağına yapışıp model parçası olmuş."
+  },
+  {
+   "ad": "c_telefon1",
+   "puan": 3,
+   "kusur": "Ahize gövdeden kopuk biçimde sol yanda havada asılı duruyor."
+  },
+  {
+   "ad": "fincan",
+   "puan": 3,
+   "kusur": "Kaşık tabağa ve fincana eriyik halde yapışmış, tabak kenarları dalgalı ve basık."
+  },
+  {
+   "ad": "otobus4",
+   "puan": 3,
+   "kusur": "Tekerlekler hiç çıkarılamamış (0 teker), kasa blok halinde duruyor."
+  },
+  {
+   "ad": "c_firin1",
+   "puan": 4,
+   "kusur": "Mikrodalganın arka gövdesi köşeli metal yerine şişkin ve yastık gibi yuvarlatılmış."
+  },
+  {
+   "ad": "aslan6",
+   "puan": 4,
+   "kusur": "Fotoğrafta arka bacaklar kesik olduğu için arka taraf eksik ve erimiş kalmış."
+  },
+  {
+   "ad": "yeni_motor_c_telefon1",
+   "puan": 4,
+   "kusur": "Ahize parça olarak havada asılı duruyor ve gövdeye kordonla bağlı değil."
+  },
+  {
+   "ad": "yeni_motor_fincan",
+   "puan": 4,
+   "kusur": "Kaşık tabağın kenarına eriyerek kaynamış ve formu bozulmuş."
+  },
+  {
+   "ad": "minibus5",
+   "puan": 4,
+   "kusur": "Ön tekerlekler algılanamadığı için sadece 2 tekerlekli çıkarılmış."
+  },
+  {
+   "ad": "c_kapi2",
+   "puan": 8,
+   "kusur": "Düzgün; pervaz ve kapı kanadı başarıyla ayrılmış, açılma hareketi verilebiliyor."
+  },
+  {
+   "ad": "golfA",
+   "puan": 7,
+   "kusur": "Tekerlekler ve sürüş hareketleri çalışıyor, tavan ve arka cam hafif dalgalı."
+  },
+  {
+   "ad": "yeni_motor_golfA",
+   "puan": 8,
+   "kusur": "Hızlı motora göre yüzey kalitesi ve doku keskinliği daha yüksek, geometrisi temiz."
+  },
+  {
+   "ad": "kopek3",
+   "puan": 7,
+   "kusur": "Duruş ve hareketler uyumlu, başı fotoğraftaki gibi hafif sağa eğik kalmış."
+  },
+  {
+   "ad": "yeni_motor_kopek3",
+   "puan": 8,
+   "kusur": "Tüy dokusu ve duruş net, anatomik hatlar hızlı motora göre daha başarılı."
+  },
+  {
+   "ad": "c_dolap1",
+   "puan": 8,
+   "kusur": "4 çekmece başarıyla ayrılmış ve öne doğru açılıyor."
+  },
+  {
+   "ad": "c_dolap2",
+   "puan": 8,
+   "kusur": "Kapak açılma ekseni ve gövde bütünlüğü temiz."
+  },
+  {
+   "ad": "c_tac2",
+   "puan": 9,
+   "kusur": "Torna sistemi ile dairesel simetri kusursuz oturtulmuş."
+  },
+  {
+   "ad": "yeni_motor_c_tac2",
+   "puan": 9,
+   "kusur": "Kabartmalar ve doku yerleşimi yüksek kalitede."
+  },
+  {
+   "ad": "c_lamba1",
+   "puan": 8,
+   "kusur": "Dönel simetri ve cam detayları düzgün."
+  },
+  {
+   "ad": "yeni_motor_c_lamba1",
+   "puan": 8,
+   "kusur": "Gövde ve tepe halkası temiz modellenmiş."
+  },
+  {
+   "ad": "c_canta1",
+   "puan": 7,
+   "kusur": "Kulplar gövdeye yapışmadan ayrılmış, taban hafif basık."
+  },
+  {
+   "ad": "yeni_motor_c_canta1",
+   "puan": 8,
+   "kusur": "Deri dokusu ve dikiş yerleri temiz."
+  },
+  {
+   "ad": "c_koltuk1",
+   "puan": 7,
+   "kusur": "Bacaklar ve sırtlık boşlukları temiz ayrılmış."
+  },
+  {
+   "ad": "yeni_motor_c_koltuk1",
+   "puan": 8,
+   "kusur": "Ahşap kavisleri ve minder formu başarılı."
+  },
+  {
+   "ad": "insan4",
+   "puan": 8,
+   "kusur": "67 kemikli insan rigi eksiksiz bağlanmış, uzuv oranları düzgün."
+  },
+  {
+   "ad": "yeni_motor_insan4",
+   "puan": 8,
+   "kusur": "Doku ve eklem ayrışması temiz."
+  },
+  {
+   "ad": "kamyon2",
+   "puan": 7,
+   "kusur": "6 tekerlekli yürür aksam kurulmuş, kupa köşeleri hafif erimiş."
+  },
+  {
+   "ad": "yeni_motor_kamyon2",
+   "puan": 8,
+   "kusur": "Dorse ve kupa çizgileri belirgin, tekerlek yuvaları daha düzgün."
+  },
+  {
+   "ad": "ucak3",
+   "puan": 7,
+   "kusur": "Gövde ve kanatlar eksene oturtulmuş, kuyruk hafif asimetrik."
+  },
+  {
+   "ad": "yeni_motor_ucak3",
+   "puan": 8,
+   "kusur": "Kanat profilleri ve United yazısı net."
+  },
+  {
+   "ad": "heli6",
+   "puan": 7,
+   "kusur": "Üst pervane ayrılmış ve dönüyor, iniş ayakları gövdeye yapışık."
+  },
+  {
+   "ad": "yeni_motor_heli6",
+   "puan": 7,
+   "kusur": "Kuyruk pervanesi eksik, ana gövde formu başarılı."
+  },
+  {
+   "ad": "c_gramofon1",
+   "puan": 8,
+   "kusur": "Boru ve gövde ayrımı başarılı, plaka yüzeyi düzgün."
+  },
+  {
+   "ad": "yeni_motor_c_gramofon1",
+   "puan": 8,
+   "kusur": "Pirinç boru kavisleri ve dokusu temiz."
+  },
+  {
+   "ad": "taze_kamera",
+   "puan": 7,
+   "kusur": "Lens ve deklanşör yerleşimi oturmuş, arka ekran hafif bombeli."
+  }
+ ],
+ "ek_bulgular": [
+  {
+   "onem": "yuksek",
+   "bulgu": "5c şüpheli listesindeki yön ve simetri sapmaları doğrulandı: Özgürlük Heykeli 48°, Mermer büst 27°, Çiçekli taç -81° eksen dışı; Konserve ve süt ile Yemek masası çok parçalı.",
+   "kanit": "5c_durus_ve_yon_olcumu.txt ve 5_durus_04/05/09.jpg levhaları"
+  },
+  {
+   "onem": "yuksek",
+   "bulgu": "Yeni motor (yüksek ayar) çalıştığında konsolda 404 kaynak yükleme hataları veriyor.",
+   "kanit": "1b_yeni_motor.txt satır 1, 6, 9, 12: [k] Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "onem": "orta",
+   "bulgu": "Fotoğrafta gövdesi olmayan baş fotoğrafları (taze_dinozor) otomatik olarak balık türüne atanıp yüzdürülüyor, tür tespiti hatalı sonuç üretiyor.",
+   "kanit": "1_tanima_ve_hareket.txt: taze_dinozor tur:balik rig:balik; goruntu: taze_dinozor.jpg"
+  }
+ ],
+ "ozet": "En kötü 10 model: 1. taze_dinozor (kopuk kafa, balık sanılıp yüzdürülmüş), 2. trex35 (bacaklar erimiş yarım gövde), 3. yeni_motor_minibus5 (ön yüz parçalanmış), 4. yeni_motor_otobus4 (delik deşik gövde, 0 teker), 5. Konserve ve süt (3 ayrı parça tek modelde), 6. c_telefon1 (ahize havada asılı kopuk), 7. fincan (kaşık eriyip yapışmış), 8. rex4 (ayaklık tahtası gövdeye yapışık), 9. otobus4 (kutu gibi basık, 0 teker), 10. c_firin1 (arkası yastık gibi şişkin). Mixamo hareketleri, hız ayarı, indirme seçenekleri, arayüz çubuk kilidi, filin zıplamaması ve nesneye özel oyun kontrolleri (bardak dökme, kılıç savurma vb.) başarıyla tamamlanmış ve testleri geçmiştir. Ancak 5c ölçümündeki eğik duran modeller (Özgürlük Heykeli 48°, Taç -81°), çoklu nesneler ve eksik fotoğraflardan üretilen modellerdeki erimeler henüz tam çözülmemiştir.",
+ "model": "gemini-3.8-flash",
+ "jeton": 182668
+}

@@ -377,3 +377,14 @@ EN KÖTÜ 10 MODEL: 1) taze_dinozor (1/10, bitkiler gövdeye kaynamış, bacakla
 EN KÖTÜ 10 MODEL: 1) yeni_motor_taze_kopek (1/10, yatan erimiş kahverengi yavru köpek yığını); 2) yeni_motor_heli6 (1/10, çift kabinli erimiş helikopter kaosu); 3) taze_at (1/10, ince kağıt levha, hayvan sanıldı); 4) yeni_motor_aslan6 (2/10, ördek gagalı yüz, yapışık ön bacaklar); 5) yeni_motor_c_kapi2 (2/10, kapı yerine içi boş kalın taş kutu); 6) yeni_motor_insan4 (2/10, yapışık mumya uzuvlar, başta boynuz); 7) taze_dinozor (2/10, balık sanılıp yüzme verildi); 8) taze_ucak (2/10, ezilmiş enkaz, savaş uçağı sanıldı); 9) taze_kopek (3/10, Hızlı ayarda karnından sarkan 5. bacak); 10) kopek3 / yeni_motor_kopek3 (3-4/10, baş kalıcı yana dönük ve bir tarafı boş bulanık leke; oyunda da böyle yürüyor). — GENEL DURUM: Hareket kütüphanesi (403 insan + türe özel hareketler), hız/kırpma/ayna/kol açıklığı, Mixamo uyumlu FBX/DAE/GLB/OBJ/STL/USDZ indirme, çubuk korumaları, Fırlat düğmesinin kaldırılması ve nesneye özel oyun denemelerinin büyük bölümü (top, kılıç, bardak, lamba, gitar, dürbün, söndürücü, hamburger, dart, zar, saat, TV) başarıyla çalışıyor. Fil artık zıplamıyor ve dört ayaklıların arka bacakları yürüyor. Ancak fotoğraf motoru (özellikle Claude'un önceden görmediği taze_köpek/taze_at/taze_dinozor/taze_uçak ve yüksek ayardaki heli6/aslan6/kapi2/insan4) hâlâ ciddi kusurlu; Kapı/Dolap açılışındaki boş sahne, otobüsün dönmeyen tekerleri, filin oyunda birbirine değen arka bacakları ve kapkara bazı hazır modeller düzeltilmeden iş geçmiş sayılmaz.
 
 [Ayrıntılı rapor ve görüntüler](20261224-2241-e44e021)
+
+
+---
+
+## 🔵 Gemini denetledi · 25.12 01:08
+
+**5 geçti, 3 kaldı, 0 bakılamadı**
+
+En kötü 10 model: 1. taze_dinozor (kopuk kafa, balık sanılıp yüzdürülmüş), 2. trex35 (bacaklar erimiş yarım gövde), 3. yeni_motor_minibus5 (ön yüz parçalanmış), 4. yeni_motor_otobus4 (delik deşik gövde, 0 teker), 5. Konserve ve süt (3 ayrı parça tek modelde), 6. c_telefon1 (ahize havada asılı kopuk), 7. fincan (kaşık eriyip yapışmış), 8. rex4 (ayaklık tahtası gövdeye yapışık), 9. otobus4 (kutu gibi basık, 0 teker), 10. c_firin1 (arkası yastık gibi şişkin). Mixamo hareketleri, hız ayarı, indirme seçenekleri, arayüz çubuk kilidi, filin zıplamaması ve nesneye özel oyun kontrolleri (bardak dökme, kılıç savurma vb.) başarıyla tamamlanmış ve testleri geçmiştir. Ancak 5c ölçümündeki eğik duran modeller (Özgürlük Heykeli 48°, Taç -81°), çoklu nesneler ve eksik fotoğraflardan üretilen modellerdeki erimeler henüz tam çözülmemiştir.
+
+[Ayrıntılı rapor ve görüntüler](20261225-0108-e4714b3)

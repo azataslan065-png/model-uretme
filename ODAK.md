@@ -4,3 +4,6 @@
 - Kapı, cam, kol, kilit kanatla birlikte açılmalı; kasa sabit kalmalı.
 - Helikopter kuyruk pervanesi dönmeli; Viking kalkanı ön kola bağlı.
 - Yansımalı jantta ışık değiştiği için görünüş değişir; bu şekil bozulması değildir, biçime bak.
+
+- YENİ: Kaplan modeli değişti (ayakta duran). Jaguar, Dişi aslan ve Kılıçlı şövalye eklendi: yürüme, dörtnala, kılıç sallama ve oyun düğmelerine bak.
+- Kemerli ahşap kapı artık iki kanat açılır. Viking baltasının başı sapıyla gider.

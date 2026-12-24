@@ -1,7 +1,7 @@
 # Gemini canlı takip
 Son yazı: **24.12 16:39** · sürüm `bf2609e` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 37 hareket ve 3 oyun denemesi yaptı. **8 kusur açık, 5 kusur düzelmiş.**
+Gemini bu turda 42 hareket ve 3 oyun denemesi yaptı. **8 kusur açık, 5 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Ekskavatör · Sürüş:** Oyun modunda her iki palet kolu en üst seviyeye itilmesine karşın araç ilerlemiyor; hız 0 km/s göstergesinde sabit kalıyor. [görüntü](canli/20261224-1612/g14.jpg)
@@ -25,6 +25,12 @@ Gemini bu turda 37 hareket ve 3 oyun denemesi yaptı. **8 kusur açık, 5 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Kanatlı ejderha Kanat çırpma · [görüntü](canli/20261224-1612/g45.jpg)
+  - ▶️ Boz ayı Yürüme · [görüntü](canli/20261224-1612/g44.jpg)
+  - ▶️ Klasik sedan Direksiyon · [görüntü](canli/20261224-1612/g43.jpg)
+  - ▶️ Büyük yelkenli gemi Dalgada yüzme · [görüntü](canli/20261224-1612/g42.jpg)
+  - ▶️ Eski vitrin dolabı Üst 3. kapı açılır · [görüntü](canli/20261224-1612/g41.jpg)
+- **16:39** g36 ve g37'de Dişi aslan ile Jaguar Koşu hareketini doğru tempoda yapıyor. g38'de Kılıçlı şövalye Saldırı hareketinde kılıcı ve kalkanı düzgün kavrıyor, kalkan yüze girmiyor. g39'da Yeşil savaş tankı oyun modunda iki palet kolu itilince 32 km/s hızla düz ilerliyor (Ekskavatör'deki kilitlenme tankta yok). g40'ta Pervaneli küçük uçak pervanesi sorunsuz dönüyor.
   - ▶️ Pervaneli küçük uçak Uçuş · [görüntü](canli/20261224-1612/g40.jpg)
   - 🎮 Yeşil savaş tankı  · [görüntü](canli/20261224-1612/g39.jpg)
   - ▶️ Kılıçlı şövalye Saldırı · [görüntü](canli/20261224-1612/g38.jpg)

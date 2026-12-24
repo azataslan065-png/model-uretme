@@ -1,0 +1,32 @@
+TAZE y_tank1 File:Leopard Tank, Bovington Tank Museum - Dorset. (5978091384).jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Leopard_Tank%2C_Bovington_Tank_Museum_-_Dorset._%285978091384%29.jpg/960px-Leopard_Tank%2C_Bovington_Tank_Museum_-_Dorset._%285978091384%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE y_tank2 File:Parola Tank Museum 053 - Leopard 2 A4 (37853503314).jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Parola_Tank_Museum_053_-_Leopard_2_A4_%2837853503314%29.jpg/960px-Parola_Tank_Museum_053_-_Leopard_2_A4_%2837853503314%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE y_tank3 File:Sherman Tank 20.04.25.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Sherman_Tank_20.04.25.jpg/960px-Sherman_Tank_20.04.25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE y_kopek1 File:3064-labrador-standing (20505778121).jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/3064-labrador-standing_%2820505778121%29.jpg/960px-3064-labrador-standing_%2820505778121%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE y_kopek2 File:Labrador Retriever black ball.jpg https://upload.wikimedia.org/wikipedia/commons/4/4a/Labrador_Retriever_black_ball.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled
+TAZE y_moto1 File:Yamaha Y16ZR (parked) in Sultan Mosque, Muscat Street - Singapore.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Yamaha_Y16ZR_%28parked%29_in_Sultan_Mosque%2C_Muscat_Street_-_Singapore.jpg/960px-Yamaha_Y16ZR_%28parked%29_in_Sultan_Mosque%2C_Muscat_Street_-_Singapore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE y_robot1 File:Toy Robot, large.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Toy_Robot%2C_large.jpg/960px-Toy_Robot%2C_large.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE y_ayi1 File:Eurasian brown bear (Ursus arctos arctos) cub 14 months scratching back.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Eurasian_brown_bear_%28Ursus_arctos_arctos%29_cub_14_months_scratching_back.jpg/960px-Eurasian_brown_bear_%28Ursus_arctos_arctos%29_cub_14_months_scratching_back.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+yazıldı y_tank1.webp 64670
+SURE y_tank1 22.096163272857666 (1, 3, 40, 64, 64)
+yazıldı y_tank1.tp 983040
+yazıldı y_tank2.webp 104222
+SURE y_tank2 21.615654706954956 (1, 3, 40, 64, 64)
+yazıldı y_tank2.tp 983040
+yazıldı y_tank3.webp 88948
+SURE y_tank3 22.08313012123108 (1, 3, 40, 64, 64)
+yazıldı y_tank3.tp 983040
+yazıldı y_kopek1.webp 48162
+SURE y_kopek1 21.2444806098938 (1, 3, 40, 64, 64)
+yazıldı y_kopek1.tp 983040
+yazıldı y_kopek2.webp 38894
+SURE y_kopek2 21.215945720672607 (1, 3, 40, 64, 64)
+yazıldı y_kopek2.tp 983040
+yazıldı y_moto1.webp 64036
+SURE y_moto1 22.32539439201355 (1, 3, 40, 64, 64)
+yazıldı y_moto1.tp 983040
+yazıldı y_robot1.webp 67978
+SURE y_robot1 21.308810234069824 (1, 3, 40, 64, 64)
+yazıldı y_robot1.tp 983040
+yazıldı y_ayi1.webp 83086
+SURE y_ayi1 22.163405418395996 (1, 3, 40, 64, 64)
+yazıldı y_ayi1.tp 983040

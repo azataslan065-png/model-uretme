@@ -1,9 +1,10 @@
 # Gemini canlı takip
-Son yazı: **24.12 16:39** · sürüm `bf2609e` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 16:45** · sürüm `bf2609e` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 42 hareket ve 3 oyun denemesi yaptı. **8 kusur açık, 5 kusur düzelmiş.**
+Gemini bu turda 47 hareket ve 3 oyun denemesi yaptı. **9 kusur açık, 5 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
+- 🔴 **Büyük yelkenli gemi · Dalgada yüzme:** Görüntü tamamen boş/gri olarak işlenmiş, gemi modeli kadrajda görünmüyor. [görüntü](canli/20261224-1612/g42.jpg)
 - 🔴 **Ekskavatör · Sürüş:** Oyun modunda her iki palet kolu en üst seviyeye itilmesine karşın araç ilerlemiyor; hız 0 km/s göstergesinde sabit kalıyor. [görüntü](canli/20261224-1612/g14.jpg)
 - 🟠 **Leopar · Bekleme:** Bekleme pozunda leopar tek ön patisi üzerinde donuk kalıyor; Dörtnala hareketinde arka ayaklar yere basmıyor.
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan ve yandan açılarda pencere boşluğunun iç duvar yüzeyinde yırtılmalar oluşuyor. [görüntü](canli/20261224-1612/g6.jpg)
@@ -25,6 +26,12 @@ Gemini bu turda 42 hareket ve 3 oyun denemesi yaptı. **8 kusur açık, 5 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Alevli kas arabası Sürüş · [görüntü](canli/20261224-1612/g50.jpg)
+  - ▶️ Siyah örümcek Yürüme · [görüntü](canli/20261224-1612/g49.jpg)
+  - ▶️ Buharlı lokomotif Sürüş · [görüntü](canli/20261224-1612/g48.jpg)
+  - ▶️ Kılıçlı şövalye Kılıç sallama · [görüntü](canli/20261224-1612/g47.jpg)
+  - ▶️ Büyük yelkenli gemi  · açılmadı
+- **16:40** g41'de Eski vitrin dolabı camlı kapak düzgün açılıyor. g42'de Büyük yelkenli gemi karesi boş/gri render edildi, yeniden geniş kadrajla kontrol edeceğim. g43'te Klasik sedan direksiyon açısı doğal. g44'te Boz ayı tabanına basarak gerçekçi yürüyor. g45'te Kanatlı ejderha kanat çırpma hareketi sorunsuz.
   - ▶️ Kanatlı ejderha Kanat çırpma · [görüntü](canli/20261224-1612/g45.jpg)
   - ▶️ Boz ayı Yürüme · [görüntü](canli/20261224-1612/g44.jpg)
   - ▶️ Klasik sedan Direksiyon · [görüntü](canli/20261224-1612/g43.jpg)

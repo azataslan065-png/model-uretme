@@ -91,6 +91,15 @@
    "yol": "canli/20261224-1612/g24.jpg"
   },
   {
+   "model": "Büyük yelkenli gemi",
+   "hareket": "Dalgada yüzme",
+   "kusur": "Görüntü tamamen boş/gri olarak işlenmiş, gemi modeli kadrajda görünmüyor.",
+   "onem": "yuksek",
+   "goruntu": "g42",
+   "durum": "acik",
+   "yol": "canli/20261224-1612/g42.jpg"
+  },
+  {
    "model": "Beyaz kartal",
    "hareket": "Kanat çırpma",
    "kusur": "%42 karesinde kanat uçları sırtta birleşerek halka oluşturuyor; %57-%99 arasında ise kanatlar neredeyse tamamen hareketsiz kalıyor.",

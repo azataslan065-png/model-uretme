@@ -100,24 +100,6 @@
    "yol": "canli/20261224-1311/g73.jpg"
   },
   {
-   "model": "Beyaz kartal",
-   "hareket": "Bekleme",
-   "kusur": "8 saniyelik Bekleme döngüsü boyunca (%0-%100) kartal kanatları dik ve gövdesi yere/gölgeye yapışık şekilde duruyor; baş, kanat, kuyruk veya gövdede hiçbir nefes/hareket belirtisi yok.",
-   "onem": "orta",
-   "goruntu": "g64",
-   "durum": "acik",
-   "yol": "canli/20261224-1311/g64.jpg"
-  },
-  {
-   "model": "Terk edilmiş otobüs",
-   "hareket": "Sürüş",
-   "kusur": "Otobüsün tekerlekleri yok ancak listede Sürüş hareketi bulunuyor ve %0-%100 karelerinde tekerleksiz gövde yerde hareketsiz/değişimsiz duruyor.",
-   "onem": "dusuk",
-   "goruntu": "g63",
-   "durum": "acik",
-   "yol": "canli/20261224-1311/g63.jpg"
-  },
-  {
    "model": "Eski buzdolabı",
    "hareket": "Kapı açılır",
    "kusur": "Kapı artık gövdeyi beraberinde döndürmeden sol menteşe ekseninden açılıyor; kulplu yüz önde ve iç raflar ile yan duvarlar sabit kalıyor.",
@@ -152,6 +134,24 @@
    "goruntu": "g4",
    "durum": "duzeldi",
    "yol": "canli/20261224-1434/g4.jpg"
+  },
+  {
+   "model": "Terk edilmiş otobüs",
+   "hareket": "Sürüş",
+   "kusur": "Model yapı sınıfına alınmış ve listeden Sürüş hareketi kaldırılmış; yalnızca Vitrin dönüşü bulunuyor.",
+   "onem": "dusuk",
+   "goruntu": "g9",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1434/g9.jpg"
+  },
+  {
+   "model": "Beyaz kartal",
+   "hareket": "Bekleme",
+   "kusur": "Donuk duran Bekleme hareketi listeden kaldırılmış; açılış hareketi olan Kanat çırpma sırasında kanatlar belirgin biçimde hareket ediyor.",
+   "onem": "orta",
+   "goruntu": "g10",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1434/g10.jpg"
   }
  ],
  "sha": "99a5916"

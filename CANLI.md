@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 14:35** · sürüm `99a5916` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 14:36** · sürüm `99a5916` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 10 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 4 kusur düzelmiş.**
+Gemini bu turda 15 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 6 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 Henüz yok.
@@ -11,6 +11,8 @@ Henüz yok.
 - 🟠 **Çamaşır makinesi · Kapak açılır:** Yuvarlak cam kapak dikdörtgen ön paneli sökmeden tek başına sol menteşeden açılıyor; gövde ön yüzeyi sabit kalıyor. [görüntü](canli/20261224-1434/g2.jpg)
 - 🔴 **Aynalı gardırop · Büyük kapı açılır:** Oval ayna camı ve kulp artık büyük kapıyla birlikte açılıyor; dolap içinde asılı kalan parça yok. [görüntü](canli/20261224-1434/g3.jpg)
 - 🟠 **Antika çelik kasa · Kapı açılır:** Beş kollu kilit kolu ve şifre kadranı kapıyla birlikte sağa açılıyor; sol kenarda kopuk veya sabit kalan pim yok. [görüntü](canli/20261224-1434/g4.jpg)
+- 🟡 **Terk edilmiş otobüs · Sürüş:** Model yapı sınıfına alınmış ve listeden Sürüş hareketi kaldırılmış; yalnızca Vitrin dönüşü bulunuyor. [görüntü](canli/20261224-1434/g9.jpg)
+- 🟠 **Beyaz kartal · Bekleme:** Donuk duran Bekleme hareketi listeden kaldırılmış; açılış hareketi olan Kanat çırpma sırasında kanatlar belirgin biçimde hareket ediyor. [görüntü](canli/20261224-1434/g10.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
@@ -24,10 +26,14 @@ Henüz yok.
 - 🟡 **Klasik motosiklet · Viraja yatma:** Yan park ayağı viraja yatma boyunca açık kalıyor; motosiklet sola yattığında (%75) ayak ucu tekerlek taban çizgisinin altına inerek zemine batıyor. [görüntü](canli/20261224-1311/g14.jpg)
 - 🟠 **Kırmızı spor araba · Direksiyon:** Ön tekerlekler aşırı açıyla/hatalı eksende dönüyor; %25 ve %75 karelerinde lastik ve jant ön kırmızı tampon/çamurluk hattının dışına taşıp gövdeyle iç içe giriyor. [görüntü](canli/20261224-1311/g67.jpg)
 - 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor. [görüntü](canli/20261224-1311/g73.jpg)
-- 🟠 **Beyaz kartal · Bekleme:** 8 saniyelik Bekleme döngüsü boyunca (%0-%100) kartal kanatları dik ve gövdesi yere/gölgeye yapışık şekilde duruyor; baş, kanat, kuyruk veya gövdede hiçbir nefes/hareket belirtisi yok. [görüntü](canli/20261224-1311/g64.jpg)
-- 🟡 **Terk edilmiş otobüs · Sürüş:** Otobüsün tekerlekleri yok ancak listede Sürüş hareketi bulunuyor ve %0-%100 karelerinde tekerleksiz gövde yerde hareketsiz/değişimsiz duruyor. [görüntü](canli/20261224-1311/g63.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Kılıçlı şövalye Kılıç sallama · [görüntü](canli/20261224-1434/g15.jpg)
+  - ▶️ Beyaz kartal Yürüme · [görüntü](canli/20261224-1434/g14.jpg)
+  - ▶️ Viking zırhı Bekleme · [görüntü](canli/20261224-1434/g13.jpg)
+  - ▶️ Sarı taksi Direksiyon · [görüntü](canli/20261224-1434/g12.jpg)
+  - ▶️ Kırmızı spor araba Direksiyon · [görüntü](canli/20261224-1434/g11.jpg)
+- **14:36** g9 ve g10 ile Terk edilmiş otobüs (Sürüş kaldırılmış) ve Beyaz kartal (Bekleme kaldırılmış, Kanat çırpma çalışıyor) açık kusurlarının düzeldiği doğrulandı. g6-g7 isteklerinde aci belirtilmediği için ön açı geldi; Kırmızı spor araba ve Sarı taksi tekerleklerini çapraz açıdan tekrar inceliyorum. Ayrıca Viking zırhı hareket listesini, Beyaz kartal Yürüme hareketini ve Kılıçlı şövalye Kılıç sallama kavrayışını kontrol ediyorum.
   - ▶️ Beyaz kartal Kanat çırpma · [görüntü](canli/20261224-1434/g10.jpg)
   - ▶️ Terk edilmiş otobüs Vitrin dönüşü · [görüntü](canli/20261224-1434/g9.jpg)
   - ▶️ Leopar Bekleme · açılmadı

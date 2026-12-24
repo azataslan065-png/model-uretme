@@ -1,11 +1,12 @@
 # Gemini canlı takip
-Son yazı: **24.12 13:24** · sürüm `023fbe2` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 13:26** · sürüm `023fbe2` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 46 hareket ve 9 oyun denemesi yaptı. **4 kusur açık, 2 kusur düzelmiş.**
+Gemini bu turda 50 hareket ve 10 oyun denemesi yaptı. **5 kusur açık, 2 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · Saldırı:** %25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor. [görüntü](canli/20261224-1311/g8.jpg)
 - 🔴 **Eski kırmızı traktör · Sürüş:** Sürüş sırasında arka tekerlek (ve daha hafif şekilde ön tekerlek) jant göbeği ve lastik tam ortadan geçen sabit dikey kesik/ek çizgisi ile %0, %50 ve %100 karelerinde keskin biçimde iki uyumsuz aydınlık/koyu parçaya bölünmeye devam ediyor. [görüntü](canli/20261224-1311/g16.jpg)
+- 🔴 **Eski buzdolabı · Kapı açılır:** Kapı açılırken (%25-%100) yalnızca kapak değil, buzdolabının üst, sol, sağ ve ön dış metal gövdesi tek blok hâlinde sağa dönüp açılıyor; geride düz arka duvar ile yırtık/çapraz beyaz iç kaplama yüzeyi kalıyor. [görüntü](canli/20261224-1311/g50.jpg)
 - 🟡 **Kılıçlı şövalye · Kılıç sallama:** %50 ve %75 karelerinde sağ elin parmakları kılıç kabzasını kavramak yerine tamamen açık/düz uzanmış kalıyor; kılıç parmaklara değil avuç içi ve bilek hizasına yaslı duruyor. [görüntü](canli/20261224-1311/g3.jpg)
 - 🟡 **Klasik motosiklet · Viraja yatma:** Yan park ayağı viraja yatma boyunca açık kalıyor; motosiklet sola yattığında (%75) ayak ucu tekerlek taban çizgisinin altına inerek zemine batıyor. [görüntü](canli/20261224-1311/g14.jpg)
 
@@ -21,6 +22,12 @@ Gemini bu turda 46 hareket ve 9 oyun denemesi yaptı. **4 kusur açık, 2 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Antika çelik kasa Kapı açılır · [görüntü](canli/20261224-1311/g60.jpg)
+  - ▶️ Sığınak kapısı Kapı açılır · [görüntü](canli/20261224-1311/g59.jpg)
+  - ▶️ Buharlı lokomotif Sürüş · [görüntü](canli/20261224-1311/g58.jpg)
+  - ▶️ Gri buzdolabı Üst kapı açılır · [görüntü](canli/20261224-1311/g57.jpg)
+  - 🎮 Kükreyen T-Rex  · [görüntü](canli/20261224-1311/g56.jpg)
+- **13:25** g50 ve g51 goruntulerinde Eski buzdolabi Kapi acilir animasyonunda yalnizca kapi yerine buzdolabinin tum dis metal govdesinin saga donerek acildigi ve icerde yirtik/capraz bir beyaz ic kutu biraktigi kesin olarak dogrulandi. g52 Turkuaz buzdolabi temiz aciliyor. Bu turda Kukreyen T-Rex oyununda kamera/hareket tepkisini, Gri buzdolabi, Siginak kapisi, Antika celik kasa acilislarini ve Buharli lokomotif tekerlek/kol detayini inceliyoruz.
   - ▶️ Buharlı lokomotif Sürüş · [görüntü](canli/20261224-1311/g55.jpg)
   - ▶️ Zürafa Bekleme · [görüntü](canli/20261224-1311/g54.jpg)
   - 🎮 Kükreyen T-Rex  · [görüntü](canli/20261224-1311/g53.jpg)

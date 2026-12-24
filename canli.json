@@ -98,6 +98,15 @@
    "goruntu": "g14, g17",
    "durum": "acik",
    "yol": "canli/20261224-1311/g14.jpg"
+  },
+  {
+   "model": "Eski buzdolabı",
+   "hareket": "Kapı açılır",
+   "kusur": "Kapı açılırken (%25-%100) yalnızca kapak değil, buzdolabının üst, sol, sağ ve ön dış metal gövdesi tek blok hâlinde sağa dönüp açılıyor; geride düz arka duvar ile yırtık/çapraz beyaz iç kaplama yüzeyi kalıyor.",
+   "onem": "yuksek",
+   "goruntu": "g50, g51",
+   "durum": "acik",
+   "yol": "canli/20261224-1311/g50.jpg"
   }
  ],
  "sha": "023fbe2"

@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 13:16** · sürüm `023fbe2` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 13:19** · sürüm `023fbe2` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 26 hareket ve 4 oyun denemesi yaptı. **4 kusur açık, 2 kusur düzelmiş.**
+Gemini bu turda 28 hareket ve 7 oyun denemesi yaptı. **4 kusur açık, 2 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · Saldırı:** %25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor. [görüntü](canli/20261224-1311/g8.jpg)
@@ -21,6 +21,12 @@ Gemini bu turda 26 hareket ve 4 oyun denemesi yaptı. **4 kusur açık, 2 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Süslü deve Yürüme · [görüntü](canli/20261224-1311/g35.jpg)
+  - ▶️ Kaplumbağa Yürüme · [görüntü](canli/20261224-1311/g34.jpg)
+  - 🎮 Yeşil savaş tankı  · [görüntü](canli/20261224-1311/g33.jpg)
+  - 🎮 Fil  · [görüntü](canli/20261224-1311/g32.jpg)
+  - 🎮 Kılıçlı şövalye  · [görüntü](canli/20261224-1311/g31.jpg)
+- **13:18** g26 ara karelerle Askeri helikopter kuyruk pervanesinin (ve ana pervanenin) duzgun dondugu dogrulandi; g25 goruntusundeki durum stroboskopik ortusmeden ibaretti. g27 Kemerli ahsap kapi iki kanat halinde cerceveye bagli aciliyor. g28 Kadin sovalye listesinde kilic hareketi yok. g30 Kaplumbaga oyununda Ziplama dugmesi yok. Bu turda Kilicli sovalye oyununda yurume/kamera ve Saldiri dugmesini, Fil ve Yesil savas tanki oyun arayuzunu, Kaplumbaga ve Suslu deve Yurume hareketlerini kontrol ediyoruz.
   - 🎮 Kaplumbağa  · [görüntü](canli/20261224-1311/g30.jpg)
   - 🎮 Kılıçlı şövalye  · [görüntü](canli/20261224-1311/g29.jpg)
   - ▶️ Kadın şövalye Bekleme · [görüntü](canli/20261224-1311/g28.jpg)

@@ -1,0 +1,22 @@
+# Gemini hareketleri kendisi oynatır: Claude her ara kaydında "calisma" dalına koyar, Gemini bakar, "denetim" dalındaki CANLI.md sayfasına yazar.
+name: Gemini canli takip
+on:
+  push: { branches: [calisma] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: canli, cancel-in-progress: true }
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
+        run: |
+          git config user.name gemini-denetim; git config user.email actions@github.com
+          git fetch -q --depth 1 origin denetim; git worktree add -q --detach /tmp/w FETCH_HEAD
+          cd kaynak; (npm ci --ignore-scripts || npm i --ignore-scripts) >/dev/null 2>&1; cp -r ../test dist; mkdir -p out; echo '<!doctype html>' > out/t.html; cd ..
+          export APP=$PWD/kaynak; python kaynak/tools/denetim/canli.py /tmp/w $PWD/kaynak

@@ -1,20 +1,18 @@
 # Gemini canlı takip
-Son yazı: **24.12 04:03** · sürüm `8c473a6` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 04:03** · sürüm `8c473a6` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 5 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 10 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 4 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
-Henüz yok.
+- 🟠 **Kemerli ahşap kapı · Kapı açılır:** Ortada iki ayrı kulp ve dikey bölme bulunan çift kanatlı görünümlü kapı hâlâ iki ayrı kanat gibi açılmak yerine tek parça halinde sol menteşeden açılıyor. [görüntü](canli/20261224-0402/g5.jpg)
 
 ## Düzeldiğini gördükleri
-Henüz yok.
+- 🔴 **Büyük kale kapısı · Sol kapı açılır:** Sol kapı kanadı açılırken dış kemerli ahşap çerçeve artık sabit kalıyor ve kanat çerçeveden ayrı biçimde düzgün açılıyor. [görüntü](canli/20261224-0402/g1.jpg)
+- 🔴 **Pervazlı oda kapısı · Kapı açılır:** Kapı kolu ve kilit rozeti her iki yüzde de kanatla birlikte düzgün dönüyor, pervaz sabit kalıyor. [görüntü](canli/20261224-0402/g2.jpg)
+- 🔴 **Camlı giriş kapısı · Kapı açılır:** Üst pencere camı, kafesi, rafı, kapı kolu ve kilidi kanatla birlikte açılıyor; yan camlar ve kasa sabit kalıyor. [görüntü](canli/20261224-0402/g3.jpg)
+- 🔴 **Büyük demir kapı · Sol kapı açılır:** Sol kapı kanadı açılırken kilit ve sürgü mekanizması sağ kapı kanadına bağlı biçimde yerinde kalıyor, havada asılı parça oluşmuyor. [görüntü](canli/20261224-0402/g4.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
-- 🔴 **Büyük kale kapısı · Sol kapı açılır:** Sol kapı kanadı açılırken kapının üstündeki kemerli dış ahşap çerçeve bloğu kanada yapışık şekilde kanatla birlikte dönerek açılıyor; çerçeve ortadan ikiye bölünüyor. [görüntü](canli/20261224-0308/g14.jpg)
-- 🔴 **Pervazlı oda kapısı · Kapı açılır:** Kapı kanadı açılırken kapı kolu ve kilit rozeti kanatla birlikte hareket etmeyip sağ pervazda havada asılı kalıyor; kanat üzerindeki kol kaybolup yerinde delik kalıyor. [görüntü](canli/20261224-0308/g2.jpg)
-- 🔴 **Camlı giriş kapısı · Kapı açılır:** Kapı kanadı açılırken üst pencere camı/kafesi, pencere altı rafı ve kapı kolu/kilidi kanatla dönmeyip kapı boşluğunda havada asılı kalıyor. [görüntü](canli/20261224-0308/g27.jpg)
-- 🔴 **Büyük demir kapı · Sol kapı açılır:** Sol kapı kanadı açıldığında kapı ortasındaki kilit ve sürgü mekanizması kanatla birlikte dönmeyip iki kapı arasında havada asılı kalıyor. [görüntü](canli/20261224-0308/g30.jpg)
-- 🟠 **Kemerli ahşap kapı · Kapı açılır:** Ortada iki ayrı kulp ve bölme bulunan çift kanatlı görünümlü kapı, iki kanat ayrı açılmak yerine tek parça halinde sol menteşeden açılıyor. [görüntü](canli/20261224-0308/g59.jpg)
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan görünümde (%50) pencere boşluğunun iç yanları ve arka duvar yüzeyi bozuk/tek taraflı görünüyor; koyu iç yüzey çerçeveden dışarı taşıyor. [görüntü](canli/20261224-0308/g63.jpg)
 - 🔴 **Kırmızı spor araba · Sürüş:** Tekerlek dönerken metalik jant yüzeyi ve kolları dalgalanıp bükülerek şekli bozuluyor. [görüntü](canli/20261224-0308/g26.jpg)
 - 🔴 **Eski kırmızı traktör · Sürüş:** Tekerlekler dönerken ön ve arka jant göbeklerinin ortasından diklemesine sabit bir kesik çizgi geçiyor ve jant yüzeyi iki uyumsuz yarıya bölünüyor. [görüntü](canli/20261224-0308/g28.jpg)
@@ -28,6 +26,12 @@ Henüz yok.
 - 🟡 **Askerî helikopter · Pervane dönüşü:** Ana pervane dönerken arka kuyruk pervanesi tüm karelerde tamamen sabit kalıyor. [görüntü](canli/20261224-0308/g52.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Viking savaşçı Saldırı · [görüntü](canli/20261224-0402/g10.jpg)
+  - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-0402/g9.jpg)
+  - ▶️ Eski kırmızı traktör Sürüş · [görüntü](canli/20261224-0402/g8.jpg)
+  - ▶️ Kırmızı spor araba Sürüş · [görüntü](canli/20261224-0402/g7.jpg)
+  - ▶️ Taş çerçeveli eski pencere Vitrin dönüşü · [görüntü](canli/20261224-0402/g6.jpg)
+- **04:03** 1. turda kapıların çoğu düzelmiş; Kemerli ahşap kapı hâlâ çift kanat görünümlü olmasına rağmen tek parça açılıyor. 2. turda pencere, araç tekerlekleri, helikopter kuyruk pervanesi ve Viking savaşçı kusurlarını kontrol ediyorum.
   - ▶️ Kemerli ahşap kapı Kapı açılır · [görüntü](canli/20261224-0402/g5.jpg)
   - ▶️ Büyük demir kapı Sol kapı açılır · [görüntü](canli/20261224-0402/g4.jpg)
   - ▶️ Camlı giriş kapısı Kapı açılır · [görüntü](canli/20261224-0402/g3.jpg)

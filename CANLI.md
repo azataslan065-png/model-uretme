@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 13:23** · sürüm `023fbe2` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 13:24** · sürüm `023fbe2` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 37 hareket ve 8 oyun denemesi yaptı. **4 kusur açık, 2 kusur düzelmiş.**
+Gemini bu turda 42 hareket ve 8 oyun denemesi yaptı. **4 kusur açık, 2 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · Saldırı:** %25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor. [görüntü](canli/20261224-1311/g8.jpg)
@@ -21,6 +21,12 @@ Gemini bu turda 37 hareket ve 8 oyun denemesi yaptı. **4 kusur açık, 2 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Eski buzdolabı Kapı açılır · [görüntü](canli/20261224-1311/g50.jpg)
+  - ▶️ Boyalı ahşap dolap Üst sol çekmece açılır · [görüntü](canli/20261224-1311/g49.jpg)
+  - ▶️ Camlı giriş kapısı Kapı açılır · [görüntü](canli/20261224-1311/g48.jpg)
+  - ▶️ Ferforje bahçe kapısı Kapı açılır · [görüntü](canli/20261224-1311/g47.jpg)
+  - ▶️ Süslü dış kapı Kapı açılır · [görüntü](canli/20261224-1311/g46.jpg)
+- **13:24** g41 Boz ayi tabanina basarak yuruyor, g42 Tavuk adim atarken basini ileri geri hareket ettiriyor, g43 Kambur balina kuyrugunu dikey vuruyor, g44 Kukreyen T-Rex agir ve dengeli adimlarla yuruyor, g45 Velociraptor hizli kosuyor. Bu turda kapsam genisletmek ve cercevesiyle acilan kapi veya cekmece kusuru olup olmadigini gormek icin 5 farkli kapili/dolap modelini inceliyoruz.
   - ▶️ Velociraptor Koşu · [görüntü](canli/20261224-1311/g45.jpg)
   - ▶️ Kükreyen T-Rex Yürüme · [görüntü](canli/20261224-1311/g44.jpg)
   - ▶️ Kambur balina Yüzme · [görüntü](canli/20261224-1311/g43.jpg)

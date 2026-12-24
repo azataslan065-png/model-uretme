@@ -7,3 +7,5 @@
 
 - YENİ: Kaplan modeli değişti (ayakta duran). Jaguar, Dişi aslan ve Kılıçlı şövalye eklendi: yürüme, dörtnala, kılıç sallama ve oyun düğmelerine bak.
 - Kemerli ahşap kapı artık iki kanat açılır. Viking baltasının başı sapıyla gider.
+- Viking ve Kılıçlı şövalye Saldırı: kalkan kolu bekleme duruşuna yakın kalır, yüze girmemeli. BMX jantı yenilendi. Kadın şövalyede kılıç hareketi kaldırıldı (kılıcı yok). Mağara trolü çıkarıldı.
+- Kapak bir karede kadrajın dışına çıkıyorsa kopmuş sayma; "yakin" değerini küçültüp yeniden bak.

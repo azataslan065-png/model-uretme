@@ -1,0 +1,312 @@
+{
+ "sartlar": [
+  {
+   "sart": "1. Görev: Mixamo hareketleri ve uygun ayarların ilgili nesne için yüklenmesi (serbest lisanslı kütüphane ve kullanıcı Mixamo yüklemesi dahil).",
+   "durum": "gecti",
+   "kanit": "0_ekranlar_1 panel 5-6'da Kütüphane (403) ve Mixamo dosyanı yükle (FBX, DAE, GLB, BVH, ZIP) alanı var; 5_cubuk_hareket_ayari_indirme_secenekleri.txt kütüphane ekleme, T-duruşlu FBX yükleme, ayna, yerinde, kol açıklığı ve kırpma testlerini geçti; 9c_yazi_ve_kutuphane_hareketleri.txt tüm türler için kütüphane eklemeyi doğruladı."
+  },
+  {
+   "sart": "2. Görev: Görsel yüklenince varsa kafa, yüz vb. bozulmadan/çiftlenmeden doğru çizilmesi ve cansız modellerin düzgün kurulması.",
+   "durum": "kaldi",
+   "kanit": "aslan6 135° ve 180° açılarında yele/arka tarafta ikinci yüz ve göz çizilmiş, arka bacak kesik; taze_tank gemi sanılıp taret/namlu yok olmuş ve tekne gibi kesilmiş; taze_caydanlik (kulübe) araba sanılıp 180° arkaya yazı kopyalanmış; c_telefon1 ahizesi yok ve arkası erimiş; c_tac2 açık taç yerine kapalı çömlek olmuş; fincan eğilip ezilmiş; minibus5 ön camı erimiş ve teker: 2.",
+   "duzeltme": "yerel3b.js içinde baş aynalama/hayalet yüz engellemesini güçlendir; tanit etiket eşiklerini sıkılaştırıp taze_tank ve kulübeyi yanlış türe sokma; tornaKur sadece tam kapalı silüetlerde çalışsın; fincan ve telefon için taban/parça korumasını iyileştir."
+  },
+  {
+   "sart": "3. Görev: Arayüzün yeniden tasarlanması, çok butonlu seçenekler için açılır kapanır menü ve kaydırma çubuklarında istemeden ayar bozulmaması.",
+   "durum": "gecti",
+   "kanit": "0_ekranlar_0, 0_ekranlar_1, 0_ekranlar_2'de sekmeli alt menü, akordeon başlıklar, açılır Yüzey/Işık menüsü, -/+ ve sayı girişi var; 5_cubuk_hareket_ayari_indirme_secenekleri.txt dikey ve çapraz kaydırmada ayarın bozulmadığını, yalnız yatay çekmede değiştiğini doğruladı."
+  },
+  {
+   "sart": "4. Görev: Hareket hızı ayarı ve Mixamo indirme seçeneklerinin eklenmesi.",
+   "durum": "gecti",
+   "kanit": "0_ekranlar_1'de Hız (1x) çubuğu, 0_ekranlar_2'de FBX biçimi ile Görünüm (Skin), FPS (24/60/Asıl) ve Kare azaltma (Keyframe Reduction) seçenekleri var; 5_cubuk_hareket_ayari_indirme_secenekleri.txt hız 2x, gorsuz, f24, f60, duzgun, degisken, unity, T-duruşu FBX ve geri yükleme testlerini geçti."
+  },
+  {
+   "sart": "5. Görev: Önerilen ek yararlı ayarların uygulanması.",
+   "durum": "gecti",
+   "kanit": "0_ekranlar_2'de Karanlık/Açık tema, Yüzey/Işık seçenekleri; 9b_collada_glb_geri_acma_ek_ayarlar.txt'de Collada (.dae) ve GLB geri açma, hareket birleştirme, poz sabitleme, PNG ve MP4 video dışa aktarma; 4_godot.txt'de Oyunda dene bölümü çalışıyor."
+  },
+  {
+   "sart": "6. Görev ve 15:03 eki: Canlı ve cansız (kapı, dolap, taç, araba vb.) çok sayıda hazır ve detaylı modelin incelenip eklenmesi.",
+   "durum": "gecti",
+   "kanit": "1_cansiz_ve_hazir_0'da 584 hazır model, çoklu taç, kapı, araba ve Gotik dolap görülüyor; 7_hazir_modeller_kapi_tac_dolap_araba.txt, 8_foto_kapi_dolap.txt, 9_fotograftan_dolapta_kapi_cekmece_bulma.txt ve 2_kapaklari_acik_c_dolap1/2 kapak ve çekmecelerin açıldığını gösteriyor."
+  },
+  {
+   "sart": "24.12 03:08 eki: Her canlının kendi temposu, yürüyüş/koşu hızı, duruşu ve davranışlarının araştırılıp uygulanması.",
+   "durum": "gecti",
+   "kanit": "turler.js'de fil, zürafa, deve, kaplumbağa, kedigiller, kuşlar ve balıklar için ayrı adım süreleri ve davranışlar tanımlanmış; 5b_yuruyus_ve_fil_testi.txt (Fil 1.9 sn, Kaplan 1.08 sn, Kaplumbağa 3 sn, Tavuk 0.62 sn) ve 5_yuruyen_canlilar/5_kosan_ve_kucuk_canlilar'da devenin rahvan yürüyüşü ve farklı tempolar görülüyor."
+  },
+  {
+   "sart": "24.12 03:31 eki: Arka bacakların hareket etmesi, ön sağ ayaktaki yırtılmanın giderilmesi, filin zıplamaması ve kontrol düğmelerinin türe uyarlanması.",
+   "durum": "gecti",
+   "kanit": "5_yuruyen_canlilar ve 5_fil_ve_kaplumbaga_oyunda'da fil ve diğer dört ayaklıların arka bacakları adım atıyor, ön sağ ayakta yırtılma görülmüyor; 5_fil_ve_kaplumbaga_oyunda'da fil ve kaplumbağada Zıpla düğmesi yok, türe özel (Hortum kaldırma, Hortumla yeme, Baş kaldırma, Otlama) düğmeler var; tur.js ve turler.js'de ziplamaz ile engellenmiş."
+  },
+  {
+   "sart": "Her aşamanın Gemini kontrolünden geçmesi ve köke yalnızca AZAT onayıyla çıkılması.",
+   "durum": "bakilamadi",
+   "kanit": "Verilen test çıktılarında ve kod farkında adım adım Gemini onayı ya da git dal/kök durumuna dair kayıt yok."
+  }
+ ],
+ "goruntuler": [
+  {
+   "ad": "0_ekranlar_0",
+   "puan": 9,
+   "kusur": "Arayüz düzenli; yalnızca 2. karede kaydırma nedeniyle üstteki açıklama yazısı yarım kesilmiş."
+  },
+  {
+   "ad": "0_ekranlar_1",
+   "puan": 9,
+   "kusur": "Arayüz ve ayarlar temiz; 6. karede Dalga dansı pozunda karakterin beli biraz doğal dışı bükülmüş."
+  },
+  {
+   "ad": "0_ekranlar_2",
+   "puan": 9,
+   "kusur": "Aktar, Modellerim ve Yüzey/Işık menüleri temiz ve okunaklı."
+  },
+  {
+   "ad": "1_cansiz_ve_hazir_0",
+   "puan": 9,
+   "kusur": "584 hazır model, taçlar, kapılar ve Gotik dolap düzgün görünüyor."
+  },
+  {
+   "ad": "1_cansiz_ve_hazir_1",
+   "puan": 9,
+   "kusur": "Gotik dolap kapağı düzgün açılıyor (içi düz kutu), araba, kaplan ve filtre listesi temiz."
+  },
+  {
+   "ad": "1_cansiz_ve_hazir_2",
+   "puan": 8,
+   "kusur": "Kapı ve dolap kapak/çekmeceleri doğru açılıyor; beyaz bildirim balonu üstteki Oyunda dene düğmesini kapatıyor."
+  },
+  {
+   "ad": "2_kapaklari_acik_c_dolap1",
+   "puan": 8,
+   "kusur": "4 çekmece düzgün açılıyor; üst orta çekmecede kulp yok ve çekmece yanları düz bej."
+  },
+  {
+   "ad": "2_kapaklari_acik_c_dolap2",
+   "puan": 8,
+   "kusur": "Tek kapak düzgün açılıyor; dolap içi karanlık ve derinliksiz görünüyor."
+  },
+  {
+   "ad": "3_her_tur_kutuphane_0",
+   "puan": 8,
+   "kusur": "Kütüphane hareketleri eklenmiş; bildirim balonu üst satırı örtüyor, Köknar ağacı çok ince üç gövde gibi duruyor."
+  },
+  {
+   "ad": "3_her_tur_kutuphane_1",
+   "puan": 8,
+   "kusur": "Kütüphane hareketleri çalışıyor; bildirim üst satırı kapatıyor, Muz modelinde yan yana uçan muzlar garip duruyor."
+  },
+  {
+   "ad": "4_oyun_kontrolleri_0",
+   "puan": 9,
+   "kusur": "Araba, motosiklet, tren ve ekskavatör kontrolleri uygun; trende fren turuncuyken hız 0 km/s kalmış."
+  },
+  {
+   "ad": "4_oyun_kontrolleri_1",
+   "puan": 9,
+   "kusur": "Uçak, helikopter, Viking teknesi ve su altı köpek balığı sahneleri ve düğmeleri uygun."
+  },
+  {
+   "ad": "4_oyun_kontrolleri_2",
+   "puan": 9,
+   "kusur": "İnsan, köpek, ördek ve açılan oda kapısı kontrolleri düzgün çalışıyor."
+  },
+  {
+   "ad": "5_fil_ve_kaplumbaga_oyunda",
+   "puan": 9,
+   "kusur": "Filde ve kaplumbağada Zıpla düğmesi kaldırılmış, türe özel düğmeler var; filin arka bacakları adım 1 ortası ve sonunda açıkça hareket ediyor."
+  },
+  {
+   "ad": "5_kosan_ve_kucuk_canlilar",
+   "puan": 8,
+   "kusur": "Fil koşusunda yırtılma yok; Kaplan ve Jaguar dörtnala %75 karesinde göğüs/karın bölgesi hafif ezik görünüyor."
+  },
+  {
+   "ad": "5_yuruyen_canlilar",
+   "puan": 9,
+   "kusur": "Fil (45° ve 80°), kaplan, zürafa, deve ve kaplumbağada arka bacaklar hareketli, ayaklarda yırtılma yok."
+  },
+  {
+   "ad": "aslan6",
+   "puan": 3,
+   "kusur": "0°, 45°, 225°, 315° açılarında arka sağ bacak kesik; 90° ve 270° gövde ince; 135° ve 180° açılarında başın arkasında ikinci bir yüz/göz çizilmiş."
+  },
+  {
+   "ad": "c_araba2",
+   "puan": 6,
+   "kusur": "Ön/arka genel şekil iyi, 225° görünmeyen ön yüze far ve plaka çizilmiş; 135° ve 270° açılarında ön cam ve ön tekerlek bulanık/erimiş."
+  },
+  {
+   "ad": "c_canta1",
+   "puan": 5,
+   "kusur": "0° ve 180° gövde iyi; 45°, 90°, 270°, 315° açılarında çanta sapları kırık, erimiş ve dikenli çıkıntılar var."
+  },
+  {
+   "ad": "c_dolap1",
+   "puan": 7,
+   "kusur": "Ön yüz net; 90° ve 270° yan kulplar erimiş yumru gibi, 180° ve 225° arka yüzde ön çekmece/horoz resmi hayal meyal kopyalanmış."
+  },
+  {
+   "ad": "c_dolap2",
+   "puan": 7,
+   "kusur": "Ön ve çapraz açılar iyi; 90° ve 270° yanlarda doku uzamış ve üstte çıkıntı var, 180° arka yüz karanlık."
+  },
+  {
+   "ad": "c_firin1",
+   "puan": 4,
+   "kusur": "0° ön yüz iyi; 90°, 135°, 180°, 225°, 270° açılarında yan ve arka yüzey şişkin, ızgara izli erimiş bir torba gibi bozuk."
+  },
+  {
+   "ad": "c_gramofon1",
+   "puan": 6,
+   "kusur": "Huni ve gövde fena değil; fotoğraftaki sağ kurma kolu 0° ve 315° açılarında tamamen kayıp, 135° ve 180° arka kol erimiş."
+  },
+  {
+   "ad": "c_kapi2",
+   "puan": 8,
+   "kusur": "İnce kapı levhası düzgün ve açılır kurulmuş; 180° arka yüze ön doku aynen kopyalanmış."
+  },
+  {
+   "ad": "c_koltuk1",
+   "puan": 8,
+   "kusur": "Tüm açılardan inandırıcı; 45° ve 135° açılarında kolçak eğrileri hafif dalgalı."
+  },
+  {
+   "ad": "c_lamba1",
+   "puan": 7,
+   "kusur": "Yuvarlak torna gövdesi ve ışık dokusu temiz; üst halka küt bir çiviye dönüşmüş ve köşeli taban yuvarlatılmış."
+  },
+  {
+   "ad": "c_tac2",
+   "puan": 4,
+   "kusur": "Torna işlemi yüzünden üstteki haç küçük bir topuza erimiş, tacın açık kemerleri kapanıp çömlek gibi şişkin bir kubbeye dönmüş."
+  },
+  {
+   "ad": "c_telefon1",
+   "puan": 4,
+   "kusur": "Fotoğrafın solundaki ahize tamamen yok; 90° ile 270° arası yan ve arka yüzler koyu, erimiş dikdörtgen bir blok."
+  },
+  {
+   "ad": "fincan",
+   "puan": 4,
+   "kusur": "45°, 90°, 135°, 270° açılarında fincan ve tabak yamulup ezilmiş; kaşık fincan yanında erimiş bir topağa dönüşmüş."
+  },
+  {
+   "ad": "golfA",
+   "puan": 7,
+   "kusur": "Genel hatlar ve 225° görünmeyen arka stop/plaka çizimi iyi; 180° ile 270° arasında arka cam ve tavan kenarları bulanık/erimiş."
+  },
+  {
+   "ad": "heli6",
+   "puan": 5,
+   "kusur": "45° ve 135° üst pervaneler eğri; kuyruk pervanesi eriyip kaybolmuş, 90° ve 270° gövde yamuk."
+  },
+  {
+   "ad": "insan4",
+   "puan": 6,
+   "kusur": "Kafa tepesinde fotoğraftan kalan çıkıntı/boynuz var; 90° ve 270° yüz yassı, önizlemede kol kalçaya sürtüyor."
+  },
+  {
+   "ad": "kamyon2",
+   "puan": 7,
+   "kusur": "180° ve 225° karşı yanda MTC yazısı düz okunuyor; 45° ve 90° kabin önü bulanık, 225° ve 270° dorse arkası koyu ve erimiş."
+  },
+  {
+   "ad": "kopek3",
+   "puan": 8,
+   "kusur": "Gövde, kuyruk ve 180° kafa arkası temiz; 90° ve 135° tasma ve burun çevresi hafif bulanık."
+  },
+  {
+   "ad": "minibus5",
+   "puan": 4,
+   "kusur": "135° ve 180° ön cam dikey çizgilerle tamamen erimiş; 45°, 90°, 180°, 225° açılarında ön tekerlek eriyip kaybolmuş (yalnız 2 teker)."
+  },
+  {
+   "ad": "otobus4",
+   "puan": 6,
+   "kusur": "0° ve 45° iyi; 90°, 135°, 180°, 225° arka ve karşı yan koyu/bulanık; tekerlekler hiç ayrılmamış (teker: 0)."
+  },
+  {
+   "ad": "rex4",
+   "puan": 6,
+   "kusur": "Tüm açılarda ayakların altında fotoğraf kaidesi duruyor ve kuyruk ucunda pembe artık var."
+  },
+  {
+   "ad": "taze_caydanlik",
+   "puan": 3,
+   "kusur": "Fotoğraftaki kulübe yanlışlıkla araba sanılmış; 180° arka yüze DIESEL PROPANE yazısı kopyalanmış, 90° ve 270° yanlar bulanık."
+  },
+  {
+   "ad": "taze_kamera",
+   "puan": 6,
+   "kusur": "0°, 45°, 315° ön yüz çok net; 135°, 180°, 225° arka yüz siyah, tuşsuz ve ekransız pürüzlü bir blok."
+  },
+  {
+   "ad": "taze_kopek",
+   "puan": 5,
+   "kusur": "Sadece baş olduğu uyarıyla yakalanıp taş türüne alınmış; 135°-270° arka taraf gri-kahve erimiş bir kütle."
+  },
+  {
+   "ad": "taze_tank",
+   "puan": 2,
+   "kusur": "Tank gemi sanılmış; taret ve namlu tamamen yok, 90°-270° gövde ucu kesik tekne omurgası gibi bozuk."
+  },
+  {
+   "ad": "trex35",
+   "puan": 8,
+   "kusur": "8 açıdan gövde ve duruş temiz; 90° ve 135° ağız içi hafif bulanık."
+  },
+  {
+   "ad": "ucak3",
+   "puan": 6,
+   "kusur": "180° ve 225° karşı yanda UNITED yazısı ters/bulanık; iniş takımları erimiş, 270° motorlar asimetrik."
+  },
+  {
+   "ad": "z_godot_oyna_bolumu",
+   "puan": 9,
+   "kusur": "Oyun modunda araba ve köpek sahneleri, gölgeler ve kontrol düğmeleri temiz."
+  }
+ ],
+ "ek_bulgular": [
+  {
+   "onem": "yuksek",
+   "bulgu": "Yeni/taze fotoğraflarda tür tanıma hatası: tank gemi olarak, kulübe araba olarak sınıflandırılmış ve yanlış hareketler (Dalgada yüzme, Sürüş) atanmış.",
+   "kanit": "1_tanima_ve_hareket.txt (taze_tank tur:gemi, taze_caydanlik tur:araba)"
+  },
+  {
+   "onem": "orta",
+   "bulgu": "Tür değiştirip eski türe dönüldüğünde modelin etiketi (et) sıfırlanıyor; bu durum türe özgü ses/hareket adlarını etkileyebilir.",
+   "kanit": "3_kaydet_ac_tur_degistir_disa_aktar.txt (golfA et:araba -> '' ; kopek3 et:köpek -> '')"
+  },
+  {
+   "onem": "orta",
+   "bulgu": "Test sırasında sunucuda 404 kaynak hatası ve Three.js'in birden çok kez yüklendiğine dair konsol uyarısı alınmış.",
+   "kanit": "5b_yuruyus_ve_fil_testi.txt (404 Not Found), 9b_collada_glb_geri_acma_ek_ayarlar.txt (Multiple instances of Three.js)"
+  },
+  {
+   "onem": "orta",
+   "bulgu": "Otobüs fotoğrafında tekerlekler hiç bulunamamış, minibüste yalnız 2 tekerlek bulunmuş.",
+   "kanit": "1_tanima_ve_hareket.txt (otobus4 teker:0, minibus5 teker:2)"
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "Kütüphane test çıktısında eşya, taş, yemek, bitki, yapı ve bazı hayvan türlerinin süzgeç adı İnsan / robot olarak yazdırılmış.",
+   "kanit": "9c_yazi_ve_kutuphane_hareketleri.txt"
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "Fil ve kaplumbağa klip listesi test çıktısında ham adlar (Koşu, Otlama, Kükreme) dönüyor; oyunda ise türe özel adlar gösteriliyor.",
+   "kanit": "5b_yuruyus_ve_fil_testi.txt ve 5_fil_ve_kaplumbaga_oyunda"
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "Ekrandaki beyaz uyarı balonları Hareket ve Oyunda dene başlıklarının üstüne biniyor.",
+   "kanit": "1_cansiz_ve_hazir_2, 3_her_tur_kutuphane_0, 3_her_tur_kutuphane_1"
+  }
+ ],
+ "ozet": "Arayüz yeniden tasarımı, kaydırma koruması, 403'lü hareket kütüphanesi, Mixamo FBX/DAE/FPS/Skin ayarları, 584 hazır model, açılır kapı/dolap parçaları, canlılara özel yürüyüş tempoları ve fil/kaplumbağada zıplamanın kaldırılması testlerle doğrulanıp geçti. Ancak tek fotoğraftan 3B üretimde ciddi görsel ve tanıma kusurları sürüyor: aslan6'da baş arkasında ikinci yüz ve kesik bacak, taze_tank'ın gemi ve taze_caydanlik'ın araba sanılması, fincan/telefon/taç/minibüs/fırın modellerindeki erime ve parça kayıpları nedeniyle 2. görev kaldı. Gemini adım onayları için kanıt bulunmadığından bakılamadı.",
+ "model": "gemini-4-hydrogen",
+ "jeton": 140378
+}

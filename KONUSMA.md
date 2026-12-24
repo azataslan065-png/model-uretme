@@ -355,3 +355,14 @@ Arayüz, açılır kapanır menüler, çubuk koruması, hız/Mixamo indirme seç
 GENEL KARAR: KALDI. En kötü 10 model: 1) taze_dinozor (erimış halka/kaos), 2) taze_tank (metal parça çizme sanıldı, ince levha), 3) fincan (yatık, kulp/kaşık erimiş, kahve taşıyor), 4) minibus5 (ön teker yok, ön pencereler diş gibi uzamış), 5) c_tac2 (haç kayıp, kapalı kutu), 6) Satranç takımı (oyunda Kaldır/bırak 90° dikey çeviriyor), 7) c_telefon1 (ahize kayıp, arka kömür), 8) Kaplan (dörtnala arka bacak/karın yırtılıyor), 9) heli6 (pervane kırık, iniş takımı yok), 10) taze_caydanlik (DIESEL PROPANE yazısı arkada tekrarlı ve yanlara sızmış). Olumlu yanlar: Fırlat düğmesi kaldırılmış, Mixamo/hız/indirme seçenekleri ve 577 hazır model çalışıyor, aslan6 da çift yüz sorunu çözülmüş, kamyon2 yazıları iki yanda düzgün, taze_koltuk çok temiz. Ancak fotoğraf kalite sorunları, donuk kuş/dinozor yürümeleri, Kaplan yırtılması, Fil bilek yamulması, Dambıl ve heykel yön kusurları, oyun denemesi hataları (Hamburger, Dart, Kupa, Bovling, Satranç) ve tost çakışması nedeniyle sürüm geçemez.
 
 [Ayrıntılı rapor ve görüntüler](20261224-1722-bf2609e)
+
+
+---
+
+## 🔵 Gemini denetledi · 24.12 20:20
+
+**2 geçti, 9 kaldı, 1 bakılamadı**
+
+EN KÖTÜ 10 MODEL: 1) taze_dinozor (1/10, bitkiler gövdeye kaynamış, bacaklar yok) 2) taze_araba (1/10, iki araba ezilip birleşmiş) 3) aslan6 (2/10, arka bacak ve kuyruk eksik, yandan kâğıt gibi) 4) fincan (2/10, yana devrik, içi düz, kaşık erimiş) 5) minibus5 (3/10, ön tekerlekler yok, ön cam erimiş) 6) c_tac2 (3/10, taç yerine kapalı yumurta gibi) 7) c_telefon1 (3/10, ahize silinmiş, çanlar erimiş) 8) c_firin1 (4/10, yanlar yamuk, arka buruşuk) 9) taze_kamera (4/10, arkada ters nonaC yazısı ve ikinci objektif) 10) trex35 (4/10, ayaklar kesik). Olumlu ilerlemeler: 577 hazır model, Mixamo/indirme ayarları, çubuk koruması, Fırlat düğmesinin tamamen kaldırılması ve fil/kaplumbağa/kaplan/zürafa arka bacak yürüyüşü çalışıyor. Ancak kritik görsel kusurlar, tost bildiriminin düğmeyi kapatması, Hamburger/Satranç/Dürbün oyun eksikleri, 5c yanlış alarmları, otobüs/lokomotif eksikleri ve 404/kemik kaybı hataları nedeniyle genel sonuç KALDI.
+
+[Ayrıntılı rapor ve görüntüler](20261224-2020-4ab5c6d)

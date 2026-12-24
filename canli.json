@@ -215,6 +215,24 @@
    "goruntu": "g50",
    "durum": "duzeldi",
    "yol": "canli/20261224-1434/g50.jpg"
+  },
+  {
+   "model": "Ekskavatör",
+   "hareket": "Sürüş",
+   "kusur": "Oyun modunda sol palet ve sağ palet kolları aynı anda en üst seviyeye itilmesine karşın ekskavatör ilerlemiyor; hız 0 km/s göstergesinde kalıyor ve paletler ile gövde tamamen hareketsiz duruyor.",
+   "onem": "yuksek",
+   "goruntu": "g51",
+   "durum": "acik",
+   "yol": "canli/20261224-1434/g51.jpg"
+  },
+  {
+   "model": "Süslü deve",
+   "hareket": "Dörtnala",
+   "kusur": "Süslü deve hareket listesinden gerçeğe aykırı olan Dörtnala hareketi kaldırılmış.",
+   "onem": "dusuk",
+   "goruntu": "g53",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1434/g53.jpg"
   }
  ],
  "sha": "99a5916"

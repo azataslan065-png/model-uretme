@@ -1,10 +1,11 @@
 # Gemini canlı takip
-Son yazı: **24.12 14:48** · sürüm `99a5916` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 14:49** · sürüm `99a5916` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 48 hareket ve 7 oyun denemesi yaptı. **5 kusur açık, 10 kusur düzelmiş.**
+Gemini bu turda 52 hareket ve 8 oyun denemesi yaptı. **6 kusur açık, 11 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · El sallama:** %25, %50 ve %75 karelerinde sağ kol kalkıp sol kol bele/göğse giderken göğüs pul zırhının ortasında ve sol yanında dokular sivri üçgen şeritler hâlinde gerilip yırtılıyor; aynı karelerde sol el/eldiven göğüs zırhı ve çapraz deri kayışın içine gömülüyor. [görüntü](canli/20261224-1434/g20.jpg)
+- 🔴 **Ekskavatör · Sürüş:** Oyun modunda sol palet ve sağ palet kolları aynı anda en üst seviyeye itilmesine karşın ekskavatör ilerlemiyor; hız 0 km/s göstergesinde kalıyor ve paletler ile gövde tamamen hareketsiz duruyor. [görüntü](canli/20261224-1434/g51.jpg)
 - 🟠 **Beyaz kartal · Yürüme:** Yürüme hareketi seçildiğinde kartal kanatları havada açık uçuş/süzülme duruşunda kalıyor; döngü boyunca (%0-%100) bacaklar, kanatlar, baş veya gövdede hiçbir adım/yürüme hareketi olmaksızın tamamen donuk duruyor. [görüntü](canli/20261224-1434/g29.jpg)
 - 🟠 **Dişi aslan · Dörtnala:** Dörtnala hareketi seçildiğinde aslan dörtnala koşmak yerine yavaş adım atıyor; %25 ve %50 karelerinde sol arka bacak karnın altına aşırı bükülüp havada asılı kalırken ağız sürekli açık ve donuk duruyor. [görüntü](canli/20261224-1434/g34.jpg)
 - 🟠 **Jaguar · Dörtnala:** Dörtnala hareketi seçildiğinde jaguar dörtnala koşu yapmıyor; %25-%75 karelerinde öne doğru yavaş ve hantal adımlar atıyor, dörtnala sıçrama ve bacak itiş dinamiği bulunmuyor. [görüntü](canli/20261224-1434/g33.jpg)
@@ -21,6 +22,7 @@ Gemini bu turda 48 hareket ve 7 oyun denemesi yaptı. **5 kusur açık, 10 kusur
 - 🟠 **Kemerli ahşap kapı · Kapı açılır:** Kapı artık sağ ve sol olmak üzere iki kanat hâlinde açılıyor; menteşeler yerinde kalıyor ve taş kemer kasası sabit duruyor. [görüntü](canli/20261224-1434/g36.jpg)
 - 🔴 **Oymalı sandık · Kapak açılır:** Menteşe ekseni düzeltilmiş; sandık kapağı arka kenarından sandık gövdesine bağlı olarak düzgünce yukarı açılıyor, gövdeden ayrılmıyor. [görüntü](canli/20261224-1434/g37.jpg)
 - 🟡 **Fil · Zıplama:** Fil oyun modunda tüzüğe uygun olarak Zıplama düğmesi bulunmuyor; arayüzde sadece Hortum kaldırma, Hortumla yeme ve Hızlan seçenekleri yer alıyor. [görüntü](canli/20261224-1434/g50.jpg)
+- 🟡 **Süslü deve · Dörtnala:** Süslü deve hareket listesinden gerçeğe aykırı olan Dörtnala hareketi kaldırılmış. [görüntü](canli/20261224-1434/g53.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
@@ -34,6 +36,12 @@ Gemini bu turda 48 hareket ve 7 oyun denemesi yaptı. **5 kusur açık, 10 kusur
 - 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor. [görüntü](canli/20261224-1311/g73.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - 🎮 Oyuncak tank  · [görüntü](canli/20261224-1434/g60.jpg)
+  - ▶️ Yeşil deniz kaplumbağası Yüzme · [görüntü](canli/20261224-1434/g59.jpg)
+  - ▶️ Dev kara kaplumbağası Yürüme · [görüntü](canli/20261224-1434/g58.jpg)
+  - ▶️ Cehennem kurdu Koşu · [görüntü](canli/20261224-1434/g57.jpg)
+  - ▶️ Kaplan Dörtnala · [görüntü](canli/20261224-1434/g56.jpg)
+- **14:48** g51'de Ekskavatör oyun modunda her iki palet kolu da en üst seviyeye çekilmesine rağmen aracın hareket etmediği ve 0 km/s hızda çakılı kaldığı görüldü. g52'de Fil oyun simülasyonunda yürüme ve hortum kaldırma tepkilerinin düzgün çalıştığı doğrulandı. g53'te Süslü deve modelinden Dörtnala hareketinin kaldırıldığı, g54'te Kadın şövalyeden kılıç hareketlerinin temizlendiği doğrulandı. Yan açıdan canlıların yürüme ve koşu dinamiklerini denetlemek üzere Kaplan, Cehennem kurdu, Dev kara kaplumbağası, Yeşil deniz kaplumbağası ve Oyuncak tank oyun modunu seçiyorum.
   - ▶️ Çekmeceli dolap 1. sıra çekmece açılır · [görüntü](canli/20261224-1434/g55.jpg)
   - ▶️ Kadın şövalye Bekleme · [görüntü](canli/20261224-1434/g54.jpg)
   - ▶️ Süslü deve Bekleme · [görüntü](canli/20261224-1434/g53.jpg)

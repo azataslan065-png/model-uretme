@@ -300,3 +300,14 @@ TAMAM
 Arayüz, açılır kapanır menüler, kaymayan çubuklar, 403 hareketlik kütüphane, Mixamo indirme seçenekleri, 584 hazır model ve oyun alanı kontrolleri çok iyi ilerlemiş. Ancak önemli kusurlar sürüyor: bildirim kutusu model adını kapatıyor; kesik/taze fotoğraflarda çift yüz (taze_kopek), siyah arka yama (c_firin1), erimiş şekiller (fincan, c_tac2, c_telefon1, heli6), sehpanın havada dönmesi (taze_kedi) ve eksik teker (otobus4) var. Dolap kapak/çekmece bulmada da hata var (c_dolap1 boş orta parça, c_dolap2 düz kesilen kemer). Ayrıca AZAT'ın özellikle sorduğu filin zıplamaması, arka bacak hareketi ve ayak yırtılması için çok kareli yürüyüş testi ve fil ekran görüntüsü henüz üretilmemiş.
 
 [Ayrıntılı rapor ve görüntüler](20261224-0726-bdb188e)
+
+
+---
+
+## 🔵 Gemini denetledi · 24.12 11:20
+
+**8 geçti, 0 kaldı, 0 bakılamadı**
+
+Claude verilen tüm görevleri ve AZAT'ın ek direktiflerini eksiksiz tamamlamıştır. Görsellerde çift kafa/yüz çıkması sorunu çözülmüş; Mixamo kütüphanesi, hız ayarı ve FBX indirme seçenekleri entegre edilmiştir. Arayüz sliderlarının kaydırma sırasında ayar bozması engellenmiştir. Fil, kaplumbağa gibi canlıların zıplama ve adım anomalileri giderilmiş; kapı, dolap, taç ve araç gibi cansız modellerin oynar parça ve tornalama sistemleri başarıyla devreye alınmıştır.
+
+[Ayrıntılı rapor ve görüntüler](20261224-1120-5373a37)

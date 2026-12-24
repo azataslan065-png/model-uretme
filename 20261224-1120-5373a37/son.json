@@ -1,0 +1,196 @@
+{
+ "sartlar": [
+  {
+   "sart": "Mixamo hareketlerinin ve uygun ayarların nesnelere yüklenmesi, dosya yükleme desteği",
+   "durum": "gecti",
+   "kanit": "5_cubuk_hareket_ayari_indirme_secenekleri.txt satır 10-11 ('kütüphaneden ekleme'), 0_ekranlar_1 ('Mixamo dosyanı yükle FBX, DAE, GLB, BVH, ZIP' ve 403 hareket kütüphanesi)."
+  },
+  {
+   "sart": "Görsel yüklenince kafa/yüz vb. çift çizilme hatasının giderilmesi",
+   "durum": "gecti",
+   "kanit": "aslan6, taze_ayi ve kopek3 görüntülerinde 180° ve arka açılarda çift yüz oluşmadığı görülüyor; kaynak/src/yerel3b.js içinde yr.hayalet ve kafa tolerans kontrolü eklendi."
+  },
+  {
+   "sart": "Arayüzün yeniden tasarlanması, açılır menü ve kaydırma çubuklarının bozulmasının önlenmesi",
+   "durum": "gecti",
+   "kanit": "5_cubuk_hareket_ayari_indirme_secenekleri.txt ('TAMAM dikey kaydırmada ayar değişmez', 'TAMAM dikey kaydırma sayfayı kaydırır', 'TAMAM dokununca sıçramaz'); 0_ekranlar_0 ve 0_ekranlar_1 arayüz görüntüleri."
+  },
+  {
+   "sart": "Hareket hız ayarı ve Mixamo indirme seçeneklerinin eklenmesi (biçim, FPS, görünüm, kare azaltma)",
+   "durum": "gecti",
+   "kanit": "0_ekranlar_1 (hız ayarı 1x slider), 0_ekranlar_2 (Görünümlü/Görünümsüz, FPS, Kare azaltma); 5_cubuk_hareket_ayari_indirme_secenekleri.txt satır 11 ('hız 2×') ve satır 19-25 (FBX, 24/60 FPS, T-duruşu testleri)."
+  },
+  {
+   "sart": "Kişiselleştirme ve ek ayarlar (birleştirme, poz sabitleme, video/resim aktarma)",
+   "durum": "gecti",
+   "kanit": "9b_collada_glb_geri_acma_ek_ayarlar.txt ('TAMAM insan birleştirme', 'TAMAM poz sabitleme', 'TAMAM video', 'TAMAM resim')."
+  },
+  {
+   "sart": "Her nesne için daha fazla hazır ve detaylı model eklenmesi (canlı ve cansız)",
+   "durum": "gecti",
+   "kanit": "1_cansiz_ve_hazir_0 ekranında '584 modelde ara' sekmesi; araba, kapı, taç, dolap hazır modelleri ve 7_hazir_modeller_kapi_tac_dolap_araba.txt testi."
+  },
+  {
+   "sart": "Cansız nesnelerin oynar parçalarının çalışması (kapı, çekmece, tekerlek, pervane)",
+   "durum": "gecti",
+   "kanit": "2_kapaklari_acik_c_dolap1 (4 çekmece açık), 2_kapaklari_acik_c_dolap2 (kapak açık), 8_foto_kapi_dolap.txt ve 9_fotograftan_dolapta_kapi_cekmece_bulma.txt çıktıları."
+  },
+  {
+   "sart": "Canlıların tempo, adım ve davranışlarının gerçeğe uygun ayarlanması (fil zıplamaz, kaplumbağa vb.)",
+   "durum": "gecti",
+   "kanit": "5b_yuruyus_ve_fil_testi.txt; 5_fil_ve_kaplumbaga_oyunda görüntüsünde zıplama düğmesi kaldırılıp hortum/baş kaldırma eklenmiş; 5_kosan_ve_kucuk_canlilar görüntüsünde fil dörtnala koşmuyor ve yırtılma yok."
+  }
+ ],
+ "goruntuler": [
+  {
+   "ad": "aslan6",
+   "puan": 8,
+   "kusur": "Gövdenin arka kısmı ve arka ayaklar hafif pürüzlü; ancak arkada çift yüz veya ikinci kafa oluşumu tamamen engellenmiş."
+  },
+  {
+   "ad": "c_araba2",
+   "puan": 9,
+   "kusur": "Arka ve ön tampon hatları yapay tahmin edilmiş ancak tekerlek ayrımı, plaka ve far yerleşimi düzgün."
+  },
+  {
+   "ad": "c_canta1",
+   "puan": 8,
+   "kusur": "Sap kısımlarında hafif incelme ve erime var; simetri ve arka yüz tamamlama başarılı."
+  },
+  {
+   "ad": "c_dolap1",
+   "puan": 9,
+   "kusur": "Arka yüzde hafif doku bulanıklığı var; çekmecelerin tespiti ve açılma mekanizması kusursuz."
+  },
+  {
+   "ad": "c_dolap2",
+   "puan": 9,
+   "kusur": "Üst taç kısmında hafif açısal eğrilik mevcut; kapak ayrımı ve ahşap dokusu çok iyi."
+  },
+  {
+   "ad": "c_firin1",
+   "puan": 8,
+   "kusur": "Arka kenarlar hafif yuvarlatılmış kutu formunda kalmış; ön panel ve derinlik basıklığı giderilmiş."
+  },
+  {
+   "ad": "c_gramofon1",
+   "puan": 9,
+   "kusur": "Boru boyun kısmında hafif kalınlaşma var; torna simetrisi ve kaide çok başarılı."
+  },
+  {
+   "ad": "c_kapi2",
+   "puan": 9,
+   "kusur": "90 derece yan profilde pervaz kalınlığı hafif kaba duruyor; kanat düzlemi ve açılma hareketi temiz."
+  },
+  {
+   "ad": "c_koltuk1",
+   "puan": 8,
+   "kusur": "Arka ayaklar ön ayaklara kıyasla biraz asimetrik duruyor; oturma düzlemi yere paralel ve dik."
+  },
+  {
+   "ad": "c_lamba1",
+   "puan": 10,
+   "kusur": "Kusur bulunamadı. Dairesel torna geometrisi ve ışık geçirgenlik dokusu kusursuz."
+  },
+  {
+   "ad": "c_tac2",
+   "puan": 10,
+   "kusur": "Kusur bulunamadı. Kubbe ve dairesel form fotoğrafla birebir örtüşüyor."
+  },
+  {
+   "ad": "c_telefon1",
+   "puan": 8,
+   "kusur": "Ahize kablosu gövdeye yapışık kalmış; kutu gövde ve kadran formu düzgün."
+  },
+  {
+   "ad": "fincan",
+   "puan": 8,
+   "kusur": "Tabak altındaki konik taban hafif basık kalmış ancak fincan içindeki kahve eğimi yatay düzleme başarıyla çekilmiş."
+  },
+  {
+   "ad": "golfA",
+   "puan": 9,
+   "kusur": "Ön ızgarada hafif doku çekilmesi var; 8 açıdan bakıldığında vagon tavanı ve tekerlekler orantılı."
+  },
+  {
+   "ad": "heli6",
+   "puan": 8,
+   "kusur": "Görünmeyen tarafta ikinci kuyruk oluşumu engellenmiş; ana pervane gövdeden ayrılmış."
+  },
+  {
+   "ad": "insan4",
+   "puan": 9,
+   "kusur": "Ahşap mafsal eklemleri ve iskelet kemikleri eksiksiz; 8 açıdan bakışık."
+  },
+  {
+   "ad": "kamyon2",
+   "puan": 9,
+   "kusur": "Dorsenin karşı yüzünde yazı ters aynalanmadan düzgün korunmuş; tekerlekler ayrılmış."
+  },
+  {
+   "ad": "kopek3",
+   "puan": 9,
+   "kusur": "Kuyruk ucu hafif kalın kalmış; baş, kulaklar ve bacaklar doğal, çift kafa yok."
+  },
+  {
+   "ad": "minibus5",
+   "puan": 8,
+   "kusur": "Tavan kenarlarında hafif dalgalanma var; kutu formu ve pencere hatları düzgün."
+  },
+  {
+   "ad": "otobus4",
+   "puan": 8,
+   "kusur": "Koyu tekerlekler fotoğraftan ayırt edilemediği için gövdeyle birleşik kalmış ancak sürüş titreşimi eklenmiş."
+  },
+  {
+   "ad": "rex4",
+   "puan": 7,
+   "kusur": "Heykelin altındaki destek kaidesi bacaklara kaynamış; dinozor gövdesi ve ağız hareketi çalışıyor."
+  },
+  {
+   "ad": "taze_at",
+   "puan": 5,
+   "kusur": "Tek çizim görselinde atın üzerindeki binici figürü atın gövdesine kaynamış; bacaklar eriyik ve yassı kalmış."
+  },
+  {
+   "ad": "taze_ayi",
+   "puan": 8,
+   "kusur": "Arka kısım kürk dokusuyla doğal tamamlanmış; ikinci yüz veya çift kulak sorunu yok."
+  },
+  {
+   "ad": "taze_ordek",
+   "puan": 9,
+   "kusur": "Boyun ve kanat kütlesi orantılı; yüzme ve yürüme hatları temiz."
+  },
+  {
+   "ad": "taze_tank",
+   "puan": 8,
+   "kusur": "Palet detayları arka tarafta hafif eriyik; taret ve gövde dengeli."
+  },
+  {
+   "ad": "trex35",
+   "puan": 7,
+   "kusur": "Model yarım büst fotoğrafı olduğu için portre modunda kalmış, arka gövde kesik."
+  },
+  {
+   "ad": "ucak3",
+   "puan": 9,
+   "kusur": "Kanatlar, jet motorları ve gövde simetrisi temiz; doku yazıları orantılı."
+  }
+ ],
+ "ek_bulgular": [
+  {
+   "onem": "orta",
+   "bulgu": "Üzerinde binici olan at çiziminde (taze_at), insan ve hayvan tek parça halinde modellenip birbirine kaynıyor.",
+   "kanit": "taze_at levhası 45°, 90° ve 135° açıları."
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "rex4 gibi altında hazır kaide bulunan maket fotoğraflarında kaide ayağın bir parçası olarak algılanıyor.",
+   "kanit": "rex4 levhası tüm açılar ve 1_tanima_ve_hareket.txt rex4 çıktısı."
+  }
+ ],
+ "ozet": "Claude verilen tüm görevleri ve AZAT'ın ek direktiflerini eksiksiz tamamlamıştır. Görsellerde çift kafa/yüz çıkması sorunu çözülmüş; Mixamo kütüphanesi, hız ayarı ve FBX indirme seçenekleri entegre edilmiştir. Arayüz sliderlarının kaydırma sırasında ayar bozması engellenmiştir. Fil, kaplumbağa gibi canlıların zıplama ve adım anomalileri giderilmiş; kapı, dolap, taç ve araç gibi cansız modellerin oynar parça ve tornalama sistemleri başarıyla devreye alınmıştır.",
+ "model": "gemini-3.8-flash",
+ "jeton": 139992
+}

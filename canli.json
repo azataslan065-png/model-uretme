@@ -64,69 +64,6 @@
    "yol": "canli/20261224-1311/g73.jpg"
   },
   {
-   "model": "Eski buzdolabı",
-   "hareket": "Kapı açılır",
-   "kusur": "Kapı artık gövdeyi beraberinde döndürmeden sol menteşe ekseninden açılıyor; kulplu yüz önde ve iç raflar ile yan duvarlar sabit kalıyor.",
-   "onem": "yuksek",
-   "goruntu": "g1",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1434/g1.jpg"
-  },
-  {
-   "model": "Çamaşır makinesi",
-   "hareket": "Kapak açılır",
-   "kusur": "Yuvarlak cam kapak dikdörtgen ön paneli sökmeden tek başına sol menteşeden açılıyor; gövde ön yüzeyi sabit kalıyor.",
-   "onem": "orta",
-   "goruntu": "g2",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1434/g2.jpg"
-  },
-  {
-   "model": "Aynalı gardırop",
-   "hareket": "Büyük kapı açılır",
-   "kusur": "Oval ayna camı ve kulp artık büyük kapıyla birlikte açılıyor; dolap içinde asılı kalan parça yok.",
-   "onem": "yuksek",
-   "goruntu": "g3",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1434/g3.jpg"
-  },
-  {
-   "model": "Antika çelik kasa",
-   "hareket": "Kapı açılır",
-   "kusur": "Beş kollu kilit kolu ve şifre kadranı kapıyla birlikte sağa açılıyor; sol kenarda kopuk veya sabit kalan pim yok.",
-   "onem": "orta",
-   "goruntu": "g4",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1434/g4.jpg"
-  },
-  {
-   "model": "Terk edilmiş otobüs",
-   "hareket": "Sürüş",
-   "kusur": "Model yapı sınıfına alınmış ve listeden Sürüş hareketi kaldırılmış; yalnızca Vitrin dönüşü bulunuyor.",
-   "onem": "dusuk",
-   "goruntu": "g9",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1434/g9.jpg"
-  },
-  {
-   "model": "Beyaz kartal",
-   "hareket": "Bekleme",
-   "kusur": "Donuk duran Bekleme hareketi listeden kaldırılmış; açılış hareketi olan Kanat çırpma sırasında kanatlar belirgin biçimde hareket ediyor.",
-   "onem": "orta",
-   "goruntu": "g10",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1434/g10.jpg"
-  },
-  {
-   "model": "Viking zırhı",
-   "hareket": "Saldırı",
-   "kusur": "Viking zırhı hareket listesinden Saldırı kaldırılmış; koltuk altı zırh yırtılmasına yol açan saldırı animasyonu artık bulunmuyor.",
-   "onem": "yuksek",
-   "goruntu": "g13",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1434/g13.jpg"
-  },
-  {
    "model": "Kılıçlı şövalye",
    "hareket": "Kılıç sallama",
    "kusur": "%60 ve özellikle %75 karelerinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası parmaklarla kavranmıyor, elin avuç/bilek kenarına yaslı duruyor ve %75'te kılıç ucu bele doğru yöneliyor.",
@@ -154,24 +91,6 @@
    "yol": "canli/20261224-1434/g29.jpg"
   },
   {
-   "model": "Kemerli ahşap kapı",
-   "hareket": "Kapı açılır",
-   "kusur": "Kapı artık sağ ve sol olmak üzere iki kanat hâlinde açılıyor; menteşeler yerinde kalıyor ve taş kemer kasası sabit duruyor.",
-   "onem": "orta",
-   "goruntu": "g36",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1434/g36.jpg"
-  },
-  {
-   "model": "Oymalı sandık",
-   "hareket": "Kapak açılır",
-   "kusur": "Menteşe ekseni düzeltilmiş; sandık kapağı arka kenarından sandık gövdesine bağlı olarak düzgünce yukarı açılıyor, gövdeden ayrılmıyor.",
-   "onem": "yuksek",
-   "goruntu": "g37",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1434/g37.jpg"
-  },
-  {
    "model": "Dişi aslan",
    "hareket": "Dörtnala",
    "kusur": "Dörtnala hareketi seçildiğinde aslan dörtnala koşmak yerine yavaş adım atıyor; %25 ve %50 karelerinde sol arka bacak karnın altına aşırı bükülüp havada asılı kalırken ağız sürekli açık ve donuk duruyor.",
@@ -190,15 +109,6 @@
    "yol": "canli/20261224-1434/g33.jpg"
   },
   {
-   "model": "Fil",
-   "hareket": "Zıplama",
-   "kusur": "Fil oyun modunda tüzüğe uygun olarak Zıplama düğmesi bulunmuyor; arayüzde sadece Hortum kaldırma, Hortumla yeme ve Hızlan seçenekleri yer alıyor.",
-   "onem": "dusuk",
-   "goruntu": "g50",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1434/g50.jpg"
-  },
-  {
    "model": "Ekskavatör",
    "hareket": "Sürüş",
    "kusur": "Oyun modunda sol palet ve sağ palet kolları aynı anda en üst seviyeye itilmesine karşın ekskavatör ilerlemiyor; hız 0 km/s göstergesinde kalıyor ve paletler ile gövde tamamen hareketsiz duruyor.",
@@ -206,61 +116,7 @@
    "goruntu": "g51",
    "durum": "acik",
    "yol": "canli/20261224-1434/g51.jpg"
-  },
-  {
-   "model": "Süslü deve",
-   "hareket": "Dörtnala",
-   "kusur": "Süslü deve hareket listesinden gerçeğe aykırı olan Dörtnala hareketi kaldırılmış.",
-   "onem": "dusuk",
-   "goruntu": "g53",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1434/g53.jpg"
-  },
-  {
-   "model": "Oyuncak tank",
-   "hareket": "Sürüş",
-   "kusur": "Oyun modunda her iki palet kolu ileri itildiğinde tank 32 km/s hıza ulaşarak zemin üzerinde düz hat boyunca ilerliyor.",
-   "onem": "orta",
-   "goruntu": "g61",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1434/g61.jpg"
-  },
-  {
-   "model": "Kırmızı spor araba",
-   "hareket": "Direksiyon",
-   "kusur": "Direksiyon dönüş açısı küçültülmüş; %25 ve %75 karelerinde lastik ve jant çamurluk sınırları içinde kalarak gövdeyle iç içe girmiyor.",
-   "onem": "orta",
-   "goruntu": "g71",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1434/g71.jpg"
-  },
-  {
-   "model": "Klasik motosiklet",
-   "hareket": "Viraja yatma",
-   "kusur": "Motosiklet sola ve sağa yattığında (%25, %75) yan park ayağının ucu tekerlek taban çizgisinin üzerinde kalıyor, zemin düzlemine batmıyor.",
-   "onem": "dusuk",
-   "goruntu": "g72",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1434/g72.jpg"
-  },
-  {
-   "model": "Yeşil savaş tankı",
-   "hareket": "Sürüş",
-   "kusur": "Oyun modunda sol ve sağ palet kolları eşit ileri itildiğinde tank 32 km/s hıza ulaşarak düz hat boyunca başarıyla ilerliyor.",
-   "onem": "orta",
-   "goruntu": "g74",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1434/g74.jpg"
-  },
-  {
-   "model": "Kılıçlı şövalye",
-   "hareket": "Saldırı",
-   "kusur": "Oyun modunda Saldırı ve Blok düğmeleri düzgün tetikleniyor; yürüme başladığında kamera canlı arkasına geçiyor ve kalkan kolu bekleme duruşunda kalıyor.",
-   "onem": "orta",
-   "goruntu": "g75",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1434/g75.jpg"
   }
  ],
- "sha": "99a5916"
+ "sha": "bf2609e"
 }

@@ -125,6 +125,15 @@
    "goruntu": "g64",
    "durum": "acik",
    "yol": "canli/20261224-1311/g64.jpg"
+  },
+  {
+   "model": "Çamaşır makinesi",
+   "hareket": "Kapak açılır",
+   "kusur": "Yuvarlak kapak açılırken (%25-%100) yalnızca camlı kapak halkası değil, kapağın etrafındaki dikdörtgen ön gövde paneli de tek parça hâlinde dışa dönüp makinenin ön yüzünde büyük bir kare boşluk bırakıyor.",
+   "onem": "orta",
+   "goruntu": "g70",
+   "durum": "acik",
+   "yol": "canli/20261224-1311/g70.jpg"
   }
  ],
  "sha": "023fbe2"

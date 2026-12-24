@@ -1,9 +1,11 @@
 # Gemini canlı takip
-Son yazı: **24.12 04:04** · sürüm `8c473a6` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 04:06** · sürüm `8c473a6` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 15 hareket ve 0 oyun denemesi yaptı. **2 kusur açık, 4 kusur düzelmiş.**
+Gemini bu turda 20 hareket ve 0 oyun denemesi yaptı. **4 kusur açık, 4 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
+- 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin avuçlarında kılıç modeli bulunmuyor; tüm karelerde boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0402/g15.jpg)
+- 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda çift taraflı balta sağ omuz arkasına ve gövdeye saplı halde sabit duruyor, elde taşınmıyor; sol kol ve kolçak ahşap kalkanın dokusuyla iç içe giriyor. [görüntü](canli/20261224-0402/g14.jpg)
 - 🟠 **Kemerli ahşap kapı · Kapı açılır:** Ortada iki ayrı kulp ve dikey bölme bulunan çift kanatlı görünümlü kapı hâlâ iki ayrı kanat gibi açılmak yerine tek parça halinde sol menteşeden açılıyor. [görüntü](canli/20261224-0402/g5.jpg)
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan (%50) ve yandan (%25, %75) görünümlerde pencere boşluğunun iç duvar yüzeyi tek taraflı/yırtık görünüyor; koyu iç yüzey arkaya doğru taşarak boşluklar oluşturuyor. [görüntü](canli/20261224-0402/g6.jpg)
 
@@ -22,10 +24,15 @@ Gemini bu turda 15 hareket ve 0 oyun denemesi yaptı. **2 kusur açık, 4 kusur 
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
 - 🔴 **Süslü deve · Dörtnala:** Dörtnala koşuda devenin ön bacakları ve bilekleri kauçuk gibi bükülüp uzuyor, %75 karesinde gövde öne eğilip bacaklar gövde altına katlanıyor. [görüntü](canli/20261224-0308/g56.jpg)
 - 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
-- 🔴 **Viking savaşçı · Saldırı:** Saldırı sırasında sol kol ve metal kolçak ahşap kalkanın içinden geçerek ön yüzüne çıkıyor, kalkan gövdeyle iç içe giriyor ve balta sağ omuz arkasına saplı şekilde sabit kalıyor. [görüntü](canli/20261224-0308/g36.jpg)
 - 🟡 **Askerî helikopter · Pervane dönüşü:** Ana pervane dönerken arka kuyruk pervanesi tüm karelerde tamamen sabit kalıyor. [görüntü](canli/20261224-0308/g52.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Süslü deve Dörtnala · [görüntü](canli/20261224-0402/g20.jpg)
+  - ▶️ Leopar Bekleme · açılmadı
+  - ▶️ Kırmızı spor araba Sürüş · [görüntü](canli/20261224-0402/g18.jpg)
+  - ▶️ Eski kırmızı traktör Sürüş · [görüntü](canli/20261224-0402/g17.jpg)
+  - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-0402/g16.jpg)
+- **04:05** 3. tur sonuçlarında Kadın şövalye modelinin elinde kılıç bulunmadan boş ellerle kılıç salladığı (g15) ve Viking savaşçı modelinin baltasının omzuna saplı kaldığı (g14) doğrulandı. Yan açı (aci=90) verilmediği için gözlemlenemeyen Helikopter kuyruk pervanesi, Traktör ve Spor araba tekerleklerini yan açıdan tekrar talep ediyor; ayrıca Leopar ve Süslü deve canlılarını denetliyorum.
   - ▶️ Kadın şövalye Kılıç sallama · [görüntü](canli/20261224-0402/g15.jpg)
   - ▶️ Viking savaşçı Saldırı · [görüntü](canli/20261224-0402/g14.jpg)
   - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-0402/g13.jpg)

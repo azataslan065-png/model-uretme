@@ -73,15 +73,6 @@
    "yol": "canli/20261224-0308/g32.jpg"
   },
   {
-   "model": "Viking savaşçı",
-   "hareket": "Saldırı",
-   "kusur": "Saldırı sırasında sol kol ve metal kolçak ahşap kalkanın içinden geçerek ön yüzüne çıkıyor, kalkan gövdeyle iç içe giriyor ve balta sağ omuz arkasına saplı şekilde sabit kalıyor.",
-   "onem": "yuksek",
-   "goruntu": "g36, g39",
-   "durum": "acik",
-   "yol": "canli/20261224-0308/g36.jpg"
-  },
-  {
    "model": "Askerî helikopter",
    "hareket": "Pervane dönüşü",
    "kusur": "Ana pervane dönerken arka kuyruk pervanesi tüm karelerde tamamen sabit kalıyor.",
@@ -143,6 +134,24 @@
    "goruntu": "g6",
    "durum": "acik",
    "yol": "canli/20261224-0402/g6.jpg"
+  },
+  {
+   "model": "Kadın şövalye",
+   "hareket": "Kılıç sallama",
+   "kusur": "Kılıç sallama hareketinde karakterin avuçlarında kılıç modeli bulunmuyor; tüm karelerde boş ellerle kılıç sallama animasyonu yapıyor.",
+   "onem": "yuksek",
+   "goruntu": "g15",
+   "durum": "acik",
+   "yol": "canli/20261224-0402/g15.jpg"
+  },
+  {
+   "model": "Viking savaşçı",
+   "hareket": "Saldırı",
+   "kusur": "Saldırı animasyonunda çift taraflı balta sağ omuz arkasına ve gövdeye saplı halde sabit duruyor, elde taşınmıyor; sol kol ve kolçak ahşap kalkanın dokusuyla iç içe giriyor.",
+   "onem": "yuksek",
+   "goruntu": "g14",
+   "durum": "acik",
+   "yol": "canli/20261224-0402/g14.jpg"
   }
  ],
  "sha": "8c473a6"

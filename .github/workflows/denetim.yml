@@ -3,6 +3,8 @@ name: Gemini denetim
 on:
   push: { branches: [main], paths: ['test/**', 'GOREV.md'] }
   workflow_dispatch:
+    inputs:
+      is: { description: 'tam: sına ve denetlet · kanit: yalnız sına, görüntüleri sakla · gemini: saklanan görüntüleri denetlet', default: tam }
 permissions: { contents: write }
 concurrency: { group: denetim, cancel-in-progress: true }
 jobs:
@@ -15,11 +17,13 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Fotograflar ve motor
+        if: inputs.is != 'gemini'
         run: |
           pip install -q onnxruntime numpy pillow scipy; mkdir -p /tmp/lab /tmp/c
           python kaynak/tools/denetim/set.py ${{ github.run_number }} /tmp/set.json
           LAB_DIR=/tmp/lab LAB_IS=/tmp/set.json python kaynak/tools/lab/lab.py; rm -f /tmp/lab/ara_*; ls -la /tmp/lab
       - name: Yayindaki test surumunu sina
+        if: inputs.is != 'gemini'
         run: |
           cd kaynak; npm ci --ignore-scripts >/dev/null 2>&1 || npm i --ignore-scripts >/dev/null; cp -r ../test dist; mkdir -p out; echo '<!doctype html>' > out/t.html
           export APP=$PWD; set +e
@@ -76,12 +80,23 @@ jobs:
               if os.path.exists(f):S.paste(Image.open(f).convert('RGB').resize((300,650)),(k*300,30))
               k+=1
           S.save('/tmp/c/levha/z_godot_oyna_bolumu.jpg',quality=82)"
+      - name: Kaniti sakla
+        if: inputs.is != 'gemini'
+        run: |
+          git rev-parse --short HEAD > /tmp/c/surum; mkdir /tmp/k; cp -r /tmp/c/. /tmp/k/; cd /tmp/k; git init -q; git config user.name gemini-denetim; git config user.email actions@github.com; git add -A; git commit -qm "Kanıt $(cat surum)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/denetim-kanit
+      - name: Saklanan kaniti al
+        if: inputs.is == 'gemini'
+        run: |
+          pip install -q pillow; git fetch -q --depth 1 origin denetim-kanit; mkdir -p /tmp/c; git archive FETCH_HEAD | tar x -C /tmp/c; cat /tmp/c/surum; ls /tmp/c/levha | wc -l
       - name: Gemini
+        if: inputs.is != 'kanit'
         env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
         run: python kaynak/tools/denetim/denetim.py /tmp/c /tmp/r
       - name: Raporu kaydet
+        if: inputs.is != 'kanit'
         run: |
-          cat /tmp/r/SON.md >> $GITHUB_STEP_SUMMARY; S=$(git rev-parse --short HEAD); D=$(TZ=Europe/Istanbul date +%Y%m%d-%H%M)-$S
+          cat /tmp/r/SON.md >> $GITHUB_STEP_SUMMARY; S=$(cat /tmp/c/surum); D=$(TZ=Europe/Istanbul date +%Y%m%d-%H%M)-$S
           git config user.name gemini-denetim; git config user.email actions@github.com
           git fetch -q origin denetim && git worktree add -q /tmp/w FETCH_HEAD || { git worktree add -q --detach /tmp/w; cd /tmp/w; git checkout -q --orphan denetim; git rm -rqf .; }
           cd /tmp/w; mkdir -p $D; cp /tmp/r/* /tmp/c/levha/*.jpg /tmp/c/*.txt $D/; cp /tmp/r/SON.md README.md; { printf '\n\n---\n\n## 🔵 Gemini denetledi · %s\n\n' "$(TZ=Europe/Istanbul date '+%d.%m %H:%M')"; sed -n '4,/^## Şartlar/p' /tmp/r/SON.md | grep -v '^## Şartlar'; echo "[Ayrıntılı rapor ve görüntüler]($D)"; } >> KONUSMA.md; git add -A; git commit -qm "Denetim $D"; for i in 1 2 3 4; do git push -q origin HEAD:refs/heads/denetim && break; git pull -q --rebase origin denetim; done

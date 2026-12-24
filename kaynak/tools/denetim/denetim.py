@@ -4,7 +4,9 @@ from PIL import Image,ImageDraw
 K=os.environ['GEMINI_API_KEY'];C=sys.argv[1];CIK=sys.argv[2];U='https://generativelanguage.googleapis.com/v1beta/models/'
 G=open('GOREV.md').read();taban=(re.search(r'^Taban:\s*(\w+)',G,re.M) or [0,'HEAD~1'])[1];sha=subprocess.check_output(['git','rev-parse','--short','HEAD'],text=True).strip()
 fark=subprocess.run(['git','diff',taban,'HEAD','--','kaynak/src','godot','android/app/src'],capture_output=True,text=True).stdout
-kes=len(fark)>600000;fark=fark[:600000]
+# ücretsiz kotanın dakikalık sözcük sınırı var: kod farkı kısa tutulur, görüntüler ve testler öncelikli
+kes=len(fark)>150000;fark=fark[-150000:]
+if os.path.exists(C+'/surum'):sha=open(C+'/surum').read().strip()
 test=''.join(f'\n### {os.path.basename(f)}\n'+open(f,errors='ignore').read()[-9000:] for f in sorted(glob.glob(C+'/*.txt')))
 P=[{'text':"""Sen bağımsız bir yazılım denetçisisin. AZAT adlı kullanıcı yokken onun yerine Claude adlı yapay zekânın işini kontrol ediyorsun. Görevin Claude'u övmek değil, AZAT'ın telefonda göreceği kusurları ondan önce bulmak.
 KURALLAR
@@ -31,7 +33,7 @@ for tur in range(12):
     for m in ['gemini-4-hydrogen','gemini-4-helium','gemini-3.8-flash','gemini-3.7-flash','gemini-3.6-flash']:
         try:
             q=urllib.request.Request(U+m+':generateContent',json.dumps(govde).encode(),{'x-goog-api-key':K,'content-type':'application/json'});j=json.load(urllib.request.urlopen(q,timeout=600));t=''.join(p.get('text','') for p in j['candidates'][0]['content']['parts'] if not p.get('thought'));R=json.loads(t);R['model']=j.get('modelVersion',m);R['jeton']=j.get('usageMetadata',{}).get('promptTokenCount');break
-        except urllib.error.HTTPError as e:msg=e.read().decode(errors='ignore');h=f'{m} {e.code} '+re.sub(r'\s+',' ',msg)[:220]
+        except urllib.error.HTTPError as e:msg=e.read().decode(errors='ignore');h=f'{m} {e.code} '+' '.join(sorted(set(re.findall(r'"(?:quotaId|quotaValue|retryDelay)": *"([^"]*)"',msg))))+' '+re.sub(r'\s+',' ',msg)[:120]
         except Exception as e:h=f'{m} {type(e).__name__} {str(e)[:160]}'
         print(h,flush=True);gun.append(h)
     if R:break

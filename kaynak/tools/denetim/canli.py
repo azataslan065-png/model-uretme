@@ -40,16 +40,12 @@ MODELLER (tür: adlar, bir bölümü):
 C=[{'role':'user','parts':[{'text':ilk}]}];B=[];GUN=[];gid=0;kl=simdi('%Y%m%d-%H%M');os.makedirs(f'{W}/canli/{kl}',exist_ok=True);mod=['gemini-4-hydrogen','gemini-4-helium','gemini-3.8-flash','gemini-3.7-flash','gemini-3.6-flash'];kul='';bak=[0,0]
 def sor():
     global kul
-    global kota,yogun;kota=0;yogun=False  # kota: art arda kaç turda bütün modeller 429 verdi; yogun: son tur yalnız 429/503
     for d in range(14):
-        kod=[]
         for m in mod:
             try:
                 q=urllib.request.Request(U+m+':generateContent',json.dumps({'contents':C,'generationConfig':{'responseMimeType':'application/json','responseSchema':SM,'temperature':.4}}).encode(),{'x-goog-api-key':K,'content-type':'application/json'});j=json.load(urllib.request.urlopen(q,timeout=400));t=''.join(p.get('text','') for p in j['candidates'][0]['content']['parts'] if not p.get('thought'));r=json.loads(t);kul=m;print(simdi(),m,j.get('usageMetadata',{}).get('totalTokenCount'),flush=True);return r,j['candidates'][0]['content']
-            except urllib.error.HTTPError as e:kod.append(e.code);print(m,e.code,re.sub(r'\s+',' ',e.read().decode(errors='ignore'))[:200],flush=True)
-            except Exception as e:kod.append(0);print(m,type(e).__name__,str(e)[:150],flush=True)
-        yogun=bool(kod) and all(k in(429,503) for k in kod);kota=kota+1 if kod and all(k==429 for k in kod) else 0
-        if kota>=4:break  # kota dolu: dakikalık sınır 3 bekleyişte açılırdı, daha beklemek kotayı boşa harcar
+            except urllib.error.HTTPError as e:print(m,e.code,re.sub(r'\s+',' ',e.read().decode(errors='ignore'))[:200],flush=True)
+            except Exception as e:print(m,type(e).__name__,str(e)[:150],flush=True)
         time.sleep(45)
     return None,None
 def yaz(son=''):
@@ -65,8 +61,6 @@ def yaz(son=''):
 yaz();yol={}
 for tur in range(TUR):
     r,c=sor()
-    if not r and yogun:  # kota ya da yoğunluk: uygulama hatası değil, iş kırmızıya dönmesin
-        yaz('Gemini kotası dolu ya da yoğun, sonraki kayıtta yeniden denenecek');print('::warning::Gemini kotası dolu ya da yoğun (429/503); canlı takip bu kayıtta yapılamadı',flush=True);sys.exit(0)
     if not r:yaz('Gemini cevap vermedi, sonraki kayıtta yeniden denenecek');sys.exit(1)
     C.append(c)
     for b in r['bulgular']:

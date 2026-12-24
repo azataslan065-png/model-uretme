@@ -22,3 +22,6 @@ Not: Mixamo'nun ham dosyaları lisansı gereği herkese açık depoya konamaz. A
 ## AZAT'ın ek sözleri (23.12, 17:33 ve 17:47)
 - "Sen ve Gemini sadece kodu değil, ekran görüntülerini de kontrol ederek ilerleyin; yapmadıysanız çıkan bütün ekran fotoğraflarını derleyin, süre uzasın bir şey olmaz."
 - "Aynen hata ortadan kalkana kadar devam süreyi boş ver gerekiyorsa 2 gün sürsün"
+
+AZAT (24.12 03:08): "her canlı aynı tempoda, aynı şekilde koşmuyor veya hareket etmiyor. İlgili canlı nesnelerin hareketlerini iyice araştır ve uygula; hareket, yürüyüş, koşu hızı, yürüme davranışları, duruş, bakış ve diğerleri."
+AZAT (24.12 03:31): "Yürürken arka bacaklar hareket etmiyor ve ön sağ ayağında yırtılma var; bu diğer modellerde de olabilir, hepsini kontrol et. Üstelik fil zıplayan bir canlı değil, bütün nesneleri detaylıca tekrar incele ve uygun hareketleri, davranışları, kontrol düğmelerini ona göre uyarla."

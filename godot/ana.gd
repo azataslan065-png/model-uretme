@@ -317,6 +317,8 @@ func _model() -> void:
 	_kutusu(ic, Transform3D.IDENTITY, k)
 	var a: AABB = k[0] if k[0] != null else AABB(Vector3(-0.5, 0, -0.5), Vector3.ONE)
 	var hedef: float = {"araba": 4.4, "ikiteker": 2.2, "ucak": 9.0, "heli": 7.0, "gemi": 9.0, "tren": 9.0, "tank": 6.0, "insan": 1.8, "kus": 1.6, "esya": 1.6, "yemek": 1.0, "yapi": 9.0, "bitki": 2.5}.get(tur, 3.4)
+	if tur in CANLI or tur == "balik":
+		hedef = clamp(float(bilgi.get("boyut", hedef)), 0.7, 9.0)
 	var en: float = max(a.size.x, max(a.size.y, a.size.z))
 	var o: float = hedef / max(0.0001, en)
 	boy = a.size.z * o
@@ -383,7 +385,7 @@ func _model() -> void:
 		rb.freeze = tur in ["yapi", "kapili", "bitki"]
 		govde = rb
 	add_child(govde)
-	kam_uz = max(boy, yuk) * 1.25 + 2.6
+	kam_uz = max(boy, yuk) * (1.75 if tur in CANLI and boy > yuk * 0.8 else 1.25) + clamp(max(boy, yuk) * 1.6, 0.7, 2.6)
 	if tur in ARAC or tur in UCAN or tur == "gemi":
 		kam_yaw = PI          # araca arkadan bakarak başla
 	if tur == "balik":
@@ -466,7 +468,12 @@ func _arayuz() -> void:
 			_ek("alc", "bas", "Alçal", Vector2(0, 1), Vector2(176, -440), Vector2(124, 82))
 		else:
 			_ek("kos", "ac", "Koş" if tur in ["insan", "dort", "dino", "kus"] else "Hızlan", Vector2(1, 1), Vector2(-316, -390), Vector2(138, 88))
-			_ek("zip", "bas", "Zıpla", Vector2(1, 1), Vector2(-168, -390), Vector2(138, 88))
+			if float(bilgi.get("sicra", 1.0)) > 0.0:
+				_ek("zip", "bas", "Zıpla", Vector2(1, 1), Vector2(-168, -390), Vector2(138, 88))
+			else:      # zıplamayan tür: tek düğme
+				K[K.size() - 1].boyut = Vector2(286, 88)
+				if bilgi.get("yavas", 0):
+					K[K.size() - 1].ad = "Hızlan"
 		y = -494.0
 	else:
 		if not tur in ["yapi", "bitki", "kapili"]:
@@ -717,7 +724,7 @@ func _unhandled_input(e: InputEvent) -> void:
 				var d0: float = (dokun[e.index] as Vector2).distance_to(ob)
 				var d1: float = e.position.distance_to(ob)
 				if d1 > 1.0:
-					kam_uz = clamp(kam_uz * d0 / d1, 1.2, 40.0)
+					kam_uz = clamp(kam_uz * d0 / d1, max(boy, yuk) * 0.9 + 0.3, 40.0)
 			else:
 				kam_yaw -= e.relative.x * 0.006
 				kam_pit = clamp(kam_pit + e.relative.y * 0.004, -0.1, 1.35)
@@ -785,18 +792,29 @@ func _canli(dt: float) -> void:
 	var yh: float = uz * float(bilgi.get("yuru_hiz", 0.55))
 	var kh: float = uz * float(bilgi.get("kos_hiz", 1.7))
 	var hed: float = ist.length() * (kh if kosu or havada else yh)
-	hiz = move_toward(hiz, hed, dt * uz * 3.2)
+	var oh: float = uz * float(bilgi.get("orta_hiz", 0.0))
+	if oh > 0.0 and not kosu and not havada and ist.length() > 0.82:      # çubuk sonuna kadar itilince tırıs
+		hed = oh
+	elif not kosu and not havada:
+		hed = yh * min(1.0, ist.length() / 0.8)
+	var iv: float = float(bilgi.get("ivme", 3.2))
+	hiz = move_toward(hiz, hed, dt * uz * iv * (1.0 if hed > hiz else 1.6))
 	if ist.length() > 0.08:
-		yon = lerp_angle(yon, atan2(ist.x, ist.z), 1.0 - exp(-dt * 7.0))
-	b.rotation.y = yon
+		yon = rotate_toward(yon, atan2(ist.x, ist.z), dt * float(bilgi.get("donus", 7.0)))
+	# yürürken kamera yavaşça arkaya geçer; parmak ya da bakış kolu kullanılınca karışmaz
+	if ist.length() > 0.08 and kam_mod != 3 and dokun.is_empty() and _kv("bak").length() < 0.08:
+		var fark := wrapf(yon + PI - kam_yaw, -PI, PI)
+		var ag: float = clamp(-v.y + abs(v.x) * 0.6, 0.0, 1.0)
+		kam_yaw += clamp(fark, -1.2, 1.2) * ag * dt * 1.1
+	b.rotation.y = yon - (PI / 2 if bilgi.get("yan", 0) else 0.0)      # yengeç yan yürür
 	var on := Vector3(sin(yon), 0, cos(yon))
 	if havada:
 		var ds := _d("yuk") - _d("alc")
 		dusey = move_toward(dusey, ds * uz * 1.6 if abs(ds) > 0.1 or b.position.y > yuk * 2.0 + 1.0 else (yuk * 3.0 + 2.0 - b.position.y) * 1.2, dt * 6.0)
 	elif b.is_on_floor():
 		dusey = -0.5
-		if zipla:
-			dusey = 3.2 + uz * 0.9
+		if zipla and float(bilgi.get("sicra", 1.0)) > 0.0:
+			dusey = float(bilgi.get("sicra", 3.2 + uz * 0.9))
 	else:
 		dusey -= 9.8 * dt * (0.45 if tur == "kus" else 1.0)
 	b.velocity = on * hiz + Vector3.UP * dusey
@@ -808,8 +826,10 @@ func _canli(dt: float) -> void:
 		return
 	if havada:
 		_oynat(_klip("uc"), 1.0 + hiz / max(0.1, kh) * 0.4)
-	elif hiz > yh * 1.25 and _klip("kos") != "":
+	elif hiz > max(yh, oh) * 1.25 and _klip("kos") != "":
 		_oynat(_klip("kos"), clamp(hiz / kh, 0.6, 1.3))
+	elif oh > 0.0 and hiz > (yh + oh) * 0.5:
+		_oynat(str(bilgi.get("orta", "")), clamp(hiz / oh, 0.7, 1.35))
 	elif hiz > 0.06 * uz:
 		_oynat(_klip("yuru"), clamp(hiz / yh, 0.4, 1.8))
 	else:
@@ -969,14 +989,15 @@ func _gemi(dt: float) -> void:
 func _balik(dt: float) -> void:
 	var b := govde as CharacterBody3D
 	var v := _tus()
-	var ust: float = boy * (3.0 if kosu else 1.3)
+	var uzm: float = max(boy, eni)
+	var ust: float = uzm * float(bilgi.get("kos_hiz", 3.0) if kosu else bilgi.get("yuru_hiz", 1.3))
 	var ileri := Vector3(-sin(kam_yaw), 0, -cos(kam_yaw))
 	var sag := Vector3(cos(kam_yaw), 0, -sin(kam_yaw))
 	var ist := sag * v.x - ileri * v.y
-	hiz = move_toward(hiz, ist.length() * ust, dt * boy * 2.4)
+	hiz = move_toward(hiz, ist.length() * ust, dt * uzm * float(bilgi.get("ivme", 2.4)))
 	if ist.length() > 0.08:
 		var y0 := yon
-		yon = lerp_angle(yon, atan2(ist.x, ist.z), 1.0 - exp(-dt * 3.0))
+		yon = rotate_toward(yon, atan2(ist.x, ist.z), dt * float(bilgi.get("donus", 3.0)))
 		yatis = lerp(yatis, clamp(wrapf(yon - y0, -PI, PI) / dt * -0.12, -0.4, 0.4), 1.0 - exp(-dt * 4.0))
 	else:
 		yatis = lerp(yatis, 0.0, 1.0 - exp(-dt * 4.0))
@@ -992,7 +1013,7 @@ func _balik(dt: float) -> void:
 		eylem_son -= dt
 		_oynat(eylem)
 	else:
-		_oynat(_klip("kos") if kosu and _klip("kos") != "" else _klip("yuru"), 0.5 + abs(hiz) / max(0.1, boy))
+		_oynat(_klip("kos") if kosu and _klip("kos") != "" else _klip("yuru"), 0.55 + 0.5 * abs(hiz) / max(0.1, ust))
 
 func _process(dt: float) -> void:
 	kareler += 1
@@ -1021,7 +1042,7 @@ func _process(dt: float) -> void:
 	var uz: float = kam_uz * (1.9 if kam_mod == 1 else (1.7 if kam_mod == 2 else 1.0))
 	var d := Vector3(sin(kam_yaw) * cos(pit), sin(pit), cos(kam_yaw) * cos(pit))
 	var p := h + d * uz
-	p.y = max(p.y, 0.25)
+	p.y = max(p.y, 0.3 + uz * 0.14)      # görüntü yukarı kaydırıldığı için kamera zeminin altına inmesin
 	kam.global_position = kam.global_position.lerp(p, 1.0 - exp(-dt * 9.0)) if kareler > 2 else p
 	kam.look_at(h, Vector3.UP)
 	kam.v_offset = -uz * 0.13     # alttaki düğmeler modelin üstüne gelmesin

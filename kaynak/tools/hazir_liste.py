@@ -104,7 +104,10 @@ AT={'Ekskavatör':['lambert1'],'Ev robotu':['M_Suelo'],'Buharlı lokomotif':['bo
 # önü ters ya da yan duran modeller (levhada tek tek bakıldı): düşeyde ek dönüş
 YON={'Turuncu kas arabası': 180, 'Klasik sedan': 180, 'Sarı motosiklet': 180, 'Pervaneli küçük uçak': 180, 'BMX bisiklet': 180, 'Eski bisiklet': 180, 'Forklift': -90, 'Uçan kelebek': -90, 'Kral kelebeği': -90, 'Kanatlı ejderha': -90, 'Uçan kartal': -90, 'Beyaz kartal': 90, 'Su kaplumbağası': 180, 'Çekirge': 180}
 YON['Gümüş spor araba']=-13
+# iskelet artık önü +z bilir; uçanlarda eski ek dönüş geri alındı
+for a,b in{'Beyaz kartal':90,'Kanatlı ejderha':90,'Uçan kartal':90,'Uçan kelebek':90,'Kral kelebeği':-90,'Kırmızı papağan':-45}.items():YON[a]=YON.get(a,0)+b
 # tekerleği kendiliğinden bulunamayanlar: [önden uzaklık, yarıçap] boyun oranı
+AY={'Beyaz robot':{'kol':[]},'Goblin':{'kol': [['l', [0.67, 0.65, 0.5], [0.75, 0.54, 0.49]], ['r', [0.134, 0.69, 0.36], [0.1, 0.55, 0.32]]]},'Kaplan': [[0.62, 0, 0.56], [0.35, 0, 0.66], [0.62, 0, 0.49], [0.35, 0.08, 0.365]], 'Leopar': [[0.6, 0, 0.85], [0.2, 0.37, 0.98], [0.68, 0.49, 0.28], [0.45, 0.35, 0.3]], 'Cehennem kurdu': [[0.6, 0.04, 0.88], [0.2, 0.65, 0.97], [0.7, 0.2, 0.02], [0.4, 0.08, 0.11]], 'Kırmızı papağan': 0.66, 'Tavus kuşu': 0.72, 'Kuş': 0.6, 'Yeşil T-Rex': [[0.6, 0, 0.72], [0.35, 0.06, 0.32]], 'Anka kuşu': 'u', 'Kızıl anka': 'u', 'Bal arısı': 'b', 'Uçan kelebek': 'b', 'Kral kelebeği': 'b', 'Beyaz kartal': 'b', 'Kanatlı ejderha': 'u', 'Uçan kartal': 'u'}
 TK={'Sarı mopet': [[0.072, 0.06], [0.697, 0.125]], 'Elektrikli scooter': [[0.108, 0.108], [0.885, 0.108]], 'Sarı şehir bisikleti': [[0.199, 0.198], [0.791, 0.198]],'Alevli kas arabası': [[0.197, 0.07], [0.785, 0.07]], 'Çizgi film kamyonu': [[0.18, 0.049], [0.663, 0.049], [0.805, 0.049]], 'Sarı taksi': [[0.172, 0.075], [0.781, 0.075]]}
 S=[]
 for x in L:
@@ -124,6 +127,7 @@ for x in L:
         if r.get('pv')=='UST':
             h=next(h for h in b['n'] if h[0]==r['n'][0]);r['pv']=[(h[1][0]+h[2][0])/2,h[2][1],(h[1][2]+h[2][2])/2]
     if e['ad'] in TK:e['tk']=TK[e['ad']]
+    if e['ad'] in AY:e['ay']=AY[e['ad']]
     if e['ad'] in AT:e['at']=AT[e['ad']]
     if e['ad']=='Buharlı lokomotif':e['h']=24.0
     if p:e['p']=p

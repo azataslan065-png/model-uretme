@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 11:32** · sürüm `b90d420` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 11:34** · sürüm `b90d420` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 25 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 1 kusur düzelmiş.**
+Gemini bu turda 30 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 1 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 Henüz yok.
@@ -27,6 +27,12 @@ Henüz yok.
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-1128/g30.jpg)
+  - ▶️ Eski kırmızı traktör Sürüş · [görüntü](canli/20261224-1128/g29.jpg)
+  - ▶️ Kırmızı spor araba Sürüş · [görüntü](canli/20261224-1128/g28.jpg)
+  - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-1128/g27.jpg)
+  - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-1128/g26.jpg)
+- **11:34** Kamera açısı (aci) değerlerini en başta vererek Kaplan, BMX bisiklet, Kırmızı spor araba, Eski kırmızı traktör ve Askerî helikopter modellerini yan/çapraz açıdan test ediyoruz.
   - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-1128/g25.jpg)
   - ▶️ Eski kırmızı traktör Sürüş · [görüntü](canli/20261224-1128/g24.jpg)
   - ▶️ Kırmızı spor araba Sürüş · [görüntü](canli/20261224-1128/g23.jpg)

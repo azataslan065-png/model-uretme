@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 04:26** · sürüm `8c473a6` · gemini-3.7-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 04:26** · sürüm `8c473a6` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 47 hareket ve 4 oyun denemesi yaptı. **10 kusur açık, 7 kusur düzelmiş.**
+Gemini bu turda 52 hareket ve 4 oyun denemesi yaptı. **10 kusur açık, 7 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin avuçlarında kılıç modeli bulunmuyor; tüm karelerde boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0402/g15.jpg)
@@ -29,6 +29,12 @@ Gemini bu turda 47 hareket ve 4 oyun denemesi yaptı. **10 kusur açık, 7 kusur
 - 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Yeşil T-Rex Yürüme · [görüntü](canli/20261224-0402/g56.jpg)
+  - ▶️ Klasik motosiklet Viraja yatma · [görüntü](canli/20261224-0402/g55.jpg)
+  - ▶️ Mağara trolü Saldırı · [görüntü](canli/20261224-0402/g54.jpg)
+  - ▶️ Siyah örümcek Yürüme · [görüntü](canli/20261224-0402/g53.jpg)
+  - ▶️ Gri buzdolabı Üst kapı açılır · [görüntü](canli/20261224-0402/g52.jpg)
+- **04:26** BMX bisiklet tekerleklerinin yakın çekimde (%0-%100 karelerinde g47) içe çökerek patlak lastik gibi deforme olduğu ve dairesel formunun bozulduğu netleşti. Klasik motosiklet (g48), Yarış arabası (g49), Beyaz at (g50) ve Aynalı antika gardırop (g51) kusursuz bulundu. 8. turda Gri buzdolabı kapı açılışını, Siyah örümcek yürümesini, Mağara trolü saldırısını, Klasik motosiklet viraja yatmasını ve Yeşil T-Rex yürümesini inceliyorum.
   - ▶️ Aynalı antika gardırop Sol kapı açılır · [görüntü](canli/20261224-0402/g51.jpg)
   - ▶️ Beyaz at Dörtnala · [görüntü](canli/20261224-0402/g50.jpg)
   - ▶️ Yarış arabası Sürüş · [görüntü](canli/20261224-0402/g49.jpg)

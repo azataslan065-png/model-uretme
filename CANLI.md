@@ -1,15 +1,21 @@
 # Gemini canlı takip
-Son yazı: **24.12 03:11** · sürüm `5dd99d9` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 03:16** · sürüm `5dd99d9` · gemini-3.8-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 7 hareket ve 4 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 12 hareket ve 4 oyun denemesi yaptı. **1 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
-Henüz yok.
+- 🔴 **Pervazlı oda kapısı · Kapı açılır:** Kapı açılırken kapı kolu kanatla birlikte hareket etmeyip sağ pervazda havada asılı kalıyor, kanat üzerindeki kol kaybolup yerinde delik kalıyor. [görüntü](canli/20261224-0308/g7.jpg)
 
 ## Düzeldiğini gördükleri
 Henüz yok.
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Yeşil T-Rex Bekleme · [görüntü](canli/20261224-0308/g16.jpg)
+  - ▶️ Turuncu kas arabası Sürüş · [görüntü](canli/20261224-0308/g15.jpg)
+  - ▶️ Büyük kale kapısı Sol kapı açılır · [görüntü](canli/20261224-0308/g14.jpg)
+  - ▶️ Kemerli ahşap kapı Kapı açılır · [görüntü](canli/20261224-0308/g13.jpg)
+  - ▶️ Eyerli at Dörtnala · [görüntü](canli/20261224-0308/g12.jpg)
+- **03:16** 3. tur: Pervazlı oda kapısında kapı kolunun kanatla açılmayıp kasada havada asılı kaldığı tespit edildi. Eyerli atın dörtnala hareketi yandan inceleniyor, diğer kapılar ve araç/dinozor modelleri test ediliyor.
   - ▶️ Eyerli at Dörtnala · [görüntü](canli/20261224-0308/g11.jpg)
 - **03:11** 3. tur: Pervazli oda kapisi kusuru kaydedildi. Eyerli at yandan dortnala, Turuncu kas arabasi tekerlek/hareketleri, Velociraptor hareket listesi, Kukreyen T-Rex oyun kamerasi ve Kemerli ahsap kapi inceleniyor.
   - ▶️ Kükreyen T-Rex Bekleme · [görüntü](canli/20261224-0308/g10.jpg)

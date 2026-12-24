@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 04:23** · sürüm `8c473a6` · gemini-3.7-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 04:26** · sürüm `8c473a6` · gemini-3.7-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 42 hareket ve 4 oyun denemesi yaptı. **9 kusur açık, 7 kusur düzelmiş.**
+Gemini bu turda 47 hareket ve 4 oyun denemesi yaptı. **10 kusur açık, 7 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin avuçlarında kılıç modeli bulunmuyor; tüm karelerde boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0402/g15.jpg)
@@ -10,6 +10,7 @@ Gemini bu turda 42 hareket ve 4 oyun denemesi yaptı. **9 kusur açık, 7 kusur 
 - 🔴 **Kırmızı spor araba · Sürüş:** Tekerlek dönerken jant kolları dairesel rijit dönüş yapmak yerine esneyip bükülerek ve kalınlık değiştirerek biçimsel bozulmaya uğruyor. [görüntü](canli/20261224-0402/g24.jpg)
 - 🔴 **Süslü deve · Dörtnala:** Dörtnala hareketinde devenin ön bacakları kauçuk gibi bükülüp uzuyor; %75 karesinde gövde öne yığılırken ayak bilekleri gövde altına kırışık şekilde katlanıyor. [görüntü](canli/20261224-0402/g25.jpg)
 - 🔴 **Kaplan · Yürüme:** 45 derece açıdan da (%0-%100) göğüs ve ön bacaklar arasında yırtılmış/siyah şerit halinde sarkan doku bozulması ve iç içe geçen arka bacak deformasyonu doğrulandı. [görüntü](canli/20261224-0402/g31.jpg)
+- 🔴 **BMX bisiklet · Sürüş:** Sürüş sırasında tekerlekler dairesel formunu koruyamıyor; hem ön hem arka lastik ve jant yüzeyi ezilmiş, içeri çökmüş patlak lastik gibi yamularak dönüyor. [görüntü](canli/20261224-0402/g45.jpg)
 - 🟠 **Kemerli ahşap kapı · Kapı açılır:** Ortada iki ayrı kulp ve dikey bölme bulunan çift kanatlı görünümlü kapı hâlâ iki ayrı kanat gibi açılmak yerine tek parça halinde sol menteşeden açılıyor. [görüntü](canli/20261224-0402/g5.jpg)
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan (%50) ve yandan (%25, %75) görünümlerde pencere boşluğunun iç duvar yüzeyi tek taraflı/yırtık görünüyor; koyu iç yüzey arkaya doğru taşarak boşluklar oluşturuyor. [görüntü](canli/20261224-0402/g6.jpg)
 - 🟡 **Askerî helikopter · Pervane dönüşü:** Ana pervane dönerken arka kuyruk pervanesi %0, %25, %50, %75 ve %100 karelerinin tümünde tamamen aynı açıda sabit duruyor, hiç dönmüyor. [görüntü](canli/20261224-0402/g22.jpg)
@@ -28,6 +29,12 @@ Gemini bu turda 42 hareket ve 4 oyun denemesi yaptı. **9 kusur açık, 7 kusur 
 - 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Aynalı antika gardırop Sol kapı açılır · [görüntü](canli/20261224-0402/g51.jpg)
+  - ▶️ Beyaz at Dörtnala · [görüntü](canli/20261224-0402/g50.jpg)
+  - ▶️ Yarış arabası Sürüş · [görüntü](canli/20261224-0402/g49.jpg)
+  - ▶️ Klasik motosiklet Sürüş · [görüntü](canli/20261224-0402/g48.jpg)
+  - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-0402/g47.jpg)
+- **04:26** Dev kara kaplumbağası (g42), Beyaz kartal (g43), Zürafa dörtnala koşusu (g44) ve Ferforje bahçe kapısı (g46) başarılı bulundu. Ancak BMX bisiklet sürüşünde (g45) her iki tekerleğin lastik ve jantının dönerken patlak ve ezilmiş gibi içe doğru yamulup şekil bozukluğuna uğradığı tespit edildi. 7. turda benzer hatanın varlığını incelemek için Klasik motosiklet ve Yarış arabası sürüşlerini, Beyaz at dörtnala koşusunu, T-Rex koşusunu ve Aynalı antika gardırop kapı açılışını denetliyorum.
   - ▶️ Ferforje bahçe kapısı Kapı açılır · [görüntü](canli/20261224-0402/g46.jpg)
   - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-0402/g45.jpg)
   - ▶️ Zürafa Dörtnala · [görüntü](canli/20261224-0402/g44.jpg)

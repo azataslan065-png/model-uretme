@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 04:27** · sürüm `8c473a6` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 04:29** · sürüm `8c473a6` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 56 hareket ve 5 oyun denemesi yaptı. **13 kusur açık, 7 kusur düzelmiş.**
+Gemini bu turda 60 hareket ve 6 oyun denemesi yaptı. **14 kusur açık, 7 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin avuçlarında kılıç modeli bulunmuyor; tüm karelerde boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0402/g15.jpg)
@@ -11,9 +11,10 @@ Gemini bu turda 56 hareket ve 5 oyun denemesi yaptı. **13 kusur açık, 7 kusur
 - 🔴 **Süslü deve · Dörtnala:** Dörtnala hareketinde devenin ön bacakları kauçuk gibi bükülüp uzuyor; %75 karesinde gövde öne yığılırken ayak bilekleri gövde altına kırışık şekilde katlanıyor. [görüntü](canli/20261224-0402/g25.jpg)
 - 🔴 **Kaplan · Yürüme:** 45 derece açıdan da (%0-%100) göğüs ve ön bacaklar arasında yırtılmış/siyah şerit halinde sarkan doku bozulması ve iç içe geçen arka bacak deformasyonu doğrulandı. [görüntü](canli/20261224-0402/g31.jpg)
 - 🔴 **BMX bisiklet · Sürüş:** Sürüş sırasında tekerlekler dairesel formunu koruyamıyor; hem ön hem arka lastik ve jant yüzeyi ezilmiş, içeri çökmüş patlak lastik gibi yamularak dönüyor. [görüntü](canli/20261224-0402/g45.jpg)
+- 🔴 **Mağara trolü · Saldırı:** Saldırı animasyonunda sol kol ve el lastik şerit gibi uzayarak baş ve boyun etrafında bükülüyor, omzun ve başın içinden geçerek arkaya esniyor. [görüntü](canli/20261224-0402/g54.jpg)
 - 🟠 **Kemerli ahşap kapı · Kapı açılır:** Ortada iki ayrı kulp ve dikey bölme bulunan çift kanatlı görünümlü kapı hâlâ iki ayrı kanat gibi açılmak yerine tek parça halinde sol menteşeden açılıyor. [görüntü](canli/20261224-0402/g5.jpg)
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan (%50) ve yandan (%25, %75) görünümlerde pencere boşluğunun iç duvar yüzeyi tek taraflı/yırtık görünüyor; koyu iç yüzey arkaya doğru taşarak boşluklar oluşturuyor. [görüntü](canli/20261224-0402/g6.jpg)
-- 🟠 **Yeşil T-Rex · Yürüme:** Kuyruk gövde altına/yanına doğru sabit şekilde kıvrık duruyor; %50 ve %75 karelerinde adım atan arka bacaklar kıvrık kuyrukla iç içe geçiyor. [görüntü](canli/20261224-0402/g56.jpg)
+- 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa doğru kıvrık duran kuyruk dokusu, öne adım atan sağ arka bacak ile iç içe girip bacağın etli kısmının içinden çıkıyor. [görüntü](canli/20261224-0402/g56.jpg)
 - 🟡 **Askerî helikopter · Pervane dönüşü:** Ana pervane dönerken arka kuyruk pervanesi %0, %25, %50, %75 ve %100 karelerinin tümünde tamamen aynı açıda sabit duruyor, hiç dönmüyor. [görüntü](canli/20261224-0402/g22.jpg)
 - 🟡 **Gri buzdolabı · Üst kapı açılır:** Kapı açılırken %33 karesinde üst kapının ön yüzeyi aniden koyu siyaha dönüyor; kapı kulpu kanatla birlikte dönüyor ancak kapı içi de derinliksiz düz gri duvar olarak görünüyor. [görüntü](canli/20261224-0402/g52.jpg)
 - 🟡 **Klasik motosiklet · Viraja yatma:** Motosiklet sağa ve sola yatarken yan park ayağı (sehpa) kapalı konuma geçmek yerine açık kalıyor ve yatma anında zemine gömülüyor. [görüntü](canli/20261224-0402/g55.jpg)
@@ -32,6 +33,12 @@ Gemini bu turda 56 hareket ve 5 oyun denemesi yaptı. **13 kusur açık, 7 kusur
 - 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Anka kuşu Kanat çırpma · [görüntü](canli/20261224-0402/g66.jpg)
+  - ▶️ Zombi Yürüme · [görüntü](canli/20261224-0402/g65.jpg)
+  - ▶️ Gotik dolap Üst sol kapı açılır · [görüntü](canli/20261224-0402/g64.jpg)
+  - ▶️ Klasik komodin Çekmece açılır · açılmadı
+  - 🎮 Fil  · [görüntü](canli/20261224-0402/g62.jpg)
+- **04:28** Mağara trolü saldırısında (g57) kolların kauçuk gibi uzayıp baş ve boyun etrafında anormal biçimde büküldüğü, Yeşil T-Rex yürümesinde (g58) kıvrık kuyruğun adım atan arka bacağın içinden geçtiği kesinleşti. Fil oyun modunda (g61) türe özel 'Hortum kaldırma' ve 'Hortumla yeme' düğmelerinin eklendiği görüldü. 10. turda Fil yürürken kameranın canlı arkasında kalıp kalmadığını, Klasik komodin, Gotik dolap, Zombi ve Anka kuşu hareketlerini denetliyorum.
   - 🎮 Fil  · [görüntü](canli/20261224-0402/g61.jpg)
   - ▶️ Pervaneli küçük uçak Uçuş · [görüntü](canli/20261224-0402/g60.jpg)
   - ▶️ Yeşil savaş tankı İlerleme sarsıntısı · [görüntü](canli/20261224-0402/g59.jpg)

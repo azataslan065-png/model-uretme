@@ -190,11 +190,20 @@
    "yol": "canli/20261224-0402/g55.jpg"
   },
   {
+   "model": "Mağara trolü",
+   "hareket": "Saldırı",
+   "kusur": "Saldırı animasyonunda sol kol ve el lastik şerit gibi uzayarak baş ve boyun etrafında bükülüyor, omzun ve başın içinden geçerek arkaya esniyor.",
+   "onem": "yuksek",
+   "goruntu": "g54, g57",
+   "durum": "acik",
+   "yol": "canli/20261224-0402/g54.jpg"
+  },
+  {
    "model": "Yeşil T-Rex",
    "hareket": "Yürüme",
-   "kusur": "Kuyruk gövde altına/yanına doğru sabit şekilde kıvrık duruyor; %50 ve %75 karelerinde adım atan arka bacaklar kıvrık kuyrukla iç içe geçiyor.",
+   "kusur": "Yürüme sırasında sağa doğru kıvrık duran kuyruk dokusu, öne adım atan sağ arka bacak ile iç içe girip bacağın etli kısmının içinden çıkıyor.",
    "onem": "orta",
-   "goruntu": "g56",
+   "goruntu": "g56, g58",
    "durum": "acik",
    "yol": "canli/20261224-0402/g56.jpg"
   }

@@ -46,15 +46,6 @@
    "yol": "canli/20261224-0505/g13.jpg"
   },
   {
-   "model": "Viking zırhı",
-   "hareket": "Saldırı",
-   "kusur": "%25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor.",
-   "onem": "yuksek",
-   "goruntu": "g1, g8",
-   "durum": "acik",
-   "yol": "canli/20261224-1311/g1.jpg"
-  },
-  {
    "model": "Eski kırmızı traktör",
    "hareket": "Sürüş",
    "kusur": "Arka tekerlek (ve daha hafif biçimde ön tekerlek) jant göbeği ve lastik tam ortadan geçen sabit dikey kesik/ek çizgisi ile %0, %50 ve %100 karelerinde iki uyumsuz aydınlık/koyu parçaya bölünmeye devam ediyor.",
@@ -62,15 +53,6 @@
    "goruntu": "g16",
    "durum": "acik",
    "yol": "canli/20261224-1311/g16.jpg"
-  },
-  {
-   "model": "Kılıçlı şövalye",
-   "hareket": "Kılıç sallama",
-   "kusur": "%50 ve %75 karelerinde sağ elin parmakları kılıç kabzasını kavramak yerine açık/düz uzanmış kalıyor; kılıç parmaklara değil avuç içi ve bilek hizasına yaslı duruyor.",
-   "onem": "dusuk",
-   "goruntu": "g3",
-   "durum": "acik",
-   "yol": "canli/20261224-1311/g3.jpg"
   },
   {
    "model": "Klasik motosiklet",
@@ -152,6 +134,24 @@
    "goruntu": "g10",
    "durum": "duzeldi",
    "yol": "canli/20261224-1434/g10.jpg"
+  },
+  {
+   "model": "Viking zırhı",
+   "hareket": "Saldırı",
+   "kusur": "Viking zırhı hareket listesinden Saldırı kaldırılmış; koltuk altı zırh yırtılmasına yol açan saldırı animasyonu artık bulunmuyor.",
+   "onem": "yuksek",
+   "goruntu": "g13",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1434/g13.jpg"
+  },
+  {
+   "model": "Kılıçlı şövalye",
+   "hareket": "Kılıç sallama",
+   "kusur": "%60 ve özellikle %75 karelerinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası parmaklarla kavranmıyor, elin avuç/bilek kenarına yaslı duruyor ve %75'te kılıç ucu bele doğru yöneliyor.",
+   "onem": "dusuk",
+   "goruntu": "g15",
+   "durum": "acik",
+   "yol": "canli/20261224-1434/g15.jpg"
   }
  ],
  "sha": "99a5916"

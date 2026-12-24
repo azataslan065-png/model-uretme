@@ -1,10 +1,10 @@
 # Gemini canlı takip
-Son yazı: **24.12 14:36** · sürüm `99a5916` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 14:38** · sürüm `99a5916` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 15 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 6 kusur düzelmiş.**
+Gemini bu turda 20 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 7 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
-Henüz yok.
+- 🟡 **Kılıçlı şövalye · Kılıç sallama:** %60 ve özellikle %75 karelerinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası parmaklarla kavranmıyor, elin avuç/bilek kenarına yaslı duruyor ve %75'te kılıç ucu bele doğru yöneliyor. [görüntü](canli/20261224-1434/g15.jpg)
 
 ## Düzeldiğini gördükleri
 - 🔴 **Eski buzdolabı · Kapı açılır:** Kapı artık gövdeyi beraberinde döndürmeden sol menteşe ekseninden açılıyor; kulplu yüz önde ve iç raflar ile yan duvarlar sabit kalıyor. [görüntü](canli/20261224-1434/g1.jpg)
@@ -13,6 +13,7 @@ Henüz yok.
 - 🟠 **Antika çelik kasa · Kapı açılır:** Beş kollu kilit kolu ve şifre kadranı kapıyla birlikte sağa açılıyor; sol kenarda kopuk veya sabit kalan pim yok. [görüntü](canli/20261224-1434/g4.jpg)
 - 🟡 **Terk edilmiş otobüs · Sürüş:** Model yapı sınıfına alınmış ve listeden Sürüş hareketi kaldırılmış; yalnızca Vitrin dönüşü bulunuyor. [görüntü](canli/20261224-1434/g9.jpg)
 - 🟠 **Beyaz kartal · Bekleme:** Donuk duran Bekleme hareketi listeden kaldırılmış; açılış hareketi olan Kanat çırpma sırasında kanatlar belirgin biçimde hareket ediyor. [görüntü](canli/20261224-1434/g10.jpg)
+- 🔴 **Viking zırhı · Saldırı:** Viking zırhı hareket listesinden Saldırı kaldırılmış; koltuk altı zırh yırtılmasına yol açan saldırı animasyonu artık bulunmuyor. [görüntü](canli/20261224-1434/g13.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
@@ -20,14 +21,18 @@ Henüz yok.
 - 🔴 **Mağara trolü · Saldırı:** Saldırı animasyonunda sol kol ve el lastik şerit gibi uzayarak baş ve boyun etrafında bükülüyor, omzun ve başın içinden geçerek arkaya esniyor. [görüntü](canli/20261224-0402/g54.jpg)
 - 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa doğru kıvrık duran kuyruk dokusu, öne adım atan sağ arka bacak ile iç içe girip bacağın etli kısmının içinden çıkıyor. [görüntü](canli/20261224-0402/g56.jpg)
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
-- 🔴 **Viking zırhı · Saldırı:** %25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor. [görüntü](canli/20261224-1311/g1.jpg)
 - 🔴 **Eski kırmızı traktör · Sürüş:** Arka tekerlek (ve daha hafif biçimde ön tekerlek) jant göbeği ve lastik tam ortadan geçen sabit dikey kesik/ek çizgisi ile %0, %50 ve %100 karelerinde iki uyumsuz aydınlık/koyu parçaya bölünmeye devam ediyor. [görüntü](canli/20261224-1311/g16.jpg)
-- 🟡 **Kılıçlı şövalye · Kılıç sallama:** %50 ve %75 karelerinde sağ elin parmakları kılıç kabzasını kavramak yerine açık/düz uzanmış kalıyor; kılıç parmaklara değil avuç içi ve bilek hizasına yaslı duruyor. [görüntü](canli/20261224-1311/g3.jpg)
 - 🟡 **Klasik motosiklet · Viraja yatma:** Yan park ayağı viraja yatma boyunca açık kalıyor; motosiklet sola yattığında (%75) ayak ucu tekerlek taban çizgisinin altına inerek zemine batıyor. [görüntü](canli/20261224-1311/g14.jpg)
 - 🟠 **Kırmızı spor araba · Direksiyon:** Ön tekerlekler aşırı açıyla/hatalı eksende dönüyor; %25 ve %75 karelerinde lastik ve jant ön kırmızı tampon/çamurluk hattının dışına taşıp gövdeyle iç içe giriyor. [görüntü](canli/20261224-1311/g67.jpg)
 - 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor. [görüntü](canli/20261224-1311/g73.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Viking zırhı El sallama · [görüntü](canli/20261224-1434/g20.jpg)
+  - ▶️ Taş çerçeveli eski pencere Vitrin dönüşü · açılmadı
+  - ▶️ Klasik motosiklet Viraja yatma · [görüntü](canli/20261224-1434/g18.jpg)
+  - ▶️ Sarı taksi Direksiyon · [görüntü](canli/20261224-1434/g17.jpg)
+  - ▶️ Kırmızı spor araba Direksiyon · [görüntü](canli/20261224-1434/g16.jpg)
+- **14:38** g13 ile Viking zırhı listesinden Saldırı hareketinin kaldırıldığı doğrulandı (ancak başka kol kaldıran bir harekette göğüs zırhı yırtılması sürüyor mu diye El sallama kontrol edilecek). g15'te Kılıçlı şövalye Kılıç sallama hareketinde (%75) sağ el parmaklarının hâlâ açık kalıp kabzayı kavramadığı görüldü. g14'te Beyaz kartal Yürüme hareketinde gölge ve kanatların hiç oynamadığı göründü; sonraki turda yan açıdan doğrulanacak. Bu turda aci parametresini ekleyerek Kırmızı spor araba, Sarı taksi, Klasik motosiklet, Taş çerçeveli eski pencere ve Viking zırhı El sallama isteniyor.
   - ▶️ Kılıçlı şövalye Kılıç sallama · [görüntü](canli/20261224-1434/g15.jpg)
   - ▶️ Beyaz kartal Yürüme · [görüntü](canli/20261224-1434/g14.jpg)
   - ▶️ Viking zırhı Bekleme · [görüntü](canli/20261224-1434/g13.jpg)

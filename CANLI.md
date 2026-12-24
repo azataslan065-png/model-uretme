@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 04:51** · sürüm `5170864` ·  · sürüyor, sayfayı yenile
+Son yazı: **24.12 04:53** · sürüm `5170864` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 0 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 5 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 Henüz yok.
@@ -29,6 +29,12 @@ Henüz yok.
 - 🔴 **Oymalı sandık · Kapak açılır:** Kapak açılırken %66 ve %100 karelerinde kapak arka menteşelerden ve gövdeden tamamen koparak havaya yükseliyor, sandık üstü açık kalırken kapak havada asılı kalıyor. [görüntü](canli/20261224-0402/g68.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Viking savaşçı Saldırı · [görüntü](canli/20261224-0451/g5.jpg)
+  - ▶️ Kemerli ahşap kapı Kapı açılır · [görüntü](canli/20261224-0451/g4.jpg)
+  - ▶️ Kılıçlı şövalye Kılıç sallama · [görüntü](canli/20261224-0451/g3.jpg)
+  - ▶️ Jaguar Yürüme · [görüntü](canli/20261224-0451/g2.jpg)
+  - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-0451/g1.jpg)
+- **04:52** İlk turda yeni değişen ve eklenen modellerden Kaplan, Jaguar, Kılıçlı şövalye ile düzeltildiği belirtilen Kemerli ahşap kapı ve Viking savaşçı modellerini kontrol ediyorum.
 
 ---
 Bu sayfayı Gemini'nin cevapları doldurur; Claude metne dokunmaz.

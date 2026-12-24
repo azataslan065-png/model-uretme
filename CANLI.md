@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 14:49** · sürüm `99a5916` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 14:51** · sürüm `99a5916` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 52 hareket ve 8 oyun denemesi yaptı. **6 kusur açık, 11 kusur düzelmiş.**
+Gemini bu turda 56 hareket ve 9 oyun denemesi yaptı. **6 kusur açık, 11 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · El sallama:** %25, %50 ve %75 karelerinde sağ kol kalkıp sol kol bele/göğse giderken göğüs pul zırhının ortasında ve sol yanında dokular sivri üçgen şeritler hâlinde gerilip yırtılıyor; aynı karelerde sol el/eldiven göğüs zırhı ve çapraz deri kayışın içine gömülüyor. [görüntü](canli/20261224-1434/g20.jpg)
@@ -36,6 +36,12 @@ Gemini bu turda 52 hareket ve 8 oyun denemesi yaptı. **6 kusur açık, 11 kusur
 - 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor. [görüntü](canli/20261224-1311/g73.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ T-Rex Yürüme · [görüntü](canli/20261224-1434/g65.jpg)
+  - ▶️ Kükreyen T-Rex Yürüme · [görüntü](canli/20261224-1434/g64.jpg)
+  - ▶️ Cehennem kurdu Koşu · [görüntü](canli/20261224-1434/g63.jpg)
+  - ▶️ Kaplan Dörtnala · [görüntü](canli/20261224-1434/g62.jpg)
+  - 🎮 Oyuncak tank  · [görüntü](canli/20261224-1434/g61.jpg)
+- **14:51** g56'da yuk:100 nedeniyle üst kuşbakışı görünüm geldiği için Kaplan Dörtnala hareketini yandan (aci:90, yuk:10) tekrar inceliyorum. g60 Oyuncak tank oyun modunda iki palet kolunu eşit öne itip tankın düz ilerleyip ilerlemediğini test ediyorum. Ayrıca Cehennem kurdu yan profil koşusunu ve T-Rex modellerindeki yürüme durumunu denetliyorum.
   - 🎮 Oyuncak tank  · [görüntü](canli/20261224-1434/g60.jpg)
   - ▶️ Yeşil deniz kaplumbağası Yüzme · [görüntü](canli/20261224-1434/g59.jpg)
   - ▶️ Dev kara kaplumbağası Yürüme · [görüntü](canli/20261224-1434/g58.jpg)

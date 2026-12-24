@@ -11,6 +11,9 @@ g=torch.Generator().manual_seed(42);S={}
 def sure(k,t):S[k]=round(time.time()-t,1);print(k,S[k],flush=True)
 t=time.time();d=T.load_dinov3('ck/dino.safetensors',dtype=f);v=T.load_vae_encoder('ck/vae.safetensors',dtype=f);sure('yukle1',t)
 t=time.time();c=T.encode_image(p,d,v,generator=g);del d,v;sure('kodla',t)
+if 'b' in MOD:  # siyah arka plan parçalarını at: yalnız nesneyi ve hemen çevresini gösteren parçalar kalsın
+    a=np.asarray(p.convert('L')).astype('f4');k=B//16;m_=torch.from_numpy(a).reshape(k,16,k,16).amax((1,3))>6;m_=torch.nn.functional.max_pool2d(m_[None,None].float(),3,1,1)[0,0].flatten()>0
+    al=torch.cat([torch.ones(5,dtype=torch.bool),m_]);c={q:v_[:,al] for q,v_ in c.items()};print('parça',int(al.sum()),'/',len(al),flush=True)
 t=time.time();m=T.load_flow_model('ck/dit.safetensors',dtype=f);sure('yukle2',t)
 if N<8192:
     i=torch.arange(N) if 'p' in MOD else torch.randperm(8192,generator=torch.Generator().manual_seed(1))[:N].sort()[0];m.pos_pe=m.pos_pe[...,i,:].clone();m.q_token_length=N

@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 16:53** · sürüm `bf2609e` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 16:55** · sürüm `bf2609e` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 57 hareket ve 3 oyun denemesi yaptı. **11 kusur açık, 5 kusur düzelmiş.**
+Gemini bu turda 62 hareket ve 3 oyun denemesi yaptı. **12 kusur açık, 5 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Alevli kas arabası · Kaput açılır:** Kaput açılır hareketi seçildiğinde kaput yerine aracın bütün gövdesi tekerleklerden tamamen koparak dikine havaya kalkıyor; tekerlekler yerde tek başına kalıyor. [görüntü](canli/20261224-1612/g52.jpg)
@@ -11,6 +11,7 @@ Gemini bu turda 57 hareket ve 3 oyun denemesi yaptı. **11 kusur açık, 5 kusur
 - 🟠 **Leopar · Bekleme:** Bekleme pozunda leopar tek ön patisi üzerinde donuk kalıyor; Dörtnala hareketinde arka ayaklar yere basmıyor.
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan ve yandan açılarda pencere boşluğunun iç duvar yüzeyinde yırtılmalar oluşuyor. [görüntü](canli/20261224-1612/g6.jpg)
 - 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa kıvrık kuyruk, öne adım atan sağ arka bacağın içinden geçiyor.
+- 🟠 **Pullu zırhlı savaşçı · Saldırı:** Saldırı animasyonunda kollar ve eller sürekli miğfer ve yüz alanının içinde kalıyor; zırhlı eldivenler miğfer dokusunun içinden geçiyor. [görüntü](canli/20261224-1612/g60.jpg)
 - 🟠 **Kılıçlı şövalye · Kılıç sallama:** %75 karesinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası parmaklarla kavranmıyor, kabza el ayasına yapışık duruyor. [görüntü](canli/20261224-1612/g15.jpg)
 - 🟠 **Beyaz kartal · Kanat çırpma:** %42 karesinde kanat uçları sırtta birleşerek halka oluşturuyor; %57-%99 arasında ise kanatlar neredeyse tamamen hareketsiz kalıyor. [görüntü](canli/20261224-1612/g5.jpg)
 - 🟠 **Dişi aslan · Dörtnala:** Dörtnala hareketi seçildiğinde dörtnala sıçrama yapmayıp yavaş adım atıyor, ağız sürekli açık ve donuk kalıyor. [görüntü](canli/20261224-1612/g12.jpg)
@@ -28,6 +29,12 @@ Gemini bu turda 57 hareket ve 3 oyun denemesi yaptı. **11 kusur açık, 5 kusur
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Gümüş spor araba Sürüş · [görüntü](canli/20261224-1612/g65.jpg)
+  - ▶️ Dişi aslan Sinsi yürüyüş · [görüntü](canli/20261224-1612/g64.jpg)
+  - ▶️ Pullu zırhlı savaşçı Saldırı · [görüntü](canli/20261224-1612/g63.jpg)
+  - ▶️ Yük gemisi Dalgada yüzme · [görüntü](canli/20261224-1612/g62.jpg)
+  - ▶️ Turuncu kas arabası Kaput açılır · açılmadı
+- **16:54** g56 ve g57'de Korsan gemisi ile Yelkenli viking gemisi suda sorunsuz görüntüleniyor (Büyük yelkenli gemi ve Pinas yelkenli modellerindeki boş render sorununun bu iki gemide olmadığını teyit ettim). g60'ta Pullu zırhlı savaşçı Saldırı hareketinde kolların sürekli miğfer ve yüz kısmının içinde basılı durduğu, miğfer dokusuyla çakıştığı görüldü.
   - ▶️ Pullu zırhlı savaşçı Saldırı · [görüntü](canli/20261224-1612/g60.jpg)
   - ▶️ Antika araba Kaput açılır · açılmadı
   - ▶️ Kırmızı spor araba Kaput açılır · açılmadı

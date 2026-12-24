@@ -91,6 +91,15 @@
    "yol": "canli/20261224-1612/g24.jpg"
   },
   {
+   "model": "Pullu zırhlı savaşçı",
+   "hareket": "Saldırı",
+   "kusur": "Saldırı animasyonunda kollar ve eller sürekli miğfer ve yüz alanının içinde kalıyor; zırhlı eldivenler miğfer dokusunun içinden geçiyor.",
+   "onem": "orta",
+   "goruntu": "g60",
+   "durum": "acik",
+   "yol": "canli/20261224-1612/g60.jpg"
+  },
+  {
    "model": "Alevli kas arabası",
    "hareket": "Kaput açılır",
    "kusur": "Kaput açılır hareketi seçildiğinde kaput yerine aracın bütün gövdesi tekerleklerden tamamen koparak dikine havaya kalkıyor; tekerlekler yerde tek başına kalıyor.",

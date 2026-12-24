@@ -161,6 +161,15 @@
    "goruntu": "g20",
    "durum": "acik",
    "yol": "canli/20261224-1434/g20.jpg"
+  },
+  {
+   "model": "Beyaz kartal",
+   "hareket": "Yürüme",
+   "kusur": "Yürüme hareketi seçildiğinde kartal kanatları havada açık uçuş/süzülme duruşunda kalıyor; döngü boyunca (%0-%100) bacaklar, kanatlar, baş veya gövdede hiçbir adım/yürüme hareketi olmaksızın tamamen donuk duruyor.",
+   "onem": "orta",
+   "goruntu": "g29",
+   "durum": "acik",
+   "yol": "canli/20261224-1434/g29.jpg"
   }
  ],
  "sha": "99a5916"

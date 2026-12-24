@@ -1,10 +1,11 @@
 # Gemini canlı takip
-Son yazı: **24.12 14:40** · sürüm `99a5916` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 14:40** · sürüm `99a5916` · gemini-3.8-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 28 hareket ve 2 oyun denemesi yaptı. **2 kusur açık, 7 kusur düzelmiş.**
+Gemini bu turda 33 hareket ve 2 oyun denemesi yaptı. **3 kusur açık, 7 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · El sallama:** %25, %50 ve %75 karelerinde sağ kol kalkıp sol kol bele/göğse giderken göğüs pul zırhının ortasında ve sol yanında dokular sivri üçgen şeritler hâlinde gerilip yırtılıyor; aynı karelerde sol el/eldiven göğüs zırhı ve çapraz deri kayışın içine gömülüyor. [görüntü](canli/20261224-1434/g20.jpg)
+- 🟠 **Beyaz kartal · Yürüme:** Yürüme hareketi seçildiğinde kartal kanatları havada açık uçuş/süzülme duruşunda kalıyor; döngü boyunca (%0-%100) bacaklar, kanatlar, baş veya gövdede hiçbir adım/yürüme hareketi olmaksızın tamamen donuk duruyor. [görüntü](canli/20261224-1434/g29.jpg)
 - 🟡 **Kılıçlı şövalye · Kılıç sallama:** %60 ve özellikle %75 karelerinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası parmaklarla kavranmıyor, elin avuç/bilek kenarına yaslı duruyor ve %75'te kılıç ucu bele doğru yöneliyor. [görüntü](canli/20261224-1434/g15.jpg)
 
 ## Düzeldiğini gördükleri
@@ -28,6 +29,12 @@ Gemini bu turda 28 hareket ve 2 oyun denemesi yaptı. **2 kusur açık, 7 kusur 
 - 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor. [görüntü](canli/20261224-1311/g73.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Kılıçlı şövalye Saldırı · [görüntü](canli/20261224-1434/g35.jpg)
+  - ▶️ Dişi aslan Dörtnala · [görüntü](canli/20261224-1434/g34.jpg)
+  - ▶️ Jaguar Dörtnala · [görüntü](canli/20261224-1434/g33.jpg)
+  - ▶️ Oymalı sandık Kapak açılır · [görüntü](canli/20261224-1434/g32.jpg)
+  - ▶️ Kemerli ahşap kapı Kapı açılır · [görüntü](canli/20261224-1434/g31.jpg)
+- **14:40** g29'da Beyaz kartalın Yürüme animasyonunda havada süzülme pozunda tamamen donuk kaldığı görüldü. g30'da Kaplan oyununda yürüme ile kameranın arkaya geçtiği ve koşu/kükreme düğmelerinin çalıştığı doğrulandı. Bu turda güncellenen ve yeni eklenen modelleri (Kemerli ahşap kapı, Oymalı sandık, Jaguar, Dişi aslan ve Kılıçlı şövalye Saldırı) denetliyorum.
   - 🎮 Kaplan  · [görüntü](canli/20261224-1434/g30.jpg)
   - ▶️ Beyaz kartal Yürüme · [görüntü](canli/20261224-1434/g29.jpg)
   - ▶️ Klasik motosiklet Viraja yatma · [görüntü](canli/20261224-1434/g28.jpg)

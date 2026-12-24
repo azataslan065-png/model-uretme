@@ -1,0 +1,33 @@
+== yazidan kurulan modellerin hareketleri
+[k] THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.
+agac ["Küçük ağaç",null,"bitki","Kütüphane (5)"] Duruş, Rüzgârda sallanma3,6 sn, Fırtına1,7 sn, Vitrin dönüşü7,0 sn
+yolcu uçağı ["Yolcu uçağı",null,null,"Kütüphane (9)"] Duruş, Tekerlekler döner1,6 sn, Kalkış ve tırmanma4,0 sn, Sert dönüş4,0 sn, Türbülans2,4 sn, İniş4,0 sn, Vitrin dönüşü7,0 sn
+helikopter ["Helikopter",null,null,"Kütüphane (7)"] Duruş, Pervane döner0,8 sn, Havalanma4,0 sn, İniş4,0 sn, Kendi çevresinde dönme4,0 sn, Vitrin dönüşü7,0 sn
+kırmızı spor araba ["Kırmızı spor araba",null,null,"Kütüphane (11)"] Duruş, Sürüş1,6 sn, Geri gitme2,4 sn, Hızlı sürüş0,7 sn, Kayarak dönme (drift)3,2 sn, Ani fren1,6 sn, Yerinde tam dönüş2,6 sn, Vitrin dönüşü7,0 sn
+taç ["Altın taç",null,"esya","Kütüphane (13)"] Duruş, Vitrin dönüşü7,0 sn
+üç kapılı beyaz gardırop ["Gardırop",null,null,"Kütüphane (32)"] Duruş, Kapılar açılır1,3 sn, 1. kapı açılır1,2 sn, 2. kapı açılır1,2 sn, 3. kapı açılır1,2 sn, Vitrin dönüşü7,0 sn
+yelkenli gemi ["Yelkenli gemi",null,null,"Kütüphane (8)"] Duruş, Dalgada yüzme5,0 sn, Fırtınalı deniz3,0 sn, Vitrin dönüşü7,0 sn, Demirde sallanma6,0 sn, Dümen kırma5,0 sn
+masa lambası ["Masa lambası",null,null,"Kütüphane (13)"] Duruş, Vitrin dönüşü7,0 sn
+== hayvan ve cansiz kutuphanesi
+araba | Turuncu kas arabası | modelde 4 → eklenince 5 | Tümü (15) | Hızlı sürüş, Kayarak dönme (drift), Önü kalkma, Ani fren, Kasisten geçme, Rampadan uçma
+tank | Ekskavatör | modelde 2 → eklenince 3 | Tümü (7) | Hızlı sürüş, Eğik vitrin dönüşü, Titreme, Sağa sola sallanma, Sarsılma (deprem), Devrilme
+ikiteker | Sarı motosiklet | modelde 4 → eklenince 5 | Tümü (10) | Arka teker üstünde gitme, Ön fren, Slalom, Rampadan uçma, Eğik vitrin dönüşü, Titreme
+ucak | Çift kanatlı eski uçak | modelde 4 → eklenince 5 | Tümü (13) | Kalkış ve tırmanma, İniş, İlmek (looping), Sert dönüş, Ters uçuş, Türbülans
+heli | Askerî helikopter | modelde 4 → eklenince 5 | Tümü (10) | Havalanma, İniş, Kendi çevresinde dönme, Sert yana yatma, Eğik vitrin dönüşü, Titreme
+gemi | Viking teknesi | modelde 3 → eklenince 4 | Tümü (10) | Demirde sallanma, Dümen kırma, Dev dalgaya çıkma, Batma, Eğik vitrin dönüşü, Titreme
+tren | Buharlı lokomotif | modelde 2 → eklenince 3 | Tümü (8) | Hızlı sürüş, İstasyona yanaşma, Eğik vitrin dönüşü, Titreme, Sağa sola sallanma, Sarsılma (deprem)
+esya | Kraliyet tacı | modelde 1 → eklenince 2 | İnsan / robot | Havada süzülme, Yavaşça yükselip dönme, Eğik vitrin dönüşü, Yere düşüp oturma, Zıplama, Zıplayıp takla atma
+kapili | Pervazlı oda kapısı | modelde 2 → eklenince 3 | Tümü (9) | Kapı: kapanma, Kapı: aralanma, Kapı: açılıp kapanma, Kapı: çarparak kapanma, Eğik vitrin dönüşü, Titreme
+dort | Yavru köpek | modelde 6 → eklenince 7 | İnsan / robot | Bekleme (kedi köpek), Tetikte bekleme, Yumuşak yürüyüş, Tırıs, Hızlı koşu, Sinsice yaklaşma
+dino | Velociraptor | modelde 5 → eklenince 6 | İnsan / robot | Ağır bekleme, Ağır yürüyüş, Pençe saldırısı, Kuyruk saldırısı, Uzun kükreme, Darbe alma
+tas | Yeşil T-Rex heykeli | modelde 1 → eklenince 2 | İnsan / robot | Havada süzülme, Yavaşça yükselip dönme, Eğik vitrin dönüşü, Yere düşüp oturma, Zıplama, Zıplayıp takla atma
+kus | Yeşilbaş ördek | modelde 5 → eklenince 6 | İnsan / robot | Doğal bekleme, Doğal yürüyüş, Yerinde kanat çırpma, Doğal süzülme, Havalanma, Konma
+balik | Kaplan köpek balığı | modelde 4 → eklenince 5 | İnsan / robot | Suda bekleme, Köpek balığı yüzüşü, Saldırıp ısırma, Darbe alma, Ölü yüzme
+orumcek | Akrep | modelde 4 → eklenince 5 | İnsan / robot | Doğal bekleme, Doğal yürüyüş, Ön bacakla saldırı, Isırma, Yeme, Tehdit duruşu
+insan | Savaş robotu | modelde 23 → eklenince 24 | Tümü (403) | Öfkelenme, Yere yumruk, Geriye takla, Selamlama (eğilme), Yay germe, Yay gerili bekleme
+yapi | Eski ahşap ev | modelde 1 → eklenince 2 | İnsan / robot | Eğik vitrin dönüşü, Titreme, Sağa sola sallanma, Sarsılma (deprem), Devrilme
+yemek | Muz | modelde 1 → eklenince 2 | İnsan / robot | Havada süzülme, Yavaşça yükselip dönme, Eğik vitrin dönüşü, Yere düşüp oturma, Zıplama, Zıplayıp takla atma
+[k] THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.
+[k] THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.
+bitki | Köknar ağacı | modelde 3 → eklenince 4 | İnsan / robot | Eğik vitrin dönüşü, Titreme, Sağa sola sallanma, Sarsılma (deprem), Devrilme
+hepsi geçti

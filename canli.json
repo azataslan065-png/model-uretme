@@ -19,42 +19,6 @@
    "yol": "canli/20261224-0308/g32.jpg"
   },
   {
-   "model": "Büyük kale kapısı",
-   "hareket": "Sol kapı açılır",
-   "kusur": "Sol kapı kanadı açılırken dış kemerli ahşap çerçeve artık sabit kalıyor ve kanat çerçeveden ayrı biçimde düzgün açılıyor.",
-   "onem": "yuksek",
-   "goruntu": "g1",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-0402/g1.jpg"
-  },
-  {
-   "model": "Pervazlı oda kapısı",
-   "hareket": "Kapı açılır",
-   "kusur": "Kapı kolu ve kilit rozeti her iki yüzde de kanatla birlikte düzgün dönüyor, pervaz sabit kalıyor.",
-   "onem": "yuksek",
-   "goruntu": "g2",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-0402/g2.jpg"
-  },
-  {
-   "model": "Camlı giriş kapısı",
-   "hareket": "Kapı açılır",
-   "kusur": "Üst pencere camı, kafesi, rafı, kapı kolu ve kilidi kanatla birlikte açılıyor; yan camlar ve kasa sabit kalıyor.",
-   "onem": "yuksek",
-   "goruntu": "g3",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-0402/g3.jpg"
-  },
-  {
-   "model": "Büyük demir kapı",
-   "hareket": "Sol kapı açılır",
-   "kusur": "Sol kapı kanadı açılırken kilit ve sürgü mekanizması sağ kapı kanadına bağlı biçimde yerinde kalıyor, havada asılı parça oluşmuyor.",
-   "onem": "yuksek",
-   "goruntu": "g4",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-0402/g4.jpg"
-  },
-  {
    "model": "Kemerli ahşap kapı",
    "hareket": "Kapı açılır",
    "kusur": "Ortada iki ayrı kulp ve dikey bölme bulunan çift kanatlı görünümlü kapı hâlâ iki ayrı kanat gibi açılmak yerine tek parça halinde sol menteşeden açılıyor.",
@@ -91,15 +55,6 @@
    "yol": "canli/20261224-0402/g14.jpg"
   },
   {
-   "model": "Velociraptor",
-   "hareket": "Bekleme",
-   "kusur": "Bekleme hareketinde dinozorun başı kalkıp iniyor, çenesi açılıp kapanıyor ve kuyruk ucu hareket ediyor; donukluk giderilmiş.",
-   "onem": "orta",
-   "goruntu": "g26",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-0402/g26.jpg"
-  },
-  {
    "model": "Askerî helikopter",
    "hareket": "Pervane dönüşü",
    "kusur": "Ana pervane dönerken arka kuyruk pervanesi %0, %25, %50, %75 ve %100 karelerinin tümünde tamamen aynı açıda sabit duruyor, hiç dönmüyor.",
@@ -134,24 +89,6 @@
    "goruntu": "g25",
    "durum": "acik",
    "yol": "canli/20261224-0402/g25.jpg"
-  },
-  {
-   "model": "Velociraptor",
-   "hareket": "Oyun modu",
-   "kusur": "BAK çemberi sağa sürüklendiğinde zemin artık kaybolmuyor; ağaçlar ve dinozor zeminde sabit kalarak kamera düzgün dönüyor.",
-   "onem": "yuksek",
-   "goruntu": "g32",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-0402/g32.jpg"
-  },
-  {
-   "model": "Kükreyen T-Rex",
-   "hareket": "Oyun modu",
-   "kusur": "BAK çemberi sağa sürüklendiğinde zemin artık kaybolmuyor; T-Rex ve çevre zeminde kalıyor.",
-   "onem": "yuksek",
-   "goruntu": "g33",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-0402/g33.jpg"
   },
   {
    "model": "Kaplan",
@@ -217,5 +154,5 @@
    "yol": "canli/20261224-0402/g68.jpg"
   }
  ],
- "sha": "8c473a6"
+ "sha": "5170864"
 }

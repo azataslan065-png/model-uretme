@@ -19,10 +19,46 @@
    "yol": "canli/20261224-0505/g13.jpg"
   },
   {
+   "model": "Sarı taksi",
+   "hareket": "Direksiyon",
+   "kusur": "Ön tekerlekler aşırı açıyla dönmüyor, çamurluk sınırları içinde kalıyor.",
+   "onem": "orta",
+   "goruntu": "g4",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1612/g4.jpg"
+  },
+  {
+   "model": "Beyaz kartal",
+   "hareket": "Yürüme",
+   "kusur": "Hatalı yürüme hareketi listeden kaldırılmış, uçuş hareketleri bırakılmış.",
+   "onem": "orta",
+   "goruntu": "g5",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1612/g5.jpg"
+  },
+  {
+   "model": "Eski çelik kasa",
+   "hareket": "Kapı açılır",
+   "kusur": "Menteşeler kasanın sağ dikmesinde modellenmiş olmasına rağmen kapı menteşesiz sol kenardan açılıyor; sağdaki menteşeler gövdede boşta kalıyor.",
+   "onem": "orta",
+   "goruntu": "g3",
+   "durum": "acik",
+   "yol": "canli/20261224-1612/g3.jpg"
+  },
+  {
+   "model": "Beyaz kartal",
+   "hareket": "Kanat çırpma",
+   "kusur": "%42 karesinde kanat uçları sırtta birleşerek halka oluşturuyor; %57-%99 arasında ise kanatlar neredeyse tamamen hareketsiz kalıyor.",
+   "onem": "orta",
+   "goruntu": "g5",
+   "durum": "acik",
+   "yol": "canli/20261224-1612/g5.jpg"
+  },
+  {
    "model": "Leopar",
    "hareket": "Bekleme",
-   "kusur": "Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor.",
-   "onem": "yuksek",
+   "kusur": "Bekleme pozunda leopar tek ön patisi üzerinde donuk kalıyor; Dörtnala hareketinde arka ayaklar yere basmıyor.",
+   "onem": "orta",
    "goruntu": "g23, g24",
    "durum": "acik",
    "yol": ""
@@ -30,7 +66,7 @@
   {
    "model": "Taş çerçeveli eski pencere",
    "hareket": "Vitrin dönüşü",
-   "kusur": "Arkadan (%50) ve yandan (%25, %75) görünümlerde pencere boşluğunun iç duvar yüzeyi tek taraflı/yırtık görünüyor; koyu iç yüzey arkaya doğru taşarak boşluklar oluşturuyor.",
+   "kusur": "Arkadan ve yandan açılarda pencere boşluğunun iç duvar yüzeyinde yırtılmalar oluşuyor.",
    "onem": "orta",
    "goruntu": "g6",
    "durum": "acik",
@@ -39,7 +75,7 @@
   {
    "model": "Yeşil T-Rex",
    "hareket": "Yürüme",
-   "kusur": "Yürüme sırasında sağa doğru kıvrık duran kuyruk dokusu, öne adım atan sağ arka bacak ile iç içe girip bacağın etli kısmının içinden çıkıyor.",
+   "kusur": "Yürüme sırasında sağa kıvrık kuyruk, öne adım atan sağ arka bacağın içinden geçiyor.",
    "onem": "orta",
    "goruntu": "g56, g58",
    "durum": "acik",
@@ -48,25 +84,16 @@
   {
    "model": "Eski kırmızı traktör",
    "hareket": "Sürüş",
-   "kusur": "Arka tekerlek (ve daha hafif biçimde ön tekerlek) jant göbeği ve lastik tam ortadan geçen sabit dikey kesik/ek çizgisi ile %0, %50 ve %100 karelerinde iki uyumsuz aydınlık/koyu parçaya bölünmeye devam ediyor.",
-   "onem": "yuksek",
-   "goruntu": "g16",
-   "durum": "acik",
-   "yol": ""
-  },
-  {
-   "model": "Sarı taksi",
-   "hareket": "Direksiyon",
-   "kusur": "Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor.",
+   "kusur": "Arka tekerlek jant göbeği ve lastik tam ortadan geçen dikey ek çizgisiyle iki uyumsuz parçaya bölünüyor.",
    "onem": "orta",
-   "goruntu": "g73",
+   "goruntu": "g16",
    "durum": "acik",
    "yol": ""
   },
   {
    "model": "Kılıçlı şövalye",
    "hareket": "Kılıç sallama",
-   "kusur": "%60 ve özellikle %75 karelerinde sağ elin parmakları açık ve düz uzanmış kalıyor; kılıç kabzası parmaklarla kavranmıyor, elin avuç/bilek kenarına yaslı duruyor ve %75'te kılıç ucu bele doğru yöneliyor.",
+   "kusur": "%60 ve %75 karelerinde sağ el açık kalıyor, kılıç kabzası parmaklarla kavranmıyor.",
    "onem": "dusuk",
    "goruntu": "g15",
    "durum": "acik",
@@ -75,25 +102,16 @@
   {
    "model": "Viking zırhı",
    "hareket": "El sallama",
-   "kusur": "%25, %50 ve %75 karelerinde sağ kol kalkıp sol kol bele/göğse giderken göğüs pul zırhının ortasında ve sol yanında dokular sivri üçgen şeritler hâlinde gerilip yırtılıyor; aynı karelerde sol el/eldiven göğüs zırhı ve çapraz deri kayışın içine gömülüyor.",
-   "onem": "yuksek",
-   "goruntu": "g20",
-   "durum": "acik",
-   "yol": ""
-  },
-  {
-   "model": "Beyaz kartal",
-   "hareket": "Yürüme",
-   "kusur": "Yürüme hareketi seçildiğinde kartal kanatları havada açık uçuş/süzülme duruşunda kalıyor; döngü boyunca (%0-%100) bacaklar, kanatlar, baş veya gövdede hiçbir adım/yürüme hareketi olmaksızın tamamen donuk duruyor.",
+   "kusur": "Göğüs pul zırhı üçgen şeritler hâlinde yırtılıyor ve sol el zırhın içine gömülüyor.",
    "onem": "orta",
-   "goruntu": "g29",
+   "goruntu": "g20",
    "durum": "acik",
    "yol": ""
   },
   {
    "model": "Dişi aslan",
    "hareket": "Dörtnala",
-   "kusur": "Dörtnala hareketi seçildiğinde aslan dörtnala koşmak yerine yavaş adım atıyor; %25 ve %50 karelerinde sol arka bacak karnın altına aşırı bükülüp havada asılı kalırken ağız sürekli açık ve donuk duruyor.",
+   "kusur": "Dörtnala koşu yerine yavaş adım atıyor; sol arka bacak karnın altına aşırı bükülüyor.",
    "onem": "orta",
    "goruntu": "g34, g40",
    "durum": "acik",
@@ -102,7 +120,7 @@
   {
    "model": "Jaguar",
    "hareket": "Dörtnala",
-   "kusur": "Dörtnala hareketi seçildiğinde jaguar dörtnala koşu yapmıyor; %25-%75 karelerinde öne doğru yavaş ve hantal adımlar atıyor, dörtnala sıçrama ve bacak itiş dinamiği bulunmuyor.",
+   "kusur": "Dörtnala sıçrama dinamiği yok, hantal ve yavaş adımlar atıyor.",
    "onem": "orta",
    "goruntu": "g33, g39",
    "durum": "acik",
@@ -111,8 +129,8 @@
   {
    "model": "Ekskavatör",
    "hareket": "Sürüş",
-   "kusur": "Oyun modunda sol palet ve sağ palet kolları aynı anda en üst seviyeye itilmesine karşın ekskavatör ilerlemiyor; hız 0 km/s göstergesinde kalıyor ve paletler ile gövde tamamen hareketsiz duruyor.",
-   "onem": "yuksek",
+   "kusur": "Palet kolları itilmesine karşın hız 0 km/s kalıyor ve araç ilerlemiyor.",
+   "onem": "orta",
    "goruntu": "g51",
    "durum": "acik",
    "yol": ""

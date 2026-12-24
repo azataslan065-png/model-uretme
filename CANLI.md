@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 03:30** · sürüm `5dd99d9` · gemini-4-hydrogen · sürüyor, sayfayı yenile
+Son yazı: **24.12 03:30** · sürüm `5dd99d9` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 43 hareket ve 5 oyun denemesi yaptı. **10 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 48 hareket ve 5 oyun denemesi yaptı. **11 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Pervazlı oda kapısı · Kapı açılır:** Kapı açılırken kapı kolu kanatla birlikte hareket etmeyip sağ pervazda havada asılı kalıyor, kanat üzerindeki kol kaybolup yerinde delik kalıyor. [görüntü](canli/20261224-0308/g7.jpg)
@@ -14,11 +14,18 @@ Gemini bu turda 43 hareket ve 5 oyun denemesi yaptı. **10 kusur açık, 0 kusur
 - 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
 - 🔴 **Eski kırmızı traktör · Sürüş:** Tekerlekler dönerken ön ve arka jant göbeklerinin ortasından diklemesine kesik çizgi geçiyor ve jant yüzeyi ikiye bölünerek deforme oluyor. [görüntü](canli/20261224-0308/g28.jpg)
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı sırasında sol kol ve metal kolçak ahşap kalkanın içinden geçerek ön yüzüne çıkıyor, kalkan gövdeyle iç içe giriyor ve balta sağ omuz arkasına saplı şekilde sabit kalıyor. [görüntü](canli/20261224-0308/g36.jpg)
+- 🟠 **Velociraptor · Bekleme:** 8 saniyelik Bekleme hareketinde %0 ve %50 kareleri tamamen aynı; baş, kuyruk, kollar ve bacaklarda hiçbir canlılık hareketi yok. [görüntü](canli/20261224-0308/g48.jpg)
 
 ## Düzeldiğini gördükleri
 Henüz yok.
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ T-Rex Bekleme · [görüntü](canli/20261224-0308/g53.jpg)
+  - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-0308/g52.jpg)
+  - ▶️ Yeşil savaş tankı İlerleme sarsıntısı · [görüntü](canli/20261224-0308/g51.jpg)
+  - ▶️ Mor kapı kanadı Kapı açılır · [görüntü](canli/20261224-0308/g50.jpg)
+  - ▶️ Uzay üssü kapısı Sol kanat kayar · [görüntü](canli/20261224-0308/g49.jpg)
+- **03:30** 13. tur: Velociraptor Bekleme hareketinin tamamen donuk olmasi (g48) bulgulara eklendi. Yeni turlarda Uzay ussu kapisi, Mor kapi kanadi, Yesil savas tanki, Askeri helikopter ve T-Rex inceleniyor.
   - ▶️ Velociraptor Bekleme · [görüntü](canli/20261224-0308/g48.jpg)
   - ▶️ Zürafa Dörtnala · [görüntü](canli/20261224-0308/g47.jpg)
   - ▶️ Benekli inek Dörtnala · [görüntü](canli/20261224-0308/g46.jpg)

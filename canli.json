@@ -89,6 +89,15 @@
    "goruntu": "g36, g39",
    "durum": "acik",
    "yol": "canli/20261224-0308/g36.jpg"
+  },
+  {
+   "model": "Velociraptor",
+   "hareket": "Bekleme",
+   "kusur": "8 saniyelik Bekleme hareketinde %0 ve %50 kareleri tamamen aynı; baş, kuyruk, kollar ve bacaklarda hiçbir canlılık hareketi yok.",
+   "onem": "orta",
+   "goruntu": "g48",
+   "durum": "acik",
+   "yol": "canli/20261224-0308/g48.jpg"
   }
  ],
  "sha": "5dd99d9"

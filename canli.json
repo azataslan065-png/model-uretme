@@ -46,24 +46,6 @@
    "yol": "canli/20261224-0505/g13.jpg"
   },
   {
-   "model": "Ekskavatör",
-   "hareket": "oyun",
-   "kusur": "İki palet kolu (SOL PALET ve SAĞ PALET) aynı anda tam ileri itildiğinde araç 6 km/s hızda dönmeden düz ilerliyor; önceki dönme sorunu giderilmiş.",
-   "onem": "orta",
-   "goruntu": "g6",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1311/g6.jpg"
-  },
-  {
-   "model": "Süslü deve",
-   "hareket": "Dörtnala",
-   "kusur": "Süslü deve modelinin hareket listesinden (Bekleme, Yürüme, Koşu, Otlama, Kükreme) Dörtnala hareketi kaldırılmış.",
-   "onem": "yuksek",
-   "goruntu": "g13",
-   "durum": "duzeldi",
-   "yol": "canli/20261224-1311/g13.jpg"
-  },
-  {
    "model": "Viking zırhı",
    "hareket": "Saldırı",
    "kusur": "%25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor.",
@@ -172,5 +154,5 @@
    "yol": "canli/20261224-1311/g63.jpg"
   }
  ],
- "sha": "023fbe2"
+ "sha": "99a5916"
 }

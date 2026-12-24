@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 05:35** · sürüm `4060cf1` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 05:43** · sürüm `4060cf1` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 5 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 10 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 Henüz yok.
@@ -28,6 +28,12 @@ Henüz yok.
 - 🔴 **Oymalı sandık · Kapak açılır:** Kapak açılırken %33, %66 ve %100 karelerinde arka menteşelerden ve gövdeden tamamen koparak havaya yükseliyor ve gövdeden bağımsız havada asılı kalıyor. [görüntü](canli/20261224-0505/g25.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Kılıçlı şövalye Kılıç sallama · [görüntü](canli/20261224-0533/g10.jpg)
+  - ▶️ Dişi aslan Dörtnala · [görüntü](canli/20261224-0533/g9.jpg)
+  - ▶️ Jaguar Dörtnala · [görüntü](canli/20261224-0533/g8.jpg)
+  - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-0533/g7.jpg)
+  - ▶️ Oymalı sandık Kapak açılır · [görüntü](canli/20261224-0533/g6.jpg)
+- **05:43** İlk turda Kaplan, Jaguar, Dişi aslan önden temiz göründü ancak bacak ve gövde deformasyonları için yan açıdan (90 derece) ve Dörtnala hareketleriyle kontrol edilmeli. Kılıçlı şövalye Saldırı hareketinde kalkan yüze girmiyor. Oymalı sandık kapağı gövdeyle hizalı açılıyor ancak menteşe bağlantısını yan açıdan doğrulamak gerekiyor.
   - ▶️ Oymalı sandık Kapak açılır · [görüntü](canli/20261224-0533/g5.jpg)
   - ▶️ Kılıçlı şövalye Saldırı · [görüntü](canli/20261224-0533/g4.jpg)
   - ▶️ Dişi aslan Yürüme · [görüntü](canli/20261224-0533/g3.jpg)

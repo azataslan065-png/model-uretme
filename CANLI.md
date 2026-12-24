@@ -1,16 +1,23 @@
 # Gemini canlı takip
-Son yazı: **24.12 03:21** · sürüm `5dd99d9` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 03:22** · sürüm `5dd99d9` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 18 hareket ve 5 oyun denemesi yaptı. **2 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 23 hareket ve 5 oyun denemesi yaptı. **3 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Pervazlı oda kapısı · Kapı açılır:** Kapı açılırken kapı kolu kanatla birlikte hareket etmeyip sağ pervazda havada asılı kalıyor, kanat üzerindeki kol kaybolup yerinde delik kalıyor. [görüntü](canli/20261224-0308/g7.jpg)
 - 🔴 **Velociraptor · Oyun modu:** BAK çemberi sağa kaydırıldığında zemin tamamen kayboluyor, ağaçlar ve dinozor havada görünüyor; Bakış düğmesine basılsa da zemin geri gelmiyor. [görüntü](canli/20261224-0308/g8.jpg)
+- 🔴 **Kükreyen T-Rex · Oyun modu:** BAK çemberi sağa kaydırıldığında zemin tamamen kayboluyor, T-Rex ve ağaçlar gökyüzünde havada görünüyor; BAK yukarı kaydırılsa da zemin geri gelmiyor. [görüntü](canli/20261224-0308/g22.jpg)
 
 ## Düzeldiğini gördükleri
 Henüz yok.
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Eski kırmızı traktör Sürüş · [görüntü](canli/20261224-0308/g28.jpg)
+  - ▶️ Camlı giriş kapısı Kapı açılır · [görüntü](canli/20261224-0308/g27.jpg)
+  - ▶️ Kırmızı spor araba Sürüş · [görüntü](canli/20261224-0308/g26.jpg)
+  - ▶️ Turuncu kas arabası Direksiyon · [görüntü](canli/20261224-0308/g25.jpg)
+  - ▶️ Leopar Dörtnala · [görüntü](canli/20261224-0308/g24.jpg)
+- **03:22** 8. tur: Kukreyen T-Rex oyun modunda da BAK kaydirilinca zeminin kayboldugu (g22) dogrulandi ve bulgulara eklendi. Leopar Bekleme pozunda havada asili kosu/sicrama durusunda goruldu (g23), dortnalasi kontrol edilecek. Turuncu kas arabasi direksiyon hareketi onden kontrol ediliyor; Kirmizi spor araba ve Eski kirmizi traktor tekerlekleri ile Camli giris kapisi inceleniyor.
   - ▶️ Leopar Bekleme · [görüntü](canli/20261224-0308/g23.jpg)
   - 🎮 Kükreyen T-Rex  · [görüntü](canli/20261224-0308/g22.jpg)
   - ▶️ Turuncu kas arabası Direksiyon · [görüntü](canli/20261224-0308/g21.jpg)

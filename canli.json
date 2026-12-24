@@ -17,6 +17,15 @@
    "goruntu": "g8",
    "durum": "acik",
    "yol": "canli/20261224-0308/g8.jpg"
+  },
+  {
+   "model": "Kükreyen T-Rex",
+   "hareket": "Oyun modu",
+   "kusur": "BAK çemberi sağa kaydırıldığında zemin tamamen kayboluyor, T-Rex ve ağaçlar gökyüzünde havada görünüyor; BAK yukarı kaydırılsa da zemin geri gelmiyor.",
+   "onem": "yuksek",
+   "goruntu": "g22",
+   "durum": "acik",
+   "yol": "canli/20261224-0308/g22.jpg"
   }
  ],
  "sha": "5dd99d9"

@@ -30,7 +30,8 @@ Sm={'type':'OBJECT','properties':{'sartlar':{'type':'ARRAY','items':{'type':'OBJ
 govde={'contents':[{'role':'user','parts':P}],'generationConfig':{'responseMimeType':'application/json','responseSchema':Sm,'temperature':.2}}
 R=None;gun=[]
 for tur in range(12):
-    for m in ['gemini-4-hydrogen','gemini-4-helium','gemini-3.8-flash','gemini-3.7-flash','gemini-3.6-flash']:
+    # hafif modeller kusur kaçırıyor: önce güçlü ikisi birkaç kez denenir
+    for m in ['gemini-4-hydrogen','gemini-4-helium']+(['gemini-3.8-flash','gemini-3.7-flash','gemini-3.6-flash'] if tur>4 else []):
         try:
             q=urllib.request.Request(U+m+':generateContent',json.dumps(govde).encode(),{'x-goog-api-key':K,'content-type':'application/json'});j=json.load(urllib.request.urlopen(q,timeout=600));t=''.join(p.get('text','') for p in j['candidates'][0]['content']['parts'] if not p.get('thought'));R=json.loads(t);R['model']=j.get('modelVersion',m);R['jeton']=j.get('usageMetadata',{}).get('promptTokenCount');break
         except urllib.error.HTTPError as e:msg=e.read().decode(errors='ignore');h=f'{m} {e.code} '+' '.join(sorted(set(re.findall(r'"(?:quotaId|quotaValue|retryDelay)": *"([^"]*)"',msg))))+' '+re.sub(r'\s+',' ',msg)[:120]

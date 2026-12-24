@@ -1,3 +1,6 @@
+- **ÖNCE BUNLAR (AZAT 24.12 14:46):** Duruşta başı yana dönük, beli bükük, kuyruğu savrulmuş canlı; eksene yan duran ya da ters bakan nesne; tek modelde iki nesne; işe yaramayan oyun düğmesi KUSURDUR. "Poz böyle" deyip geçme. Her modele önce önden (aci 0), yandan (90) ve üstten (yuk 85) bak.
+- Oyunda her nesnenin kendi denemesi var (savur, doldur/eğ, yak, çal, tak, üstüne koy, ısır, sula, şut, içinden bak, gez). "Fırlat" düğmesi kaldırıldı. En az 12 farklı nesneyi oyunda dene, düğme gerçekten işini yapıyor mu bak.
+- Fotoğraftan ve hazır canlılarda duruş artık kendiliğinden düzleştirilir; Jaguar, Dişi aslan, zebra, boğa, köpeğe bak.
 - Her canlı türüne ayrı yürüyüş verildi: fil dörtnala koşmaz ve zıplamaz, zürafa tırıs gitmez, deve rahvan gider, kaplumbağa üç ayağı yerde yürür, ayı tabanına basar, kaplan başını sabit tutar, T-Rex ağır basar, raptor hızlıdır, ördek yalpalar, tavuk baş atar, kartal süzülür, balina kuyruğunu dikey vurur, yengeç yan yürür. Tempo, ayak sırası, duruş ve bakış gerçeğine uyuyor mu?
 - Bekleme: her tür kendince nefes alır, etrafa bakar, kuyruk/kulak/hortum oynatır.
 - Oyun: hız, boy, zıplama ve düğme adları türe göre; kamera zeminin altına inmemeli, canlı yürürken arkasına geçmeli.

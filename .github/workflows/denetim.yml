@@ -46,6 +46,9 @@ jobs:
           sed -i '/404 (Not Found)/d' /tmp/c/*.txt; tail -n 40 /tmp/c/*.txt | cut -c1-260
           pip install -q pillow; python tools/denetim/levha.py /tmp/lab $PWD /tmp/c
           timeout 1500 python tools/denetim/yuruyus.py /tmp/c > /tmp/c/5b_yuruyus_ve_fil_testi.txt 2>&1
+          mkdir -p /tmp/durus; for i in 0 1 2; do timeout 2400 node tools/denetim/durus.mjs /tmp/durus $i/3 > /tmp/durus/g$i.txt 2>&1 & done; wait
+          python tools/denetim/durus_levha.py /tmp/durus /tmp/c > /tmp/c/5c_durus_ve_yon_olcumu.txt 2>&1
+          timeout 1500 python tools/denetim/deneme.py /tmp/c > /tmp/c/5d_nesne_denemeleri.txt 2>&1
           python -c "
           from PIL import Image
           import os

@@ -25,3 +25,14 @@ Not: Mixamo'nun ham dosyaları lisansı gereği herkese açık depoya konamaz. A
 
 AZAT (24.12 03:08): "her canlı aynı tempoda, aynı şekilde koşmuyor veya hareket etmiyor. İlgili canlı nesnelerin hareketlerini iyice araştır ve uygula; hareket, yürüyüş, koşu hızı, yürüme davranışları, duruş, bakış ve diğerleri."
 AZAT (24.12 03:31): "Yürürken arka bacaklar hareket etmiyor ve ön sağ ayağında yırtılma var; bu diğer modellerde de olabilir, hepsini kontrol et. Üstelik fil zıplayan bir canlı değil, bütün nesneleri detaylıca tekrar incele ve uygun hareketleri, davranışları, kontrol düğmelerini ona göre uyarla."
+
+AZAT (24.12 14:46): "Tripo gibi uygulamalar bunu yapabiliyorken bizimki niye zayıf kalıyor? (…) Yüklenen fotoğrafta örneğin sola bakan bir canlı üretildiğinde hep sola bakıyor, hareket ve davranışları da ona göre çiziliyor; denetim ve siz bunu normal veya doğru görüyorsunuz. Örnek fotoğraftaki nesne tam bir kaos ama size normal geliyor. Fırlat gereksiz yere birçok modelde var, onun yerine her nesnenin test edilebileceği kontroller olmalı. Çok fazla böyle açık var, denetimi ekledik bunların hepsini görsün diye ama nafile."
+
+## Bundan sonra "geçti" demek için hepsi sağlanmalı (kuşkuluysan "kaldı" yaz, modelin adını ver)
+1. **Yön:** duruşta canlının gövdesi, boynu, başı ve kuyruğu aynı düz çizgide ve ileri bakar. Baş yana dönük, bel bükük ya da kuyruk yana savrulmuşsa KUSUR. "Poz böyle" deyip geçme. `5_durus_*.jpg` levhalarında her model önden, yandan ve üstten: üstten bakışta sağ-sol eşit mi, baş aşağıyı gösteriyor mu?
+2. **Yan duran nesne:** araç, sandalye, ayakkabı, kutu eksene paralel durur, önü öne bakar, yan yatmaz.
+3. **Bütünlük:** eksik, fazladan, kopuk ya da birbirine karışmış parça; aynı modelde iki ayrı nesne KUSUR.
+4. **Hareket:** bacak, kuyruk, kanat gövdeye girmez; donuk duran hareket olmaz; ad ile hareket uyar.
+5. **Oyun denemesi:** her nesne kendi işini yapar (`6_nesne_denemesi_*.jpg`): kılıç savrulur, bardak dolup dökülür, lamba yanar, top şutlanır. İlgisiz ya da işe yaramayan düğme KUSUR. "Fırlat" düğmesi olmamalı.
+6. `5c_durus_ve_yon_olcumu.txt` içindeki her ŞÜPHELİ satırı levhada bul, tek tek doğru mu yanlış mı söyle.
+7. Raporun başına en kötü 10 modeli yaz. Hiç kusur bulamadıysan hangi levhalara baktığını say.

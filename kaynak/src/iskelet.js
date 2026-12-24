@@ -64,7 +64,7 @@ export function yerlestir(P,tur,ip={}){const r=incele(P),{H,D,O}=r,V=H.L.map(H.y
     J.bas=kr(J.omuz,B.c,.86);J.bas[1]=B.c[1];J.boyun=kr(J.omuz,J.bas,.42);J.burun=B.b;
     const kk=arkaUc?.p||(()=>{let b=null;for(const p of VV)if(p[1]>Hy*.3&&(!b||p[2]<b[2]))b=p;return b})();const g0=dil(kalcaZ-(kalcaZ-zn)*.35,en*.03,Hy*.36),kok=[g0?.x??J.kalca[0],J.kalca[1]*.985,kalcaZ-(kalcaZ-zn)*.45];kuyruk(4,kok,kk,arkaUc?.y);
   }else if(tur==='dino'){
-    const bas=T.filter(q=>q.yk>.3).sort((p,q)=>(q.p[2]/en+q.yk*.7)-(p.p[2]/en+p.yk*.7))[0]||T[0],ku=T.filter(q=>q!==bas).sort((p,q)=>p.p[2]-q.p[2])[0];const ay=tek(T.filter(q=>q!==bas&&q!==ku&&q.yk<.2),en*.05).sort((p,q)=>q.be-p.be).slice(0,2);
+    const bas=T.filter(q=>q.yk>.3).sort((p,q)=>(q.p[2]/en+q.yk*.7)-(p.p[2]/en+p.yk*.7))[0]||T[0],/*kuyruk yana ya da öne kıvrılmış olabilir: ucuna değil, yolunun ne kadar geriye gittiğine bakılır*/ge=new Map(T.map(q=>[q,Math.min(...q.y.map(a=>a[2]))])),ku=T.filter(q=>q!==bas).sort((p,q)=>(ge.get(p)-p.be*H.h*.25)-(ge.get(q)-q.be*H.h*.25))[0];const ay=tek(T.filter(q=>q!==bas&&q!==ku&&q.yk<.2),en*.05).sort((p,q)=>q.be-p.be).slice(0,2);
     const kz=ay.length?ay.reduce((a,q)=>a+yk(q.y,Hy*.42)[2],0)/ay.length:0,g=dil(kz,en*.03,Hy*.3)||dil(0);const ky=g.c?.[1]??Hy*.6;J.kalca=[g.x,Math.min(ky*1.04,g.ust-g.k*.5),kz];
     const Y=bas.y.filter(a=>a[2]>kz-en*.03),nk=t=>boy([bas.p.concat(0),...Y],1-t);const B=basKur(bas,J.kalca,.3)||{c:nk(.9),b:bas.p};J.gogus=nk(.3);J.gogus=kr(J.gogus,[J.kalca[0]*.5+B.c[0]*.5,J.gogus[1],J.gogus[2]],.3);J.bas=kr(nk(.72),B.c,.55);J.boyun=kr(nk(.52),kr(J.gogus,J.bas,.5),.5);J.burun=B.b;
     kuyruk(5,kr(J.kalca,ku.p,.12),ku.p,ku.y);const c=J.kalca[0],yan=g.k*.62;

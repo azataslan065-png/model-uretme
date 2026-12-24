@@ -39,6 +39,7 @@ var dokun := {}
 var ui: Control
 var yazi: Label
 var kareler := 0
+var dn                       # cansız nesnenin kendi denemesi (dene.gd)
 
 func _ready() -> void:
 	get_viewport().msaa_3d = Viewport.MSAA_2X
@@ -372,18 +373,44 @@ func _model() -> void:
 		b.add_child(kap)
 		b.position = Vector3(0, 0.05, 0)
 	else:
-		var rb := RigidBody3D.new()
-		var bs := BoxShape3D.new()
-		bs.size = a.size * o * Vector3(0.94, 1.0, 0.94)
-		sk.shape = bs
-		rb.mass = 12
-		rb.continuous_cd = true
-		rb.add_child(sk)
-		kap.position.y = -yuk / 2
-		rb.add_child(kap)
-		rb.position = Vector3(0, yuk / 2 + (0.0 if tur in ["yapi", "kapili", "bitki"] else 1.2), 0)
-		rb.freeze = tur in ["yapi", "kapili", "bitki"]
-		govde = rb
+		dn = load("res://dene.gd").new()
+		dn.a = self
+		dn.tip = str(bilgi.get("dene", "incele"))
+		var yuv: bool = dn.tip in ["top", "zar"]
+		if yuv:
+			var rb := RigidBody3D.new()
+			rb.mass = 1.0
+			rb.continuous_cd = true
+			rb.angular_damp = 0.6
+			var pm := PhysicsMaterial.new()
+			pm.bounce = 0.55 if dn.tip == "top" else 0.25
+			rb.physics_material_override = pm
+			if dn.tip == "top" and min(eni, min(yuk, boy)) > max(eni, max(yuk, boy)) * 0.82:
+				var ks := SphereShape3D.new()
+				ks.radius = (eni + yuk + boy) / 6.0
+				sk.shape = ks
+			else:
+				var l := []
+				dn._yuzler(ic, l)
+				var nk := PackedVector3Array()
+				for m in l:
+					for v in (m as MeshInstance3D).mesh.get_faces():
+						if nk.size() < 6000:
+							nk.append(v * o + tas.position - Vector3(0, yuk / 2, 0))
+				var cv := ConvexPolygonShape3D.new()
+				cv.points = nk
+				sk.shape = cv
+			kap.position.y = -yuk / 2
+			rb.position = Vector3(0, yuk / 2 + 0.6, 0)
+			govde = rb
+		else:
+			var bs := BoxShape3D.new()
+			bs.size = a.size * o
+			sk.shape = bs
+			sk.position.y = yuk / 2
+			govde = AnimatableBody3D.new()
+		govde.add_child(sk)
+		govde.add_child(kap)
 	add_child(govde)
 	kam_uz = max(boy, yuk) * (1.75 if tur in CANLI and boy > yuk * 0.8 else 1.25) + clamp(max(boy, yuk) * 1.6, 0.7, 2.6)
 	if tur in ARAC or tur in UCAN or tur == "gemi":
@@ -391,6 +418,10 @@ func _model() -> void:
 	if tur == "balik":
 		govde.position.y = 2.5
 	havada = tur in UCAN and false
+	if dn:
+		add_child(dn)
+		dn.g = govde
+		dn.kur()
 
 func _klip(tip: String) -> String:
 	var k = bilgi.get("klip", {})
@@ -476,14 +507,7 @@ func _arayuz() -> void:
 					K[K.size() - 1].ad = "Hızlan"
 		y = -494.0
 	else:
-		if not tur in ["yapi", "bitki", "kapili"]:
-			_ek("kol", "kol", "İT", Vector2(0, 1), Vector2(40, -330), Vector2(260, 260))
-			_ek("kaldir", "bas", "Doğrult", Vector2(1, 1), Vector2(-240, -170), Vector2(210, 96))
-			_ek("firlat", "bas", "Fırlat", Vector2(1, 1), Vector2(-240, -280), Vector2(210, 96))
-			y = -390.0
-		else:
-			_ek("bak", "kol", "BAK", Vector2(0, 1), Vector2(40, -330), Vector2(260, 260))
-			y = -170.0
+		y = dn.arayuz()
 	for i in min(5 if tur in ["kapili", "yapi", "esya"] else 3, ey.size()):
 		var n := str(ey[i])
 		if ap and ap.has_animation(n):
@@ -524,22 +548,15 @@ func _bas(t: String) -> void:
 	if t == "kapat":
 		_kapat()
 	elif t == "kamera":
-		kam_mod = (kam_mod + 1) % 4
+		kam_mod = (kam_mod + 1) % (3 if dn else 4)
 	elif t == "zip":
 		zipla = true
 	elif t == "uc":
 		havada = not havada
 	elif t.begins_with("e:"):
 		_eylem(t.substr(2))
-	elif t == "firlat" and govde is RigidBody3D:
-		var f := -kam.global_transform.basis.z
-		govde.freeze = false
-		govde.apply_central_impulse((Vector3(f.x, 0, f.z).normalized() * 7 + Vector3.UP * 6) * govde.mass)
-		govde.apply_torque_impulse(Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * govde.mass * boy)
-	elif t == "kaldir" and govde is RigidBody3D:
-		govde.linear_velocity = Vector3.ZERO
-		govde.angular_velocity = Vector3.ZERO
-		govde.global_transform = Transform3D(Basis.IDENTITY, Vector3(govde.position.x, yuk / 2 + 0.05, govde.position.z))
+	elif dn and (t.begins_with("d:") or t.begins_with("n:")):
+		dn.bas_(t)
 
 func _eylem(n: String) -> void:
 	if tur in CANLI or tur == "balik":
@@ -747,7 +764,7 @@ func _physics_process(dt: float) -> void:
 			k.v = move_toward(k.v, 0.0, dt * 3.2)
 	var bk := _kv("bak")
 	kam_yaw -= bk.x * dt * 2.4
-	kam_pit = clamp(kam_pit + bk.y * dt * 1.5, -0.1, 1.35)
+	kam_pit = clamp(kam_pit + bk.y * dt * 1.5, -0.9 if dn and dn.tip == "gez" and kam_mod == 0 else -0.1, 1.35)
 	if tur in CANLI:
 		_canli(dt)
 	elif tur == "tren":
@@ -760,13 +777,8 @@ func _physics_process(dt: float) -> void:
 		_gemi(dt)
 	elif tur == "balik":
 		_balik(dt)
-	elif govde is RigidBody3D and not govde.freeze:
-		var v := _tus()
-		if v.length() > 0.08:
-			var il := Vector3(-sin(kam_yaw), 0, -cos(kam_yaw))
-			var sg := Vector3(cos(kam_yaw), 0, -sin(kam_yaw))
-			govde.sleeping = false
-			govde.apply_central_force((sg * v.x - il * v.y) * govde.mass * 14.0)
+	elif dn:
+		dn.adim(dt)
 	if govde and govde.position.y < -20:
 		govde.position = Vector3(0, 2, 0)
 	zipla = false
@@ -1017,6 +1029,9 @@ func _balik(dt: float) -> void:
 
 func _process(dt: float) -> void:
 	kareler += 1
+	if dn and dn.kamera(dt):
+		ui.queue_redraw()
+		return
 	if kareler == 90:
 		print("OYNA kare hizi ", Engine.get_frames_per_second())
 	if govde == null:

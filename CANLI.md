@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 03:30** · sürüm `5dd99d9` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 03:31** · sürüm `5dd99d9` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 48 hareket ve 5 oyun denemesi yaptı. **11 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 53 hareket ve 5 oyun denemesi yaptı. **12 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Pervazlı oda kapısı · Kapı açılır:** Kapı açılırken kapı kolu kanatla birlikte hareket etmeyip sağ pervazda havada asılı kalıyor, kanat üzerindeki kol kaybolup yerinde delik kalıyor. [görüntü](canli/20261224-0308/g7.jpg)
@@ -15,11 +15,18 @@ Gemini bu turda 48 hareket ve 5 oyun denemesi yaptı. **11 kusur açık, 0 kusur
 - 🔴 **Eski kırmızı traktör · Sürüş:** Tekerlekler dönerken ön ve arka jant göbeklerinin ortasından diklemesine kesik çizgi geçiyor ve jant yüzeyi ikiye bölünerek deforme oluyor. [görüntü](canli/20261224-0308/g28.jpg)
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı sırasında sol kol ve metal kolçak ahşap kalkanın içinden geçerek ön yüzüne çıkıyor, kalkan gövdeyle iç içe giriyor ve balta sağ omuz arkasına saplı şekilde sabit kalıyor. [görüntü](canli/20261224-0308/g36.jpg)
 - 🟠 **Velociraptor · Bekleme:** 8 saniyelik Bekleme hareketinde %0 ve %50 kareleri tamamen aynı; baş, kuyruk, kollar ve bacaklarda hiçbir canlılık hareketi yok. [görüntü](canli/20261224-0308/g48.jpg)
+- 🟡 **Askerî helikopter · Pervane dönüşü:** Ana pervane dönerken arka kuyruk pervanesi tüm karelerde tamamen sabit kalıyor. [görüntü](canli/20261224-0308/g52.jpg)
 
 ## Düzeldiğini gördükleri
 Henüz yok.
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Siyah konsept araba Sürüş · [görüntü](canli/20261224-0308/g58.jpg)
+  - ▶️ İnsan iskeleti Koşu · [görüntü](canli/20261224-0308/g57.jpg)
+  - ▶️ Süslü deve Dörtnala · [görüntü](canli/20261224-0308/g56.jpg)
+  - ▶️ Eski çekmeceli dolap Üst sol çekmece açılır · [görüntü](canli/20261224-0308/g55.jpg)
+  - ▶️ Kemerli ahşap pencere Vitrin dönüşü · [görüntü](canli/20261224-0308/g54.jpg)
+- **03:31** 14. tur: Askeri helikopterde Pervane donusu sirasinda kuyruk pervanesinin donmemesi dusuk onemli bulgu olarak eklendi. Kemerli ahsap pencere, Eski cekmeceli dolap, Suslu deve dortnalasi, Insan iskeleti kosusu ve Siyah konsept araba tekerlekleri inceleniyor.
   - ▶️ T-Rex Bekleme · [görüntü](canli/20261224-0308/g53.jpg)
   - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-0308/g52.jpg)
   - ▶️ Yeşil savaş tankı İlerleme sarsıntısı · [görüntü](canli/20261224-0308/g51.jpg)

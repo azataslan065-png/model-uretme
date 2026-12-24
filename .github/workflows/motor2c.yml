@@ -1,0 +1,38 @@
+# Geliştirme aracı: motorun az bellek isteyen çizgelerini hazırlar, yayındakilerle karşılaştırır, ARM işlemcide belleğini ölçer. Yayın yapmaz.
+name: Motor2 az bellek
+on: { workflow_dispatch: { inputs: { eski: { default: '' } } } }
+permissions: { contents: read, actions: read }
+jobs:
+  aktar:
+    if: inputs.eski == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo fallocate -l 12G /mnt/sw && sudo chmod 600 /mnt/sw && sudo mkswap /mnt/sw && sudo swapon /mnt/sw || true
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q safetensors pillow tqdm numpy onnx onnxruntime onnxscript onnx-ir
+          git clone -q --depth 1 https://github.com/VAST-AI-Research/TripoSplat ts; mkdir -p ck eski; H=https://huggingface.co/VAST-AI/TripoSplat/resolve/main; A='curl -sfL --retry 5 --retry-all-errors -o'
+          $A ck/dit.safetensors $H/diffusion_models/triposplat_fp16.safetensors; $A ck/dec.safetensors $H/vae/triposplat_vae_decoder_fp16.safetensors; $A ck/dino.safetensors $H/clip_vision/dino_v3_vit_h.safetensors; $A ck/vae.safetensors $H/vae/flux2-vae.safetensors
+          R=https://github.com/${{ github.repository }}/releases/download/motor-2; for f in goz_4 kosul_8 adim_4 adim_4_b agac_8 nokta_8; do for u in onnx onnx.data; do $A eski/$f.$u $R/$f.$u; done; done; $A eski/renk_8.onnx $R/renk_8.onnx
+          PYTHONPATH=kaynak/tools/lab/motor2 python -u kaynak/tools/lab/motor2/hazirla9.py 2>&1 | grep -v "INFO\|Warning"; ls -la son9
+      - uses: actions/upload-artifact@v4
+        with: { name: motor2c, path: son9, retention-days: 30 }
+  olc:
+    needs: aktar
+    if: always() && (needs.aktar.result == 'success' || inputs.eski != '')
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: motor2c, path: eski, github-token: '${{ github.token }}', run-id: '${{ inputs.eski || github.run_id }}' }
+      - run: |
+          R=https://github.com/${{ github.repository }}/releases/download/motor-2; for f in goz_4 kosul_8 adim_4 adim_4_b agac_8 nokta_8; do for u in onnx onnx.data; do curl -sfL --retry 5 -o eski/$f.$u $R/$f.$u; done; done; for f in renk_8 agac_8_b nokta_8_b; do curl -sfL --retry 5 -o eski/$f.onnx $R/$f.onnx; done
+          python3 - <<'P'
+          import json
+          b=open('eski/renk_8.onnx','rb').read();d=open('eski/renk_d.onnx.data','wb')
+          for o,n,h in json.load(open('eski/renk_d.json')):d.seek(h);d.write(b[o:o+n])
+          P
+          pip install -q --break-system-packages numpy pillow onnxruntime; curl -sfL -o f.webp https://raw.githubusercontent.com/${{ github.repository }}/veri-lab5/kopek3.webp
+          python3 -u kaynak/tools/lab/motor2/olc9.py

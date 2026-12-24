@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 14:40** · sürüm `99a5916` · gemini-3.8-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 14:41** · sürüm `99a5916` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 33 hareket ve 2 oyun denemesi yaptı. **3 kusur açık, 7 kusur düzelmiş.**
+Gemini bu turda 38 hareket ve 2 oyun denemesi yaptı. **3 kusur açık, 7 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · El sallama:** %25, %50 ve %75 karelerinde sağ kol kalkıp sol kol bele/göğse giderken göğüs pul zırhının ortasında ve sol yanında dokular sivri üçgen şeritler hâlinde gerilip yırtılıyor; aynı karelerde sol el/eldiven göğüs zırhı ve çapraz deri kayışın içine gömülüyor. [görüntü](canli/20261224-1434/g20.jpg)
@@ -29,6 +29,12 @@ Gemini bu turda 33 hareket ve 2 oyun denemesi yaptı. **3 kusur açık, 7 kusur 
 - 🟠 **Sarı taksi · Direksiyon:** Ön tekerlekler aşırı açıyla dönüyor; %25 karesinde sol ön lastiğin sırt yüzeyi neredeyse dik biçimde kameraya dönüp dışa taşıyor, %75 karesinde çamurluk sınırının dışına çıkıyor. [görüntü](canli/20261224-1311/g73.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Dişi aslan Dörtnala · [görüntü](canli/20261224-1434/g40.jpg)
+  - ▶️ Jaguar Dörtnala · [görüntü](canli/20261224-1434/g39.jpg)
+  - ▶️ BMX bisiklet Sürüş · [görüntü](canli/20261224-1434/g38.jpg)
+  - ▶️ Oymalı sandık Kapak açılır · [görüntü](canli/20261224-1434/g37.jpg)
+  - ▶️ Kemerli ahşap kapı Kapı açılır · [görüntü](canli/20261224-1434/g36.jpg)
+- **14:41** g31'de Kemerli ahşap kapı iki kanat açılıyor ancak %75-%100'de sivri kanat uçlarının taş kemer çerçevesini aşıp içinden geçiyor gibi göründüğü için yan/arka açıdan doğrulanacak. g32'de Oymalı sandık ön açıdan düzgün açılıyor ancak arka menteşe bağlantısını ve boşluğu yan açıdan kontrol ediyorum. g33-g34 Jaguar ve Dişi aslan Dörtnala hareketlerini yan profilden, ayrıca yenilendiği belirtilen BMX bisiklet jantını Sürüş sırasında inceliyorum.
   - ▶️ Kılıçlı şövalye Saldırı · [görüntü](canli/20261224-1434/g35.jpg)
   - ▶️ Dişi aslan Dörtnala · [görüntü](canli/20261224-1434/g34.jpg)
   - ▶️ Jaguar Dörtnala · [görüntü](canli/20261224-1434/g33.jpg)

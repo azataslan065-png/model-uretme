@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 04:29** · sürüm `8c473a6` · gemini-3.6-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 04:30** · sürüm `8c473a6` · gemini-3.6-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 60 hareket ve 6 oyun denemesi yaptı. **14 kusur açık, 7 kusur düzelmiş.**
+Gemini bu turda 65 hareket ve 6 oyun denemesi yaptı. **14 kusur açık, 7 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin avuçlarında kılıç modeli bulunmuyor; tüm karelerde boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0402/g15.jpg)
@@ -33,6 +33,12 @@ Gemini bu turda 60 hareket ve 6 oyun denemesi yaptı. **14 kusur açık, 7 kusur
 - 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Triceratops Yürüme · [görüntü](canli/20261224-0402/g71.jpg)
+  - ▶️ Kırmızı ekmek kızartma makinesi Vitrin dönüşü · [görüntü](canli/20261224-0402/g70.jpg)
+  - ▶️ Korsan gemisi Dalgada yüzme · [görüntü](canli/20261224-0402/g69.jpg)
+  - ▶️ Oymalı sandık Kapak açılır · [görüntü](canli/20261224-0402/g68.jpg)
+  - ▶️ Aynalı gardırop Büyük kapı açılır · [görüntü](canli/20261224-0402/g67.jpg)
+- **04:30** Fil oyun modunda (g62) canlı yürürken kameranın filin arkasına düzgün geçtiği doğrulandı. Gotik dolap (g64), Zombi yürümesi (g65) ve Anka kuşu kanat çırpması (g66) sorunsuz bulundu. Son 2 tura girerken Aynalı gardırop, Oymalı sandık, Korsan gemisi, Kırmızı ekmek kızartma makinesi ve Triceratops modellerini denetliyorum.
   - ▶️ Anka kuşu Kanat çırpma · [görüntü](canli/20261224-0402/g66.jpg)
   - ▶️ Zombi Yürüme · [görüntü](canli/20261224-0402/g65.jpg)
   - ▶️ Gotik dolap Üst sol kapı açılır · [görüntü](canli/20261224-0402/g64.jpg)

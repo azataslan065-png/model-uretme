@@ -55,15 +55,6 @@
    "yol": "canli/20261224-1128/g38.jpg"
   },
   {
-   "model": "Süslü deve",
-   "hareket": "Dörtnala",
-   "kusur": "Dörtnala hareketinde ön bacaklar kauçuk gibi bükülüp uzamaya devam ediyor; %75 karesinde gövde öne yığılırken ön bilekler gövde altına katlanıyor.",
-   "onem": "yuksek",
-   "goruntu": "g39",
-   "durum": "acik",
-   "yol": "canli/20261224-1128/g39.jpg"
-  },
-  {
    "model": "Klasik motosiklet",
    "hareket": "Viraja yatma",
    "kusur": "Motosiklet sola yattığında (%75) yan park ayağı açık kalmaya ve ucu zemine batmaya devam ediyor.",
@@ -98,6 +89,15 @@
    "goruntu": "g8",
    "durum": "acik",
    "yol": "canli/20261224-1311/g8.jpg"
+  },
+  {
+   "model": "Süslü deve",
+   "hareket": "Dörtnala",
+   "kusur": "Süslü deve modelinin hareket listesinden (Bekleme, Yürüme, Koşu, Otlama, Kükreme) Dörtnala hareketi kaldırılmış.",
+   "onem": "yuksek",
+   "goruntu": "g13",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1311/g13.jpg"
   }
  ],
  "sha": "023fbe2"

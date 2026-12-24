@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 13:14** · sürüm `023fbe2` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 13:14** · sürüm `023fbe2` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 13 hareket ve 2 oyun denemesi yaptı. **2 kusur açık, 1 kusur düzelmiş.**
+Gemini bu turda 18 hareket ve 2 oyun denemesi yaptı. **2 kusur açık, 2 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Viking zırhı · Saldırı:** %25, %50 ve %75 karelerinde sağ kol hareket ederken sağ göğüs/koltuk altı pul zırh dokusu dışa doğru sivri biçimde uzayıp yırtılmaya devam ediyor; sol kol artık yüzde kalmıyor ancak sağ el %0 ve %100 karelerinde miğferin sağ kaş/yüz hizasının önüne değiyor. [görüntü](canli/20261224-1311/g8.jpg)
@@ -9,6 +9,7 @@ Gemini bu turda 13 hareket ve 2 oyun denemesi yaptı. **2 kusur açık, 1 kusur 
 
 ## Düzeldiğini gördükleri
 - 🟠 **Ekskavatör · oyun:** İki palet kolu (SOL PALET ve SAĞ PALET) aynı anda tam ileri itildiğinde araç 6 km/s hızda dönmeden düz ilerliyor; önceki sola/sağa dönme sorunu giderilmiş. [görüntü](canli/20261224-1311/g6.jpg)
+- 🔴 **Süslü deve · Dörtnala:** Süslü deve modelinin hareket listesinden (Bekleme, Yürüme, Koşu, Otlama, Kükreme) Dörtnala hareketi kaldırılmış. [görüntü](canli/20261224-1311/g13.jpg)
 
 ## Önceki turdan kalan, bu turda bakılmayanlar
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
@@ -17,10 +18,15 @@ Gemini bu turda 13 hareket ve 2 oyun denemesi yaptı. **2 kusur açık, 1 kusur 
 - 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa doğru kıvrık duran kuyruk dokusu, öne adım atan sağ arka bacak ile iç içe girip bacağın etli kısmının içinden çıkıyor. [görüntü](canli/20261224-0402/g56.jpg)
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 - 🔴 **Eski kırmızı traktör · Sürüş:** Sürüş sırasında arka tekerlek jant göbeği ve lastiğin tam ortasından geçen sabit dikey kesik/ek çizgisi %0-%100 karelerinin tümünde jantı iki uyumsuz parçaya bölmeye devam ediyor. [görüntü](canli/20261224-1128/g38.jpg)
-- 🔴 **Süslü deve · Dörtnala:** Dörtnala hareketinde ön bacaklar kauçuk gibi bükülüp uzamaya devam ediyor; %75 karesinde gövde öne yığılırken ön bilekler gövde altına katlanıyor. [görüntü](canli/20261224-1128/g39.jpg)
 - 🟡 **Klasik motosiklet · Viraja yatma:** Motosiklet sola yattığında (%75) yan park ayağı açık kalmaya ve ucu zemine batmaya devam ediyor. [görüntü](canli/20261224-1128/g45.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Taş çerçeveli eski pencere Vitrin dönüşü · açılmadı
+  - ▶️ Leopar Bekleme · açılmadı
+  - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-1311/g18.jpg)
+  - ▶️ Klasik motosiklet Viraja yatma · [görüntü](canli/20261224-1311/g17.jpg)
+  - ▶️ Eski kırmızı traktör Sürüş · [görüntü](canli/20261224-1311/g16.jpg)
+- **13:14** g13 goruntusunde Suslu deve modelinin hareket listesinden Dortnala animasyonunun kaldirildigi dogrulandi; g14 onden gorunumde Klasik motosiklet Viraja yatma sirasinda yan park ayaginin acik kaldigi seciliyor. Bu turda Eski kirmizi traktor, Klasik motosiklet, Kaplan, Leopar Bekleme ve Tas cerceveli eski pencere modellerini yan acidan (aci=90) inceliyoruz.
   - ▶️ Oymalı sandık Kapak açılır · [görüntü](canli/20261224-1311/g15.jpg)
   - ▶️ Klasik motosiklet Viraja yatma · [görüntü](canli/20261224-1311/g14.jpg)
   - ▶️ Süslü deve Bekleme · [görüntü](canli/20261224-1311/g13.jpg)

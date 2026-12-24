@@ -38,6 +38,7 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 - [x] 12. AZAT'ın 6 görevi (23.12 14:38): hareket kütüphanesi, yüz/kafa, yeni arayüz, hız ayarları, ek ayarlar, 584 hazır model; hepsi testte
 - [x] 12b. Türe özel yürüyüş, duruş, oyun düğmeleri (`turler.js`, `canli.js`); tankta tek namlu, ikinci yüz, sandık menteşesi, süslü geniş çekmece, DAE/GLTF hareket yükleme
 - [ ] 12c. Gemini denetimi: 24.12 05:52'de günlük kota doldu (429). Kota yenilenince `denetim.yml` ve `canli.yml` yeniden çalıştırılacak, bulgular görüntüden doğrulanacak
+- [x] 12c2. 24.12 07:26 tam rapor (bdb188e): 6 geçti, 3 kaldı, 3 bakılamadı. Düzeltildi: kamyonda ters yazı, yalnız başı görünen hayvan (portre), ördeğin öbür yanı, mikrodalga arkası, bildirim yeri, ekskavatör hızı; denetime yürüyüş levhaları eklendi
 - [ ] 12d. Kalan foto kusurları: tabaklı fincan yamuk, köşeli fener yuvarlak, kesik teker/ayak eksik, çanta sapı, telefon ahizesi
 - [ ] 12e. AZAT onaylarsa kök web + kök APK
 ## Notlar / kararlar

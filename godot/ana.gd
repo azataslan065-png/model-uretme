@@ -880,7 +880,7 @@ func _arac(dt: float) -> void:
 	if tur == "tank":
 		var l := _d("sol") - v.y + v.x
 		var r := _d("sag") - v.y - v.x
-		hiz = move_toward(hiz, clamp((l + r) / 2.0, -0.6, 1.0) * 9.0, dt * 8.0)
+		hiz = move_toward(hiz, clamp((l + r) / 2.0, -0.6, 1.0) * float(bilgi.get("palet", 9.0)), dt * 8.0)
 		yon += clamp(r - l, -2.0, 2.0) * 0.55 * dt
 		egim = 0.0
 	else:

@@ -11,3 +11,4 @@
 - Kapak bir karede kadrajın dışına çıkıyorsa kopmuş sayma; "yakin" değerini küçültüp yeniden bak.
 - Oymalı sandık: menteşe düzeltildi, kapak gövdeye bağlı açılmalı. Viking savaşçı listeden çıkarıldı.
 - Yeşil T-Rex artık heykel, yürümez. Horozlu dolabın alt çekmecesi tek parça açılmalı.
+- Kaplumbağa ve fil: zıplama düğmesi yok. Ekskavatör yavaş gitmeli. Bildirimler artık panelin üst kenarında.

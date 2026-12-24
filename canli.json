@@ -28,15 +28,6 @@
    "yol": "canli/20261224-0402/g6.jpg"
   },
   {
-   "model": "Kadın şövalye",
-   "hareket": "Kılıç sallama",
-   "kusur": "Kılıç sallama hareketinde karakterin avuçlarında kılıç modeli bulunmuyor; tüm karelerde boş ellerle kılıç sallama animasyonu yapıyor.",
-   "onem": "yuksek",
-   "goruntu": "g15",
-   "durum": "acik",
-   "yol": "canli/20261224-0402/g15.jpg"
-  },
-  {
    "model": "Viking savaşçı",
    "hareket": "Saldırı",
    "kusur": "Saldırı animasyonunda çift taraflı balta sağ omuz arkasına ve gövdeye saplı halde sabit duruyor, elde taşınmıyor; sol kol ve kolçak ahşap kalkanın dokusuyla iç içe giriyor.",
@@ -152,6 +143,15 @@
    "goruntu": "g4",
    "durum": "duzeldi",
    "yol": "canli/20261224-0451/g4.jpg"
+  },
+  {
+   "model": "Kadın şövalye",
+   "hareket": "Kılıç sallama",
+   "kusur": "Kılıç sallama hareketinde karakterin elleri hâlâ tamamen boş; kılıç modeli eklenmemiş.",
+   "onem": "yuksek",
+   "goruntu": "g9",
+   "durum": "acik",
+   "yol": "canli/20261224-0451/g9.jpg"
   }
  ],
  "sha": "5170864"

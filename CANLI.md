@@ -1,10 +1,10 @@
 # Gemini canlı takip
-Son yazı: **24.12 04:53** · sürüm `5170864` · gemini-3.7-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 04:54** · sürüm `5170864` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 10 hareket ve 0 oyun denemesi yaptı. **0 kusur açık, 1 kusur düzelmiş.**
+Gemini bu turda 15 hareket ve 0 oyun denemesi yaptı. **1 kusur açık, 1 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
-Henüz yok.
+- 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin elleri hâlâ tamamen boş; kılıç modeli eklenmemiş. [görüntü](canli/20261224-0451/g9.jpg)
 
 ## Düzeldiğini gördükleri
 - 🟠 **Kemerli ahşap kapı · Kapı açılır:** Kapı açılırken iki kanat simetrik ve bağımsız şekilde iki yana doğru düzgünce açılıyor. [görüntü](canli/20261224-0451/g4.jpg)
@@ -13,7 +13,6 @@ Henüz yok.
 - 🔴 **Leopar · Bekleme:** Bekleme pozunda leopar ayakta durmak yerine tek ön patisi üzerinde diğer üç bacağı havada asılı sıçrama duruşunda donuk kalıyor; Dörtnala hareketinde ise arka ayaklar içe kıvrılıp yere basmıyor ve gövde alçalıyor. [görüntü](canli/20261224-0308/g23.jpg)
 - 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan (%50) ve yandan (%25, %75) görünümlerde pencere boşluğunun iç duvar yüzeyi tek taraflı/yırtık görünüyor; koyu iç yüzey arkaya doğru taşarak boşluklar oluşturuyor. [görüntü](canli/20261224-0402/g6.jpg)
-- 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin avuçlarında kılıç modeli bulunmuyor; tüm karelerde boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0402/g15.jpg)
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda çift taraflı balta sağ omuz arkasına ve gövdeye saplı halde sabit duruyor, elde taşınmıyor; sol kol ve kolçak ahşap kalkanın dokusuyla iç içe giriyor. [görüntü](canli/20261224-0402/g14.jpg)
 - 🟡 **Askerî helikopter · Pervane dönüşü:** Ana pervane dönerken arka kuyruk pervanesi %0, %25, %50, %75 ve %100 karelerinin tümünde tamamen aynı açıda sabit duruyor, hiç dönmüyor. [görüntü](canli/20261224-0402/g22.jpg)
 - 🔴 **Eski kırmızı traktör · Sürüş:** Sürüş sırasında arka tekerlek jant göbeğinin ortasından geçen dikey sabit kesik çizgi tüm karelerde jantı iki uyumsuz parçaya bölmeye devam ediyor. [görüntü](canli/20261224-0402/g23.jpg)
@@ -28,6 +27,12 @@ Henüz yok.
 - 🔴 **Oymalı sandık · Kapak açılır:** Kapak açılırken %66 ve %100 karelerinde kapak arka menteşelerden ve gövdeden tamamen koparak havaya yükseliyor, sandık üstü açık kalırken kapak havada asılı kalıyor. [görüntü](canli/20261224-0402/g68.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Askerî helikopter Pervane dönüşü · [görüntü](canli/20261224-0451/g15.jpg)
+  - ▶️ Dişi aslan Dörtnala · [görüntü](canli/20261224-0451/g14.jpg)
+  - ▶️ Jaguar Dörtnala · [görüntü](canli/20261224-0451/g13.jpg)
+  - ▶️ Viking savaşçı Saldırı · [görüntü](canli/20261224-0451/g12.jpg)
+  - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-0451/g11.jpg)
+- **04:53** g9'da Kadın şövalyenin elinde hâlâ kılıç bulunmadığı doğrulandı (kusur açık). Leopar modeli uygulamadan kaldırılmış. Şimdi Kaplan ve Viking savaşçı kusurlarını yandan açıyla inceliyor; yeni eklenen Jaguar ve Dişi aslanın Dörtnala hareketlerini ve Askerî helikopterin kuyruk pervanesini kontrol ediyorum.
   - ▶️ Leopar Bekleme · açılmadı
   - ▶️ Kadın şövalye Kılıç sallama · [görüntü](canli/20261224-0451/g9.jpg)
   - ▶️ Dişi aslan Yürüme · [görüntü](canli/20261224-0451/g8.jpg)

@@ -1,0 +1,46 @@
+# Geliştirme aracı: yeni fotoğraf motorunu telefona uygun küçük parçalara çevirir, PC ve ARM işlemcide dener. Yayın yapmaz.
+name: Motor2
+on: { workflow_dispatch: { inputs: { adlar: { default: '["aslan6","kopek3"]' }, ayarlar: { default: '["8-8-10-x","4-4-10-x"]' }, kaynak: { default: 'veri-lab5' }, aktar: { default: 'evet' }, eski: { default: '' } } } }
+permissions: { contents: write, actions: read }
+jobs:
+  aktar:
+    if: inputs.aktar == 'evet'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { matrix: { is: [adim, kalan] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q safetensors pillow tqdm numpy onnx onnxruntime onnxscript onnx-ir
+          git clone -q --depth 1 https://github.com/VAST-AI-Research/TripoSplat ts; mkdir -p ck; H=https://huggingface.co/VAST-AI/TripoSplat/resolve/main; A='curl -sfL --retry 5 --retry-all-errors -o'
+          if [ ${{ matrix.is }} = adim ]; then $A ck/dit.safetensors $H/diffusion_models/triposplat_fp16.safetensors; else $A ck/dino.safetensors $H/clip_vision/dino_v3_vit_h.safetensors; $A ck/vae.safetensors $H/vae/flux2-vae.safetensors; $A ck/dec.safetensors $H/vae/triposplat_vae_decoder_fp16.safetensors; fi
+          PYTHONPATH=kaynak/tools/lab/motor2 python kaynak/tools/lab/motor2/hazirla.py ${{ matrix.is }} 2>&1 | grep -v "INFO\|Warning"; ls -la cik
+      - uses: actions/upload-artifact@v4
+        with: { name: 'motor2-${{ matrix.is }}', path: cik, compression-level: 0, retention-days: 30 }
+  kos:
+    needs: aktar
+    if: always() && (needs.aktar.result == 'success' || inputs.aktar != 'evet')
+    runs-on: ${{ matrix.makine }}
+    timeout-minutes: 200
+    strategy: { fail-fast: false, matrix: { makine: [ubuntu-latest, ubuntu-24.04-arm], ad: '${{ fromJson(inputs.adlar) }}', ayar: '${{ fromJson(inputs.ayarlar) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'motor2-*', merge-multiple: true, path: cik, github-token: '${{ github.token }}', run-id: '${{ inputs.eski || github.run_id }}' }
+      - run: |
+          pip install -q numpy pillow onnxruntime 2>/dev/null || pip install -q --break-system-packages numpy pillow onnxruntime; lscpu | grep -E "Model name|Flags|Architecture" | cut -c1-200
+          curl -sfL -o f.webp https://raw.githubusercontent.com/${{ github.repository }}/${{ inputs.kaynak }}/${{ matrix.ad }}.webp
+          python3 kaynak/tools/lab/motor2/kos.py f.webp ${{ matrix.ad }} ${{ matrix.ayar }}${{ matrix.makine == 'ubuntu-latest' && 'pc' || 'arm' }} son
+      - uses: actions/upload-artifact@v4
+        with: { name: 's-${{ matrix.ad }}-${{ matrix.ayar }}-${{ matrix.makine }}', path: son }
+  topla:
+    needs: kos
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: 's-*', merge-multiple: true, path: cik }
+      - run: |
+          cd cik; git init -q; git checkout -q -b v; git config user.name lab; git config user.email a@b.c; git remote add origin https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+          git fetch -q --depth 1 origin veri-splat && for f in $(git ls-tree --name-only FETCH_HEAD); do [ -e "$f" ] || git checkout -q FETCH_HEAD -- "$f"; done
+          git add -A; git commit -qm veri; git push -qf origin HEAD:refs/heads/veri-splat

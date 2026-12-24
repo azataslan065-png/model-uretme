@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 03:20** · sürüm `5dd99d9` · gemini-4-helium · sürüyor, sayfayı yenile
+Son yazı: **24.12 03:20** · sürüm `5dd99d9` · gemini-4-hydrogen · sürüyor, sayfayı yenile
 
-Gemini bu turda 13 hareket ve 4 oyun denemesi yaptı. **1 kusur açık, 0 kusur düzelmiş.**
+Gemini bu turda 14 hareket ve 4 oyun denemesi yaptı. **1 kusur açık, 0 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Pervazlı oda kapısı · Kapı açılır:** Kapı açılırken kapı kolu kanatla birlikte hareket etmeyip sağ pervazda havada asılı kalıyor, kanat üzerindeki kol kaybolup yerinde delik kalıyor. [görüntü](canli/20261224-0308/g7.jpg)
@@ -10,6 +10,8 @@ Gemini bu turda 13 hareket ve 4 oyun denemesi yaptı. **1 kusur açık, 0 kusur 
 Henüz yok.
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Eyerli at Dörtnala · [görüntü](canli/20261224-0308/g18.jpg)
+- **03:20** 5. tur: Eyerli at yandan dortnala, Turuncu kas arabasi yandan surus ve direksiyon, Kukreyen T-Rex oyun kamerasi ve Leopar durus/hareketleri inceleniyor. Velociraptor oyun kamerasi hatasi bulgulara eklendi.
   - ▶️ Eyerli at Dörtnala · [görüntü](canli/20261224-0308/g17.jpg)
 - **03:19** 4. tur: Onceki isteklerde aci degeri unutuldugu icin onden gorunum geldi; bu turda aci parametresi acikca verildi. Velociraptor oyun modunda BAK kaydirilinca zeminin tamamen kayboldugu g8 bulgusu eklendi. Eyerli at dortnala (yandan), Turuncu kas arabasi surus ve direksiyon, Kukreyen T-Rex oyun kamerasi ve Leopar hareketleri inceleniyor.
   - ▶️ Yeşil T-Rex Bekleme · [görüntü](canli/20261224-0308/g16.jpg)

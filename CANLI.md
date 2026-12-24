@@ -1,13 +1,13 @@
 # Gemini canlı takip
-Son yazı: **24.12 16:31** · sürüm `bf2609e` · gemini-3.8-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 16:33** · sürüm `bf2609e` · gemini-4-helium · sürüyor, sayfayı yenile
 
-Gemini bu turda 9 hareket ve 1 oyun denemesi yaptı. **11 kusur açık, 2 kusur düzelmiş.**
+Gemini bu turda 13 hareket ve 2 oyun denemesi yaptı. **11 kusur açık, 2 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🟠 **Eski çelik kasa · Kapı açılır:** Menteşeler kasanın sağ dikmesinde modellenmiş olmasına rağmen kapı menteşesiz sol kenardan açılıyor; sağdaki menteşeler gövdede boşta kalıyor. [görüntü](canli/20261224-1612/g3.jpg)
 - 🟠 **Beyaz kartal · Kanat çırpma:** %42 karesinde kanat uçları sırtta birleşerek halka oluşturuyor; %57-%99 arasında ise kanatlar neredeyse tamamen hareketsiz kalıyor. [görüntü](canli/20261224-1612/g5.jpg)
 - 🟠 **Leopar · Bekleme:** Bekleme pozunda leopar tek ön patisi üzerinde donuk kalıyor; Dörtnala hareketinde arka ayaklar yere basmıyor.
-- 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan ve yandan açılarda pencere boşluğunun iç duvar yüzeyinde yırtılmalar oluşuyor.
+- 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan ve yandan açılarda pencere boşluğunun iç duvar yüzeyinde yırtılmalar oluşuyor. [görüntü](canli/20261224-1612/g6.jpg)
 - 🟠 **Yeşil T-Rex · Yürüme:** Yürüme sırasında sağa kıvrık kuyruk, öne adım atan sağ arka bacağın içinden geçiyor.
 - 🟠 **Eski kırmızı traktör · Sürüş:** Arka tekerlek jant göbeği ve lastik tam ortadan geçen dikey ek çizgisiyle iki uyumsuz parçaya bölünüyor.
 - 🟠 **Viking zırhı · El sallama:** Göğüs pul zırhı üçgen şeritler hâlinde yırtılıyor ve sol el zırhın içine gömülüyor.
@@ -25,6 +25,12 @@ Gemini bu turda 9 hareket ve 1 oyun denemesi yaptı. **11 kusur açık, 2 kusur 
 - 🔴 **Viking savaşçı · Saldırı:** Saldırı animasyonunda kalkan artık yüze girmiyor ancak sağ el öne uzanırken baltanın baş kısmı sapından kopup omuz hizasında asılı kalıyor, el öne sadece balta sapını götürüyor. [görüntü](canli/20261224-0505/g13.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Kılıçlı şövalye Kılıç sallama · [görüntü](canli/20261224-1612/g15.jpg)
+  - 🎮 Ekskavatör  · [görüntü](canli/20261224-1612/g14.jpg)
+  - ▶️ Jaguar Dörtnala · [görüntü](canli/20261224-1612/g13.jpg)
+  - ▶️ Dişi aslan Dörtnala · [görüntü](canli/20261224-1612/g12.jpg)
+  - ▶️ Aynalı antika gardırop Sağ kapı açılır · [görüntü](canli/20261224-1612/g11.jpg)
+- **16:32** g6'da Eski buzdolabı kapağı kulplu ön yüzü önde olacak şekilde sol menteşeden düzgün açılıyor. g7'de Aynalı antika gardırop için sadece sol kapı açıldı; aynalı sağ kapıyı ayrıca isteyeceğim. g8 ve g9'da Dişi aslan ile Jaguar önden göründüğü için bacak hareketlerini yandan kontrol edeceğim. g10'da Ekskavatör palet kollarını yanlış koordinattan sürüklediğim için doğru alt-kenar koordinatlarıyla tekrar deneyeceğim.
   - 🎮 Ekskavatör  · [görüntü](canli/20261224-1612/g10.jpg)
   - ▶️ Jaguar Dörtnala · [görüntü](canli/20261224-1612/g9.jpg)
   - ▶️ Dişi aslan Dörtnala · [görüntü](canli/20261224-1612/g8.jpg)

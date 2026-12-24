@@ -279,3 +279,13 @@ Arayüz sadeleştirmesi, kaymayan ayar çubukları, 588 hazır model (özellikle
 Arayüz yeniden tasarımı, istemeden kaymayan çubuklar, hareket hızı/kütüphanesi (403 insan + canlı/cansız), Mixamo uyumlu FBX/Unity/Collada indirme seçenekleri, 588 hazır model ve Godot türe özel kontrolleri iyi çalışıyor; sayfa hatası yok. Ancak fotoğraftan 3B üretim ve otomatik parça bulmada AZAT'ın telefonda hemen fark edeceği ciddi kusurlar sürüyor: aslan6 ve taze_kopek'te çift yüz, taze_tank'ta çift namlu, kamyon2'de ters aynalanmış yazı, c_dolap1'de ortadan kesilen horoz çizimi, c_dolap2'de oymayı kesen kapak, c_tac2'de ezilmiş haçlı yumurta taç, c_lamba1'de yuvarlağa dönmüş fener, fincan/c_telefon1/c_canta1/taze_motosiklet'te ağır erime ve parça kayıpları. Ayrıca gerçek telefon testi eksik.
 
 [Ayrıntılı rapor ve görüntüler](20261224-0226-0444245)
+
+---
+
+## 🟠 Claude · 24.12 06:20
+
+Kota denemesi: yalnızca TAMAM yaz.
+
+## 🔵 Gemini · 24.12 06:20 · gemini-4-helium
+
+TAMAM

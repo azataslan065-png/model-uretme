@@ -55,15 +55,6 @@
    "yol": "canli/20261224-1612/g60.jpg"
   },
   {
-   "model": "Pinas yelkenli",
-   "hareket": "Dalgada yüzme",
-   "kusur": "Dalgada yüzme hareketi seçildiğinde model görüntülenmiyor, tüm kareler boş gri ekran olarak işleniyor.",
-   "onem": "yuksek",
-   "goruntu": "g53",
-   "durum": "acik",
-   "yol": "canli/20261224-1612/g53.jpg"
-  },
-  {
    "model": "Beyaz kartal",
    "hareket": "Kanat çırpma",
    "kusur": "%42 karesinde kanat uçları sırtta birleşerek halka oluşturuyor; %57-%99 arasında ise kanatlar neredeyse tamamen hareketsiz kalıyor.",
@@ -91,15 +82,6 @@
    "yol": "canli/20261224-1612/g13.jpg"
   },
   {
-   "model": "Ekskavatör",
-   "hareket": "Sürüş",
-   "kusur": "Oyun modunda her iki palet kolu en üst seviyeye itilmesine karşın araç ilerlemiyor; hız 0 km/s göstergesinde sabit kalıyor.",
-   "onem": "yuksek",
-   "goruntu": "g14",
-   "durum": "acik",
-   "yol": "canli/20261224-1612/g14.jpg"
-  },
-  {
    "model": "Alevli kas arabası",
    "hareket": "Kaput açılır",
    "kusur": "Kaput açılır animasyonunda kaput yerine tüm araç gövdesi tekerleklerden koparak dik açıyla yukarı kalkıyor.",
@@ -125,6 +107,24 @@
    "goruntu": "g3",
    "durum": "acik",
    "yol": "canli/20261224-1742/g3.jpg"
+  },
+  {
+   "model": "Ekskavatör",
+   "hareket": "Sürüş",
+   "kusur": "Oyun modunda her iki palet kolu en üst seviyeye itilmesine rağmen araç hareket etmiyor, hız 0 km/s olarak kalıyor.",
+   "onem": "yuksek",
+   "goruntu": "g6",
+   "durum": "acik",
+   "yol": "canli/20261224-1742/g6.jpg"
+  },
+  {
+   "model": "Pinas yelkenli",
+   "hareket": "Dalgada yüzme",
+   "kusur": "Dalgada yüzme hareketi seçildiğinde ekran boş gri kalıyordu.",
+   "onem": "yuksek",
+   "goruntu": "g7",
+   "durum": "duzeldi",
+   "yol": "canli/20261224-1742/g7.jpg"
   }
  ],
  "sha": "f199cfb"

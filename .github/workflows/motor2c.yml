@@ -15,7 +15,7 @@ jobs:
           git clone -q --depth 1 https://github.com/VAST-AI-Research/TripoSplat ts; mkdir -p ck eski; H=https://huggingface.co/VAST-AI/TripoSplat/resolve/main; A='curl -sfL --retry 5 --retry-all-errors -o'
           $A ck/dit.safetensors $H/diffusion_models/triposplat_fp16.safetensors; $A ck/dec.safetensors $H/vae/triposplat_vae_decoder_fp16.safetensors; $A ck/dino.safetensors $H/clip_vision/dino_v3_vit_h.safetensors; $A ck/vae.safetensors $H/vae/flux2-vae.safetensors
           R=https://github.com/${{ github.repository }}/releases/download/motor-2; for f in goz_4 kosul_8 adim_4 adim_4_b agac_8 nokta_8; do for u in onnx onnx.data; do $A eski/$f.$u $R/$f.$u; done; done; $A eski/renk_8.onnx $R/renk_8.onnx
-          PYTHONPATH=kaynak/tools/lab/motor2 python -u kaynak/tools/lab/motor2/hazirla9.py 2>&1 | grep -v "INFO\|Warning"; ls -la son9
+          set -o pipefail; PYTHONPATH=kaynak/tools/lab/motor2 python -u kaynak/tools/lab/motor2/hazirla9.py 2>&1 | grep -v "INFO\|Warning"; ls -la son9
       - uses: actions/upload-artifact@v4
         with: { name: motor2c, path: son9, retention-days: 30 }
   olc:

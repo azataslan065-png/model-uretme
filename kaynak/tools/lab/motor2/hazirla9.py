@@ -22,7 +22,7 @@ def bag(yeni,kay,ad):  # yeni çizgenin ağırlıklarını kay.onnx.data içinde
         if h:goster(t,*h)
         else:fark+=len(b);print('  gömülü',ad,t.name,len(b))
     onnx.save(m,f'{C}/{ad}.onnx');print(ad,os.path.getsize(f'{C}/{ad}.onnx')>>10,'KB, gömülü',fark>>10,'KB',flush=True)
-def nb(ad,bit,g,m,gi,ci,dy,kay):
+def nb(ad,bit,m,g,gi,ci,dy,kay):
     A.yaz(m,g,ad,gi,ci,dy,Y);A.kucult(Y,ad,bit);bag(f'{Y}/{ad}_{bit}.onnx',kay,ad)
 n=60
 D.kur(4101);v=T.load_dinov3('ck/dino.safetensors',dtype=f);L=len(v.blocks);x=torch.randn(1,3,1024,1024)

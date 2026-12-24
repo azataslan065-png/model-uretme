@@ -1,7 +1,7 @@
 # Gemini canlı takip
-Son yazı: **24.12 04:12** · sürüm `8c473a6` · gemini-3.8-flash · sürüyor, sayfayı yenile
+Son yazı: **24.12 04:14** · sürüm `8c473a6` · gemini-3.8-flash · sürüyor, sayfayı yenile
 
-Gemini bu turda 29 hareket ve 2 oyun denemesi yaptı. **8 kusur açık, 5 kusur düzelmiş.**
+Gemini bu turda 32 hareket ve 4 oyun denemesi yaptı. **9 kusur açık, 5 kusur düzelmiş.**
 
 ## Bu turda bulduğu kusurlar
 - 🔴 **Kadın şövalye · Kılıç sallama:** Kılıç sallama hareketinde karakterin avuçlarında kılıç modeli bulunmuyor; tüm karelerde boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0402/g15.jpg)
@@ -9,6 +9,7 @@ Gemini bu turda 29 hareket ve 2 oyun denemesi yaptı. **8 kusur açık, 5 kusur 
 - 🔴 **Eski kırmızı traktör · Sürüş:** Sürüş sırasında arka tekerlek jant göbeğinin ortasından geçen dikey sabit kesik çizgi tüm karelerde jantı iki uyumsuz parçaya bölmeye devam ediyor. [görüntü](canli/20261224-0402/g23.jpg)
 - 🔴 **Kırmızı spor araba · Sürüş:** Tekerlek dönerken jant kolları dairesel rijit dönüş yapmak yerine esneyip bükülerek ve kalınlık değiştirerek biçimsel bozulmaya uğruyor. [görüntü](canli/20261224-0402/g24.jpg)
 - 🔴 **Süslü deve · Dörtnala:** Dörtnala hareketinde devenin ön bacakları kauçuk gibi bükülüp uzuyor; %75 karesinde gövde öne yığılırken ayak bilekleri gövde altına kırışık şekilde katlanıyor. [görüntü](canli/20261224-0402/g25.jpg)
+- 🔴 **Kaplan · Yürüme:** Yürüme sırasında ön ve arka bacaklar karın ve göğüs kafesiyle iç içe geçiyor; karın altından siyah/koyu renkli deforme doku parçaları ve fazladan uzuv görünümü sarkıyor. [görüntü](canli/20261224-0402/g31.jpg)
 - 🟠 **Kemerli ahşap kapı · Kapı açılır:** Ortada iki ayrı kulp ve dikey bölme bulunan çift kanatlı görünümlü kapı hâlâ iki ayrı kanat gibi açılmak yerine tek parça halinde sol menteşeden açılıyor. [görüntü](canli/20261224-0402/g5.jpg)
 - 🟠 **Taş çerçeveli eski pencere · Vitrin dönüşü:** Arkadan (%50) ve yandan (%25, %75) görünümlerde pencere boşluğunun iç duvar yüzeyi tek taraflı/yırtık görünüyor; koyu iç yüzey arkaya doğru taşarak boşluklar oluşturuyor. [görüntü](canli/20261224-0402/g6.jpg)
 - 🟡 **Askerî helikopter · Pervane dönüşü:** Ana pervane dönerken arka kuyruk pervanesi %0, %25, %50, %75 ve %100 karelerinin tümünde tamamen aynı açıda sabit duruyor, hiç dönmüyor. [görüntü](canli/20261224-0402/g22.jpg)
@@ -27,6 +28,12 @@ Gemini bu turda 29 hareket ve 2 oyun denemesi yaptı. **8 kusur açık, 5 kusur 
 - 🔴 **Kadın şövalye · Kılıç:** Kılıç hareketi oynatıldığında karakter elinde kılıç olmadan boş ellerle kılıç sallama animasyonu yapıyor. [görüntü](canli/20261224-0308/g32.jpg)
 
 ## Adım adım ne yaptı (en yeni üstte)
+  - ▶️ Boz ayı Yürüme · [görüntü](canli/20261224-0402/g36.jpg)
+  - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-0402/g35.jpg)
+  - ▶️ Fil Koşu · [görüntü](canli/20261224-0402/g34.jpg)
+  - 🎮 Kükreyen T-Rex  · [görüntü](canli/20261224-0402/g33.jpg)
+  - 🎮 Velociraptor  · [görüntü](canli/20261224-0402/g32.jpg)
+- **04:13** Kaplan yürüme hareketinde (g31) gövdenin altından sarkan bozuk bacak/doku parçaları ve bacakların karın içine katlanarak deforme olduğu gözlendi. Dinozor oyun modlarında BAK düğmesini sağa sürükleyerek zeminin kaybolup kaybolmadığını sınıyorum; ayrıca Fil koşusunu, Kaplan yürümesini farklı açıdan ve Boz ayı yürümesini denetliyorum.
   - ▶️ Kaplan Yürüme · [görüntü](canli/20261224-0402/g31.jpg)
   - ▶️ Kambur balina Yüzme · [görüntü](canli/20261224-0402/g30.jpg)
   - ▶️ Fil Bekleme · [görüntü](canli/20261224-0402/g29.jpg)

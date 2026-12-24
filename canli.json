@@ -152,6 +152,15 @@
    "goruntu": "g25",
    "durum": "acik",
    "yol": "canli/20261224-0402/g25.jpg"
+  },
+  {
+   "model": "Kaplan",
+   "hareket": "Yürüme",
+   "kusur": "Yürüme sırasında ön ve arka bacaklar karın ve göğüs kafesiyle iç içe geçiyor; karın altından siyah/koyu renkli deforme doku parçaları ve fazladan uzuv görünümü sarkıyor.",
+   "onem": "yuksek",
+   "goruntu": "g31",
+   "durum": "acik",
+   "yol": "canli/20261224-0402/g31.jpg"
   }
  ],
  "sha": "8c473a6"

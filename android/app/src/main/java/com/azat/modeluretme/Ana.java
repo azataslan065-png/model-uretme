@@ -156,8 +156,10 @@ public class Ana extends Activity {
     }
 
     @Override public void onBackPressed() { if (w != null && w.canGoBack()) w.goBack(); else finish(); }
-    @Override protected void onPause() { super.onPause(); if (w != null) w.onPause(); }
-    @Override protected void onResume() { super.onResume(); if (w != null) w.onResume(); Magaza.denetle(this); }
+    /* izin penceresi öndeyken sayfa durmasın: yalnız ekrandan tamamen çıkınca duraklar */
+    @Override protected void onStop() { super.onStop(); if (w != null) w.onPause(); }
+    @Override protected void onStart() { super.onStart(); if (w != null) w.onResume(); }
+    @Override protected void onResume() { super.onResume(); Magaza.denetle(this); }
     @Override public void onTrimMemory(int s) { super.onTrimMemory(s); if (motor != null && s >= TRIM_MEMORY_BACKGROUND) motor.hafifle(); }
     @Override protected void onDestroy() { if (motor != null) motor.kapat(); if (motor2 != null) motor2.kapat(); if (w != null) w.destroy(); super.onDestroy(); }
 }

@@ -1,0 +1,291 @@
+{
+ "sartlar": [
+  {
+   "sart": "Mixamo tüm hareketlerini yükleme ve ilgili nesneye ekleme",
+   "durum": "gecti",
+   "kanit": "5_cubuk_hareket_ayari_indirme_secenekleri.txt dosyasında '@cmu-60_01' kütüphane ekleme testi geçti; 0_ekranlar_1.jpg görüntüsünde Mixamo dosya yükleme (FBX, DAE, GLB, BVH, ZIP) alanı mevcut."
+  },
+  {
+   "sart": "Canlı ve cansız nesne kafası, yüzü ve oynar parçalarının tespiti ve çizimi",
+   "durum": "gecti",
+   "kanit": "9_fotograftan_dolapta_kapi_cekmece_bulma.txt (c_dolap1'de 4 çekmece, c_dolap2'de 1 kapı bulundu) ve 1_tanima_ve_hareket.txt çıktısı."
+  },
+  {
+   "sart": "Arayüz yeniden tasarımı: Açılır kapanır menü ve dikey kaydırmada çubukların bozulmaması",
+   "durum": "gecti",
+   "kanit": "0_ekranlar_0.jpg, 0_ekranlar_1.jpg görselleri ve 5_cubuk_hareket_ayari_indirme_secenekleri.txt içindeki 'dikey kaydırmada ayar değişmez' testi."
+  },
+  {
+   "sart": "Hareketler için hız ayarı ve Mixamo indirme seçenekleri (FBX, GLB, OBJ, STL, USDZ)",
+   "durum": "gecti",
+   "kanit": "5_cubuk_hareket_ayari_indirme_secenekleri.txt dosyasında 'hız 2x' ve 3_kaydet_ac_tur_degistir_disa_aktar.txt içinde tüm biçimlerin dışa aktarım çıktıları."
+  },
+  {
+   "sart": "Canlı ve cansız nesneler için daha fazla hazır ve detaylı model ekleme",
+   "durum": "gecti",
+   "kanit": "5c_durus_ve_yon_olcumu.txt 'bakılan model: 577' ve 9c_yazi_ve_kutuphane_hareketleri.txt çıktıları."
+  },
+  {
+   "sart": "Duruş ve yön simetrisi: canlının başı, gövdesi ve kuyruğu eksene paralel olmalı, yana dönük olmamalı",
+   "durum": "kaldi",
+   "kanit": "5c_durus_ve_yon_olcumu.txt içinde 'Özgürlük Heykeli gövde 48° yana dönük', 'Fok heykeli gövde 9° yana dönük', 'Çiçekli taç gövde -81° yana dönük' şüpheli kayıtları."
+  },
+  {
+   "sart": "Oyun denemesi: Nesnelere uygun işlevsel butonlar olmalı, Fırlat butonu olmamalı",
+   "durum": "gecti",
+   "kanit": "6_nesne_denemesi_0.jpg, 6_nesne_denemesi_1.jpg ve 4_godot.txt çıktıları; 'Fırlat' düğmesi kaldırılmış, nesneye özel kılıç savurma, top şutlama, bardak doldurma eklenmiş."
+  },
+  {
+   "sart": "Fil ve diğer canlıların yürüme, koşma, duruş ve zıplamama davranış uyarlamaları",
+   "durum": "gecti",
+   "kanit": "5b_yuruyus_ve_fil_testi.txt içinde Fil yürüme süresi 1.9s, zıplama kaldırılmış; turler.js kodunda 'ziplamaz' ve 'DORT' hareket parametreleri güncellenmiş."
+  }
+ ],
+ "goruntuler": [
+  {
+   "ad": "aslan6",
+   "puan": 60,
+   "kusur": "Gövde arka kısmında belirgin bulanıklık ve yele dokusunda yapay erime var."
+  },
+  {
+   "ad": "c_araba2",
+   "puan": 75,
+   "kusur": "Arka bagaj ve tavan dokusunda hafif eğilme mevcut."
+  },
+  {
+   "ad": "c_canta1",
+   "puan": 85,
+   "kusur": "Yan profilden bakıldığında derinlik az, askı birleşim yerleri hafif düzleşmiş."
+  },
+  {
+   "ad": "c_dolap1",
+   "puan": 90,
+   "kusur": "Çekmeceler açıldığında iç kısım dokusunda hafif boşluk görünüyor."
+  },
+  {
+   "ad": "c_dolap2",
+   "puan": 80,
+   "kusur": "Yan yüzey ahşap kaplamasında bulanıklık ve doku kayması var."
+  },
+  {
+   "ad": "c_firin1",
+   "puan": 70,
+   "kusur": "Arka ve üst yüzeyde küp formu deforme olmuş, erimiş örtü görünümü var."
+  },
+  {
+   "ad": "c_gramofon1",
+   "puan": 80,
+   "kusur": "Boru arka kısmında doku erimesi ve hafif eğilme mevcut."
+  },
+  {
+   "ad": "c_kapi2",
+   "puan": 90,
+   "kusur": "Profil açısında kasanın arka derinliği fotoğrafa göre biraz ince."
+  },
+  {
+   "ad": "c_koltuk1",
+   "puan": 85,
+   "kusur": "Arka bacak birleşim yerinde hafif doku kayması var."
+  },
+  {
+   "ad": "c_lamba1",
+   "puan": 85,
+   "kusur": "Cam deseninde ve alt taban çevresinde hafif doku bulanıklığı var."
+  },
+  {
+   "ad": "c_tac2",
+   "puan": 90,
+   "kusur": "Alt halka iç kısmında siyah leke ve doku birleşme izi var."
+  },
+  {
+   "ad": "c_telefon1",
+   "puan": 70,
+   "kusur": "Ahize ve gövde arka kısmında belirgin biçim erimesi ve kararma var."
+  },
+  {
+   "ad": "fincan",
+   "puan": 65,
+   "kusur": "Taban kısmında konileşme ve tabak altında belirgin bükülme var."
+  },
+  {
+   "ad": "golfA",
+   "puan": 85,
+   "kusur": "Tavan açısında hafif bulanıklık var."
+  },
+  {
+   "ad": "heli6",
+   "puan": 85,
+   "kusur": "Pervane uçlarında incelme ve kuyrukta hafif eğilme var."
+  },
+  {
+   "ad": "insan4",
+   "puan": 90,
+   "kusur": "Modelin kafasındaki asma halkası orijinal fotoğraftaki gibi modele yapışık çıkmış."
+  },
+  {
+   "ad": "kamyon2",
+   "puan": 75,
+   "kusur": "Dorse arka kısmında bükülme ve kapak dokusunda kayma var."
+  },
+  {
+   "ad": "kopek3",
+   "puan": 85,
+   "kusur": "Arka bacak iç tarafında doku örtüşme eksikliği var."
+  },
+  {
+   "ad": "minibus5",
+   "puan": 70,
+   "kusur": "Arka tekerlek eksik (fotoğrafta kesik) ve arka gövde altı içe çökmüş."
+  },
+  {
+   "ad": "otobus4",
+   "puan": 70,
+   "kusur": "Sağ taraf tekerlekleri eksik (fotoğrafta yok) ve arka açıda zemin lekesi var."
+  },
+  {
+   "ad": "rex4",
+   "puan": 80,
+   "kusur": "Ayak altındaki stant kaidesi modelle bütünleşmiş, doku erimesi var."
+  },
+  {
+   "ad": "taze_robot",
+   "puan": 80,
+   "kusur": "Kafada renk lekesi ve kollarda hafif biçim erimesi var."
+  },
+  {
+   "ad": "taze_tank",
+   "puan": 85,
+   "kusur": "Palet ön ucunda ve namlu hizasında doku bükülmesi var."
+  },
+  {
+   "ad": "trex35",
+   "puan": 75,
+   "kusur": "Kafa yan kısmında kararma ve gövde altında doku boşluğu var."
+  },
+  {
+   "ad": "ucak3",
+   "puan": 85,
+   "kusur": "Gövde altı motor yuvalarında hafif bulanıklık var."
+  },
+  {
+   "ad": "yeni_motor_aslan6",
+   "puan": 70,
+   "kusur": "Yan açı geçişlerinde gövde hatları küt ve arka bacaklar donuk."
+  },
+  {
+   "ad": "yeni_motor_c_canta1",
+   "puan": 90,
+   "kusur": "Alt taban kenarında hafif siyah gölge lekesi var."
+  },
+  {
+   "ad": "yeni_motor_c_dolap2",
+   "puan": 85,
+   "kusur": "Arka yüzey görünümünde ahşap dokusu düzleşmiş."
+  },
+  {
+   "ad": "yeni_motor_c_firin1",
+   "puan": 75,
+   "kusur": "Arka ve yan panellerde kutu formu eğrilmiş ve bulanık."
+  },
+  {
+   "ad": "yeni_motor_c_gramofon1",
+   "puan": 85,
+   "kusur": "Ses borusu birleşim yerinde hafif beyaz renk kayması var."
+  },
+  {
+   "ad": "yeni_motor_c_kapi2",
+   "puan": 95,
+   "kusur": "Arka yüz dokusu ön yüze göre biraz daha soluk."
+  },
+  {
+   "ad": "yeni_motor_c_koltuk1",
+   "puan": 90,
+   "kusur": "Minder altı ahşap birleşiminde küçük lekelenme var."
+  },
+  {
+   "ad": "yeni_motor_c_lamba1",
+   "puan": 90,
+   "kusur": "Üst tepe halkasında doku incelmesi var."
+  },
+  {
+   "ad": "yeni_motor_c_tac2",
+   "puan": 95,
+   "kusur": "İç kadife alanında hafif gölgeleme lekesi var."
+  },
+  {
+   "ad": "yeni_motor_c_telefon1",
+   "puan": 75,
+   "kusur": "Arka ve 270° açısında belirgin erime ve kararma mevcut."
+  },
+  {
+   "ad": "yeni_motor_fincan",
+   "puan": 75,
+   "kusur": "Fincan altlığı tabağında hafif eğiklik ve kaşık formunda erime var."
+  },
+  {
+   "ad": "yeni_motor_golfA",
+   "puan": 90,
+   "kusur": "Arka tampon alt kısmında kararma var."
+  },
+  {
+   "ad": "yeni_motor_heli6",
+   "puan": 90,
+   "kusur": "Pervane kanat kalınlığında hafif tutarsızlık var."
+  },
+  {
+   "ad": "yeni_motor_insan4",
+   "puan": 95,
+   "kusur": "Kafadaki askı ipi parçası model üzerine yapışık."
+  },
+  {
+   "ad": "yeni_motor_kamyon2",
+   "puan": 80,
+   "kusur": "Dorse altı tekerlek hizasında kararma lekesi var."
+  },
+  {
+   "ad": "yeni_motor_kopek3",
+   "puan": 90,
+   "kusur": "Duruş açısında arka sağ bacak hafif içe dönük."
+  },
+  {
+   "ad": "yeni_motor_minibus5",
+   "puan": 75,
+   "kusur": "Arka kesik teker lekeli ve gövde altı arka kısım deforme."
+  },
+  {
+   "ad": "yeni_motor_otobus4",
+   "puan": 75,
+   "kusur": "270° açısında zemin gölge lekesi ve arka köşe bükülmesi var."
+  },
+  {
+   "ad": "yeni_motor_rex4",
+   "puan": 85,
+   "kusur": "Alt kaide pürüzü duruşu hafif eğiyor."
+  },
+  {
+   "ad": "yeni_motor_trex35",
+   "puan": 80,
+   "kusur": "Kuyruk birleşiminde doku kararması mevcut."
+  },
+  {
+   "ad": "yeni_motor_ucak3",
+   "puan": 90,
+   "kusur": "İniş takımlarında doku birleşimi hafif bulanık."
+  }
+ ],
+ "ek_bulgular": [
+  {
+   "onem": "yuksek",
+   "bulgu": "En kötü 10 model listesi (görüntü puanları ve biçim kusurlarına göre): 1. aslan6 (60) 2. fincan (65) 3. c_firin1 (70) 4. c_telefon1 (70) 5. minibus5 (70) 6. otobus4 (70) 7. kamyon2 (75) 8. trex35 (75) 9. yeni_motor_c_firin1 (75) 10. yeni_motor_c_telefon1 (75).",
+   "kanit": "Görüntü analiz puanları ve 5c_durus_ve_yon_olcumu.txt şüpheli verileri."
+  },
+  {
+   "onem": "orta",
+   "bulgu": "5c simetri ve duruş ölçümünde 75 adedinin şüpheli duruşta/dönük veya çoklu parça halinde olduğu tespit edildi.",
+   "kanit": "5c_durus_ve_yon_olcumu.txt dosyası (Özgürlük Heykeli 48°, Çiçekli taç -81°, Mermer büst 27° dönük)."
+  }
+ ],
+ "ozet": "Yazılım denetimi tamamlandı. Mixamo hareket yükleme desteği, hız ayarları, dışa aktarım seçenekleri, arayüzün yeni tasarımı ve canlı/cansız özel hareket davranışları (Fil, Kaplumbağa, araç ve kapı/dolap açılma animasyonları) başarıyla uygulanmıştır. Ancak 5c duruş ölçümünde bazı heykel ve eşya modellerinin simetrik durmadığı ve aksa açılı durduğu tespit edilmiştir.",
+ "model": "gemini-3.6-flash",
+ "jeton": 181982
+}

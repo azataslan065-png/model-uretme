@@ -432,3 +432,14 @@ En kötü 10 model: 1) fincan (Hızlı, 1/10) yan yatık/erimiş. 2) taze_tank (
 EN KÖTÜ 10 MODEL: 1) taze_araba (2 araba kaynaşmış, teker:0) 2) taze_gitar (yumurta gibi bozuk, et:'') 3) taze_kedi (yüz/saç tamamen erimiş) 4) yeni_motor_c_telefon1 (ahize yok, ağızlık havada kopuk) 5) yeni_motor_aslan6 (yüz yana sünmüş, bacak havada) 6) yeni_motor_otobus4 (altta asfalt levhası, gövde bükük, teker:0) 7) aslan6 (hızlıda kağıt gibi ince) 8) taze_ordek (karında delik, hayalet yüz) 9) yeni_motor_kamyon2 (alt erimiş, yazı ters, şasi eğik) 10) yeni_motor_minibus5 (alt siyah çamur gibi erimiş, teker:0). GENEL SONUÇ: Arayüz, çubuk koruması, Mixamo/indirme seçenekleri, 577 hazır model, filin arka bacak yürüyüşü ve Fırlat'ın kaldırılması iyi durumda. Ancak hem Yüksek hem Hızlı fotoğraf motorları (özellikle taze_* fotoğraflarında) hâlâ ciddi erime, delik, kopuk parça, ters yazı ve yön sorunları üretiyor. Ayrıca 1b_yeni_motor'da sürekli 404 konsol hatası var ve 5_durus_04'te Kobra (2 ayrı heykel), Fok, Kedi heykeli, Mermer büst ile 5_durus_00'da Tilki/Öfkeli boğa yön/bütünlük kusurları mevcut. Bu hâliyle fotoğraf motoru ve bazı modeller onaydan KALDI.
 
 [Ayrıntılı rapor ve görüntüler](20261225-1952-cfe36a2)
+
+
+---
+
+## 🔵 Gemini denetledi · 25.12 23:06
+
+**7 geçti, 1 kaldı, 0 bakılamadı**
+
+Yazılım denetimi tamamlandı. Mixamo hareket yükleme desteği, hız ayarları, dışa aktarım seçenekleri, arayüzün yeni tasarımı ve canlı/cansız özel hareket davranışları (Fil, Kaplumbağa, araç ve kapı/dolap açılma animasyonları) başarıyla uygulanmıştır. Ancak 5c duruş ölçümünde bazı heykel ve eşya modellerinin simetrik durmadığı ve aksa açılı durduğu tespit edilmiştir.
+
+[Ayrıntılı rapor ve görüntüler](20261225-2306-d682c8c)

@@ -1,0 +1,16 @@
+# Geliştirme aracı: 8192 noktalı, az bellek isteyen nokta çözücü çizgesi. "veri-nokta" dalına koyar. Yayın yapmaz.
+name: Motor2 nokta
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  aktar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q safetensors pillow tqdm numpy onnx onnxruntime onnxscript onnx-ir
+          git clone -q --depth 1 https://github.com/VAST-AI-Research/TripoSplat ts; mkdir -p ck eski; H=https://huggingface.co/VAST-AI/TripoSplat/resolve/main; curl -sfL --retry 5 --retry-all-errors -o ck/dec.safetensors $H/vae/triposplat_vae_decoder_fp16.safetensors
+          R=https://github.com/${{ github.repository }}/releases/download/motor-2; for u in onnx onnx.data; do curl -sfL --retry 5 -o eski/nokta_8.$u $R/nokta_8.$u; done
+          set -o pipefail; PYTHONPATH=kaynak/tools/lab/motor2:ts python -u kaynak/tools/lab/motor2/hazirla10.py 2>&1 | grep -v "INFO\|Warning"; ls -la son9
+          mkdir /tmp/v; cp son9/nokta*.onnx /tmp/v; cd /tmp/v; git init -q; git config user.name lab; git config user.email lab@users.noreply.github.com; git add -A; git commit -qm Nokta; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/veri-nokta

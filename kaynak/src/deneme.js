@@ -1,6 +1,7 @@
 // Oyunda her cansız nesnenin kendi denemesi: nesnenin adı ve türünden hangi kullanım sınanacak
 const sd=a=>a.toLocaleLowerCase('tr').replace(/[ıçğöşüâî]/g,c=>'icgosuai'['ıçğöşüâî'.indexOf(c)]);
 const S=[
+ ['satranc',/satranç takımı/],
  ['zar',/\bzar\b/],['basket',/basketbol potası|\bpota\b/],["dart",/dart tahtası/],
  ['incele',/heykel|büst|iskelet|örtülü araba|oturan kedi|pelüş|ayıcık|oyuncak|matruşka|bebek|kar küresi|langırt|satranç|ringi/],
  ['savur',/beyzbol sopası|tenis raketi|raket\b/],['kalkan',/kalkan/],

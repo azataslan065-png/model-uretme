@@ -394,9 +394,10 @@ func _model() -> void:
 				dn._yuzler(ic, l)
 				var nk := PackedVector3Array()
 				for m in l:
-					for v in (m as MeshInstance3D).mesh.get_faces():
-						if nk.size() < 6000:
-							nk.append(v * o + tas.position - Vector3(0, yuk / 2, 0))
+					# kabuk bütün köşelerden çıkarılır; bir bölümü alınırsa nesne yere gömülür
+					var kb: ConvexPolygonShape3D = (m as MeshInstance3D).mesh.create_convex_shape(true, false)
+					for v in kb.points:
+						nk.append(v * o + tas.position - Vector3(0, yuk / 2, 0))
 				var cv := ConvexPolygonShape3D.new()
 				cv.points = nk
 				sk.shape = cv

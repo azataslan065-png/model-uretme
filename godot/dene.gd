@@ -66,7 +66,9 @@ func kur() -> void:
 			a.kam_yaw = 0.0
 			_kale()
 		"zar":
-			pass
+			a.kam_uz *= 1.35
+		"satranc":
+			_satranc_kur()
 		"savur", "yay", "kalkan":
 			a.kam_yaw = PI - 0.45
 			a.yon = 0.0
@@ -416,12 +418,22 @@ func _sap() -> void:
 	pv = Node3D.new()
 	g.add_child(pv)
 	a.kap.reparent(pv, false)
+	# yassı yüzü bakana dönsün: ince kenarından bakınca kılıç görünmez
+	var ince := Vector3.ZERO
+	var enk := 1e9
+	for i in 3:
+		if i != e and [a.eni, a.yuk, a.boy][i] < enk:
+			enk = [a.eni, a.yuk, a.boy][i]
+			ince = Vector3.ZERO
+			ince[i] = 1.0
+	ince = R * ince
+	R = Basis(Vector3.UP, 0.35 - atan2(ince.x, ince.z)) * R
 	a.kap.transform = Transform3D(R, -(R * sap))
 	pv.position = Vector3(0, 0.75, 0)
 	a.yuk = uz + 0.5
 	a.boy = min(a.boy, uz * 0.4) if e == 2 else a.boy
 	a.eni = min(a.eni, uz * 0.4) if e == 0 else a.eni
-	a.kam_uz = uz * 1.6 + 2.6
+	a.kam_uz = uz * 1.35 + 1.7
 	for c in g.get_children():
 		if c is CollisionShape3D:
 			c.queue_free()
@@ -527,6 +539,7 @@ func arayuz() -> float:
 		"zar": [["d:zar", "Zar at"]],
 		"basket": [["d:at", "Basket at"], ["d:sil", "Topları topla"]],
 		"dart": [["d:at", "Ok at"], ["d:sil", "Okları topla"]],
+		"satranc": [["d:hamle", "Hamle yap"], ["d:bastan", "Baştan diz"], ["d:cevir", "Kendi dönsün"]],
 		"savur": [["d:savur", "Savur"], ["d:vur", "Yukarıdan vur"], ["d:diz", "Kutuları diz"]],
 		"yay": [["d:ok", "Ok at"], ["d:diz", "Kutuları diz"]],
 		"kalkan": [["d:gelen", "Top gelsin"], ["d:sil", "Topları topla"]],
@@ -690,6 +703,10 @@ func bas_(t: String) -> void:
 			_ag_carpma()
 		"sil":
 			_temizle()
+		"hamle":
+			_hamle()
+		"bastan":
+			_satranc_diz()
 		"tak":
 			takili_h = 1.0 - takili_h
 		"cevir":
@@ -855,6 +872,10 @@ func adim(dt: float) -> void:
 			g.position = g.position.limit_length(45.0) if g.position.y == 0 else g.position
 	if tip == "ayak":
 		_ayak(dt)
+	if tip == "satranc":
+		if donuyor:
+			g.rotation.y += dt * 0.5
+		_satranc(dt)
 	if tip == "incele":
 		kaldir = move_toward(kaldir, kaldir_h, dt * 1.6)
 		var k := smoothstep(0.0, 1.0, kaldir)
@@ -992,3 +1013,98 @@ func kamera(_dt: float) -> bool:
 		return true
 	a.kam.fov = 55
 	return false
+
+# ---- satranç: taşlar ayrı parçadır, her basışta sıradaki hamle oynanır ----
+const HAMLE := ["e2e4", "e7e5", "f1c4", "b8c6", "d1h5", "g8f6", "h5f7"]
+var kare_b := 0.0
+var sah_yon := 1.0
+var taslar := {}             # kare adı -> taş
+var ilk := []                # [taş, kare, ilk yeri]
+var oynayan := []            # [taş, nereden, nereye, geçen süre, yükseklik]
+var ham := 0
+func _yer(k: String) -> Vector3:
+	return Vector3(sah_yon * (k.unicode_at(0) - 97 - 3.5) * kare_b, 0, (k.unicode_at(1) - 49 - 3.5) * kare_b)
+
+func _satranc_kur() -> void:
+	var l := []
+	_yuzler(a.kap, l)
+	if l.size() < 33:
+		tip = "incele"
+		return
+	kare_b = a.eni * 0.1047
+	a.kam_uz = a.eni * 2.7 + 0.8
+	a.kam_pit = 0.72
+	a.kam_yaw = PI - 0.35
+	var tepe := 0.0
+	var t := []
+	for m in l:
+		var b: AABB = (m as MeshInstance3D).get_aabb()
+		var d: Transform3D = g.global_transform.affine_inverse() * (m as MeshInstance3D).global_transform if (m as Node).is_inside_tree() else _yerel(m)
+		b = d * b
+		if b.size.x > a.eni * 0.5:
+			continue
+		var c := b.get_center()
+		t.append([m, c, d])
+		if c.z < 0 and b.end.y > tepe:      # beyaz şah: en uzun taş
+			tepe = b.end.y
+			sah_yon = sign(c.x)
+	for q in t:
+		var c: Vector3 = q[1]
+		var k := char(97 + clampi(roundi(sah_yon * c.x / kare_b + 3.5), 0, 7)) + char(49 + clampi(roundi(c.z / kare_b + 3.5), 0, 7))
+		# taş, kendi karesinin ortasından oynasın diye bir düğüme bağlanır
+		var n := Node3D.new()
+		g.add_child(n)
+		n.position = Vector3(c.x, 0, c.z)
+		(q[0] as Node).get_parent().remove_child(q[0])
+		n.add_child(q[0])
+		(q[0] as MeshInstance3D).transform = Transform3D(Basis.IDENTITY, -n.position) * (q[2] as Transform3D)
+		ilk.append([n, k, n.position])
+	_satranc_diz()
+
+func _yerel(m: Node3D) -> Transform3D:
+	var d := m.transform
+	var u := m.get_parent()
+	while u and u != g:
+		d = (u as Node3D).transform * d
+		u = u.get_parent()
+	return d
+
+func _satranc_diz() -> void:
+	oynayan.clear()
+	taslar.clear()
+	ham = 0
+	for q in ilk:
+		(q[0] as Node3D).position = q[2]
+		(q[0] as Node3D).rotation = Vector3.ZERO
+		taslar[q[1]] = q[0]
+
+func _hamle() -> void:
+	if oynayan.size():
+		return
+	if ham >= HAMLE.size():
+		_satranc_diz()
+		return
+	var h: String = HAMLE[ham]
+	var n := h.substr(0, 2)
+	var v := h.substr(2, 2)
+	if not taslar.has(n):
+		return
+	if taslar.has(v):            # alınan taş tahtanın kenarına konur
+		oynayan.append([taslar[v], taslar[v].position, Vector3(-sah_yon * kare_b * 4.35, 0, kare_b * 2.5), -0.35, 1.6])
+	oynayan.append([taslar[n], taslar[n].position, _yer(v), 0.0, 1.9 if absi(n.unicode_at(0) - v.unicode_at(0)) == 1 and n.unicode_at(1) in [49, 56] else 0.9])
+	taslar[v] = taslar[n]
+	taslar.erase(n)
+	ham += 1
+
+func _satranc(dt: float) -> void:
+	for q in oynayan.duplicate():
+		q[3] += dt / 0.7
+		var s := smoothstep(0.0, 1.0, float(q[3]))
+		(q[0] as Node3D).position = (q[1] as Vector3).lerp(q[2], s) + Vector3.UP * sin(s * PI) * kare_b * float(q[4])
+		if q[3] >= 1.0:
+			oynayan.erase(q)
+			_cal(420, 0.1, "vurma")
+	if ham >= HAMLE.size() and oynayan.is_empty() and taslar.has("e8"):      # mat: siyah şah devrilir
+		var k: Node3D = taslar["e8"]
+		k.rotation.x = move_toward(k.rotation.x, -PI / 2, dt * 2.4)
+		k.position.y = a.yuk * 0.24 * smoothstep(0.0, 1.0, -k.rotation.x / (PI / 2))

@@ -1,0 +1,493 @@
+{
+ "egitar": {
+  "hata": null,
+  "tur": "esya",
+  "etiket": "gitar",
+  "tani": {
+   "p": 1,
+   "ilk": [
+    [
+     "gitar",
+     1
+    ],
+    [
+     "çizme",
+     0
+    ],
+    [
+     "taş",
+     0
+    ]
+   ],
+   "sag": -0.9,
+   "kam": 1.7
+  },
+  "rig": "ozel",
+  "kemik": 1,
+  "kemikler": [
+   "kok"
+  ],
+  "motor": {
+   "uyum": 0.8166904422253923,
+   "foto": true,
+   "son": [
+    382.3999999999942,
+    5817.5,
+    0,
+    1292.199999999997
+   ],
+   "akis": [
+    0.37,
+    0.38,
+    0.57
+   ]
+  },
+  "nokta": {
+   "yo": 3.9618974020271285,
+   "pi": 0.2530727415391778,
+   "puan": 0.5969630486456272,
+   "n": 262144,
+   "ic": 70,
+   "zemin": 0,
+   "dis": 0.0028
+  },
+  "sure": 21829,
+  "hareketler": [
+   "Vitrin dönüşü"
+  ]
+ },
+ "flamingo": {
+  "hata": null,
+  "tur": "kus",
+  "etiket": "flamingo",
+  "tani": {
+   "p": 0.99,
+   "ilk": [
+    [
+     "flamingo",
+     0.99
+    ],
+    [
+     "kaz",
+     0.01
+    ],
+    [
+     "kuş",
+     0
+    ]
+   ],
+   "sag": 0.1,
+   "kam": -2.3
+  },
+  "rig": "kus",
+  "kemik": 21,
+  "kemikler": [
+   "Kok",
+   "govde",
+   "boyun",
+   "bas",
+   "gaga",
+   "kuyruk_1",
+   "kuyruk_uc",
+   "kanat_1_l",
+   "kanat_2_l",
+   "kanat_3_l",
+   "kanat_uc_l",
+   "but_l",
+   "bilek_l",
+   "pence_l",
+   "kanat_1_r",
+   "kanat_2_r",
+   "kanat_3_r",
+   "kanat_uc_r",
+   "but_r",
+   "bilek_r",
+   "pence_r"
+  ],
+  "motor": {
+   "uyum": 0.9247566429886872,
+   "foto": true,
+   "kd": [
+    9,
+    0.47,
+    0.32
+   ],
+   "son": [
+    1773.5,
+    27055.899999999994,
+    0,
+    2008
+   ],
+   "akis": [
+    0.06,
+    0.35,
+    0.49
+   ]
+  },
+  "nokta": {
+   "yo": -0.5251920276841694,
+   "pi": 0.05193457581749196,
+   "puan": 0.6909552907609983,
+   "n": 262144,
+   "ic": 166380,
+   "zemin": 0,
+   "dis": 0.0089
+  },
+  "sure": 44188,
+  "hareketler": [
+   "Bekleme",
+   "Kanat çırpma",
+   "Yürüme",
+   "Gagalama"
+  ]
+ },
+ "futbolcu3": {
+  "hata": null,
+  "tur": "insan",
+  "etiket": "insan",
+  "tani": {
+   "p": 0.89,
+   "ilk": [
+    [
+     "top",
+     0.89
+    ],
+    [
+     "insan",
+     0.09
+    ],
+    [
+     "aksiyon figürü",
+     0.01
+    ]
+   ],
+   "sag": -2.8,
+   "kam": -4.3
+  },
+  "rig": "human",
+  "kemik": 67,
+  "kemikler": [
+   "Armature",
+   "root",
+   "pelvis",
+   "spine_01",
+   "spine_02",
+   "spine_03",
+   "clavicle_l",
+   "upperarm_l",
+   "lowerarm_l",
+   "hand_l",
+   "index_01_l",
+   "index_02_l",
+   "index_03_l",
+   "index_04_leaf_l",
+   "middle_01_l",
+   "middle_02_l",
+   "middle_03_l",
+   "middle_04_leaf_l",
+   "pinky_01_l",
+   "pinky_02_l",
+   "pinky_03_l",
+   "pinky_04_leaf_l",
+   "ring_01_l",
+   "ring_02_l",
+   "ring_03_l",
+   "ring_04_leaf_l",
+   "thumb_01_l",
+   "thumb_02_l",
+   "thumb_03_l",
+   "thumb_04_leaf_l",
+   "clavicle_r",
+   "upperarm_r",
+   "lowerarm_r",
+   "hand_r",
+   "index_01_r",
+   "index_02_r",
+   "index_03_r",
+   "index_04_leaf_r",
+   "middle_01_r",
+   "middle_02_r",
+   "middle_03_r",
+   "middle_04_leaf_r",
+   "pinky_01_r",
+   "pinky_02_r",
+   "pinky_03_r",
+   "pinky_04_leaf_r",
+   "ring_01_r",
+   "ring_02_r",
+   "ring_03_r",
+   "ring_04_leaf_r",
+   "thumb_01_r",
+   "thumb_02_r",
+   "thumb_03_r",
+   "thumb_04_leaf_r",
+   "neck_01",
+   "head",
+   "head_leaf",
+   "thigh_l",
+   "calf_l",
+   "foot_l",
+   "ball_l",
+   "ball_leaf_l",
+   "thigh_r",
+   "calf_r",
+   "foot_r",
+   "ball_r",
+   "ball_leaf_r"
+  ],
+  "motor": {
+   "uyum": 0.8666802776643528,
+   "foto": true,
+   "son": [
+    472.5,
+    7316.5,
+    0,
+    1294.7000000000116
+   ],
+   "akis": [
+    0.3,
+    0.6,
+    0.82
+   ]
+  },
+  "nokta": {
+   "yo": -0.09683750650450569,
+   "pi": 0.8611640474162029,
+   "puan": 0.6337972096967888,
+   "n": 262144,
+   "ic": 16385,
+   "zemin": 0,
+   "dis": 0
+  },
+  "sure": 25605,
+  "hareketler": [
+   "Bekleme",
+   "Yürüme",
+   "Koşu",
+   "Depar",
+   "Zıplama",
+   "Düşme",
+   "Oturma",
+   "Kalkma",
+   "Saldırı",
+   "Blok",
+   "Ölme",
+   "Dans",
+   "El sallama",
+   "Dönme",
+   "Yerden alma",
+   "İtme",
+   "Çekme",
+   "Oturarak bekleme",
+   "Tekme",
+   "Alkış",
+   "Zafer",
+   "Konuşma",
+   "Çömelerek yürüme"
+  ]
+ },
+ "itfaiye": {
+  "hata": null,
+  "tur": "araba",
+  "etiket": "itfaiye aracı",
+  "tani": {
+   "p": 1,
+   "ilk": [
+    [
+     "itfaiye aracı",
+     1
+    ],
+    [
+     "ambulans",
+     0
+    ],
+    [
+     "kamyon",
+     0
+    ]
+   ],
+   "sag": -2.6,
+   "kam": 0.6
+  },
+  "rig": "ozel",
+  "kemik": 9,
+  "kemikler": [
+   "kok",
+   "parca_1",
+   "parca_2",
+   "parca_3",
+   "parca_4",
+   "parca_5",
+   "parca_6",
+   "parca_7",
+   "parca_8"
+  ],
+  "teker": 8,
+  "motor": {
+   "uyum": 0.7380047840157591,
+   "foto": true,
+   "son": [
+    730.9000000000233,
+    50185.90000000002,
+    0,
+    1683.3000000000466
+   ],
+   "akis": [
+    0.18,
+    0.18,
+    0.46
+   ]
+  },
+  "nokta": {
+   "yo": -0.4411863393428647,
+   "pi": -0.27696029990437465,
+   "puan": 0.5171712073164498,
+   "n": 256617,
+   "ic": 12494,
+   "zemin": 0.037,
+   "dis": 0.0519
+  },
+  "sure": 68426,
+  "hareketler": [
+   "Sürüş",
+   "Geri gitme",
+   "Direksiyon",
+   "Motor titreşimi"
+  ]
+ },
+ "kartal2": {
+  "hata": null,
+  "tur": "kus",
+  "etiket": "kartal",
+  "tani": {
+   "p": 1,
+   "ilk": [
+    [
+     "kartal",
+     1
+    ],
+    [
+     "kuş",
+     0
+    ],
+    [
+     "tavuk",
+     0
+    ]
+   ],
+   "sag": -0.1,
+   "kam": -3.3
+  },
+  "rig": "kus",
+  "kemik": 21,
+  "kemikler": [
+   "Kok",
+   "govde",
+   "boyun",
+   "bas",
+   "gaga",
+   "kuyruk_1",
+   "kuyruk_uc",
+   "kanat_1_l",
+   "kanat_2_l",
+   "kanat_3_l",
+   "kanat_uc_l",
+   "but_l",
+   "bilek_l",
+   "pence_l",
+   "kanat_1_r",
+   "kanat_2_r",
+   "kanat_3_r",
+   "kanat_uc_r",
+   "but_r",
+   "bilek_r",
+   "pence_r"
+  ],
+  "motor": {
+   "uyum": 0.9383050113648663,
+   "foto": true,
+   "kd": [
+    -9,
+    0.82,
+    0.62
+   ],
+   "son": [
+    1618.3999999999069,
+    55167.90000000002,
+    0,
+    2331.5
+   ],
+   "akis": [
+    0.24,
+    0.4,
+    0.59
+   ]
+  },
+  "nokta": {
+   "yo": 0.6319483522857303,
+   "pi": -0.4963870785047421,
+   "puan": 0.764415482959272,
+   "n": 262144,
+   "ic": 164390,
+   "zemin": 0,
+   "dis": 0.0079
+  },
+  "sure": 74236,
+  "hareketler": [
+   "Bekleme",
+   "Kanat çırpma",
+   "Süzülme",
+   "Yürüme",
+   "Gagalama"
+  ]
+ },
+ "sehir2": {
+  "hata": null,
+  "tur": "tas",
+  "etiket": "sahne",
+  "tani": {
+   "p": 1,
+   "ilk": [
+    [
+     "sahne",
+     1
+    ]
+   ],
+   "sag": 0,
+   "kam": 0
+  },
+  "rig": "ozel",
+  "kemik": 1,
+  "kemikler": [
+   "kok"
+  ],
+  "motor": {
+   "uyum": 0.9455670501788649,
+   "foto": true,
+   "son": [
+    658,
+    18921.70000000007,
+    0,
+    1448.0999999999767
+   ],
+   "akis": [
+    0.02,
+    0.33,
+    0.58
+   ]
+  },
+  "nokta": {
+   "yo": -0.030777156764754118,
+   "pi": 0.3164314811052996,
+   "puan": 0.7212832388558079,
+   "n": 262144,
+   "ic": 35288,
+   "zemin": 0,
+   "dis": 0
+  },
+  "sure": 31359,
+  "hareketler": [
+   "Vitrin dönüşü"
+  ]
+ }
+}

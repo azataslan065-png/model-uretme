@@ -1,0 +1,50 @@
+{
+ "nesneler": [
+  {
+   "ozet": "GEMINI CEVAP VERMEDİ",
+   "kusurlar": [],
+   "ad": "futbolcu3",
+   "yazi": "topa vuran futbolcu",
+   "tur": "canli"
+  },
+  {
+   "ozet": "GEMINI CEVAP VERMEDİ",
+   "kusurlar": [],
+   "ad": "itfaiye",
+   "yazi": "itfaiye aracı",
+   "tur": "arac"
+  },
+  {
+   "ozet": "GEMINI CEVAP VERMEDİ",
+   "kusurlar": [],
+   "ad": "kartal2",
+   "yazi": "kartal",
+   "tur": "canli"
+  },
+  {
+   "ozet": "GEMINI CEVAP VERMEDİ",
+   "kusurlar": [],
+   "ad": "egitar",
+   "yazi": "elektro gitar",
+   "tur": "nesne"
+  },
+  {
+   "ozet": "GEMINI CEVAP VERMEDİ",
+   "kusurlar": [],
+   "ad": "flamingo",
+   "yazi": "pembe flamingo",
+   "tur": "canli"
+  },
+  {
+   "ozet": "GEMINI CEVAP VERMEDİ",
+   "kusurlar": [],
+   "ad": "sehir2",
+   "yazi": "şehir",
+   "tur": "sahne"
+  }
+ ],
+ "kod": {
+  "genel": "GEMINI CEVAP VERMEDİ",
+  "oneriler": []
+ }
+}

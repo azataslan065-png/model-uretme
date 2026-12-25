@@ -1,78 +1,14 @@
-# Görev: Model Üretme, ücretsiz 3B model atölyesi (web + APK)
-Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
+# Görev: Görselden model kalitesi, iskelet (kemik sayısı), animasyon kararlılığı ve davranışlar
+Repo: model-uretme  Dal: wip/foto-kalite  Başlangıç: 2026-12-25 21:50 UTC
 ## Adımlar
-- [x] 1. Cihaz içi insan üretici, düzenleme, 24 animasyon
-- [x] 2. Hazır hayvan ve eşyalar, otomatik iskelet
-- [x] 3. Dış servisler (Hugging Face, çeviri) tamamen kaldırıldı
-- [x] 4. Dışa aktarma (Blender 5.3.1 ile doğrulandı)
-- [x] 5. APK projesi
-- [x] 6a. Test sürümü depoya yüklendi
-- [x] 6b. Pages ve Uygulama Merkezi (AZAT)
-- [x] 6c. APK test derlemesi başarılı, şifreli imza anahtarı oluştu
-- [x] 7. Serbest tasarım: Claude nesneyi JSON tarif olarak tasarlar, `recete.js` modele çevirir
-- [x] 7b. Claude içindeki sayfa (artifact, yalnızca AZAT görür) oluşturuldu; adres `kaynak/claude-url.txt`
-- [ ] 7c. AZAT Claude sayfasında gerçek tasarımı denesin (şimdiye dek yalnızca taklit Claude ile sınandı)
-- [x] 7d. Araştır (web araması) → tasarla → dört yönden incele → yama akışı; motorun boşluk/gömülme denetimi
-- [x] 7e. Nesneye özel eklem ve hareketler; canlılar için modelin eklemlerinden hesaplanan yürüyüşler (`canli.js`); insan kliplerinde eğim ve el düzeltmesi (`hareket.js`)
-- [x] 7f. Dörtgen FBX/OBJ, LOD 0-3, Godot 4.8 projesi (Blender ve Godot 4.8 ile açılıp doğrulandı)
-- [x] 10a. Hesapsız, sınırsız üretim: fotoğraftan 3B motoru (TripoSR int8, MIT) tarayıcıda çalışır; `motor.js`, `yerel3b.js`. Sahte motorla sınandı (`tools/mot.mjs`)
-- [x] 10b. İlk telefon denemesi (23.12 02:28): motor indi ve yüklendi, işlemciyle hesapta Chrome sekmesi bellekten kapandı
-- [x] 10b2. `onnxbol.js`: dikkat hesabı 8 parçaya bölünüyor (sentetik ölçümde ek bellek 850 -> 184 MB, sonuç aynı); ekran kartı bilgisi ve kapanma izi eklendi
-- [x] 10b3. TELEFONDA ÇALIŞTI (23.12 02:51, ayakkabı): 202 sn, tek çekirdek, 44 adım bölündü; ekran kartını tarayıcı vermiyor
-- [x] 10b4. Arka plan silme (U²-Net p, 4,5 MB), çok çekirdek (`yalitim.js`), fotoğraf ayrıntısının modele aktarımı, doku dikişleri giderildi
-- [x] 10c. Yazıdan her nesne: Vikipedi/Vikiveri/Commons'tan özgür lisanslı fotoğraf bul -> seç -> 3B (`ara.js`). 2,3 GB'lık resim motoruna gerek kalmadı
-- [x] 10d. Telefonda denendi (23.12): ayakkabı 98 sn, yazıdan gramofon 100 sn, 4 çekirdek. Bağcık bölgesinde baklava biçimli beyaz benek kaldı
-- [x] 10e. `benek.js`: bozuk ızgara hücrelerinin benekleri siliniyor; renk her üçgende 15 noktada soruluyor (doku adımı kısalsın diye)
-- [x] 10f. Ayakkabı telefonda yeniden denendi: beyaz benekler gitti. Kayıtlı model açılınca süre satırı ve fotoğraf kaynağı artık korunuyor
-- [x] 10g. Gemini 2. ve 3. dosya (15 bulgu) `tools/gem2.mjs` ile canlandırıldı. Gerçek ve düzeltildi: OBJ normalsiz dış GLB, LOD/sadeleştirme 2 üçgenli ağ, 4096x1 doku; önlem: duzelt kemik listesi, buildSkeleton, makeClip, godot klip listesi; kullanılmayan `project` silindi. Geçersiz: autoSkin sınırı, aoMap, FBX klip, repair indeks, mpu, malzemesiz ağ
-- [x] 10h. Claude'a bağlı hiçbir şey kalmadı (23.12, AZAT istedi): `tasarim.js` (yazıdan oynar parçalı ~40 nesne ailesi), `cizim3b.js` (çizimden 3B: şişir/levha/döndür/fotoğraf motoru), `parcala.js` (her modelde bölge seçip kapı, kapak, çekmece, tekerlek, sallanan parça), yazıyla değiştirme (`degisYerel`). Testler: tools/tas.mjs, tools/ciz.mjs
-- [x] 10j. `tuval.js`: tam ekran çizim düzenleyicisi (kalem, fırça, keçeli, şekiller, boya, delik, silgi, çizgi sil, seç/taşı/büyüt/döndür, geri/ileri, yakınlaştırma, ayna, damlalık, altlık fotoğraf). Test: tools/tuv.mjs. Yeni inceleme paketleri sohbette verildi (3 txt)
-- [x] 10k. Gemini yeni paketler (17 bulgu) `tools/gem3.mjs` ile doğrulandı. Düzeltildi: büyük çizim reddi/bellek (hücre tavanı 5M), yalnız delik kalan çizim, yarım çizim döndürme ekseni, yüzeysiz GLB, "1.85 kilo", kesik motor dosyası kendini onarır, yazıdaki ölçü her ailede tutar, görüntü önbelleği 7->4
-- [ ] 10i. AZAT telefonda denesin: çizim, oynar parça, yazıyla değiştirme
-- [x] 11a. KÖK (web) güncellendi (23.12 05:10, AZAT onayladı): test 053682a ile aynı kod. Eski kök dosyaları: commit 053682a
-- [x] 11b. APK yerel motoru: `Motor.java` (onnxruntime-android 1.28.0, hızlı çekirdekler), sayfa bağlantısı yerel3b.js `YM()`. Emülatörde gerçek motorla sınandı (`APK dene` iş akışı, kaynak/tools/sina): hesap 23-29 sn (x86, 4 çekirdek), bellek 1,2 GB
-- [x] 11c. KÖK web + KÖK APK (23.12 06:15, AZAT test APK'sını indiremeyince 'doğrudan köke al' dedi). Önceki kök web: commit 25858bf
-- [ ] 11d. Telefonda kök APK denemesi: süre, açılıştaki insan yeşil mi (emülatörde yeşildi)
-- [ ] 9. Onaydan sonra kök ve APK güncellensin (köktekinde eski bulut bölümü duruyor)
-- [x] 8. Onayla kök sürüm ve APK (2026-12-22)
-- [x] 12. AZAT'ın 6 görevi (23.12 14:38): hareket kütüphanesi, yüz/kafa, yeni arayüz, hız ayarları, ek ayarlar, 584 hazır model; hepsi testte
-- [x] 12b. Türe özel yürüyüş, duruş, oyun düğmeleri (`turler.js`, `canli.js`); tankta tek namlu, ikinci yüz, sandık menteşesi, süslü geniş çekmece, DAE/GLTF hareket yükleme
-- [ ] 12c. Gemini denetimi: 24.12 05:52'de günlük kota doldu (429). Kota yenilenince `denetim.yml` ve `canli.yml` yeniden çalıştırılacak, bulgular görüntüden doğrulanacak
-- [x] 12c2. 24.12 07:26 tam rapor (bdb188e): 6 geçti, 3 kaldı, 3 bakılamadı. Düzeltildi: kamyonda ters yazı, yalnız başı görünen hayvan (portre), ördeğin öbür yanı, mikrodalga arkası, bildirim yeri, ekskavatör hızı; denetime yürüyüş levhaları eklendi
-- [x] 12c3. 24.12 11:20 rapor (5373a37, hafif model gemini-3.8-flash): 8 geçti, 0 kaldı; ama aslandaki ağız lekesini kaçırdı, güçlü modelle yinelenecek. Aslan gerilemesi ve ördeğin öbür yanı düzeltildi
-- [x] 12c4. 24.12 12:12 rapor (b90d420, gemini-4-hydrogen): 7 geçti, 1 kaldı (foto üretimi), 1 bakılamadı; canlı: 8 düzelmiş, 6 açık. Düzeltildi: aslan ağzı (denetim girdisiyle doğrulandı), paletli araçların sürerken dönmesi (Vitrin dönüşü klibi), deve dörtnala, Viking zırhı kolu, araba sanılan kulübe. NOT: foto denemelerinde /tmp/lab/z_* (veri-lab5, denetimin girdisi) kullan
-- [ ] 12d. Kalan foto kusurları: tabaklı fincan yamuk, köşeli fener yuvarlak, kesik teker/ayak eksik, çanta sapı, telefon ahizesi
-- [ ] 12e. AZAT onaylarsa kök web + kök APK
+- [ ] 1. 15 yeni fotoğrafla (kaynak/tools/lab/kalite.json, Lab -> veri-lab6) hattı uçtan uca çalıştır, 8 yön + hareket ekranları, sorun listesi
+- [ ] 2. Kök nedenler: ölçek, arka plan/cam sızması, arka yüz, tür tanıma, kemik sayısı, ağırlık, yeniden hedefleme, iç içe geçme
+- [ ] 3. Düzeltmeler (kaynak/src), aynı fotoğraflarla önce/sonra
+- [ ] 4. Gemini çapraz denetim, itirazları değerlendir
+- [ ] 5. Test sürümüne yükle (kök YOK), ekran görüntüleri AZAT'a
+## Şu an
+Adım 1: Lab çalıştırması gönderildi.
 ## Notlar / kararlar
-- Hazır hayvan ve eşya modelleri kaldırıldı (AZAT istedi); canlıları Claude tasarlar.
-- AZAT'a tek başına HTML gönderme: Claude'a bağlanamıyor, yanlış sürümü denemesine yol açtı.
-- 23.12: AZAT isteği netleşti: üretim, açık kaynak motorların uygulamanın içinde çalışan kopyasıyla, hesapsız ve sınırsız olmalı. Dış SERVİS yok; model dosyası bir kez iner, hesap telefonda yapılır. Claude sayfası ek seçenek olarak durur.
-- Önceki karar: üretim Claude + kendi motorumuz. Sabit listeyle sınırlı olmayacak; her nesne, her ölçü.
-- Claude çağrısı yalnızca claude.ai içindeki sayfada çalışır; Pages/APK sürümü hazır üreticileri kullanır ve o sayfaya bağlantı verir.
-- Claude sayfası `dist/claude/index.html`; deneme `node tools/cl.mjs`.
-- Tamamen ücretsiz; yalnızca AZAT kullanacak.
-- BLEND tarayıcıda üretilemez; GLB/FBX yeterli.
-- Mağaza kimliği: model-uretme. Test ve kök ayrı yerel depo kullanır (model-uretme-test / model-uretme).
-- Eski adı Yontu idi.
-- [ ] 12. TEST (23.12 07:00): Qwen bulguları (tools/qw.mjs) + her fotoğraf türü (src/foto.js, fotocoz.js, magick.wasm; tools/foto.mjs) + APK galeri seçimi (ClipData). Köke ALINMADI, onay bekliyor. Kökte foto.js ve magick.wasm da kopyalanmalı.
-- [ ] 13. TEST (23.12): çok açılı üretim (src/birlestir.js: simetri düzlemi, ek fotoğraf hizalama; "Diğer açılar" + İnternetten bul). Köke ALINMADI. Bilinen kusur: orta eksendeki logo/plaka bazen iki kez çıkıyor. Lab verisi: tools/lab + /tmp/lab.
-- [ ] 14. (23.12) tanıma, iskelet.js, tur.js, otomatik iskelet+hareket, araç tekerleği, Godot 4.8 Oyna (godot/, test/oyna, Oyna.java, OynaSahne.java) TESTTE. Sürüyor: APK Godot emülatör denemesi, ince ayar. Kökte onay yok.
-
-## 23.12.2026 sabah: tanıma + Godot (TESTTE, kök için onay bekliyor)
-- [x] Nesne tanıma (TinyCLIP, cihaz içi, 45 MB) → tür, ad, baş yönü; yanlışsa Hareket > "Bu ne?" ya da "çevir"
-- [x] Türe göre iskelet (`iskelet.js`), araç tekerlekleri daire yayıyla (`tur.js yaylar`), traktör yönü, TIR
-- [x] Helikopter pervanesi ayrılır (`pervane`, `pala`), uçak ekseni gövde kalınlığından ve ufka paralel (`govdeEgim`)
-- [x] Gizli yüz: canlıda iskelete göre ayna, araçta desene göre kaydırılan ayna (`desen`), kalan yer renk yayılımı
-- [x] "Oyna" bölümü: Godot 4.8 (web iframe, APK'da ayrı süreç)
-- Bilinen sınır: tek fotoğrafta hiç görünmeyen yüz tahmindir; yazılar aynada ters çıkar; önden amblem bazen çift
-- Sınama: `tools/akis.mjs`, `akis2.mjs`, `tur.mjs`, `oyn.mjs`, `lab.mjs`; APK: `apk-sina.yml`
-- Köke alma: `node build.mjs kok` → kök dosyalar + `apk.yml kanal=kok` (yalnız AZAT onayıyla)
-
-## 24.12.2026 öğleden sonra
-- [x] Canlı denetimden doğrulanan 8 kusur: buzdolabı yönü, çamaşır makinesi yuvarlak kapak (kes'in 11. alanı `yuv`), gardırop aynası, kasa kolu, direksiyon 15°, otobüs, kartal bekleme, Viking zırhı
-- [x] Fotoğrafta iki ayrı nesne varsa uyarı (`fotoUyari`)
-- [ ] Sonraki tam ve canlı Gemini raporu, APK sınaması; kök AZAT onayı bekliyor
-
-- [x] 13. YENİ MOTOR (24.12): TripoSplat 4 bit, 4096 parça, 10 adım (helikopter/uçak/motosiklet 16). Ağ dosyaları: sürüm `motor-2` (`motor2-yayin.yml`). Android: `Motor2.java`; sayfa: `yerel3b.js` (kal 'yuksek'), `nokta.js` (nokta bulutu → hacim, kamera uzaklığı ve bakışım eşleme). Emülatörde uçtan uca geçti (1455 sn, 2,5 GB). Dolap/fırın/otobüs/kamyon/tren → Hızlı motor.
-- [ ] 13b. Gerçek telefonda süre ve bellek ölçümü (AZAT). 8192 parçalı başvuru: Splat çalıştırması 51615737164 → `veri-splat`
-- [x] 14. 8192 parçalı ağır kurulum (otobüs, kamyon, tren): `adim_4_b/agac_8_b/nokta_8_b` motor-2 sürümünde, ağırlıklar ortak (ek indirme 35 MB). ARM 4 çekirdek ~27 dk, 2,7 GB.
+- Yerel makinede huggingface/commons kapalı: motor GitHub Lab'da çalışır, çıktı veri-lab6 dalına (decoder.onnx dahil).
+- Yerel tarayıcı: @sparticuz/chromium, /usr/bin/google-chrome sarmalayıcı (--single-process).
+- Kök/kararlı sürüme AZAT onayı olmadan dokunulmaz.

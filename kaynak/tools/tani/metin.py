@@ -17,13 +17,31 @@ from onnxruntime.quantization import quantize_dynamic,QuantType;import onnxrunti
 D=['a photo of a red tractor','old copper samovar','a striped lionfish','a photo of a city skyline','bonsai tree with flowers','a german shepherd dog standing','wooden rocking chair','a fire truck']
 def ref(l):
     with torch.no_grad():return torch.cat([g(tk([t],padding='max_length',max_length=32,return_tensors='pt').input_ids) for t in l]).numpy()
-R=ref(D);en=None;OP=['MatMul','Gemm','Gather']
-for ad,op in (('hepsi',{}),('kanal',dict(per_channel=True)),('u8',dict(per_channel=True,weight_type=QuantType.QUInt8)),('dar',dict(per_channel=True,reduce_range=True)),('dar2',dict(reduce_range=True))):
-    try:
-        quantize_dynamic('mt.onnx',ad+'.onnx',**{'weight_type':QuantType.QInt8,'op_types_to_quantize':OP,**op});S=O.InferenceSession(ad+'.onnx');b=[float((S.run(None,{'x':tk([t],padding='max_length',max_length=32,return_tensors='np').input_ids.astype('int64')})[0][0]*R[i]).sum()) for i,t in enumerate(D)];m=min(b);print(ad,os.path.getsize(ad+'.onnx'),[round(x,3) for x in b])
-        if en is None or m>en[0]:en=(m,ad)
-    except Exception as e:print(ad,'hata',str(e)[:300])
-os.replace(en[1]+'.onnx','cikti/metin.onnx');print('seçilen',en)
+R=ref(D)
+# yalnız ağırlıklar 8 bit saklanır, hesap tam duyarlıkta yapılır: dosya küçük, sonuç aynı
+import onnx;from onnx import numpy_helper as nh,helper as oh,TensorProto as TP
+def kucult(g_,c_):
+    M=onnx.load(g_);G=M.graph;kul={}
+    for n in G.node:
+        for k,i in enumerate(n.input):kul.setdefault(i,[]).append((n.op_type,k))
+    yeni=[];ek=[]
+    for t in list(G.initializer):
+        a=nh.to_array(t)
+        if a.dtype!=np.float32 or a.size<20000 or a.ndim<2:continue
+        ax=0 if a.ndim==4 or any(o=='Gather' for o,_ in kul[t.name]) else a.ndim-1;d=tuple(i for i in range(a.ndim) if i!=ax);sc=np.maximum(np.abs(a).max(d),1e-9)/127;sh=[1]*a.ndim;sh[ax]=-1
+        q=np.clip(np.round(a/sc.reshape(sh)),-127,127).astype('i1');n=t.name;G.initializer.remove(t);G.initializer.extend([nh.from_array(q,n+'_q'),nh.from_array(sc.astype('f4'),n+'_s'),nh.from_array(np.zeros(len(sc),'i1'),n+'_z')]);ek.append(oh.make_node('DequantizeLinear',[n+'_q',n+'_s',n+'_z'],[n],axis=ax,name='dq_'+n))
+    ds=list(G.node);del G.node[:];G.node.extend(ek+ds);onnx.save(M,c_);return os.path.getsize(c_)
+B=kucult('mt.onnx','cikti/metin.onnx');S=O.InferenceSession('cikti/metin.onnx');print('metin',B,[round(float((S.run(None,{'x':tk([t],padding='max_length',max_length=32,return_tensors='np').input_ids.astype('int64')})[0][0]*R[i]).sum()),4) for i,t in enumerate(D)])
+class GG(torch.nn.Module):
+    def __init__(s):super().__init__();s.v=m.vision_model;s.p=m.visual_projection
+    def forward(s,x):y=s.p(s.v(pixel_values=x).pooler_output);return y/y.norm(dim=-1,keepdim=True)
+torch.onnx.export(GG(),torch.zeros(1,3,224,224),'gt.onnx',input_names=['x'],output_names=['y'],opset_version=17,dynamo=False);B=kucult('gt.onnx','cikti/tani.onnx')
+import glob;from PIL import Image
+F=(glob.glob('kaynak/**/*.webp',recursive=True)+glob.glob('kaynak/**/*.jpg',recursive=True)+glob.glob('test/**/*.webp',recursive=True))[::7][:24];T,K,E=[O.InferenceSession(x) for x in('gt.onnx','cikti/tani.onnx','test/ort/tani.onnx')];ko=[]
+for f in F:
+    try:x=(np.asarray(Image.open(f).convert('RGB').resize((224,224))).astype('f4')/255-[.48145466,.4578275,.40821073])/[.26862954,.26130258,.27577711];x=x.transpose(2,0,1)[None].astype('f4');a,b_,c=[s.run(None,{'x':x})[0][0] for s in(T,K,E)];ko.append((float(a@b_),float(a@c)/np.linalg.norm(c)))
+    except Exception as e:print(f,e)
+print('goruntu',B,'yeni',np.round([k[0] for k in ko],3).tolist(),'eski',np.round([k[1] for k in ko],3).tolist())
 # sabit karşılaştırma cümleleri tam ağla hesaplanır
 C={'neg':['a map','a diagram or chart','a logo or emblem','a page of text, a scanned document','a book cover','a drawing or sketch','an old painting','a postage stamp or coin','a screenshot','a sign with text','a portrait photo of a man','a portrait photo of a woman','a group of people','a building facade','an empty landscape','an aerial view of land','a room interior','a close-up of a texture','a museum label','an old black and white photograph','a plate of food','a factory','a microscope image'],
  'sahne':['a photo of a city skyline with many buildings','a city seen from above','a photo of a street with houses and cars','a village','a harbor with many boats','a landscape with mountains and trees','a town square','a garden or park','a farm with fields and buildings','the interior of a room with furniture','a castle on a hill with its surroundings','a miniature city model'],

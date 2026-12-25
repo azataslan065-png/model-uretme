@@ -1,0 +1,238 @@
+{
+ "nesneler": [
+  {
+   "arama": 2,
+   "kirpma": 2,
+   "keskinlik": 2,
+   "sekil": 2,
+   "renk": 2,
+   "kemik": 2,
+   "hareket": 2,
+   "kusurlar": [
+    {
+     "nerede": "arama ve sahne",
+     "ne": "Arama bos hatasi nedeniyle sonuc ve model uretilmemis.",
+     "onem": "yuksek"
+    }
+   ],
+   "ozet": "Arama sonucu bos dondugu icin fotograf, kirpma ve 3B model olusmamis.",
+   "arama_ilgisiz": [],
+   "model": "gemini-4-hydrogen",
+   "ad": "limantekne",
+   "yazi": "tarihi liman ve tekneler",
+   "tur": "sahne"
+  },
+  {
+   "arama": 4,
+   "kirpma": 4,
+   "keskinlik": 4,
+   "sekil": 3,
+   "renk": 6,
+   "kemik": 4,
+   "hareket": 3,
+   "kusurlar": [
+    {
+     "nerede": "ikinci parça (135°-270°)",
+     "ne": "Arka flamingo kırpılmadığı için havada asılı, arkası boş ve yırtık ek parça oluşmuş.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "hareketler",
+     "ne": "Gagalama sırasında kopuk parça aşağı düşüyor, kanat çırpma belirgin değil.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "kemikler",
+     "ne": "Kemik hatları bacak ve kanatlarda tam oturmuyor.",
+     "onem": "orta"
+    },
+    {
+     "nerede": "arama sonuçları",
+     "ne": "Film görselleri pembe flamingo yerine çıkmış.",
+     "onem": "orta"
+    }
+   ],
+   "ozet": "Aramada film kareleri var ve kırpma iki kuşu birden aldığı için modelde arkası boş, havada duran bozuk bir parça oluşmuş. Ana kuşun şekli kabul edilebilir olsa da kemik uyumu ve özellikle gagalama hareketi sorunlu.",
+   "arama_ilgisiz": [
+    2,
+    6,
+    7,
+    8,
+    11
+   ],
+   "model": "gemini-4-hydrogen",
+   "ad": "pembeflamingo",
+   "yazi": "pembe flamingo",
+   "tur": "canli"
+  },
+  {
+   "arama": 3,
+   "kirpma": 3,
+   "keskinlik": 3,
+   "sekil": 3,
+   "renk": 3,
+   "kemik": 3,
+   "hareket": 3,
+   "kusurlar": [
+    {
+     "nerede": "arama sonuclari",
+     "ne": "Arama bos dondu, fotograf gorunmuyor.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "model",
+     "ne": "Model ve sahne olusturulmamis.",
+     "onem": "yuksek"
+    }
+   ],
+   "ozet": "Arama bos dondugu icin gorsel ve 3B model olusturulamadi.",
+   "arama_ilgisiz": [],
+   "model": "gemini-4-hydrogen",
+   "ad": "aslanbaligi",
+   "yazi": "çizgili aslan balığı",
+   "tur": "canli"
+  },
+  {
+   "arama": 3,
+   "kirpma": 3,
+   "keskinlik": 3,
+   "sekil": 3,
+   "renk": 3,
+   "kemik": 3,
+   "hareket": 3,
+   "kusurlar": [
+    {
+     "nerede": "arama",
+     "ne": "Arama bos, gorsel yok.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "model",
+     "ne": "Model uretilmedi.",
+     "onem": "yuksek"
+    }
+   ],
+   "ozet": "Arama bos dondu, gorsel duz koyu gri ve model yok.",
+   "arama_ilgisiz": [],
+   "model": "gemini-helium",
+   "ad": "kirmizitraktor",
+   "yazi": "eski kırmızı traktör",
+   "tur": "arac"
+  },
+  {
+   "arama": 3,
+   "kirpma": 3,
+   "keskinlik": 3,
+   "sekil": 3,
+   "renk": 3,
+   "kemik": 3,
+   "hareket": 3,
+   "kusurlar": [
+    {
+     "nerede": "arama",
+     "ne": "Görsel yok, alan tamamen koyu gri.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "model",
+     "ne": "Çeviri ve model oluşmamış.",
+     "onem": "yuksek"
+    }
+   ],
+   "ozet": "Arama boş döndü, fotoğraf ve model yok.",
+   "arama_ilgisiz": [],
+   "model": "gemini-helium",
+   "ad": "bakirsemaver",
+   "yazi": "parlak bakır semaver",
+   "tur": "nesne"
+  },
+  {
+   "arama": 2,
+   "kirpma": 2,
+   "keskinlik": 2,
+   "sekil": 2,
+   "renk": 2,
+   "kemik": 2,
+   "hareket": 2,
+   "kusurlar": [
+    {
+     "nerede": "arama sonuclari",
+     "ne": "Arama bos dondu, gorsel bulunamadi.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "model alani",
+     "ne": "Cikti uretilmedi, ekran tamamen bos.",
+     "onem": "yuksek"
+    }
+   ],
+   "ozet": "Arama hatasi nedeniyle hicbir gorsel veya 3B model olusturulamadi.",
+   "arama_ilgisiz": [],
+   "model": "gemini-4-hydrogen",
+   "ad": "bonsaiagaci",
+   "yazi": "çiçekli bonsai ağacı",
+   "tur": "nesne"
+  }
+ ],
+ "kod": {
+  "oneriler": [
+   {
+    "dosya": "ara.js",
+    "yer": "const s=al(vk.value),bs=s.find(p=>sz(p.title)===sz(t))||s.find(p=>sz(p.title).startsWith(sz(t)))||null,q=vv.value?.search?.find(x=>sz(x.label||'')===sz(t)||sz(x.match?.text||'')===sz(t)); const Q=bs?.pageprops?.wikibase_item||q?.id,en=bs?.langlinks?.[0]?.['*']?.replace(/\\s*\\(.*\\)$/, '')||'',is=[];",
+    "neden": "6 testin 5'inde (tarihi liman ve tekneler, çizgili aslan balığı, eski kırmızı traktör, parlak bakır semaver, çiçekli bonsai ağacı) arama tamamen boş döndü. Çünkü Vikipedi eşleşmesi yalnızca tam başlık veya başlangıç eşleşmesi arıyor; sıfatlı/çok kelimeli Türkçe aramalarda ana madde reddediliyor, en boş kalıyor ve Commons'ta sadece Türkçe cümleyle arama yapılıyor. Ayrıca pembe flamingo aramasında intitle:\"Pink flamingo\" sorgusu Pink Flamingos filmi karelerini getiriyor.",
+    "degisiklik": "1) Tam/başlangıç eşleşmesi bulunamazsa s içinden en iyi başlık/ortak kelime eşleşmesi veya sorgudaki sıfatlar atılarak (ör. son 2 kelime ve son kelimeyle) Vikipedi/Vikiveri alt araması yapılsın; Q bulunduğunda en boşsa Wikidata wbgetentities (sitelinks.enwiki ve labels.en) üzerinden İngilizce ad alınsın. 2) Commons com() çağrılarına aciAra'daki gibi geçici hata/429 için beklemeli yeniden deneme eklensin ve tüm sorgular boş dönerse kısaltılmış anahtar kelimeyle yedek arama yapılsın. 3) İlgisiz görsel filtresine film|movie|cinema|actor|actress|premiere|festival|dvd|cover|album|comic|cartoon|plush|toy|illustration|render eklenip extmetadata Categories/ImageDescription alanlarında film/afiş geçenler elensin.",
+    "oncelik": 1
+   },
+   {
+    "dosya": "app_foto.txt",
+    "yer": "const r=await arkaSil(b);if(no!==st.kesNo)return;const u=await new Promise(q=>r.c.toBlob(q,'image/png'));st.kesik=r.c;st.kesikU=URL.createObjectURL(u);st.fUyari=fotoUyari(r.c);const l=ayriNesne(r.c);st.ayri=l&&{l,r:l.map(e=>e.resim()),s:-1,tam:[r.c,st.kesikU]}",
+    "neden": "AZAT'ın şehir/sahne için tek nesne seçilmesi şikayetinin ve pembe flamingo'da arka kuşun kırpılmadan havada asılı kalmasının kök nedenidir. Sahne fotoğraflarında bile arkaSil (U2-Net) çalışıp tek bina/tekne bırakıyor; çoklu nesnelerde ise ayriNesne listesi çıkmasına rağmen varsayılan seçim s:-1 (tümünü birleştir) kaldığı için iki kuş birden modele giriyor.",
+    "degisiklik": "Sahne/manzara/şehir/liman aramalarında veya tür sahne seçiliyse arkaSil tek-nesne kırpmasını atlayıp fotoğrafın tamamını (veya yalnızca düz gökyüzünü) korusun. Tekil canlı/nesne modunda ayriNesne birden fazla parça bulursa st.ayri.s varsayılan olarak -1 yerine 0 (ana merkezi nesne) seçilsin ve st.kesik doğrudan o kırpılmış ana parçaya güncellensin.",
+    "oncelik": 2
+   },
+   {
+    "dosya": "yerel3b.js",
+    "yer": "/*kopuk ve soluk artık*/const B=[];gez(i=>A[i]>40,L=>{let a=0,t=0;for(const i of L){a+=A[i];if(A[i]>100)t++}B.push({L,t,o:a/L.length})});B.sort((a,b)=>b.t-a.t);for(const b of B.slice(1))if(b.t<B[0].t*.03||b.o<165&&b.t<B[0].t*.3){for(const i of b.L){Y[i]=0;deg++}}",
+    "neden": "maskeOnar yalnızca ana bileşenin %3'ünden küçük kopuk parçaları temizliyor. Arka planda kalan ikinci flamingo gibi >%3 ama ana nesneden kopuk ikinci bir özne maskede bırakılıyor; bu da tekil nesne bekleyen 3B motorda arkası boş, havada asılı yırtık ek parça oluşturuyor.",
+    "degisiklik": "hazirla/maskeOnar fonksiyonuna tekil/sahne ayrımı eklenerek, tekil canlı veya nesne üretiminde ana bileşen B[0] ile teması olmayan ve B[0] sınır kutusundan belirgin ayrılmış ikincil büyük adalar (ör. ikinci kuş) silinsin; yalnızca B[0]'a çok yakın ince uzuv kalıntıları korunsun.",
+    "oncelik": 3
+   },
+   {
+    "dosya": "yerel3b.js",
+    "yer": "// kenardan içeride kalan bölge let M=H.ma;for(let t=0;t<5;t++){const N=new Uint8Array(262144);for(let y=1;y<511;y++)for(let x=1;x<511;x++){const i=y*512+x;N[i]=M[i]&M[i-1]&M[i+1]&M[i-512]&M[i+512]}M=N}",
+    "neden": "AZAT'ın 'çizimleri bulanık' eleştirisinin doğrudan kök nedenidir. Maske M 5 piksel içeriden erozyona uğratıldığı için kenar şeritleri keskin fotoğraftan hiç boyanmıyor, bulanık motor rengine düşüyor. Ayrıca bitir'deki tex=1024 ve eğik açılarda ss(.12,.55,c) kesimi yüzey dokusunu bulanıklaştırıyor.",
+    "degisiklik": "Erozyon döngüsü t<5 yerine t<1 veya t<2 yapılsın; fotoYansit'teki görüş açısı sönümlemesi ss(.12,.55,c) yerine ss(.05,.32,c) ile yan yüzeylere de keskin piksel taşısın ve yüksek kalite/detaylı doku için bitir varsayılan tex değeri 1024'ten 2048'e çıkarılsın.",
+    "oncelik": 4
+   },
+   {
+    "dosya": "nokta.js",
+    "yer": "export function yerlestir(S,h){const cy=Math.cos(h.yo),sy=Math.sin(h.yo),cp=Math.cos(h.pi),sp=Math.sin(h.pi),b=[1e9,1e9,1e9,-1e9,-1e9,-1e9],P=new Float32Array(S.n*3);for(let i=0;i<S.n;i++){const x=S.xyz[i*3],y=S.xyz[i*3+1];P[i*3]=x*cy+y*sy;P[i*3+1]=-x*sy+y*cy;P[i*3+2]=S.xyz[i*3+2];",
+    "neden": "AZAT'ın 'şekil kayması' sorununu tetikleyen hatalardan biridir. hizala kamera eğim açısını (h.pi) bulduğu hâlde yerlestir ve hacimKur yalnızca h.yo dönüşünü uygulayıp h.pi eğimini noktalara ve kovaryansa uygulamıyor; sonraki fotoYansit aşaması ise bak() ile kamerayı pi=0 düz varsaydığı için hacim ile fotoğraf projeksiyonu arasında kayma oluşuyor. Ayrıca disSil'de if(n>.09)return-n silmeyi tamamen iptal ediyor.",
+    "degisiklik": "yerlestir ve hacimKur sonrası projeksiyon ile yuzey/fotoYansit eksenleri h.pi açısı yönünden tutarlı hâle getirilsin (ya kamera eğimi M matrisi doğrudan fotoğraf projeksiyonunda kullanılsın ya da eksenler ortak çerçevede hizalansın) ve disSil aşırı dışarı taşan noktalarda hizala'yı alternatif açılarla yeniden deneyip gürültü parçalarını temizlesin.",
+    "oncelik": 5
+   },
+   {
+    "dosya": "nokta.js",
+    "yer": "const a=(R[0]*R[0]*c0+2*R[0]*R[1]*c1+R[1]*R[1]*c3)*q+.3,s0=c0*U[0]+c1*U[1]+c2*U[2],s1=c1*U[0]+c3*U[1]+c4*U[2],s2=c2*U[0]+c4*U[1]+c5*U[2],b=-(R[0]*s0+R[1]*s1)*q,d=(U[0]*s0+U[1]*s1+U[2]*s2)*q+.3,dt=a*d-b*b;",
+    "neden": "Görünmeyen yüzlerin ve yeni motor çıktılarının bulanık görünmesinin ikinci kök nedenidir. gorunusler içinde her splat kovaryansına +.3 piksel eklenerek doku yapay biçimde yumuşatılıyor; goruntuRenk ise birden fazla görünüşün 4'lü bilinear ortalamasını alarak ince çizgileri ve göz/tüy detaylarını bulandırıyor.",
+    "degisiklik": "Splat rasterleştirme yumuşatma sabiti .3 yerine .08 yapılsın, sanal görünüş çözünürlüğü W=896 yerine 1024 veya 1152'ye çıkarılsın ve goruntuRenk'te (k-.2)**6 yerine daha keskin açı ağırlığı veya en dik bakan ilk iki görünüşün önceliklendirilmesi uygulansın.",
+    "oncelik": 6
+   },
+   {
+    "dosya": "yerel3b.js",
+    "yer": "const CANLI_=/^(dort|dino|kus|balik|yilan)$/,YONLU=/^(araba|ikiteker|gemi|tren|tank|ucak|heli)$/;",
+    "neden": "AZAT'ın 'kemik eksikliği' şikayetinin doğrudan kod içi nedenlerinden biridir. motor.js içindeki CANLI listesi insan, orumcek ve bocek türlerini içerirken, yerel3b.js CANLI_ listesi bunları dışlıyor; bu yüzden yerBul bu türlerde iskelet kurulumunu atlayıp null döndürüyor. Ayrıca portre koşulu bazı dört ayaklılarda tüm kemikleri sıfırlıyor.",
+    "degisiklik": "CANLI_ listesi motor.js ile uyumlu olacak biçimde insan, orumcek ve bocek türlerini (iskelet.js/canli.js şablonu olanları) kapsayacak şekilde genişletilsin (tahmin: iskelet.js/canli.js içinde bu şablonlar mevcuttur; olmayanlar için fallback tanımlansın) ve yerBul içindeki tn.tur==='insan'?null kestirmesi kaldırılsın.",
+    "oncelik": 7
+   },
+   {
+    "dosya": "dogrult.js",
+    "yer": "const V=THREE.Vector3,Z={dort:[['kalca','bel','omuz','boyun','bas','burun'],['kalca','kuyruk_1','kuyruk_2','kuyruk_3','kuyruk_uc']],dino:[['kalca','gogus','boyun','bas','burun'],['kalca','kuyruk_1','kuyruk_2','kuyruk_3','kuyruk_4','kuyruk_uc']],kus:[['govde','boyun','bas','gaga'],['govde','kuyruk_1','kuyruk_uc']],balik:[['govde','bas','burun'],['govde','kuyruk_1','kuyruk_2','kuyruk_3','kuyruk_4','kuyruk_uc']]};",
+    "neden": "Pembe flamingo değerlendirmesinde 'kemik hatları bacak ve kanatlarda tam oturmuyor' ve 'gagalama sırasında kopuk parça aşağı düşüyor, kanat çırpma belirgin değil' kusurları görüldü. Z.kus yalnızca baş-boyun ve kuyruk içerdiği için kanat ve bacak hizalaması kontrol edilmiyor; ayrıca dogrult içindeki kati bloğu kay dizisine kalıcı ağırlık yazarak baş yakınındaki kopuk/komşu parçaları bas kemiğine bağlayabiliyor.",
+    "degisiklik": "Z.kus zincirine kanat ve bacak simetri/sapma kontrolü eklensin (tahmin: kanat/bacak kemik adları iskelet.js/canli.js şablonundan alınmalı) ve kati bloğunda kay üzerine kalıcı skinIndex/skinWeight yazma koşulu yalnızca gövdeye bağlı ana bileşenle sınırlandırılarak kopuk parçaların baş/gaga kemiğine bağlanması önlensin.",
+    "oncelik": 8
+   }
+  ],
+  "genel": "Bu turdaki en kritik engel arama sistemidir: ara.js'deki katı başlık eşleşmesi nedeniyle çok kelimeli Türkçe aramaların 5'i tamamen boş dönmüş, eşleşen tek örnekte (pembe flamingo) ise film görselleri karışmıştır. İkinci büyük sorun kırpmadır: sahne fotoğraflarında arkaSil tüm sahneyi bozarken, çoklu öznelerde ayriNesne varsayılan olarak tüm parçaları birleştirip arka nesneyi havada yırtık ek parça olarak bırakmaktadır. Model kalitesi tarafında ise 5 piksellik maske erozyonu, splat yumuşatma sabiti ve açı eğiminin hacim adımında taşınmaması keskinlik ve şekil kaymasına; yerel3b.js CANLI_ eksiği ve dogrult.js kuş zincir/ağırlık yazımı da kemik ve hareket bozukluklarına yol açmaktadır."
+ }
+}

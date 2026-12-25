@@ -1,0 +1,82 @@
+{
+ "pembeflamingo": {
+  "hata": null,
+  "tur": "kus",
+  "etiket": "flamingo",
+  "tani": {
+   "p": 1,
+   "ilk": [
+    [
+     "flamingo",
+     1
+    ],
+    [
+     "devekuşu",
+     0
+    ],
+    [
+     "kaz",
+     0
+    ]
+   ],
+   "sag": 1.4,
+   "kam": -6.4
+  },
+  "rig": "kus",
+  "kemik": 21,
+  "kemikler": [
+   "Kok",
+   "govde",
+   "boyun",
+   "bas",
+   "gaga",
+   "kuyruk_1",
+   "kuyruk_uc",
+   "kanat_1_l",
+   "kanat_2_l",
+   "kanat_3_l",
+   "kanat_uc_l",
+   "but_l",
+   "bilek_l",
+   "pence_l",
+   "kanat_1_r",
+   "kanat_2_r",
+   "kanat_3_r",
+   "kanat_uc_r",
+   "but_r",
+   "bilek_r",
+   "pence_r"
+  ],
+  "motor": {
+   "uyum": 0.5811791383219954,
+   "foto": false,
+   "kd": [
+    0,
+    1.41,
+    1.41
+   ],
+   "son": [
+    1309.0999999999767,
+    8969.100000000035,
+    0,
+    1181.1999999999534
+   ]
+  },
+  "nokta": {
+   "yo": 0.39291626137317454,
+   "pi": 0.04183894278553543,
+   "puan": 0.31367840338654673,
+   "n": 262144,
+   "ic": 51834,
+   "zemin": 0,
+   "dis": -0.0914
+  },
+  "sure": 27305,
+  "hareketler": [
+   "Bekleme",
+   "Kanat çırpma",
+   "Yürüme",
+   "Gagalama"
+  ]
+ }
+}

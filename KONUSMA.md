@@ -388,3 +388,14 @@ EN KÖTÜ 10 MODEL: 1) yeni_motor_taze_kopek (1/10, yatan erimiş kahverengi yav
 En kötü 10 model: 1. taze_dinozor (kopuk kafa, balık sanılıp yüzdürülmüş), 2. trex35 (bacaklar erimiş yarım gövde), 3. yeni_motor_minibus5 (ön yüz parçalanmış), 4. yeni_motor_otobus4 (delik deşik gövde, 0 teker), 5. Konserve ve süt (3 ayrı parça tek modelde), 6. c_telefon1 (ahize havada asılı kopuk), 7. fincan (kaşık eriyip yapışmış), 8. rex4 (ayaklık tahtası gövdeye yapışık), 9. otobus4 (kutu gibi basık, 0 teker), 10. c_firin1 (arkası yastık gibi şişkin). Mixamo hareketleri, hız ayarı, indirme seçenekleri, arayüz çubuk kilidi, filin zıplamaması ve nesneye özel oyun kontrolleri (bardak dökme, kılıç savurma vb.) başarıyla tamamlanmış ve testleri geçmiştir. Ancak 5c ölçümündeki eğik duran modeller (Özgürlük Heykeli 48°, Taç -81°), çoklu nesneler ve eksik fotoğraflardan üretilen modellerdeki erimeler henüz tam çözülmemiştir.
 
 [Ayrıntılı rapor ve görüntüler](20261225-0108-e4714b3)
+
+
+---
+
+## 🔵 Gemini denetledi · 25.12 05:00
+
+**3 geçti, 9 kaldı, 0 bakılamadı**
+
+EN KOTU 10 MODEL: 1) taze_dinozor (tamamen erimis kaos), 2) aslan6 / yeni_motor_aslan6 (hizlida kagit gibi ince ve kafasiz, yuksekte burnu kutu gibi uzamis), 3) taze_kamera (arkada ikinci lens ve ters Canon yazisi), 4) fincan / yeni_motor_fincan (hizlida tabaga erimis, yuksekte tabak altinda kopuk parca), 5) taze_robot (matkap sanilmis, tek kol ve birlesik bacak), 6) yeni_motor_c_gramofon1 (arkada beyaz topak, kol kayip), 7) yeni_motor_minibus5 (sol yan simsiyah leke, on cam erimis), 8) yeni_motor_c_firin1 (yamuk kama gibi arka yuz), 9) yeni_motor_c_lamba1 (tepede ve yanlarda sivri cikintilar), 10) c_tac2 / yeni_motor_insan4 (hizlida haci silinip kavanoz olmus; yuksekte tepedeki ip boynuz gibi). Arayuz, Mixamo kutuphane/indirme secenekleri ve hazir hayvan yuruyusleri (fil dahil) iyi calisiyor; ancak foto-3B kalitesi, taze modeller, 5_durus_04..06 yonelimleri, birkac oyun denemesi (Karpuz zar, Satranc takimi, Kilic) ve konsol hatasi nedeniyle denetim KALDI.
+
+[Ayrıntılı rapor ve görüntüler](20261225-0500-47b3c6b)

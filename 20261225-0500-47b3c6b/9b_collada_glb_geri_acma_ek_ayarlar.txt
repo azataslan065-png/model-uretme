@@ -1,0 +1,31 @@
+== Collada
+[k] THREE.WARNING: Multiple instances of Three.js being imported.
+insan 35 dosya doku_1.jpg, doku_2.jpg, doku_3.jpg, doku_4.jpg, doku_5.jpg → Örnek_karakter@Walk.dae
+[k] THREE.ColladaLoader: Please access animations over scene.animations now.
+{"m":10,"b":73,"k":10,"vs":204930,"box":[1.177,1.806,0.509],"sure":1.625,"kn":"Walk","ksure":1.625,"sap":0.000002151094044032911,"ha":0}
+TAMAM insan Collada geri açılıyor sapma 0.00000
+Gotik dolap 8 dosya doku_1.png, doku_2.png, Gotik_dolap.dae, Gotik_dolap@Üst sol kapı açılır.dae, Gotik_dolap@Üst sağ kapı açılır.dae → Gotik_dolap@Üst sol kapı açılır.dae
+[k] THREE.ColladaLoader: Please access animations over scene.animations now.
+{"m":5,"b":5,"k":5,"vs":36510,"box":[1.719,2.361,1.117],"sure":1.2000000476837158,"kn":"Üst sol kapı açılır","ksure":1.2,"sap":6.096469296015932e-7,"ha":0}
+TAMAM Gotik dolap Collada geri açılıyor sapma 0.00000
+hepsi geçti
+== GLB geri acma
+TAMAM insan Walk → Walk rig human→human tur insan hareket 24→24 68.319 üçgen→68.319 üçgen fark %0.0
+TAMAM Kaplan Koşu → Koşu rig dort→dort tur dort hareket 7→7 4.650 üçgen→4.650 üçgen fark %0.0
+TAMAM Turuncu kas arabası Direksiyon → Direksiyon rig ozel→ozel tur araba hareket 4→5 36.966 üçgen→36.966 üçgen fark %0.0
+TAMAM Gotik dolap Üst sol kapı açılır → Üst sol kapı açılır rig ozel→ozel tur kapili hareket 5→5 12.170 üçgen→12.170 üçgen fark %0.0
+hepsi geçti
+== birlestirme, poz sabitleme, PNG, video
+TAMAM insan birleştirme ["@oz-zmy2arfy3",4.525,56,false]
+TAMAM   kaydet/aç sonrası duruyor ["@oz-zmy2arfy3",true]
+TAMAM   poz sabitleme [null,"","ozel",[1.09,1.6,0.77],0,"tas"]
+TAMAM Kaplan birleştirme ["@oz-zmy2arm3u",12.46,21,false]
+TAMAM   kaydet/aç sonrası duruyor ["@oz-zmy2arm3u",true]
+TAMAM   poz sabitleme [null,"","ozel",[0.51,1.05,2.1],0,"tas"]
+TAMAM Gotik dolap birleştirme ["Üst sol kapı açılır + Üst sağ kapı",2.0999999999999996,2,false]
+TAMAM   kaydet/aç sonrası duruyor ["Üst sol kapı açılır + Üst sağ kapı",true]
+TAMAM   poz sabitleme [null,"","ozel",[1.72,2.36,1.6],0,"tas"]
+TAMAM resim ""
+TAMAM video ["video/mp4",454944]
+TAMAM hata yok null
+hepsi geçti

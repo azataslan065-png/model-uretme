@@ -1,0 +1,32 @@
+[
+ {
+  "ad": "karlikoymeydani",
+  "yazi": "karlı köy meydanı",
+  "tur": "sahne"
+ },
+ {
+  "ad": "peygamberdevesi",
+  "yazi": "yeşil peygamber devesi",
+  "tur": "canli"
+ },
+ {
+  "ad": "dagkecisi",
+  "yazi": "boynuzlu dağ keçisi",
+  "tur": "canli"
+ },
+ {
+  "ad": "mavibisiklet",
+  "yazi": "mavi klasik bisiklet",
+  "tur": "arac"
+ },
+ {
+  "ad": "camkumsaati",
+  "yazi": "cam kum saati",
+  "tur": "nesne"
+ },
+ {
+  "ad": "susamlisimit",
+  "yazi": "susamlı simit",
+  "tur": "nesne"
+ }
+]

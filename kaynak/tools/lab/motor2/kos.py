@@ -23,7 +23,7 @@ for i in range(AD):
     g=dict(z=z,cam=cam,t=np.array([1000*T[i]],'f4'));t=time.time();p=s.run(None,dict(g,kos=k1,yan=y1));t1=time.time();u=s.run(None,dict(g,kos=k0,yan=y0));sr.append([round(t1-t,1),round(time.time()-t1,1)]);print(i,sr[-1],flush=True);d=float(T[i]-T[i+1]);z=z-(3*p[0]-2*u[0])*d;cam=cam-(3*p[1]-2*u[1])*d
 S['adim']=sr;S['adim_top']=round(time.time()-t0);del s;gc.collect()
 # sekizli ağaç: dağılıma göre nokta yerleri
-P=4096;s=ac('agac_8');c=np.zeros((1,3),'i8');K=np.array([P]);co=np.array([[i,j,k] for k in(0,1) for j in(0,1) for i in(0,1)]);t=time.time()
+P=int(os.environ.get('NOKTA','4096'));s=ac('agac_8');c=np.zeros((1,3),'i8');K=np.array([P]);co=np.array([[i,j,k] for k in(0,1) for j in(0,1) for i in(0,1)]);t=time.time()
 def soft(v):v=np.exp(v-v.max(-1,keepdims=True));return v/v.sum(-1,keepdims=True)
 for lv in range(1,9):
     pr=soft(s.run(None,dict(p=((c+.5)/(1<<lv-1)).astype('f4')[None],l=np.array([1<<lv],'i8'),z=z))[0][0]);cd=np.minimum(np.cumsum(pr,1),1-1e-9);sy=np.zeros((len(c),8),'i8')

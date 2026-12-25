@@ -1,0 +1,80 @@
+# Sıkı denetim turu: Gemini hiç denenmemiş konular seçer; uygulama fotoğrafı arar ve kırpar; Yüksek motor ARM işlemcide çalışır; model ve hareketleri çizilir; Gemini puanlar ve kodu tarar. Rapor "tur" dalına, ham sonuç "tur-veri" dalına. Yayın yapmaz.
+name: Tur
+on: { workflow_dispatch: { inputs: { konular: { description: 'JSON liste; boşsa Gemini seçer', default: '' }, sayi: { default: '6' }, dal: { default: 'main' }, nokta: { default: '8192' } } } }
+permissions: { contents: write, actions: read }
+concurrency: { group: tur, cancel-in-progress: false }
+env: { APP: '${{ github.workspace }}/kaynak', GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
+jobs:
+  ara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs: { liste: '${{ steps.l.outputs.liste }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.dal }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { KONU: '${{ inputs.konular }}' }
+        run: |
+          mkdir -p /tmp/t; git fetch -q --depth 1 origin tur && git show FETCH_HEAD:gecmis.json > /tmp/gecmis.json || echo '[]' > /tmp/gecmis.json
+          if [ -n "$KONU" ]; then echo "$KONU" > /tmp/t/secim.json; else python kaynak/tools/denetim/tur_sec.py /tmp/gecmis.json /tmp/t/secim.json ${{ inputs.sayi }}; fi; cat /tmp/t/secim.json
+          cd kaynak; npm i --ignore-scripts >/dev/null 2>&1; cp -r ../test dist; mkdir -p out; echo '<!doctype html>' > out/t.html; timeout 2400 node tools/denetim/tur1.mjs /tmp/t/secim.json /tmp/t; ls -la /tmp/t
+      - id: l
+        run: |
+          python3 - <<'P' >> $GITHUB_OUTPUT
+          import json,re
+          L=[k for k in json.load(open('/tmp/t/arama.json')) if not k.get('hata')]
+          print('liste='+json.dumps([{'ad':k['ad'],'ayar':'4-4-10-8b' if k['tur']=='sahne' or re.search('otob|kamyon|tır|karavan|tren|vagon|lokomotif|tramvay|minib',k['yazi'].lower()) else '4-4-10-8'} for k in L]))
+          P
+      - uses: actions/upload-artifact@v4
+        with: { name: tur-ara, path: /tmp/t }
+  motor:
+    needs: ara
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { n: '${{ fromJson(needs.ara.outputs.liste) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.dal }}' }
+      - uses: actions/download-artifact@v4
+        with: { name: tur-ara, path: t }
+      - env: { NOKTA: '${{ inputs.nokta }}' }
+        run: |
+          pip install -q --break-system-packages numpy pillow onnxruntime; mkdir cik; R=https://github.com/${{ github.repository }}/releases/download/motor-2
+          for f in goz_4 kosul_8 adim_4 adim_4_b agac_8 nokta_8; do for u in onnx onnx.data; do curl -sfL --retry 5 -o cik/$f.$u $R/$f.$u; done; done; for f in renk_8 agac_8_b nokta_8_b; do curl -sfL --retry 5 -o cik/$f.onnx $R/$f.onnx; done
+          python3 kaynak/tools/lab/motor2/kos.py t/${{ matrix.n.ad }}.webp x ${{ matrix.n.ayar }} son; mv son/x_m*.splat ${{ matrix.n.ad }}.splat; python3 -c "import json,glob;d=json.load(open(glob.glob('son/x_m*.json')[0]));json.dump(d['kam'],open('${{ matrix.n.ad }}_kam.json','w'));print(d)"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'tur-s-${{ matrix.n.ad }}', path: '${{ matrix.n.ad }}*' }
+  degerlendir:
+    needs: [ara, motor]
+    if: always() && needs.ara.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.dal }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'tur-*', merge-multiple: true, path: /tmp/t }
+      - run: |
+          pip install -q pillow; ls -la /tmp/t; cd kaynak; npm i --ignore-scripts >/dev/null 2>&1; cp -r ../test dist; mkdir -p out; echo '<!doctype html>' > out/t.html
+          A=$(cd /tmp/t; ls *.splat | sed 's/.splat//'); timeout 3000 node tools/denetim/tur2.mjs /tmp/t /tmp/t $A
+          python - <<'P'
+          import json,os
+          from PIL import Image
+          for k in json.load(open('/tmp/t/arama.json')):
+              a=k['ad']
+              if not os.path.exists(f'/tmp/t/{a}.webp'):continue
+              I=Image.open(f'/tmp/t/{a}_asil.webp').convert('RGB');f=Image.open(f'/tmp/t/{a}.webp').convert('RGBA');z=Image.new('RGBA',f.size,(255,0,200,255));z.alpha_composite(f);z=z.convert('RGB');I.thumbnail((700,700));z.thumbnail((700,700));S=Image.new('RGB',(I.width+z.width+8,max(I.height,z.height)));S.paste(I,(0,0));S.paste(z,(I.width+8,0));S.save(f'/tmp/t/{a}_foto.jpg',quality=85)
+          P
+          grep -n "" src/app.js | sed -n '95,108p' | cut -c1-3500 > src/app_foto.txt
+          git fetch -q origin tur && git worktree add -q /tmp/w FETCH_HEAD || { git worktree add -q --detach /tmp/w; cd /tmp/w; git checkout -q --orphan tur; git rm -rqf .; cd -; }
+          N=$(( $(ls -d /tmp/w/t[0-9]* 2>/dev/null | wc -l) + 1 )); NO=$(printf 't%02d' $N); mkdir -p /tmp/w/$NO; python tools/denetim/tur_puan.py /tmp/t /tmp/w/$NO $N; cp /tmp/t/*.jpg /tmp/t/*.json /tmp/w/$NO/
+          cd /tmp/w; python - <<'P'
+          import json,os
+          G=json.load(open('gecmis.json')) if os.path.exists('gecmis.json') else [];G+=[k['yazi'] for k in json.load(open('/tmp/t/arama.json'))];json.dump(sorted(set(G)),open('gecmis.json','w'),ensure_ascii=False,indent=0)
+          P
+          { echo "# Sıkı denetim turları"; echo; for d in $(ls -d t[0-9]* | sort -r); do echo "- [$d]($d/README.md)"; done; echo; sed -n '1,14p' $NO/README.md; } > README.md
+          git config user.name tur; git config user.email actions@github.com; git add -A; git commit -qm "Tur $N"; U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; git push -q "$U" HEAD:refs/heads/tur
+          mkdir /tmp/v; cp /tmp/t/*.splat /tmp/t/*.webp /tmp/t/*.json /tmp/v/; cd /tmp/v; git init -q; git config user.name tur; git config user.email actions@github.com; git add -A; git commit -qm "Tur $N"; git push -qf "$U" HEAD:refs/heads/tur-veri

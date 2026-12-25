@@ -1,0 +1,505 @@
+{
+ "sartlar": [
+  {
+   "sart": "1. Yön (canlılarda gövde, boyun, baş, kuyruk düz çizgide ileri bakar mı?)",
+   "durum": "kaldi",
+   "kanit": "5_durus_00: Tilki ve Öfkeli boğa üstten bakışta yana kıvrık, Kırmızı japon balığı kuyruk kıvrık; 5_durus_04: Fok heykeli 9°, Kedi heykeli -9°, Mermer büst 27° yana dönük; kopek3, yeni_motor_kopek3 ve z_godot_oyna_bolumu: köpeğin başı hep yana dönük donmuş.",
+   "duzeltme": "Canlı baş/kuyruk hizalamasını ve 5_durus'taki eğik modelleri düzelt; yandan/çapraz bakan fotoğraftan gelen baş dönüşünü duruş pozuna sabitleme."
+  },
+  {
+   "sart": "2. Yan duran nesne (araç, sandalye, ayakkabı, kutu eksene paralel mi?)",
+   "durum": "kaldi",
+   "kanit": "fincan (hızlı) eğik; yeni_motor_kamyon2 135°-225° şasi havaya yan yatmış; yeni_motor_c_telefon1 90°/270° üçgen takoz gibi yamuk; 5_durus_06 El feneri yan yatık; 4_oyun_kontrolleri_0 Buharlı lokomotif yan (90°) eksende gösteriliyor.",
+   "duzeltme": "Yüksek motorda araç/kutu zemin hizalamasını sabitle, fincan taban eğimini hızlı motorda düzelt, El fenerini dikleştir ve lokomotif oyun kamerasını arkaya al."
+  },
+  {
+   "sart": "3. Bütünlük (eksik, fazla, kopuk parça veya aynı modelde iki ayrı nesne yok mu?)",
+   "durum": "kaldi",
+   "kanit": "taze_araba: 2 araba tek modele kaynaşmış; yeni_motor_c_telefon1 ve c_telefon1: ahize kayıp, yeni motorda ağızlık 270°'de havada kopuk; yeni_motor_c_lamba1: tepe kancası kopuk ve taban delik; yeni_motor_c_canta1: alt taban delik; taze_ordek: gövdede delik ve 270°'de hayalet yüz; yeni_motor_otobus4: altta dev delikli asfalt levhası; yeni_motor_fincan: kaşık tabak dışına kopuk; 5_durus_04: Kobra heykeli 2 ayrı kobra.",
+   "duzeltme": "Çoklu nesne/artık temizliğini ve ön maske onarımını güçlendir; telefon ahizesi gibi kopuk parçaları ayrı yakala veya uyar; Kobra heykelini tek modele indir."
+  },
+  {
+   "sart": "4. Hareket (gövdeye girmeme, donuk olmama, ad-hareket uyumu, fil zıplamama ve arka bacaklar)?",
+   "durum": "kaldi",
+   "kanit": "5_fil_ve_kaplumbaga_oyunda ve 5_yuruyen_canlilar: Fil arka bacakları artık hareket ediyor ve Zıpla düğmesi yok (iyi). Ancak 5_yuruyen_canlilar Kaplumbağa ve 5_kosan_ve_kucuk_canlilar Tavuk yürümeleri neredeyse donuk; 1_cansiz_ve_hazir_2'de '1. çekmece açılır' seçiliyken 4 çekmece birden açık görünüyor.",
+   "duzeltme": "Kaplumbağa ve Tavuk yürüme genliğini artır; c_dolap1'de her çekmece klibinde yalnız ilgili çekmece açılsın."
+  },
+  {
+   "sart": "5. Oyun denemesi (6_nesne_denemesi, her nesne kendi işini yapar, Fırlat yok)?",
+   "durum": "kaldi",
+   "kanit": "Fırlat düğmesi hiçbirinde yok; futbol, kılıç, bardak, lamba, gitar, koltuk, şapka, ayakkabı, el arabası, dürbün, söndürücü, aloe vera, dart, karpuz zar, saat, TV çalışıyor. Kusurlar: 6_nesne_denemesi_3 Bovling topu lobutları beyaz düz kutu ve topun içine gömülü; 4_oyun_kontrolleri_2 Pervazlı oda kapısında bakınca kamera boş çimene kaçıyor; 6_nesne_denemesi_2 Hamburger ısırığı keskin/yapay.",
+   "duzeltme": "Bovling lobutlarını topun önüne doğru ölçekle diz; kapı oyun modunda kamera dönüş sınırını koru; hamburger ısırığını yumuşat."
+  },
+  {
+   "sart": "6. 5c_durus_ve_yon_olcumu.txt içindeki 74 ŞÜPHELİ satırın levhada tek tek doğrulanması",
+   "durum": "kaldi",
+   "kanit": "Doğru kusurlar (5_durus_04/05/09): Fok heykeli (9° dönük), Kedi heykeli (-9° dönük), Kobra heykeli (gerçekten 2 ayrı kobra), Mermer büst (27° dönük), Konserve ve süt (3 parça çoklu nesne). Adı gereği çoklu set olanlar: Ansiklopedi takımı, Lastik çizme, Süslü hançer ve kını, Yemek masası takımı, Çay takımı. Yanlış alarm (levhada düz, yuvarlak/asimetrik veya alt parça sayılmış): Özgürlük Heykeli (48°, kol pozu), Doğum günü pastası, Ahşap hoparlör/kova/piyano/masa/merdiven/radyo/çekiç, Antika meç, Arp, Balta, Basketbol potası, Beyzbol sopası, Boru lamba, Dambıl, Dart tahtası, Deri bar taburesi/evrak çantası, Desenli koltuk, Döküm soba, Dürbün, El radyosu, Eski mikrofon, Güvenlik kamerası, Kaykay, Kurbağacık anahtarı, Kırmızı ekmek kızartma makinesi, Mavi ofis koltuğu, Mektuplu şişe, Metal çalışma masası, Mikrodalga fırın (87°, panel asimetrisi), Moka demliği, Mızrak, Ocak, Ofis yazıcısı (-90°, tepsi), Okul sırası, Park bankı, Pirinç masa lambası/vazo, Satranç takımı, Savaş çekici, Silindir şapka, Siyah kuyruklu piyano, Sokak lambası, Su şişesi, Süslü gürz/çerçeve, Tahta oyuncak tren, Teyp, Ukulele, Yangın musluğu, Yatık şarap fıçısı, Yeşil berjer, Yuvarlak metal gözlük, Yuvarlak yemek masası, Çekmeceli ofis/çalışma masası, Çiçekli taç (-81°, yuvarlak), Çiçekli vazo, Çöp kutusu, Ödül kupası, Şömine saati. El feneri (5_durus_06) ayrıca yatık duruyor.",
+   "duzeltme": "Yön ölçümünü yuvarlak ve asimetrik eşyalarda yanlış alarm vermeyecek şekilde iyileştir; Fok, Kedi, Kobra ve Mermer büst kusurlarını gider."
+  },
+  {
+   "sart": "7. Fotoğraf motoru Yüksek ayar (yeni_motor_*.jpg, Tripo kalitesi hedefi)?",
+   "durum": "kaldi",
+   "kanit": "yeni_motor_aslan6 (yüz sünmüş/bozuk, bacak havada, 225° çok ince), c_telefon1 (ahize yok, ağızlık kopuk, gövde yamuk), otobus4 (altında dev asfalt levhası, gövde bükük, teker:0), kamyon2 (alt siyah erimiş, MTC yazısı ters, şasi eğik), minibus5 (alt siyah erimiş, teker:0), fincan (kaşık kopuk), golfA (90°/270° siyah erimiş leke), c_firin1 (arka buruşuk ve yan yamuk), c_lamba1 (tepe kancası kopuk, taban delik), c_canta1 (taban delik). Kabul edilebilir: c_tac2, c_koltuk1, c_kapi2, ucak3.",
+   "duzeltme": "Yüksek motorun görünmeyen yüz, ince parça, araç yazısı aynalaması ve arka plan/asfalt temizleme adımlarını yeniden ele al."
+  },
+  {
+   "sart": "8. Fotoğraf motoru Hızlı ayar (*.jpg ve taze_*.jpg)?",
+   "durum": "kaldi",
+   "kanit": "Taze testler başarısız: taze_araba (2 araba birleşmiş, teker:0), taze_gitar (yuvarlak yumurta gibi bozuk, et:''), taze_kedi (yüz ve saç tamamen erimiş, yanlış etiket 'oyuncak bebek'), taze_ordek (karında delik ve 270°'de hayalet yüz). Eskilerden aslan6 (90°/270° kağıt gibi ince), c_tac2 (haç kayıp), fincan (eğik ve erimiş), c_telefon1 (ahize yok).",
+   "duzeltme": "Çoklu nesne ve insan yüzü tanımayı düzelt; hızlı motorda ince 2B görünüm ve torna haç kaybını gider."
+  },
+  {
+   "sart": "9. Arayüz tasarımı (açılır kapanır menü, kaydırıcı çubukların kazara bozulmaması)?",
+   "durum": "gecti",
+   "kanit": "0_ekranlar_0..2: Alt 5 sekme düzenli, açılır kapanır bölümler ve -/+ ile sayı kutusu var; 5_cubuk_hareket_ayari_indirme_secenekleri.txt: dikey/çapraz kaydırmada ayar değişmiyor, dokununca sıçramıyor, geri/ileri al ve sıfırla TAMAM.",
+   "duzeltme": "Küçük düzeltme: 0_ekranlar_0 Metin sekmesi üst satır kesilmesi ve tost mesajlarının satır üstünü kapatması giderilsin."
+  },
+  {
+   "sart": "10. Hareket hızı ayarı, Mixamo hareket kütüphanesi ve indirme seçenekleri?",
+   "durum": "gecti",
+   "kanit": "0_ekranlar_1 ve 0_ekranlar_2: 403 insan hareketi, Mixamo FBX/DAE/GLB/BVH/ZIP yükleme, hız 2x; 5_cubuk_hareket_ayari_indirme_secenekleri.txt: kol açıklığı, kırpma, tekrar, görünümsüz, FPS 24/60, kare azaltma, FBX geri yükleme ve T duruşu TAMAM; 3_kaydet_ac: 6 biçim TAMAM."
+  },
+  {
+   "sart": "11. Cansız ve hazır model çeşitliliği (kapı, dolap, taç, araba)?",
+   "durum": "gecti",
+   "kanit": "1_cansiz_ve_hazir_0..2: 577 hazır model; 7_hazir_modeller ve 9_fotograftan_dolapta_kapi_cekmece_bulma: c_dolap1'de 4 çekmece, c_dolap2'de 1 kapak bulundu; 2_kapaklari_acik_c_dolap1 ve c_dolap2 görüntülerinde açılıyor."
+  }
+ ],
+ "goruntuler": [
+  {
+   "ad": "0_ekranlar_0",
+   "puan": 8,
+   "kusur": "2. ekranda Metin sekmesi Kalite ve ölçü açılınca üstteki açıklama satırı kesik."
+  },
+  {
+   "ad": "0_ekranlar_1",
+   "puan": 9,
+   "kusur": "Temiz; çubuk, -/+, sayı kutusu, hız ve Mixamo yükleme anlaşılır."
+  },
+  {
+   "ad": "0_ekranlar_2",
+   "puan": 9,
+   "kusur": "Aktar seçenekleri ve yüzey/ışık menüsü düzgün."
+  },
+  {
+   "ad": "1_cansiz_ve_hazir_0",
+   "puan": 9,
+   "kusur": "Kraliyet tacı, Gotik dolap ve kategori filtresi temiz."
+  },
+  {
+   "ad": "1_cansiz_ve_hazir_1",
+   "puan": 8,
+   "kusur": "Düzenli; Kaplan koşu önizlemesi ve kütüphane görünümleri iyi."
+  },
+  {
+   "ad": "1_cansiz_ve_hazir_2",
+   "puan": 6,
+   "kusur": "4. ve 5. ekranda tost mesajları hareket adlarının üstünü kapatıyor; 4. ekranda '1. çekmece açılır' derken 4 çekmece birden açık."
+  },
+  {
+   "ad": "2_kapaklari_acik_c_dolap1",
+   "puan": 6,
+   "kusur": "Orta çekmece kulpsuz düz kutu, yan çekmece iç kenarları çok ince."
+  },
+  {
+   "ad": "2_kapaklari_acik_c_dolap2",
+   "puan": 7,
+   "kusur": "Kapak açılıyor ama dolap içi boşluk karanlık/tek duvar gibi, üst kenar hafif kısa."
+  },
+  {
+   "ad": "3_her_tur_kutuphane_0",
+   "puan": 7,
+   "kusur": "Eklendi tost mesajları alttaki hareket satırlarının üstüne biniyor."
+  },
+  {
+   "ad": "3_her_tur_kutuphane_1",
+   "puan": 7,
+   "kusur": "Eklendi tost mesajları alt satırların üstünü kapatıyor; Muz ve Kedi heykeline kütüphane havada süzülme eklenmiş."
+  },
+  {
+   "ad": "4_oyun_kontrolleri_0",
+   "puan": 7,
+   "kusur": "Buharlı lokomotif kameraya yan (90°) görünüyor; araba, motosiklet ve ekskavatör iyi."
+  },
+  {
+   "ad": "4_oyun_kontrolleri_1",
+   "puan": 9,
+   "kusur": "Uçak, helikopter, tekne ve köpek balığı kontrolleri ve görüntüleri iyi."
+  },
+  {
+   "ad": "4_oyun_kontrolleri_2",
+   "puan": 7,
+   "kusur": "Pervazlı oda kapısı 2. karede bakınca kamera boş çimene kaçmış, kapı kadrajdan çıkmış."
+  },
+  {
+   "ad": "5_durus_00",
+   "puan": 7,
+   "kusur": "Tilki ve Öfkeli boğa üstten yana kıvrık; Kırmızı japon balığı kuyruk kıvrık."
+  },
+  {
+   "ad": "5_durus_01",
+   "puan": 8,
+   "kusur": "İnsanlar ve araçlar eksene paralel; Pizza kamyoneti üstteki pizza dilimi sağa taşık."
+  },
+  {
+   "ad": "5_durus_02",
+   "puan": 9,
+   "kusur": "Uçak, heli, gemi, kapı, pencere ve dolaplar düzgün eksende."
+  },
+  {
+   "ad": "5_durus_03",
+   "puan": 8,
+   "kusur": "Genel olarak düzgün; bazı yapılar çoklu nesne sahnesi (Saz çatılı köy evleri, Tarlada traktör)."
+  },
+  {
+   "ad": "5_durus_04",
+   "puan": 6,
+   "kusur": "Kobra heykeli 2 ayrı kobra; Fok heykeli, Kedi heykeli ve Mermer büst yana dönük; Kartal heykeli üstten yamuk."
+  },
+  {
+   "ad": "5_durus_05",
+   "puan": 8,
+   "kusur": "Konserve ve süt 3 ayrı nesne; Sucuklu pizza çok düz/ince; Karpuzlu jöle dilimi eksik."
+  },
+  {
+   "ad": "5_durus_06",
+   "puan": 7,
+   "kusur": "El feneri yan yatık; Elektrikli süpürge hortumu karmaşık; Fotoğraf makinesi kayışı üstten taşık."
+  },
+  {
+   "ad": "5_durus_07",
+   "puan": 8,
+   "kusur": "Kupa bardak kapkara; diğerleri çoğunlukla düzgün eksende."
+  },
+  {
+   "ad": "5_durus_08",
+   "puan": 9,
+   "kusur": "Eşyalar düzgün eksende."
+  },
+  {
+   "ad": "5_durus_09",
+   "puan": 9,
+   "kusur": "Eşyalar ve mobilyalar düzgün eksende."
+  },
+  {
+   "ad": "5_fil_ve_kaplumbaga_oyunda",
+   "puan": 9,
+   "kusur": "Fil arka bacaklar yürüyor, Zıpla düğmesi yok, kontroller türe uygun."
+  },
+  {
+   "ad": "5_kosan_ve_kucuk_canlilar",
+   "puan": 7,
+   "kusur": "Fil zıplamıyor, Kaplan ve Jaguar dörtnala iyi; Tavuk yürümesi neredeyse donuk."
+  },
+  {
+   "ad": "5_yuruyen_canlilar",
+   "puan": 7,
+   "kusur": "Fil, Kaplan, Deve ve Zürafa yürüyor; Kaplumbağa bacak hareketi çok az/donuk gibi."
+  },
+  {
+   "ad": "6_nesne_denemesi_0",
+   "puan": 9,
+   "kusur": "Futbol, kılıç, kupa (koyu renk), lamba ve gitar düzgün çalışıyor; Fırlat yok."
+  },
+  {
+   "ad": "6_nesne_denemesi_1",
+   "puan": 9,
+   "kusur": "Koltuk, şapka, ayakkabı, el arabası ve dürbün iyi çalışıyor; Fırlat yok."
+  },
+  {
+   "ad": "6_nesne_denemesi_2",
+   "puan": 8,
+   "kusur": "Söndürücü, aloe vera, ev ve satranç iyi; hamburger ısırığı keskin/yapay."
+  },
+  {
+   "ad": "6_nesne_denemesi_3",
+   "puan": 6,
+   "kusur": "Bovling lobutları düz beyaz kutu gibi topun içine gömülü; dart, zar, saat ve TV iyi."
+  },
+  {
+   "ad": "aslan6",
+   "puan": 2,
+   "kusur": "Hızlı ayar: arka bacaklar fotoğrafta yok; 90° ve 270°'de kağıt gibi ince levha, 135°-225° kafa/yele düz ve bozuk."
+  },
+  {
+   "ad": "c_araba2",
+   "puan": 5,
+   "kusur": "Hızlı ayar: görünmeyen ön yüz yapay çizilmiş, ön cam yamuk, arka/yan doku bulanık."
+  },
+  {
+   "ad": "c_canta1",
+   "puan": 4,
+   "kusur": "Hızlı ayar: 90° ve 270°'de yanlar çadır gibi şişkin, saplar erimiş ve dikenli çıkıntılı."
+  },
+  {
+   "ad": "c_dolap1",
+   "puan": 5,
+   "kusur": "Hızlı ayar: 180° arka yüz mavi-gri lekeli, yan tutamaklar yamuk."
+  },
+  {
+   "ad": "c_dolap2",
+   "puan": 6,
+   "kusur": "Hızlı ayar: yan dokular dikey sünmüş ve bulanık."
+  },
+  {
+   "ad": "c_firin1",
+   "puan": 4,
+   "kusur": "Hızlı ayar: yanlar çok ince/yamuk, arka yüz koyu mavi-mor buruşuk."
+  },
+  {
+   "ad": "c_gramofon1",
+   "puan": 6,
+   "kusur": "Hızlı ayar: kurma kolu kopuk/eksik, boru arkası düzensiz."
+  },
+  {
+   "ad": "c_kapi2",
+   "puan": 7,
+   "kusur": "Hızlı ayar: düz kanat kurulmuş, ön yüz arkaya birebir kopya ama temiz."
+  },
+  {
+   "ad": "c_koltuk1",
+   "puan": 7,
+   "kusur": "Hızlı ayar: şekil ve ayaklar oldukça temiz ve sağlam."
+  },
+  {
+   "ad": "c_lamba1",
+   "puan": 6,
+   "kusur": "Hızlı ayar: üst halka kalınlaşmış/erimiş, taban biraz yuvarlak."
+  },
+  {
+   "ad": "c_tac2",
+   "puan": 3,
+   "kusur": "Hızlı ayar: torna yüzünden tepedeki haç tamamen kaybolmuş, desen bozuk."
+  },
+  {
+   "ad": "c_telefon1",
+   "puan": 3,
+   "kusur": "Hızlı ayar: fotoğraftaki sol ahize tamamen yok, yan ve arka kapkara."
+  },
+  {
+   "ad": "fincan",
+   "puan": 3,
+   "kusur": "Hızlı ayar: fincan/tabak eğik, kaşık erimiş, kulp kopuk/bozuk."
+  },
+  {
+   "ad": "golfA",
+   "puan": 5,
+   "kusur": "Hızlı ayar: arka/yan doku bulanık ve gri lekeli."
+  },
+  {
+   "ad": "heli6",
+   "puan": 5,
+   "kusur": "Hızlı ayar: pervaneler kırık/bükük, 90°/270° gövde dar."
+  },
+  {
+   "ad": "insan4",
+   "puan": 5,
+   "kusur": "Hızlı ayar: tepe askı halkası sivri boynuz gibi, yan profil hafif bükük."
+  },
+  {
+   "ad": "kamyon2",
+   "puan": 5,
+   "kusur": "Hızlı ayar: yan yazı bulanık ve bozuk, arka kapak bulanık."
+  },
+  {
+   "ad": "kopek3",
+   "puan": 4,
+   "kusur": "Hızlı ayar: 90°/135°'de yüz bulanık/leke, baş yana dönük donmuş."
+  },
+  {
+   "ad": "minibus5",
+   "puan": 4,
+   "kusur": "Hızlı ayar: ön kısım fotoğrafta yok; yapay ön yüz bulanık ve erimiş."
+  },
+  {
+   "ad": "otobus4",
+   "puan": 5,
+   "kusur": "Hızlı ayar: teker:0, arka yüz koyu ve bulanık."
+  },
+  {
+   "ad": "rex4",
+   "puan": 6,
+   "kusur": "Hızlı ayar: kuyrukta pembe arka plan artığı yapışık."
+  },
+  {
+   "ad": "taze_araba",
+   "puan": 1,
+   "kusur": "Hızlı ayar: fotoğrafta 2 araba var, ikisi tek modele kaynaşıp ezilmiş, teker:0."
+  },
+  {
+   "ad": "taze_gitar",
+   "puan": 2,
+   "kusur": "Hızlı ayar: klasik gitar değil el/nesne fotoğrafı; model top/yumurta gibi şişkin ve tamamen uydurma, et:''."
+  },
+  {
+   "ad": "taze_kedi",
+   "puan": 2,
+   "kusur": "Hızlı ayar: kedi değil cosplay kız ('oyuncak bebek' etiketi), yüz ve saçlar tamamen erimiş gri kütle."
+  },
+  {
+   "ad": "taze_ordek",
+   "puan": 3,
+   "kusur": "Hızlı ayar: 0°/45°/180° gövdede delik, 270°'de ikinci hayalet yüz."
+  },
+  {
+   "ad": "trex35",
+   "puan": 5,
+   "kusur": "Hızlı ayar: pençe uçları koyu/eksik gibi, 270° bacaklar düz."
+  },
+  {
+   "ad": "ucak3",
+   "puan": 6,
+   "kusur": "Hızlı ayar: 180°/225° UNITED yazısı ters ve bulanık."
+  },
+  {
+   "ad": "yeni_motor_aslan6",
+   "puan": 2,
+   "kusur": "Yüksek ayar: arka bacak fotoğrafta yok; yüz/çene yana sünmüş köpek gibi bozulmuş, 180° ön bacak havada, 225° aşırı ince."
+  },
+  {
+   "ad": "yeni_motor_c_canta1",
+   "puan": 5,
+   "kusur": "Yüksek ayar: 270°/315° alt taban delik/açık, saplar karışık, yan alt siyah lekeli."
+  },
+  {
+   "ad": "yeni_motor_c_dolap2",
+   "puan": 6,
+   "kusur": "Yüksek ayar: yan yüzeyler dikey sünmüş ve bulanık, üst yanda garip kabartma."
+  },
+  {
+   "ad": "yeni_motor_c_firin1",
+   "puan": 4,
+   "kusur": "Yüksek ayar: 90°/270° yanlar yamuk/dalgalı, arka yüz koyu ve buruşuk erimiş."
+  },
+  {
+   "ad": "yeni_motor_c_gramofon1",
+   "puan": 6,
+   "kusur": "Yüksek ayar: arka kol civarında gri/beyaz erimiş kütle, kurma kolu kopuk."
+  },
+  {
+   "ad": "yeni_motor_c_kapi2",
+   "puan": 7,
+   "kusur": "Yüksek ayar: düz kanat kurulmuş, ön yüz arkaya kopya ama temiz."
+  },
+  {
+   "ad": "yeni_motor_c_koltuk1",
+   "puan": 7,
+   "kusur": "Yüksek ayar: oldukça iyi; 135°/315° arka ayak hafif incelmiş."
+  },
+  {
+   "ad": "yeni_motor_c_lamba1",
+   "puan": 5,
+   "kusur": "Yüksek ayar: tepe halkası kopuk ve yatay kanca gibi uzamış, 135°/180° taban delik."
+  },
+  {
+   "ad": "yeni_motor_c_tac2",
+   "puan": 8,
+   "kusur": "Yüksek ayar: haç ve desenler iyi; yanlarda fotoğraftan gelen ince zincir artığı var."
+  },
+  {
+   "ad": "yeni_motor_c_telefon1",
+   "puan": 2,
+   "kusur": "Yüksek ayar: sol ahize tamamen yok, gövde yamuk üçgen takoz, 270°'de ağızlık gövdeden kopuk havada uçuyor."
+  },
+  {
+   "ad": "yeni_motor_fincan",
+   "puan": 4,
+   "kusur": "Yüksek ayar: kaşık tabak dışına kopuk/sarkık şerit olmuş, tabak kenarı erimiş, fincan beyaz lekeli."
+  },
+  {
+   "ad": "yeni_motor_golfA",
+   "puan": 4,
+   "kusur": "Yüksek ayar: 90° ve 270°'de burun/yan tamamen siyah-gri erimiş leke."
+  },
+  {
+   "ad": "yeni_motor_heli6",
+   "puan": 5,
+   "kusur": "Yüksek ayar: pervane yaprakları bükük/kopuk, alt iniş takımı erimiş."
+  },
+  {
+   "ad": "yeni_motor_insan4",
+   "puan": 5,
+   "kusur": "Yüksek ayar: yan profiller kambur ve ince, tepe askı halkası beyaz boynuz gibi bükük."
+  },
+  {
+   "ad": "yeni_motor_kamyon2",
+   "puan": 3,
+   "kusur": "Yüksek ayar: dorse altları siyah erimiş, MTC yazısı ters (OTM gibi), 135°-225° şasi havada eğik."
+  },
+  {
+   "ad": "yeni_motor_kopek3",
+   "puan": 5,
+   "kusur": "Yüksek ayar: 90° aşırı dar, 135°/180° yüz bulanık, 225°/315° sol göğüste büyük siyah delik."
+  },
+  {
+   "ad": "yeni_motor_minibus5",
+   "puan": 3,
+   "kusur": "Yüksek ayar: ön kısım fotoğrafta yok; alt ve yanlar tamamen siyah çamur gibi erimiş, teker:0."
+  },
+  {
+   "ad": "yeni_motor_otobus4",
+   "puan": 2,
+   "kusur": "Yüksek ayar: altında dev delikli asfalt levhası yapışık, 90° gövde ortadan bükük, teker:0."
+  },
+  {
+   "ad": "yeni_motor_rex4",
+   "puan": 6,
+   "kusur": "Yüksek ayar: kuyrukta pembe arka plan artığı yapışık, alt kaide kırık."
+  },
+  {
+   "ad": "yeni_motor_trex35",
+   "puan": 4,
+   "kusur": "Yüksek ayar: çok karanlık, 180°/225° sol bacak/kol erimiş ve kafa incelmiş."
+  },
+  {
+   "ad": "yeni_motor_ucak3",
+   "puan": 7,
+   "kusur": "Yüksek ayar: şekil iyi; 180°/225° UNITED yazısı ters ve bulanık."
+  },
+  {
+   "ad": "z_godot_oyna_bolumu",
+   "puan": 6,
+   "kusur": "Godot'da açılıyor ve direksiyon dönüyor ama Araba arkası bulanık, Köpek kafası hep yana dönük."
+  }
+ ],
+ "ek_bulgular": [
+  {
+   "onem": "yuksek",
+   "bulgu": "Yüksek kalite motoru testinde neredeyse her modelde 404 konsol hatası dönüyor.",
+   "kanit": "1b_yeni_motor.txt: '[k] Failed to load resource: the server responded with a status of 404 (Not Found)' satırı aslan6, c_canta1, c_dolap2, golfA, insan4 vb. hepsinde var."
+  },
+  {
+   "onem": "yuksek",
+   "bulgu": "Yeni test (taze_*) fotoğraflarında isim ile içerik uyumsuz veya çoklu nesne var; uygulama hatalı veya etiketsiz 3B üretiyor.",
+   "kanit": "taze_araba (2 araba), taze_gitar (el ve yuvarlak parça, et:''), taze_kedi (kedi kulaklı kız, et:'oyuncak bebek')."
+  },
+  {
+   "onem": "orta",
+   "bulgu": "AZAT'ın 'Gemini ile beraber hareket etmeyi unutma' isteğine dair ara onay/danışma kanıtı verilmedi.",
+   "kanit": "Görev dosyasında 23.12 15:04 notu var; yalnız son toplu denetim sunulmuş."
+  },
+  {
+   "onem": "orta",
+   "bulgu": "Collada ve Three.js çoklu sürüm uyarıları var.",
+   "kanit": "9b_collada_glb_geri_acma_ek_ayarlar.txt: 'THREE.WARNING: Multiple instances of Three.js being imported.' ve 'ColladaLoader: Please access animations over scene.animations now.'"
+  },
+  {
+   "onem": "orta",
+   "bulgu": "Otobüs ve minibüslerde Yüksek motorda tekerlek bulunamadı (teker:0).",
+   "kanit": "1b_yeni_motor.txt: minibus5 teker:0 (hızlıda 2 idi), otobus4 teker:0; taze_araba teker:0."
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "9c kütüphane hareketlerinde cansızlara (taç, muz, kedi heykeli) Zıplama/Zıplayıp takla atma listelenmiş.",
+   "kanit": "9c_yazi_ve_kutuphane_hareketleri.txt: esya, tas, yemek satırları."
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "Tost mesajları hareket listesi satırlarını kapatıyor.",
+   "kanit": "1_cansiz_ve_hazir_2 (4./5. ekran) ve 3_her_tur_kutuphane_0..1."
+  }
+ ],
+ "ozet": "EN KÖTÜ 10 MODEL: 1) taze_araba (2 araba kaynaşmış, teker:0) 2) taze_gitar (yumurta gibi bozuk, et:'') 3) taze_kedi (yüz/saç tamamen erimiş) 4) yeni_motor_c_telefon1 (ahize yok, ağızlık havada kopuk) 5) yeni_motor_aslan6 (yüz yana sünmüş, bacak havada) 6) yeni_motor_otobus4 (altta asfalt levhası, gövde bükük, teker:0) 7) aslan6 (hızlıda kağıt gibi ince) 8) taze_ordek (karında delik, hayalet yüz) 9) yeni_motor_kamyon2 (alt erimiş, yazı ters, şasi eğik) 10) yeni_motor_minibus5 (alt siyah çamur gibi erimiş, teker:0). GENEL SONUÇ: Arayüz, çubuk koruması, Mixamo/indirme seçenekleri, 577 hazır model, filin arka bacak yürüyüşü ve Fırlat'ın kaldırılması iyi durumda. Ancak hem Yüksek hem Hızlı fotoğraf motorları (özellikle taze_* fotoğraflarında) hâlâ ciddi erime, delik, kopuk parça, ters yazı ve yön sorunları üretiyor. Ayrıca 1b_yeni_motor'da sürekli 404 konsol hatası var ve 5_durus_04'te Kobra (2 ayrı heykel), Fok, Kedi heykeli, Mermer büst ile 5_durus_00'da Tilki/Öfkeli boğa yön/bütünlük kusurları mevcut. Bu hâliyle fotoğraf motoru ve bazı modeller onaydan KALDI.",
+ "model": "gemini-helium",
+ "jeton": 184563
+}

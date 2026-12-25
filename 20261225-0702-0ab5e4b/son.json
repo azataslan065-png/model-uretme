@@ -1,0 +1,91 @@
+{
+ "sartlar": [
+  {
+   "sart": "Mixamo hareketlerinin yüklenmesi, hız ayarı ve indirme seçeneklerinin eklenmesi",
+   "durum": "gecti",
+   "kanit": "5_cubuk_hareket_ayari_indirme_secenekleri.txt (TAMAM hız 2x, TAMAM FBX/GLB/Unity indirme) ve 0_ekranlar_1.jpg"
+  },
+  {
+   "sart": "Arayüzün açılır kapanır menülerle yenilenmesi ve çubuk kilit koruması",
+   "durum": "gecti",
+   "kanit": "5_cubuk_hareket_ayari_indirme_secenekleri.txt (TAMAM dikey kaydırmada ayar değişmez) ve 0_ekranlar_0.jpg"
+  },
+  {
+   "sart": "Cansız nesneler (kapı, dolap, taç, araba) ve canlılar (fil, kaplumbağa) için detaylı kontrol ve hareket uyarclaması",
+   "durum": "gecti",
+   "kanit": "5b_yuruyus_ve_fil_testi.txt, 7_hazir_modeller_kapi_tac_dolap_araba.txt ve 5_fil_ve_kaplumbaga_oyunda.jpg"
+  },
+  {
+   "sart": "Duruş ve yön simetrisi (Gövde, baş, boyun aynı eksende ileri bakmalı)",
+   "durum": "kaldi",
+   "kanit": "5c_durus_ve_yon_olcumu.txt ve 5_durus_04.jpg (Özgürlük Heykeli 48°, Mermer büst 27°, Çiçekli taç -81° yana dönük)"
+  },
+  {
+   "sart": "Fırlat düğmesinin kaldırılması ve nesneye özel oyun deneme kontrolleri",
+   "durum": "gecti",
+   "kanit": "5d_nesne_denemeleri.txt ve 6_nesne_denemesi_0.jpg (Kılıçta Savur, Bardakta Doldur/Boşalt, Topta Şut/Yuvarla butonları mevcut)"
+  }
+ ],
+ "goruntuler": [
+  {
+   "ad": "taze_ayakkabi.jpg",
+   "puan": 2,
+   "kusur": "Ayakkabı fotoğrafından insan (çocuk) modeli üretilmiş ve human rig atanmış."
+  },
+  {
+   "ad": "taze_dinozor.jpg",
+   "puan": 3,
+   "kusur": "Kafa ve boyun bölgesinde çift katmanlı erime ve ağ yapısında bozulma var."
+  },
+  {
+   "ad": "c_telefon1.jpg",
+   "puan": 5,
+   "kusur": "Telefon ahizesi ana gövdeden ayrı duruyor (asıl fotoğrafta kesik durmasından kaynaklı)."
+  },
+  {
+   "ad": "fincan.jpg",
+   "puan": 6,
+   "kusur": "Fincan altındaki tabak ve kaşık birleşimi arka açılarda hafif deforme görünüyor."
+  },
+  {
+   "ad": "c_gramofon1.jpg",
+   "puan": 6,
+   "kusur": "Gramofon hunisinin arka yüzeyinde doku kayması ve hafif çift görünüm var."
+  },
+  {
+   "ad": "rex4.jpg",
+   "puan": 5,
+   "kusur": "Modelin altındaki stant kaidesi dinozorun ayaklarına yapışık kalmış."
+  },
+  {
+   "ad": "yeni_motor_aslan6.jpg",
+   "puan": 7,
+   "kusur": "Model genel olarak iyi ancak arka kalça kısmında hafif doku erimesi mevcut."
+  },
+  {
+   "ad": "taze_kamera.jpg",
+   "puan": 7,
+   "kusur": "Kamera gövdesinin arka açılardaki detayları fotoğrafta görünmediği için kütleştirilmiş."
+  }
+ ],
+ "ek_bulgular": [
+  {
+   "onem": "yuksek",
+   "bulgu": "taze_ayakkabi etiketli görsel yanlış sınıflandırılarak insan modeli üretmiş.",
+   "kanit": "1_tanima_ve_hareket.txt satır 11 (taze_ayakkabi tur:insan, rig:human)"
+  },
+  {
+   "onem": "yuksek",
+   "bulgu": "5c testindeki bazı heykel ve eşya modellerinde eksen hizalama sapmaları var.",
+   "kanit": "5c_durus_ve_yon_olcumu.txt (Özgürlük Heykeli 48°, Mermer büst 27°, Çiçekli taç -81° yana dönük)"
+  },
+  {
+   "onem": "orta",
+   "bulgu": "taze_dinozor modelinde kafa/boyun çeperinde doku birleşimi bozuk.",
+   "kanit": "Görüntü: taze_dinozor ve 1_tanima_ve_hareket.txt"
+  }
+ ],
+ "ozet": "En kötü 10 model: taze_ayakkabi, taze_dinozor, c_telefon1, fincan, Özgürlük Heykeli, Mermer büst, Çiçekli taç, c_gramofon1, rex4, kamyon2. Arayüz yenilemesi, hız/indirme ayarları, cansız/canlı özel hareketleri ve Fırlat butonunun kaldırılması gereksinimleri başarıyla sağlanmış fakat bazı modellerde duruş açısı ve tanıma hataları bulunmaktadır.",
+ "model": "gemini-3.6-flash",
+ "jeton": 183737
+}

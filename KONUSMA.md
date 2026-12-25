@@ -399,3 +399,14 @@ En kötü 10 model: 1. taze_dinozor (kopuk kafa, balık sanılıp yüzdürülmü
 EN KOTU 10 MODEL: 1) taze_dinozor (tamamen erimis kaos), 2) aslan6 / yeni_motor_aslan6 (hizlida kagit gibi ince ve kafasiz, yuksekte burnu kutu gibi uzamis), 3) taze_kamera (arkada ikinci lens ve ters Canon yazisi), 4) fincan / yeni_motor_fincan (hizlida tabaga erimis, yuksekte tabak altinda kopuk parca), 5) taze_robot (matkap sanilmis, tek kol ve birlesik bacak), 6) yeni_motor_c_gramofon1 (arkada beyaz topak, kol kayip), 7) yeni_motor_minibus5 (sol yan simsiyah leke, on cam erimis), 8) yeni_motor_c_firin1 (yamuk kama gibi arka yuz), 9) yeni_motor_c_lamba1 (tepede ve yanlarda sivri cikintilar), 10) c_tac2 / yeni_motor_insan4 (hizlida haci silinip kavanoz olmus; yuksekte tepedeki ip boynuz gibi). Arayuz, Mixamo kutuphane/indirme secenekleri ve hazir hayvan yuruyusleri (fil dahil) iyi calisiyor; ancak foto-3B kalitesi, taze modeller, 5_durus_04..06 yonelimleri, birkac oyun denemesi (Karpuz zar, Satranc takimi, Kilic) ve konsol hatasi nedeniyle denetim KALDI.
 
 [Ayrıntılı rapor ve görüntüler](20261225-0500-47b3c6b)
+
+
+---
+
+## 🔵 Gemini denetledi · 25.12 07:02
+
+**4 geçti, 1 kaldı, 0 bakılamadı**
+
+En kötü 10 model: taze_ayakkabi, taze_dinozor, c_telefon1, fincan, Özgürlük Heykeli, Mermer büst, Çiçekli taç, c_gramofon1, rex4, kamyon2. Arayüz yenilemesi, hız/indirme ayarları, cansız/canlı özel hareketleri ve Fırlat butonunun kaldırılması gereksinimleri başarıyla sağlanmış fakat bazı modellerde duruş açısı ve tanıma hataları bulunmaktadır.
+
+[Ayrıntılı rapor ve görüntüler](20261225-0702-0ab5e4b)

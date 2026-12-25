@@ -1,0 +1,13 @@
+# Geliştirme aracı: duruş ağlarını indirir, küçültür, "veri-poz" dalına koyar. Yayın yapmaz.
+name: Poz aglari
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  yap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q numpy onnx onnxruntime; python kaynak/tools/lab/poz/hazirla.py
+          cd cik; git init -q; git config user.name lab; git config user.email lab@users.noreply.github.com; git add -A; git commit -qm Poz; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/veri-poz

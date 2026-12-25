@@ -1,17 +1,32 @@
-## Alt görev (wip/foto-kalite): Görselden model kalitesi, iskelet (kemik sayısı), animasyon kararlılığı ve davranışlar
-Repo: model-uretme  Dal: wip/foto-kalite  Başlangıç: 2026-12-25 21:50 UTC
-## Adımlar
-- [ ] 1. 15 yeni fotoğrafla (kaynak/tools/lab/kalite.json, Lab -> veri-lab6) hattı uçtan uca çalıştır, 8 yön + hareket ekranları, sorun listesi
-- [ ] 2. Kök nedenler: ölçek, arka plan/cam sızması, arka yüz, tür tanıma, kemik sayısı, ağırlık, yeniden hedefleme, iç içe geçme
-- [ ] 3. Düzeltmeler (kaynak/src), aynı fotoğraflarla önce/sonra
-- [ ] 4. Gemini çapraz denetim, itirazları değerlendir
-- [ ] 5. Test sürümüne yükle (kök YOK), ekran görüntüleri AZAT'a
-## Şu an
-Adım 1: Lab çalıştırması gönderildi.
-## Notlar / kararlar
-- Yerel makinede huggingface/commons kapalı: motor GitHub Lab'da çalışır, çıktı veri-lab6 dalına (decoder.onnx dahil).
-- Yerel tarayıcı: @sparticuz/chromium, /usr/bin/google-chrome sarmalayıcı (--single-process).
-- Kök/kararlı sürüme AZAT onayı olmadan dokunulmaz.
+# DEVİR NOTU (26.12.2026, Claude Duet): görselden model kalitesi, iskelet, animasyon
+Bu bölüm yeni sohbetin kaldığı yerden sürmesi içindir. Çalışma dalı `wip/foto-kalite` main'e alındı; testte bu sürüm var.
+
+## Ne değişti (kaynak/src)
+- `olcu.js` (yeni) + `app.js olcuUygula`: fotoğraftan gelen model tanınan ada göre gerçek boya getirilir (171 tür; araba 4,5 m, insan 1,75 m…). Kullanıcı ölçü girerse o geçerli.
+- `cam.js` (yeni) + `yerel3b.js uret_`: arabada camın ardındaki arka plan (ağaç/çimen) koyu cama çevrilir. Özgün fotoğraf `st.asT` → `fotodan3b({ham})`.
+- `rig.js dikis()`: döngülü harekette son kare ilk kareye eşitlenir (Depar 17°, Zafer 22°, Yürüme 7° sıçrama vardı); Dönme tek sefer; tek karelik sıçrama süzgeci.
+- `rig.js makeClip`: insanda kalça yüksekliği bacak boyundan (kök kemik yatık, yukarı ekseni üst zincirden bulunur). Çömelik fotoğrafta ayak zemine %51 giriyordu → ~%3.
+- `rig.js yanAyir()`: bir köşe hem sol hem sağ kola/bacağa bağlıysa ağır basan yana verilir (iki elle tutulan silah bölünmesin, diz arası perde).
+- `app.js otoKur`: insanda kalça/bacak oranı <0,68 → `userData.cokuk`; yalnız Bekleme, Çömelerek yürüme, Konuşma, Saldırı, Blok; Çömelerek yürüme dışında bacak izleri silinir.
+- `canli.js`, `app.js`, `dogrult.js`: dört ayaklıda iki parçalı boyun (`boyun_2`), dönüş ikiye bölünür; sablon üst kemik için 'a|b' seçeneği. Bekleme 24-30 kare/sn (hızlı kuyruk kesik görünüyordu).
+- `app.js olcekle`: ölçek değişince "fotoğraf gibi görünüm" parçacıkları da ölçeklenir (Yüksek motorda teker parçacıkları savruluyordu).
+- devir-yarim dalından alınanlar (sınandı): yarım boy insan (`poz.js`, `rig.js temelKlip`), yalnız başı görünen kuş, Yüksek motorda kopuk küme silme, taşıt gölge levhası silme, taşıtın açık ucunu kapatma (`esle.js`, `nokta.js`, `motor.js`), arama sıralaması (`ara.js`, `yerel3b.js`, `sozluk.js`). Yüksek motor golfA/minibüs çıktısında görünmeyen yan ve arka belirgin iyileşti. Yarım boy insan için uygun fotoğraf bulunamadı, gerçek denemesi yapılmadı.
+
+## Sınama
+- Veriler: `veri-lab6` (15 foto), `veri-lab7` (15 foto, `_ham.jpg` özgün), `veri-splat` (APK Yüksek çıktıları `_m4`).
+- Araçlar: `kaynak/tools/kare.mjs` (model + 8 yön + hareket kareleri + ölçüm: kayma, titreme, zemin; SPLAT=_m4 ile Yüksek), `kaynak/tools/bak.mjs` (sayfada betik). Yerelde tarayıcı: `npm i @sparticuz/chromium` + `/usr/bin/google-chrome` sarmalayıcı `--single-process --no-zygote`. Huggingface ve Commons yerelden kapalı: motor `Lab` iş akışıyla (lab.yml, is=kalite/kalite2) GitHub'da çalışır.
+- Not: splat.yml çıktısı (4096-1024-10-3-pbq) uygulamada bozuk görünüyor (biçim APK'nınkiyle aynı değil); Yüksek sınaması için `_m4` dosyalarını kullan.
+
+## Gemini
+- Yazışma `denetim` dalında `KONUSMA_FOTO.md` (AZAT sıfırdan başlatılmasını istedi). Soru göndermek: `soru` dalına SORU.md + jpg + `DOSYA` (KONUSMA_FOTO.md) + `GOREV.md`, sonra `soru.yml` (ref=main) çalıştır.
+- 1. yanıt (gemini-3.7-flash, güçlü modellerin kotası doluydu): çömelik askere el sallatma saçma dedi → çömelerek yürüme verildi. Köpekte 120° baş dönüşü ve atta topallama dedi; karelerde doğrulanmadı (baş ~60°).
+
+## Açık kalanlar
+- Tanıma: dalan futbolcu "kask", papağan çizimi "balık", gravür "gramofon"; Land Rover tanınmadı (eşya).
+- Çömelik figürde silah tek kola bağlı, kol kalkınca geriliyor; bacak arası perde azaldı ama sürüyor.
+- Arka plan ayıklamada nesneye yapışık başka araba/tabela kalabiliyor (Land Rover).
+- Dört ayaklıda çene kemiği yok (havlama/kükremede ağız açılmıyor); ayak tarağı, daha çok kuyruk parçası Gemini'nin önerisi.
+- Kök web ve kök APK: AZAT onayı bekliyor.
 
 # Görev: Model Üretme, ücretsiz 3B model atölyesi (web + APK)
 Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22

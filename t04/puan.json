@@ -1,0 +1,171 @@
+{
+ "nesneler": [
+  {
+   "arama": 6,
+   "kirpma": 6,
+   "keskinlik": 5,
+   "sekil": 4,
+   "renk": 6,
+   "kemik": 3,
+   "hareket": 4,
+   "kusurlar": [
+    {
+     "nerede": "Modelin arka ve yan yüzeyleri (90-270 derece)",
+     "ne": "Görünmeyen açılarda geometri erimiş ve form tamamen bozulmuş.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Tekerlekler",
+     "ne": "Teker kemikleri eklenmemiş, sadece kök kemik mevcut.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Arama listesi 8. sıra",
+     "ne": "Spor araba yerine minyatür oyuncak araba getirilmiş.",
+     "onem": "dusuk"
+    }
+   ],
+   "ozet": "Görsel arama ve ön açı kırpması genel olarak amaca uygun. Modelin arka geometrisi oluşturulamamış, tekerlek kemikleri eksik olduğundan sürüş animasyonu yetersiz kalmış.",
+   "arama_ilgisiz": [
+    8
+   ],
+   "model": "gemini-3.8-flash",
+   "ad": "kirmizispor",
+   "yazi": "kırmızı spor araba",
+   "tur": "arac"
+  },
+  {
+   "arama": 7,
+   "kirpma": 7,
+   "keskinlik": 4,
+   "sekil": 4,
+   "renk": 5,
+   "kemik": 6,
+   "hareket": 4,
+   "kusurlar": [
+    {
+     "nerede": "kollar ve eller",
+     "ne": "uç kısımlarda geometri eriyor ve netliğini kaybediyor",
+     "onem": "orta"
+    },
+    {
+     "nerede": "yüz ve baş",
+     "ne": "belirgin yüz hatları yok, kütlesel ve bulanık",
+     "onem": "orta"
+    },
+    {
+     "nerede": "alt gövde ve etek",
+     "ne": "koşu ve yürüme hareketlerinde kumaş ve bacak dokusu aşırı deforme oluyor",
+     "onem": "yuksek"
+    }
+   ],
+   "ozet": "Arama ve silüet kırpması başarılı ancak vintage fotoğraftan türetilen 3B model bulanık, uzuvlar ve hareket esnasında kumaş yapısı bozulup sünüyor.",
+   "arama_ilgisiz": [
+    3
+   ],
+   "model": "gemini-3.8-flash",
+   "ad": "dansci",
+   "yazi": "dans eden kadın",
+   "tur": "insan"
+  },
+  {
+   "arama": 7,
+   "kirpma": 6,
+   "keskinlik": 5,
+   "sekil": 5,
+   "renk": 6,
+   "kemik": 4,
+   "hareket": 3,
+   "kusurlar": [
+    {
+     "nerede": "Kırpma, sağ kenar",
+     "ne": "Zeminden küçük taş parçası kalmış.",
+     "onem": "dusuk"
+    },
+    {
+     "nerede": "Hareket, ön ayak",
+     "ne": "Yürüme, koşu ve hortum kaldırmada ayak kopup altta kalıyor.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Hortumla yeme",
+     "ne": "Hortum baş ve kulağın içine giriyor.",
+     "onem": "orta"
+    },
+    {
+     "nerede": "Arka yakın (135°, 315°)",
+     "ne": "Doku bulanık ve kulak kenarında beyaz çizgi var.",
+     "onem": "orta"
+    }
+   ],
+   "ozet": "Arama ve kırpma genel olarak başarılı, sağda taş artığı kalmış. Modelin şekli uygun ama yakın doku bulanık. En büyük sorun hareketlerde ön ayağın kopması.",
+   "arama_ilgisiz": [
+    6
+   ],
+   "model": "gemini-helium",
+   "ad": "fil",
+   "yazi": "yürüyen fil",
+   "tur": "hayvan"
+  },
+  {
+   "arama": 3,
+   "kirpma": 6,
+   "keskinlik": 5,
+   "sekil": 4,
+   "renk": 6,
+   "kemik": 3,
+   "hareket": 4,
+   "kusurlar": [
+    {
+     "nerede": "Arama listesi geneli",
+     "ne": "Basketbol oyuncusu yerine çoğunlukla pota ve top görselleri listelendi",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Modelin arka ve alt kısmı",
+     "ne": "Elin arka yüzeyi modellenmedi, içi boş kabuk şeklinde yırtık kaldı",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Topun arka yüzeyi (180-270 derece)",
+     "ne": "Küre formu bozuldu ve doku simetrik olarak hatalı kopyalandı",
+     "onem": "orta"
+    }
+   ],
+   "ozet": "İstenen basketbol oyuncusu yerine nesne odaklı arama yapıldı. Modelin arka yüzeyi ve el geometrisi tamamlanamadı.",
+   "arama_ilgisiz": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "model": "gemini-3.8-flash",
+   "ad": "basketci",
+   "yazi": "basketbol oyuncusu",
+   "tur": "insan"
+  },
+  {
+   "ozet": "GEMINI CEVAP VERMEDİ",
+   "kusurlar": [],
+   "ad": "kedi",
+   "yazi": "oturan tekir kedi",
+   "tur": "hayvan"
+  },
+  {
+   "ozet": "GEMINI CEVAP VERMEDİ",
+   "kusurlar": [],
+   "ad": "liman",
+   "yazi": "liman şehri",
+   "tur": "sahne"
+  }
+ ],
+ "kod": {
+  "genel": "GEMINI CEVAP VERMEDİ",
+  "oneriler": []
+ }
+}

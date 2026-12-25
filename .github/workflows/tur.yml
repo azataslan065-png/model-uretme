@@ -68,6 +68,7 @@ jobs:
               if not os.path.exists(f'/tmp/t/{a}.webp'):continue
               I=Image.open(f'/tmp/t/{a}_asil.webp').convert('RGB');f=Image.open(f'/tmp/t/{a}.webp').convert('RGBA');z=Image.new('RGBA',f.size,(255,0,200,255));z.alpha_composite(f);z=z.convert('RGB');I.thumbnail((700,700));z.thumbnail((700,700));S=Image.new('RGB',(I.width+z.width+8,max(I.height,z.height)));S.paste(I,(0,0));S.paste(z,(I.width+8,0));S.save(f'/tmp/t/{a}_foto.jpg',quality=85)
           P
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; mkdir /tmp/v; cp /tmp/t/*.splat /tmp/t/*.webp /tmp/t/*.json /tmp/t/*.jpg /tmp/v/; ( cd /tmp/v; git init -q; git config user.name tur; git config user.email actions@github.com; git add -A; git commit -qm "Tur"; git push -qf "$U" HEAD:refs/heads/tur-veri )
           grep -n "" src/app.js | sed -n '95,108p' | cut -c1-3500 > src/app_foto.txt
           git fetch -q origin tur && git worktree add -q /tmp/w FETCH_HEAD || { git worktree add -q --detach /tmp/w; cd /tmp/w; git checkout -q --orphan tur; git rm -rqf .; cd -; }
           N=$(( $(ls -d /tmp/w/t[0-9]* 2>/dev/null | wc -l) + 1 )); NO=$(printf 't%02d' $N); mkdir -p /tmp/w/$NO; python tools/denetim/tur_puan.py /tmp/t /tmp/w/$NO $N; cp /tmp/t/*.jpg /tmp/t/*.json /tmp/w/$NO/
@@ -77,4 +78,3 @@ jobs:
           P
           { echo "# Sıkı denetim turları"; echo; for d in $(ls -d t[0-9]* | sort -r); do echo "- [$d]($d/README.md)"; done; echo; sed -n '1,14p' $NO/README.md; } > README.md
           git config user.name tur; git config user.email actions@github.com; git add -A; git commit -qm "Tur $N"; U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; git push -q "$U" HEAD:refs/heads/tur
-          mkdir /tmp/v; cp /tmp/t/*.splat /tmp/t/*.webp /tmp/t/*.json /tmp/v/; cd /tmp/v; git init -q; git config user.name tur; git config user.email actions@github.com; git add -A; git commit -qm "Tur $N"; git push -qf "$U" HEAD:refs/heads/tur-veri

@@ -1,0 +1,203 @@
+{
+ "nesneler": [
+  {
+   "arama": 3,
+   "kirpma": 3,
+   "keskinlik": 4,
+   "sekil": 3,
+   "renk": 5,
+   "kemik": 3,
+   "hareket": 3,
+   "kusurlar": [
+    {
+     "nerede": "Arama sonucu 1",
+     "ne": "Futbolcu yerine uzak stadyum fotoğrafı gelmiş.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Kırpma sağ kenar",
+     "ne": "Sadece çim saha kalmış, kenarda pembe artıklar var.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Arka ve 135°-225° açıları",
+     "ne": "Model şemsiye sanılıp düz plaka üretilmiş; altta siyah sarkma ve dolu beyaz kale yüzeyi var.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Yakın görünüm",
+     "ne": "Oyuncular ve saha çizgileri bulanık.",
+     "onem": "orta"
+    },
+    {
+     "nerede": "İskelet ve hareket",
+     "ne": "Canlı yerine tek kök kemik ve sadece vitrin dönüşü verilmiş.",
+     "onem": "yuksek"
+    }
+   ],
+   "ozet": "Futbolcu yerine uzak stadyum seçilmiş, kırpma yalnızca sahayı almış. Model şemsiye sanıldığı için düz plaka çıkmış; kemik ve hareket eksik.",
+   "arama_ilgisiz": [
+    1
+   ],
+   "model": "gemini-helium",
+   "ad": "futbolcu",
+   "yazi": "topa vuran futbolcu",
+   "tur": "canli"
+  },
+  {
+   "arama": 7,
+   "kirpma": 7,
+   "keskinlik": 4,
+   "sekil": 3,
+   "renk": 4,
+   "kemik": 3,
+   "hareket": 3,
+   "kusurlar": [
+    {
+     "nerede": "Model geneli (iskelet)",
+     "ne": "İnsan yerine kuş iskeleti atanmış, kollar kemiksiz ve kanat kemikleri tütüde",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Hareket kareleri",
+     "ne": "Dans yerine kuş hareketleri (kanat çırpma, yem yeme) uygulanmış",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Baş ve yüz (0°-315°)",
+     "ne": "Yüz erimiş ve kafa şekli bozulmuş",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Arka tütü (135°, arkadan)",
+     "ne": "Arkada kanat benzeri fazladan çıkıntılar var",
+     "onem": "orta"
+    },
+    {
+     "nerede": "Sırt ve bacaklar (90°-270°)",
+     "ne": "Yan ve arka yüzlerde koyu kararmalar ve bulanıklık mevcut",
+     "onem": "orta"
+    }
+   ],
+   "ozet": "Arama ve kırpma iyi ancak model yanlışlıkla kuş olarak tanımlanmış. Yanlış iskelet ve hareketlerin yanı sıra yüzde erime, arkada çıkıntı ve kararmalar var.",
+   "arama_ilgisiz": [],
+   "model": "gemini-4-hydrogen",
+   "ad": "balerin",
+   "yazi": "dans eden balerin",
+   "tur": "canli"
+  },
+  {
+   "arama": 5,
+   "kirpma": 7,
+   "keskinlik": 4,
+   "sekil": 3,
+   "renk": 6,
+   "kemik": 6,
+   "hareket": 4,
+   "kusurlar": [
+    {
+     "nerede": "0° ve 180° kılıç",
+     "ne": "Kılıç çiftlenmiş ve ayrık duruyor.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "90°-315° sırt ve yanlar",
+     "ne": "Arka yüzey oyuk, erimiş ve taşan parçalar var.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Sol alt bacak",
+     "ne": "Yeşil renk lekesi görünüyor.",
+     "onem": "orta"
+    },
+    {
+     "nerede": "Koşu ve depar kareleri",
+     "ne": "Hareketlerde gövde ve kalkan aşırı bükülüyor.",
+     "onem": "orta"
+    }
+   ],
+   "ozet": "İlk arama sonucu ve kırpma başarılı fakat kılıç çiftlenmiş, arka yüzey eriyip bozulmuş ve hareketlerde ağ esniyor.",
+   "arama_ilgisiz": [
+    2,
+    3,
+    4,
+    5,
+    9,
+    10
+   ],
+   "model": "gemini-4-hydrogen",
+   "ad": "sovalye",
+   "yazi": "kılıç tutan şövalye",
+   "tur": "canli"
+  },
+  {
+   "ozet": "GEMINI CEVAP VERMEDİ",
+   "kusurlar": [],
+   "ad": "kosanat",
+   "yazi": "koşan kahverengi at",
+   "tur": "canli"
+  },
+  {
+   "arama": 7,
+   "kirpma": 6,
+   "keskinlik": 5,
+   "sekil": 4,
+   "renk": 6,
+   "kemik": 5,
+   "hareket": 4,
+   "kusurlar": [
+    {
+     "nerede": "Ön sol bacak, 0° ve 135°",
+     "ne": "Pati eksik, bacak kütük gibi kesik.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Baş ve yüz, 45° ve 225°",
+     "ne": "Yüz detayları bulanık ve dağınık.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Arka iç bacak, yakın çekim",
+     "ne": "Yeşil arka plan lekesi ve doku bulanıklığı.",
+     "onem": "orta"
+    },
+    {
+     "nerede": "Kuyruk, kırpma ve 90°",
+     "ne": "Kuyruk ucu kopuk, arkadan gövdeye yapışık.",
+     "onem": "orta"
+    },
+    {
+     "nerede": "Hareket kareleri, arka kısım",
+     "ne": "Bacaklar ve kuyrukta biçim bozulması.",
+     "onem": "orta"
+    }
+   ],
+   "ozet": "Arama sonuçları uygun ancak seçilen fotoğraf bulanık. Kırpmada uzak ön pati ve kuyruk ucu kaybolmuş. Modelde yüz detayları zayıf, sırt dokusu simetrik yansımalı ve iç bacakta yeşil leke var. Eksik uzuvlar nedeniyle yürüme ve koşu hareketlerinde deformasyon oluşuyor.",
+   "arama_ilgisiz": [
+    6
+   ],
+   "model": "gemini-helium",
+   "ad": "kaplanyuru",
+   "yazi": "yürüyen kaplan",
+   "tur": "canli"
+  },
+  {
+   "ozet": "GEMINI CEVAP VERMEDİ",
+   "kusurlar": [],
+   "ad": "leylek",
+   "yazi": "leylek",
+   "tur": "canli"
+  },
+  {
+   "ozet": "GEMINI CEVAP VERMEDİ",
+   "kusurlar": [],
+   "ad": "sehirkus",
+   "yazi": "şehir",
+   "tur": "sahne"
+  }
+ ],
+ "kod": {
+  "genel": "GEMINI CEVAP VERMEDİ",
+  "oneriler": []
+ }
+}

@@ -50,7 +50,7 @@ public class MotorIs extends Service {
     static final String[] VERI = { "goz_4.onnx.data", "renk_8.onnx", "kosul_8.onnx.data", "adim_4.onnx.data", "agac_8.onnx.data", "nokta_8.onnx.data" };
     static final long[] MB = { 509, 132, 30, 249, 76, 257 };
     private static final String[] CIZGE = { "goz1", "goz2", "goz3", "goz4", "renk", "kosul", "adim", "adim_b", "agac", "agac_b", "nokta", "nokta_b" };
-    private static final int P = 4096, B = 1024, BILDIRIM = 71;
+    private static final int P = 8192, B = 1024, BILDIRIM = 71;
     static final int BITTI = 72, EN_COK = 6;
     private int N = 4096, seviye = 0;
     private File k, j;

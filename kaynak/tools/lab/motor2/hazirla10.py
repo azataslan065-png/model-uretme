@@ -26,7 +26,9 @@ def nb(ad,bit,m,g,gi,ci,dy,kay):
 d=T.load_decoder('ck/dec.safetensors',dtype=f);p=torch.rand(1,64,3);D.kur(8192)
 import numpy as np,onnxruntime as O,resource
 for N,u in((4096,''),(8192,'_b')):
-    nb('nokta'+u,8,A.Nokta(d.gs),(p,torch.randn(1,N,16)),['p','z'],['h'],{'p':{1:'n'},'h':{1:'n'}},['nokta_8'])
+    nb('agac'+u,8,A.Agac(d.octree),(p,torch.tensor([8]),torch.randn(1,N,16)),['p','l','z'],['c'],{'p':{1:'n'},'c':{1:'n'}},['agac_8']);nb('nokta'+u,8,A.Nokta(d.gs),(p,torch.randn(1,N,16)),['p','z'],['h'],{'p':{1:'n'},'h':{1:'n'}},['nokta_8'])
 for n in(4096,8192):
     r=np.random.default_rng(1);g={'p':r.random((1,n,3)).astype('f4'),'z':r.standard_normal((1,4096,16)).astype('f4')};os.system(f'cp {C}/nokta.onnx {E}/nokta_yeni.onnx');o=O.SessionOptions();o.enable_cpu_mem_arena=False;S=O.InferenceSession(E+'/nokta_yeni.onnx',o);y=S.run(None,g)[0];del S;print(n,'yeni tepe MB',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss>>10,flush=True)
     b=O.InferenceSession(E+'/nokta_8.onnx',o).run(None,g)[0];print(n,'fark',float(np.abs(y-b).max()),float(np.abs(b).max()),flush=True)
+for n in(1,4096,8192):
+    r=np.random.default_rng(2);g={'p':r.random((1,n,3)).astype('f4'),'l':np.array([8]),'z':r.standard_normal((1,4096,16)).astype('f4')};os.system(f'cp {C}/agac.onnx {E}/agac_yeni.onnx');a,b=[O.InferenceSession(E+'/'+k+'.onnx').run(None,g)[0] for k in('agac_yeni','agac_8')];print('agac',n,'fark',float(np.abs(a-b).max()),flush=True)

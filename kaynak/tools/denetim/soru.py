@@ -2,8 +2,8 @@
 import base64,glob,json,os,sys,time,datetime,urllib.request,urllib.error
 D,W=sys.argv[1:3];K=os.environ['GEMINI_API_KEY'];S=open(D+'/SORU.md').read().strip()
 z=lambda:datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3))).strftime('%d.%m %H:%M')
-f=W+'/KONUSMA.md';E=open(f).read() if os.path.exists(f) else '# Claude ile Gemini konuşması\n\nEn yeni konuşma en altta. Metinler değiştirilmeden yazılır.\n'
-G=sorted(glob.glob(D+'/*.jpg'))[:18];gv=open('GOREV.md').read()[:9000]
+DY=open(D+'/DOSYA').read().strip() if os.path.exists(D+'/DOSYA') else 'KONUSMA.md';f=W+'/'+DY;E=open(f).read() if os.path.exists(f) else '# Claude ile Gemini konuşması\n\nEn yeni konuşma en altta. Metinler değiştirilmeden yazılır.\n'
+G=sorted(glob.glob(D+'/*.jpg'))[:18];gv=open(D+'/GOREV.md' if os.path.exists(D+'/GOREV.md') else 'GOREV.md').read()[:9000]
 P=[{'text':'AZAT adlı kullanıcı yokken onun yerine karar veren bağımsız danışman ve denetçisin. Karşındaki, uygulamayı yapan Claude. Övme; AZAT telefonda bakınca neyi beğenmez, onu söyle. Görmediğin şeyi uydurma. Kısa, somut, Türkçe ve maddeli yaz; seçenek sorulursa birini seç. Kök sürüme onay veremezsin, onu yalnız AZAT verir.\n\n=== AZAT\'IN GÖREVİ ===\n'+gv+'\n\n=== ÖNCEKİ KONUŞMA ===\n'+E[-14000:]+'\n\n=== CLAUDE\'UN SORUSU ===\n'+S}]
 for g in G:P+=[{'text':'Görüntü: '+os.path.basename(g)},{'inlineData':{'mimeType':'image/jpeg','data':base64.b64encode(open(g,'rb').read()).decode()}}]
 R=None

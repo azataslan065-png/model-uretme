@@ -1,0 +1,334 @@
+[
+ {
+  "ad": "futbolcu2",
+  "yazi": "topa vuran futbolcu",
+  "tur": "canli",
+  "en": "kicking the ball soccer player full body",
+  "aday": [
+   {
+    "ad": "LA Galaxy vs Houston Dynamo- Western Conference Finals panorama",
+    "lis": "CC BY 2.0",
+    "yap": "YoTuT",
+    "say": "https://commons.wikimedia.org/wiki/File:LA_Galaxy_vs_Houston_Dynamo-_Western_Conference_Finals_panorama.jpg"
+   }
+  ],
+  "uyari": "",
+  "sahne": 0
+ },
+ {
+  "ad": "basketci2",
+  "yazi": "basketbol oyuncusu",
+  "tur": "canli",
+  "en": "basketball player full body",
+  "aday": [
+   {
+    "ad": "7th grade Darryn peterson AAU game",
+    "lis": "CC BY 4.0",
+    "yap": "HoopDiamonds",
+    "say": "https://commons.wikimedia.org/wiki/File:7th_grade_Darryn_peterson_AAU_game.jpg",
+    "uy": 0.995
+   },
+   {
+    "ad": "7th grade Darryn peterson AAU game full body",
+    "lis": "CC BY 4.0",
+    "yap": "HoopDiamonds",
+    "say": "https://commons.wikimedia.org/wiki/File:7th_grade_Darryn_peterson_AAU_game_full_body.jpg",
+    "uy": 0.998
+   }
+  ],
+  "uyari": "Nesnenin altı fotoğrafın dışında kalmış. O yer modelde de eksik olur; tamamı görünen bir fotoğraf daha iyi sonuç verir.",
+  "sahne": 0
+ },
+ {
+  "ad": "dansci2",
+  "yazi": "dans eden kadın",
+  "tur": "canli",
+  "en": "dancing woman standing full body",
+  "aday": [
+   {
+    "ad": "The Dancer Ellen Tels (SM stf2577)",
+    "lis": "PDM-owner",
+    "yap": "Hugo Erfurth",
+    "say": "https://commons.wikimedia.org/wiki/File:The_Dancer_Ellen_Tels_(SM_stf2577).png",
+    "uy": 0.956
+   },
+   {
+    "ad": "Untitled (Dancer) (SM stf2592)",
+    "lis": "PDM-owner",
+    "yap": "Hugo Erfurth",
+    "say": "https://commons.wikimedia.org/wiki/File:Untitled_(Dancer)_(SM_stf2592).png",
+    "uy": 0.983
+   },
+   {
+    "ad": "young woman posing semi-naked, back",
+    "lis": "CC0",
+    "yap": "",
+    "say": "https://www.rawpixel.com/image/13970293/photo-image-person-art-podium",
+    "uy": 0.62
+   }
+  ],
+  "uyari": "",
+  "sahne": 0
+ },
+ {
+  "ad": "minibus",
+  "yazi": "beyaz minibüs",
+  "tur": "arac",
+  "en": "white minibus van",
+  "aday": [
+   {
+    "ad": "Minibus in Kota Kinabalu 03",
+    "lis": "CC BY-SA 3.0",
+    "yap": "Ilya Plekhanov",
+    "say": "https://commons.wikimedia.org/wiki/File:Minibus_in_Kota_Kinabalu_03.jpg",
+    "uy": 1
+   },
+   {
+    "ad": "Toyota Hiace Ses'fikile Minibus Taxi (Rear) in Somerset West, Cape Town; Crop",
+    "lis": "CC BY-SA 4.0",
+    "yap": "Husskeyy",
+    "say": "https://commons.wikimedia.org/wiki/File:Toyota_Hiace_Ses%27fikile_Minibus_Taxi_(Rear)_in_Somerset_West,_Cape_Town;_Crop.jpg",
+    "uy": 1
+   },
+   {
+    "ad": "Minibus in Hat Yai",
+    "lis": "CC BY-SA 3.0",
+    "yap": "Ilya Plekhanov",
+    "say": "https://commons.wikimedia.org/wiki/File:Minibus_in_Hat_Yai.JPG",
+    "uy": 1
+   },
+   {
+    "ad": "Toyota minibus in Bangkok 06",
+    "lis": "CC BY-SA 3.0",
+    "yap": "Ilya Plekhanov",
+    "say": "https://commons.wikimedia.org/wiki/File:Toyota_minibus_in_Bangkok_06.JPG",
+    "uy": 1
+   },
+   {
+    "ad": "Toyota minibus in Ubon Ratchathani",
+    "lis": "CC BY-SA 3.0",
+    "yap": "Ilya Plekhanov",
+    "say": "https://commons.wikimedia.org/wiki/File:Toyota_minibus_in_Ubon_Ratchathani.JPG",
+    "uy": 1
+   },
+   {
+    "ad": "Toyota Commuter in Pathumthani (17)",
+    "lis": "CC0",
+    "yap": "Patiparn.Nice2002bkk",
+    "say": "https://commons.wikimedia.org/wiki/File:Toyota_Commuter_in_Pathumthani_(17).jpg",
+    "uy": 1
+   },
+   {
+    "ad": "Toyota Commuter in Pathumthani (8)",
+    "lis": "CC0",
+    "yap": "Patiparn.Nice2002bkk",
+    "say": "https://commons.wikimedia.org/wiki/File:Toyota_Commuter_in_Pathumthani_(8).jpg",
+    "uy": 1
+   },
+   {
+    "ad": "Toyota Commuter in Pathumthani (9)",
+    "lis": "CC0",
+    "yap": "Patiparn.Nice2002bkk",
+    "say": "https://commons.wikimedia.org/wiki/File:Toyota_Commuter_in_Pathumthani_(9).jpg",
+    "uy": 1
+   },
+   {
+    "ad": "Minibus in Fethiye 01",
+    "lis": "CC BY-SA 4.0",
+    "yap": "Ilya Plekhanov",
+    "say": "https://commons.wikimedia.org/wiki/File:Minibus_in_Fethiye_01.JPG",
+    "uy": 1
+   },
+   {
+    "ad": "Toyota Hiace Ses'fikile Minibus Taxi (Rear) in Somerset West, Cape Town",
+    "lis": "CC BY-SA 4.0",
+    "yap": "Husskeyy",
+    "say": "https://commons.wikimedia.org/wiki/File:Toyota_Hiace_Ses%27fikile_Minibus_Taxi_(Rear)_in_Somerset_West,_Cape_Town.jpg",
+    "uy": 0.676
+   },
+   {
+    "ad": "Jamaica-Toyota Hiace",
+    "lis": "CC BY 2.0",
+    "yap": "JLaw45",
+    "say": "https://www.flickr.com/photos/27665395@N05/6373832047",
+    "uy": 0.883
+   },
+   {
+    "ad": "Isuzu minibus in Phitsanulok",
+    "lis": "CC BY-SA 3.0",
+    "yap": "Ilya Plekhanov",
+    "say": "https://commons.wikimedia.org/wiki/File:Isuzu_minibus_in_Phitsanulok.JPG",
+    "uy": 0.973
+   }
+  ],
+  "uyari": "",
+  "sahne": 0
+ },
+ {
+  "ad": "kartal",
+  "yazi": "kartal",
+  "tur": "canli",
+  "en": "eagle",
+  "aday": [
+   {
+    "ad": "Bald Eagle Head sq",
+    "lis": "CC BY-SA 3.0",
+    "yap": "Martin Falbisoner",
+    "say": "https://commons.wikimedia.org/wiki/File:Bald_Eagle_Head_sq.jpg",
+    "uy": 1
+   },
+   {
+    "ad": "African fish eagle (Haliaeetus vocifer) Ethiopia",
+    "lis": "CC BY-SA 4.0",
+    "yap": "Charles J. Sharp",
+    "say": "https://commons.wikimedia.org/wiki/File:African_fish_eagle_(Haliaeetus_vocifer)_Ethiopia.jpg",
+    "uy": 0.992
+   },
+   {
+    "ad": "White tailed eagle raftsund square crop",
+    "lis": "CC BY 4.0",
+    "yap": "Christoph Müller (http://www.christophmueller.org)",
+    "say": "https://commons.wikimedia.org/wiki/File:White_tailed_eagle_raftsund_square_crop.jpg",
+    "uy": 0.729
+   },
+   {
+    "ad": "Juvenile Bald Eagle (head)",
+    "lis": "CC BY 3.0",
+    "yap": "Michael Gäbler",
+    "say": "https://commons.wikimedia.org/wiki/File:Juvenile_Bald_Eagle_(head).jpg",
+    "uy": 1
+   },
+   {
+    "ad": "City of Eagle (1)",
+    "lis": "CC BY-SA 4.0",
+    "yap": "Tamanoeconomico",
+    "say": "https://commons.wikimedia.org/wiki/File:City_of_Eagle_(1).jpg",
+    "uy": 1
+   },
+   {
+    "ad": "001 Wild Golden Eagle and Majinghorn Pfyn-Finges Photo by Giles Laurent",
+    "lis": "CC BY-SA 4.0",
+    "yap": "Giles Laurent",
+    "say": "https://commons.wikimedia.org/wiki/File:001_Wild_Golden_Eagle_and_Majinghorn_Pfyn-Finges_Photo_by_Giles_Laurent.jpg",
+    "uy": 0.801
+   },
+   {
+    "ad": "Fighting white-tailed eagles (Haliaeetus albicilla) (2)",
+    "lis": "CC BY-SA 4.0",
+    "yap": "Andreas Weith",
+    "say": "https://commons.wikimedia.org/wiki/File:Fighting_white-tailed_eagles_(Haliaeetus_albicilla)_(2).jpg",
+    "uy": 0.728
+   },
+   {
+    "ad": "Bald Eagle - \"Helga\" - Haliaeetus leucocephalus2",
+    "lis": "CC BY 2.0",
+    "yap": "Paul Friel",
+    "say": "https://commons.wikimedia.org/wiki/File:Bald_Eagle_-_%22Helga%22_-_Haliaeetus_leucocephalus2.jpg",
+    "uy": 1
+   },
+   {
+    "ad": "Eagle 2 (PSF)",
+    "lis": "Public domain",
+    "yap": "Pearson Scott Foresman",
+    "say": "https://commons.wikimedia.org/wiki/File:Eagle_2_(PSF).png",
+    "uy": 0.998
+   }
+  ],
+  "uyari": "",
+  "sahne": 0
+ },
+ {
+  "ad": "gitar",
+  "yazi": "elektro gitar",
+  "tur": "nesne",
+  "en": "electric guitar",
+  "aday": [
+   {
+    "ad": "Electric Guitar (Superstrat based on ESP KH - vertical) - with hint lines and numbers",
+    "lis": "CC BY-SA 4.0",
+    "yap": "Spike78",
+    "say": "https://commons.wikimedia.org/wiki/File:Electric_Guitar_(Superstrat_based_on_ESP_KH_-_vertical)_-_with_hint_lines_and_numbers.png",
+    "uy": 1
+   },
+   {
+    "ad": "Prince's Yellow Cloud Electric Guitar",
+    "lis": "CC BY-SA 2.0",
+    "yap": "InfoMofo",
+    "say": "https://www.flickr.com/photos/40689227@N00/102343921",
+    "uy": 1
+   },
+   {
+    "ad": "maton electric guitar",
+    "lis": "CC BY 2.0",
+    "yap": "Gavin Tapp",
+    "say": "https://www.flickr.com/photos/92795775@N00/2859705796",
+    "uy": 1
+   },
+   {
+    "ad": "1991 Steinberger Sceptre electric guitar",
+    "lis": "CC BY 2.0",
+    "yap": "tawalker",
+    "say": "https://www.flickr.com/photos/30139045@N00/532155971",
+    "uy": 1
+   },
+   {
+    "ad": "Electric Guitar (Superstrat based on ESP KH - vertical) - with hint lines and numbers in Farsi numbers",
+    "lis": "CC BY-SA 3.0",
+    "yap": "Spike78 edited in Persian (Farsi) language by Alborzagros",
+    "say": "https://commons.wikimedia.org/wiki/File:Electric_Guitar_(Superstrat_based_on_ESP_KH_-_vertical)_-_with_hint_lines_and_numbers_in_Farsi_numbers.png",
+    "uy": 1
+   },
+   {
+    "ad": "Klira archtop electric guitar - a wall, a guitar",
+    "lis": "CC BY 2.0",
+    "yap": "GabPRR",
+    "say": "https://commons.wikimedia.org/wiki/File:Klira_archtop_electric_guitar_-_a_wall,_a_guitar.jpg",
+    "uy": 1
+   },
+   {
+    "ad": "Electric guitar specs (front side)",
+    "lis": "Public domain",
+    "yap": "Hsw1976",
+    "say": "https://commons.wikimedia.org/wiki/File:Electric_guitar_specs_(front_side).jpg",
+    "uy": 1
+   },
+   {
+    "ad": "Givson Crown Standard CRST-N electric guitar (uploaded on 2014-11-01 by Pedro Fernandes)",
+    "lis": "CC BY 2.0",
+    "yap": "Pedro Fernandes from Coimbra, Portugal, Portugal",
+    "say": "https://commons.wikimedia.org/wiki/File:Givson_Crown_Standard_CRST-N_electric_guitar_(uploaded_on_2014-11-01_by_Pedro_Fernandes).jpg",
+    "uy": 1
+   },
+   {
+    "ad": "Playing the electric guitar",
+    "lis": "CC BY 2.0",
+    "yap": "nzgabriel",
+    "say": "https://www.flickr.com/photos/61181002@N00/3218954877",
+    "uy": 1
+   },
+   {
+    "ad": "Isonez Stratocaster Type electric guitar Body",
+    "lis": "CC BY-SA 4.0",
+    "yap": "Elmschrat",
+    "say": "https://commons.wikimedia.org/wiki/File:Isonez_Stratocaster_Type_electric_guitar_Body.jpg",
+    "uy": 1
+   },
+   {
+    "ad": "Electric guitar",
+    "lis": "CC BY 2.0",
+    "yap": "nzgabriel",
+    "say": "https://www.flickr.com/photos/61181002@N00/2467308300",
+    "uy": 0.999
+   },
+   {
+    "ad": "0 Rockinger electric guitar 1980s vintage",
+    "lis": "CC BY-SA 4.0",
+    "yap": "Elmschrat",
+    "say": "https://commons.wikimedia.org/wiki/File:0_Rockinger_electric_guitar_1980s_vintage.jpg",
+    "uy": 0.905
+   }
+  ],
+  "uyari": "",
+  "sahne": 0
+ }
+]

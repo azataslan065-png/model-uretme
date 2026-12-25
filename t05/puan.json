@@ -1,0 +1,166 @@
+{
+ "nesneler": [
+  {
+   "arama": 3,
+   "kirpma": 3,
+   "keskinlik": 4,
+   "sekil": 3,
+   "renk": 6,
+   "kemik": 3,
+   "hareket": 3,
+   "kusurlar": [
+    {
+     "nerede": "arama 1",
+     "ne": "Futbolcu yerine uzak stadyum fotoğrafı gelmiş.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "kırpma",
+     "ne": "Tribünler ve çatı atılmış, sadece çim saha kalmış.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "model geneli",
+     "ne": "Canlı yerine düz saha kesiti üretilmiş, altı pürüzlü.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "kemik ve hareket",
+     "ne": "Şemsiye sanılmış, tek kemik ve yalnızca vitrin dönüşü var.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "0° ve 180° yakın",
+     "ne": "Çizgiler ve uzaktaki oyuncular bulanık.",
+     "onem": "orta"
+    }
+   ],
+   "ozet": "Arama ilgisiz stadyum seçmiş, kırpma sadece sahayı bırakmış. Model yanlışlıkla şemsiye sayılıp düz plaka olmuş; istenen canlı karakter, kemik ve hareket yok.",
+   "arama_ilgisiz": [
+    1
+   ],
+   "model": "gemini-helium",
+   "ad": "futbolcu2",
+   "yazi": "topa vuran futbolcu",
+   "tur": "canli"
+  },
+  {
+   "arama": 6,
+   "kirpma": 6,
+   "keskinlik": 3,
+   "sekil": 3,
+   "renk": 3,
+   "kemik": 4,
+   "hareket": 3,
+   "kusurlar": [
+    {
+     "nerede": "Model ve Yakın Görünümler",
+     "ne": "3B model renderları tamamen siyah ve görüntülenemiyor",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Alt Gövde",
+     "ne": "Görselde bacaklar kesik olduğundan modelleme eksik",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Hareket Önizleme",
+     "ne": "Animasyon karelerinde karakter görünmüyor",
+     "onem": "yuksek"
+    }
+   ],
+   "ozet": "Arama ve kırpma kabul edilebilir düzeyde fakat 3B model ve animasyon çıktıları tamamen siyah ekran olarak üretilmiş.",
+   "arama_ilgisiz": [],
+   "model": "gemini-3.8-flash",
+   "ad": "basketci2",
+   "yazi": "basketbol oyuncusu",
+   "tur": "canli"
+  },
+  {
+   "arama": 6,
+   "kirpma": 7,
+   "keskinlik": 4,
+   "sekil": 4,
+   "renk": 6,
+   "kemik": 6,
+   "hareket": 4,
+   "kusurlar": [
+    {
+     "nerede": "0°-180° sağ el ve etek ucu",
+     "ne": "El ucunda dağılma, etekte bulanıklık ve erime var.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "Tüm açılar baş bölgesi",
+     "ne": "Yüz detayı yok, kafa yapısı düzensiz görünüyor.",
+     "onem": "orta"
+    },
+    {
+     "nerede": "Yürüme, Koşu, Depar kareleri",
+     "ne": "Etek bacak hareketiyle yırtılıp uzuyor, eller bozuluyor.",
+     "onem": "yuksek"
+    }
+   ],
+   "ozet": "Arama ve kırpma başarılı fakat model bulanık; yüz detaysız, el ve etek uçları eriyor, hareketlerde etek yırtılıyor.",
+   "arama_ilgisiz": [
+    3
+   ],
+   "model": "gemini-4-hydrogen",
+   "ad": "dansci2",
+   "yazi": "dans eden kadın",
+   "tur": "canli"
+  },
+  {
+   "ozet": "GEMINI CEVAP VERMEDİ",
+   "kusurlar": [],
+   "ad": "minibus",
+   "yazi": "beyaz minibüs",
+   "tur": "arac"
+  },
+  {
+   "arama": 6,
+   "kirpma": 4,
+   "keskinlik": 6,
+   "sekil": 4,
+   "renk": 6,
+   "kemik": 3,
+   "hareket": 3,
+   "kusurlar": [
+    {
+     "nerede": "gövde ve uzuvlar",
+     "ne": "Tüm gövde eksik, yalnızca kopuk kafa oluşturulmuş.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "iskelet sistemi",
+     "ne": "Kanat ve bacak kemikleri kafa içine sıkıştırılmış.",
+     "onem": "yuksek"
+    },
+    {
+     "nerede": "animasyonlar",
+     "ne": "Kopuk kafa üzerinde kanat çırpma ve yürüme bozuk görünüyor.",
+     "onem": "orta"
+    }
+   ],
+   "ozet": "Gövdesi olmayan yakın plan fotoğraf seçildiğinden tam kuş iskeleti ve animasyonları yalnızca kafaya uygulanmış, sonuç hatalı bir büst modeline dönüşmüştür.",
+   "arama_ilgisiz": [
+    5
+   ],
+   "model": "gemini-3.8-flash",
+   "ad": "kartal",
+   "yazi": "kartal",
+   "tur": "canli"
+  },
+  {
+   "ozet": "GEMINI CEVAP VERMEDİ",
+   "kusurlar": [],
+   "ad": "gitar",
+   "yazi": "elektro gitar",
+   "tur": "nesne"
+  }
+ ],
+ "kod": {
+  "genel": "GEMINI CEVAP VERMEDİ",
+  "oneriler": []
+ }
+}

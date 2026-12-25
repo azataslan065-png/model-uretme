@@ -1,21 +1,22 @@
 # Sıkı denetim turları
 
+- [t05](t05/README.md)
 - [t04](t04/README.md)
 - [t03](t03/README.md)
 - [t02](t02/README.md)
 - [t01](t01/README.md)
 
-# 4. tur
+# 5. tur
 
 | Nesne | Arama | Kırpma | Keskinlik | Şekil | Renk | Kemik | Hareket |
 |---|---|---|---|---|---|---|---|
-| kırmızı spor araba | 6 | 6 | 5 | 4 | 6 | 3 | 4 |
-| dans eden kadın | 7 | 7 | 4 | 4 | 5 | 6 | 4 |
-| yürüyen fil | 7 | 6 | 5 | 5 | 6 | 4 | 3 |
-| basketbol oyuncusu | 3 | 6 | 5 | 4 | 6 | 3 | 4 |
-| oturan tekir kedi | - | - | - | - | - | - | - |
-| liman şehri | - | - | - | - | - | - | - |
+| topa vuran futbolcu | 3 | 3 | 4 | 3 | 6 | 3 | 3 |
+| basketbol oyuncusu | 6 | 6 | 3 | 3 | 3 | 4 | 3 |
+| dans eden kadın | 6 | 7 | 4 | 4 | 6 | 6 | 4 |
+| beyaz minibüs | - | - | - | - | - | - | - |
+| kartal | 6 | 4 | 6 | 4 | 6 | 3 | 3 |
+| elektro gitar | - | - | - | - | - | - | - |
 
-## kırmızı spor araba
-Görsel arama ve ön açı kırpması genel olarak amaca uygun. Modelin arka geometrisi oluşturulamamış, tekerlek kemikleri eksik olduğundan sürüş animasyonu yetersiz kalmış.
-- **yuksek** Modelin arka ve yan yüzeyleri (90-270 derece): Görünmeyen açılarda geometri erimiş ve form tamamen bozulmuş.
+## topa vuran futbolcu
+Arama ilgisiz stadyum seçmiş, kırpma sadece sahayı bırakmış. Model yanlışlıkla şemsiye sayılıp düz plaka olmuş; istenen canlı karakter, kemik ve hareket yok.
+- **yuksek** arama 1: Futbolcu yerine uzak stadyum fotoğrafı gelmiş.

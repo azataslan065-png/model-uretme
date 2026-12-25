@@ -1,8 +1,8 @@
 # Sıkı denetim turu: Gemini hiç denenmemiş konular seçer; uygulama fotoğrafı arar ve kırpar; Yüksek motor ARM işlemcide çalışır; model ve hareketleri çizilir; Gemini puanlar ve kodu tarar. Rapor "tur" dalına, ham sonuç "tur-veri" dalına. Yayın yapmaz.
 name: Tur
-on: { workflow_dispatch: { inputs: { konular: { description: 'JSON liste; boşsa Gemini seçer', default: '' }, sayi: { default: '6' }, dal: { default: 'main' }, nokta: { default: '8192' } } } }
+on: { workflow_dispatch: { inputs: { konular: { description: 'JSON liste; boşsa Gemini seçer', default: '' }, sayi: { default: '6' }, dal: { default: 'main' }, nokta: { default: '8192' }, yalniz: { description: 'evet: yalnız arama ve kırpma', default: 'hayir' } } } }
 permissions: { contents: write, actions: read }
-concurrency: { group: tur, cancel-in-progress: false }
+concurrency: { group: 'tur-${{ inputs.yalniz }}', cancel-in-progress: false }
 env: { APP: '${{ github.workspace }}/kaynak', GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
 jobs:
   ara:
@@ -28,8 +28,12 @@ jobs:
           P
       - uses: actions/upload-artifact@v4
         with: { name: tur-ara, path: /tmp/t }
+      - if: ${{ inputs.yalniz == 'evet' }}
+        run: |
+          rm -rf /tmp/g; mkdir /tmp/g; cd /tmp/g; cp /tmp/t/* .; git init -q -b tur-ara; git add -A; git -c user.name=tur -c user.email=tur@users.noreply.github.com commit -qm "arama"; git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} tur-ara
   motor:
     needs: ara
+    if: ${{ inputs.yalniz != 'evet' }}
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 90
     strategy: { fail-fast: false, matrix: { n: '${{ fromJson(needs.ara.outputs.liste) }}' } }

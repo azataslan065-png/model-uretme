@@ -6,7 +6,7 @@ plugins { id 'com.android.application' }
 def KANAL = (System.getenv('KANAL') ?: 'kok') == 'test' ? 'test' : 'kok'
 def KAYNAK = KANAL == 'test' ? '../../test/' : '../../'
 def SITE = ['index.html', 'uygulama.js', 'veri.bin', 'hareket.bin', 'icon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest',
-            'motor.js', 'foto.js', 'magick.wasm', 'ort/ort.webgpu.min.mjs', 'ort/ort-wasm-simd-threaded.asyncify.mjs', 'ort/ort-wasm-simd-threaded.asyncify.wasm', 'ort/u2netp.onnx', 'ort/tani.onnx', 'ort/tani.json']
+            'motor.js', 'foto.js', 'magick.wasm', 'ort/ort.webgpu.min.mjs', 'ort/ort-wasm-simd-threaded.asyncify.mjs', 'ort/ort-wasm-simd-threaded.asyncify.wasm', 'ort/u2netp.onnx', 'ort/tani.onnx', 'ort/metin.onnx', 'ort/olcut.json', 'ort/birlesim.txt', 'ort/tani.json']
 def hedef = file('build/site'); hedef.deleteDir(); hedef.mkdirs()
 SITE.each { ad -> def k = file(KAYNAK + ad); if (k.exists()) { def f = new File(hedef, ad); f.parentFile.mkdirs(); f.bytes = k.bytes } }
 /* Yüksek motorun çizgeleri (küçük); ağırlıklar ilk kullanımda iner */

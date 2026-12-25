@@ -1,0 +1,61 @@
+TAZE k_bmw File:BMW 2002 Turbo (2008-06-28) ret.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/BMW_2002_Turbo_%282008-06-28%29_ret.jpg/960px-BMW_2002_Turbo_%282008-06-28%29_ret.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE k_sedan File:1932 Hudson 8 four-door sedan with dual side mounts in black at Doc's meet VA 3of7.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/1932_Hudson_8_four-door_sedan_with_dual_side_mounts_in_black_at_Doc%27s_meet_VA_3of7.jpg/960px-1932_Hudson_8_four-door_sedan_with_dual_side_mounts_in_black_at_Doc%27s_meet_VA_3of7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE k_futbolcu File:Warrior Games athletes honored at Navy-Air Force football game 141004-D-DB155-022.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Warrior_Games_athletes_honored_at_Navy-Air_Force_football_game_141004-D-DB155-022.jpg/960px-Warrior_Games_athletes_honored_at_Navy-Air_Force_football_game_141004-D-DB155-022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE k_figur File:Soldier action figures.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Soldier_action_figures.jpg/960px-Soldier_action_figures.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE k_insan File:Man Nude Full Body.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Man_Nude_Full_Body.jpg/960px-Man_Nude_Full_Body.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE k_kedi File:Felis catus-cat on snow.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Felis_catus-cat_on_snow.jpg/960px-Felis_catus-cat_on_snow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE k_at File:Sawrey Gilpin - Horse Standing, Side View Facing Right - B2001.2.831 - Yale Center for British Art.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Sawrey_Gilpin_-_Horse_Standing%2C_Side_View_Facing_Right_-_B2001.2.831_-_Yale_Center_for_British_Art.jpg/960px-Sawrey_Gilpin_-_Horse_Standing%2C_Side_View_Facing_Right_-_B2001.2.831_-_Yale_Center_for_British_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE k_papagan File:Perched Parrot Drawing.jpg https://upload.wikimedia.org/wikipedia/commons/5/5c/Perched_Parrot_Drawing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled
+TAZE k_fil File:Elephant walking (rbm-QP301M8-1887-733a~9).jpg https://upload.wikimedia.org/wikipedia/commons/2/28/Elephant_walking_%28rbm-QP301M8-1887-733a~9%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled
+TAZE k_sandalye File:Cebu Wooden chair.jpg https://upload.wikimedia.org/wikipedia/commons/2/25/Cebu_Wooden_chair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled
+TAZE k_caydanlik File:Teapot Dome Service Station 05.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Teapot_Dome_Service_Station_05.jpg/960px-Teapot_Dome_Service_Station_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE k_cizim File:A Hawker Showing an Animal in a Cage to a Woman and Her Child MET SF-1975-1-798r.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/A_Hawker_Showing_an_Animal_in_a_Cage_to_a_Woman_and_Her_Child_MET_SF-1975-1-798r.jpg/960px-A_Hawker_Showing_an_Animal_in_a_Cage_to_a_Woman_and_Her_Child_MET_SF-1975-1-798r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE k_robot File:Toy Robot, large.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Toy_Robot%2C_large.jpg/960px-Toy_Robot%2C_large.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE k_motor File:Viktor Tsoi on a motorcycle, side view, 2024.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Viktor_Tsoi_on_a_motorcycle%2C_side_view%2C_2024.jpg/960px-Viktor_Tsoi_on_a_motorcycle%2C_side_view%2C_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE k_kopek File:Human–canine friendship - smiling girl hugging her dog at golden hour in Laos.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Human%E2%80%93canine_friendship_-_smiling_girl_hugging_her_dog_at_golden_hour_in_Laos.jpg/960px-Human%E2%80%93canine_friendship_-_smiling_girl_hugging_her_dog_at_golden_hour_in_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+yazıldı decoder.onnx 173796
+yazıldı k_bmw.webp 86114
+SURE k_bmw 13.500871658325195 (1, 3, 40, 64, 64)
+yazıldı k_bmw.tp 983040
+yazıldı k_sedan.webp 110344
+SURE k_sedan 13.614631414413452 (1, 3, 40, 64, 64)
+yazıldı k_sedan.tp 983040
+yazıldı k_futbolcu.webp 51316
+SURE k_futbolcu 13.124004364013672 (1, 3, 40, 64, 64)
+yazıldı k_futbolcu.tp 983040
+yazıldı k_figur.webp 48800
+SURE k_figur 13.175211906433105 (1, 3, 40, 64, 64)
+yazıldı k_figur.tp 983040
+yazıldı k_insan.webp 126048
+SURE k_insan 13.501986265182495 (1, 3, 40, 64, 64)
+yazıldı k_insan.tp 983040
+yazıldı k_kedi.webp 88574
+SURE k_kedi 13.24027419090271 (1, 3, 40, 64, 64)
+yazıldı k_kedi.tp 983040
+yazıldı k_at.webp 98654
+SURE k_at 13.278616189956665 (1, 3, 40, 64, 64)
+yazıldı k_at.tp 983040
+yazıldı k_papagan.webp 2506
+SURE k_papagan 23.023728132247925 (1, 3, 40, 64, 64)
+yazıldı k_papagan.tp 983040
+yazıldı k_fil.webp 58170
+SURE k_fil 13.366014957427979 (1, 3, 40, 64, 64)
+yazıldı k_fil.tp 983040
+yazıldı k_sandalye.webp 42270
+SURE k_sandalye 13.250369310379028 (1, 3, 40, 64, 64)
+yazıldı k_sandalye.tp 983040
+yazıldı k_caydanlik.webp 47248
+SURE k_caydanlik 13.41376781463623 (1, 3, 40, 64, 64)
+yazıldı k_caydanlik.tp 983040
+yazıldı k_cizim.webp 112570
+SURE k_cizim 13.60307264328003 (1, 3, 40, 64, 64)
+yazıldı k_cizim.tp 983040
+yazıldı k_robot.webp 67978
+SURE k_robot 13.368788242340088 (1, 3, 40, 64, 64)
+yazıldı k_robot.tp 983040
+yazıldı k_motor.webp 128766
+SURE k_motor 13.359690189361572 (1, 3, 40, 64, 64)
+yazıldı k_motor.tp 983040
+yazıldı k_kopek.webp 98700
+SURE k_kopek 13.308263063430786 (1, 3, 40, 64, 64)
+yazıldı k_kopek.tp 983040

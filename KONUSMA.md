@@ -410,3 +410,14 @@ EN KOTU 10 MODEL: 1) taze_dinozor (tamamen erimis kaos), 2) aslan6 / yeni_motor_
 En kötü 10 model: taze_ayakkabi, taze_dinozor, c_telefon1, fincan, Özgürlük Heykeli, Mermer büst, Çiçekli taç, c_gramofon1, rex4, kamyon2. Arayüz yenilemesi, hız/indirme ayarları, cansız/canlı özel hareketleri ve Fırlat butonunun kaldırılması gereksinimleri başarıyla sağlanmış fakat bazı modellerde duruş açısı ve tanıma hataları bulunmaktadır.
 
 [Ayrıntılı rapor ve görüntüler](20261225-0702-0ab5e4b)
+
+
+---
+
+## 🔵 Gemini denetledi · 25.12 08:58
+
+**5 geçti, 7 kaldı, 0 bakılamadı**
+
+En kötü 10 model: 1) fincan (Hızlı, 1/10) yan yatık/erimiş. 2) taze_tank (Hızlı, 1/10) gemi sanılmış, erimiş. 3) taze_gitar (Hızlı, 2/10) el insan sanılıp burkulmuş. 4) yeni_motor_aslan6 (Yüksek, 2/10) burun gaga/küp gibi fırlamış. 5) yeni_motor_minibus5 (Yüksek, 2/10) ön ve sol yüz simsiyah çürümüş. 6) yeni_motor_c_firin1/c_firin1 (3/10) yamuk ve arka yüz dalgalı lekeli. 7) yeni_motor_c_telefon1/c_telefon1 (3/10) arka yüz simsiyah+beyaz delik, ahize kayıp. 8) yeni_motor_insan4 (Yüksek, 3/10) kanca ibik, yüz silinmiş, kollar yapışık. 9) yeni_motor_fincan (Yüksek, 3/10) tabaktan kopuk kaşık artığı. 10) yeni_motor_trex35 (Yüksek, 3/10) sırtta koyu oyuk. Arayüz, çubuk koruması, hız/indirme ayarları, 577 hazır model ve 'Fırlat' düğmesinin kaldırılması geçti; ancak fotoğraf motorları, tür tanıma (taze_*), bazı oyun denemeleri (lokomotif, kapı, kılıç, el arabası, ayakkabı, dart) ve 5c şüpheli yön/çoklu parça kusurları kaldığı için genel sonuç KALDI.
+
+[Ayrıntılı rapor ve görüntüler](20261225-0858-bec498e)

@@ -1,0 +1,3 @@
+c_dolap2 25841 ms {"h":null,"tur":"kapili","et":"dolap","rig":"ozel","yon":[0.66,-2,-2],"ustE":[0.064,0],"disk":[0.28,0.46,-81],"kemik":1,"tost":""} Duruş, Vitrin dönüşü7,0 sn parça düğmesi: true
+c_kapi2 5583 ms {"h":null,"tur":"kapili","et":"kapı","rig":"ozel","yon":[0.66,-2,-2],"kemik":2,"tost":"Kapı olarak kuruldu."} Duruş, Kapı açılır1,3 sn, Kapı açılıp kapanır3,4 sn, Aralık kalır1,0 sn, Vitrin dönüşü7,0 sn parça düğmesi: true
+sayfa hatası yok

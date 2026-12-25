@@ -51,7 +51,7 @@ jobs:
         with: { name: 'tur-s-${{ matrix.n.ad }}', path: '${{ matrix.n.ad }}*' }
   degerlendir:
     needs: [ara, motor]
-    if: always() && needs.ara.result == 'success'
+    if: always() && needs.ara.result == 'success' && inputs.yalniz != 'evet'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

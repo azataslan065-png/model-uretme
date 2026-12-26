@@ -1,0 +1,22 @@
+golfA {"h":null,"tur":"araba","et":"araba","rig":"ozel","teker":4,"tR":0.066,"kemik":5,"klip":4,"boy":[2.32,1.56,4.51]}
+  biçimler {"glb":["x.glb",8242956],"gltf":["x.gltf",10989650],"fbx":["x.fbx",10836028],"obj":["x_obj.zip",4585044],"stl":["x.stl",60784884],"usdz":["x.usdz",13066929]}
+  çevrildi {"h":null,"tur":"araba","et":"araba","rig":"ozel","teker":4,"tR":0.066,"kemik":5,"klip":4,"boy":[2.32,1.56,4.51]}
+  → dort {"h":null,"tur":"dort","et":"","rig":"dort","kemik":29,"klip":4,"boy":[2.32,1.56,4.51]}
+  → esya {"h":null,"tur":"esya","et":"","rig":"ozel","kemik":1,"klip":1,"boy":[2.32,1.56,4.51]}
+  → araba {"h":null,"tur":"araba","et":"","rig":"ozel","teker":4,"tR":0.066,"kemik":5,"klip":4,"boy":[2.32,1.56,4.51]}
+  GLB geri 1 {"h":null,"tur":"araba","et":"","rig":"ozel","teker":4,"tR":0.066,"kemik":5,"klip":4,"boy":[2.32,1.56,4.51]}
+heli6 {"h":null,"tur":"heli","et":"helikopter","rig":"ozel","kemik":2,"klip":4,"boy":[3.81,5.45,12.03]}
+  biçimler {"glb":["x.glb",5898568],"gltf":["x.gltf",7862824],"fbx":["x.fbx",7410652],"obj":["x_obj.zip",3760854],"stl":["x.stl",30698484],"usdz":["x.usdz",8642485]}
+  GLB geri 1 {"h":null,"tur":"heli","et":"helikopter","rig":"ozel","kemik":2,"klip":4,"boy":[3.81,5.45,12.03]}
+kopek3 {"h":null,"tur":"dort","et":"köpek","rig":"dort","kemik":33,"klip":6,"boy":[0.34,0.78,1]}
+  biçimler {"glb":["x.glb",7691492],"gltf":["x.gltf",10251782],"fbx":["x.fbx",11751612],"obj":["x_obj.zip",4528270],"stl":["x.stl",19341084],"usdz":["x.usdz",11907430]}
+  FARK klip 6 5
+  çevrildi {"h":null,"tur":"dort","et":"köpek","rig":"dort","kemik":33,"klip":5,"boy":[0.34,0.78,1]}
+  → araba {"h":null,"tur":"araba","et":"","rig":"ozel","teker":0,"kemik":1,"klip":2,"boy":[0.34,0.78,1]}
+  → esya {"h":null,"tur":"esya","et":"","rig":"ozel","kemik":1,"klip":1,"boy":[0.34,0.78,1]}
+  → dort {"h":null,"tur":"dort","et":"","rig":"dort","kemik":29,"klip":4,"boy":[0.34,0.78,1]}
+  GLB geri 1 {"h":null,"tur":"dort","et":"","rig":"dort","kemik":29,"klip":4,"boy":[0.34,0.78,1]}
+insan4 {"h":null,"tur":"insan","et":"insansı robot","rig":"human","kemik":67,"klip":23,"boy":[0.53,1.8,0.26]}
+  biçimler {"glb":["x.glb",3748548],"gltf":["x.gltf",4991428],"fbx":["x.fbx",5376652],"obj":["x_obj.zip",2341023],"stl":["x.stl",8363384],"usdz":["x.usdz",5522151]}
+  GLB geri 1 {"h":null,"tur":"insan","et":"insansı robot","rig":"human","kemik":67,"klip":23,"boy":[0.53,1.8,0.26]}
+SORUN 1

@@ -443,3 +443,14 @@ EN KÖTÜ 10 MODEL: 1) taze_araba (2 araba kaynaşmış, teker:0) 2) taze_gitar 
 Yazılım denetimi tamamlandı. Mixamo hareket yükleme desteği, hız ayarları, dışa aktarım seçenekleri, arayüzün yeni tasarımı ve canlı/cansız özel hareket davranışları (Fil, Kaplumbağa, araç ve kapı/dolap açılma animasyonları) başarıyla uygulanmıştır. Ancak 5c duruş ölçümünde bazı heykel ve eşya modellerinin simetrik durmadığı ve aksa açılı durduğu tespit edilmiştir.
 
 [Ayrıntılı rapor ve görüntüler](20261225-2306-d682c8c)
+
+
+---
+
+## 🔵 Gemini denetledi · 26.12 11:48
+
+**0 geçti, 0 kaldı, 0 bakılamadı**
+
+
+
+[Ayrıntılı rapor ve görüntüler](20261226-1148-1e37856)

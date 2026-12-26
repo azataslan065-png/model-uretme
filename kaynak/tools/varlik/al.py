@@ -25,4 +25,4 @@ for a in S['cephe']:
     except Exception as e: print('HATA',a,e)
 subprocess.run(f'pip install -q numba && python {B}/agac.py',shell=True)
 os.makedirs('/tmp/is',exist_ok=True)
-subprocess.run(f"cp {B}/* /tmp/is/ && cd /tmp/is && npm init -y >/dev/null && npm i --no-audit --no-fund @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 @gltf-transform/functions@4.5.1 meshoptimizer@1.3.0 sharp@0.34.5 && NODE_OPTIONS=--max-old-space-size=12000 node al.mjs",shell=True,check=True)
+subprocess.run(f"cp -r {B}/* /tmp/is/ && cd /tmp/is && npm init -y >/dev/null && npm i --no-audit --no-fund @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 @gltf-transform/functions@4.5.1 meshoptimizer@1.3.0 sharp@0.34.5 && NODE_OPTIONS=--max-old-space-size=12000 node al.mjs",shell=True,check=True)

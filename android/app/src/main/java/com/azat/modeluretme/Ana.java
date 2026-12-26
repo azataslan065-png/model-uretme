@@ -58,6 +58,7 @@ public class Ana extends Activity {
         w.addJavascriptInterface(new Dosya(this), "ModelDosya");   // model dosyalarını kaydetme
         w.addJavascriptInterface(motor = new Motor(this, w), "ModelMotor");   // fotoğraftan 3B hesabı
         w.addJavascriptInterface(motor2 = new Motor2(this, w, motor), "ModelMotor2");   // yüksek kalite fotoğraf motoru
+        w.addJavascriptInterface(new Ekran(), "ModelEkran");   // tam ekran düğmesi: telefonun üst ve alt çubukları
         if (BuildConfig.SINA) WebView.setWebContentsDebuggingEnabled(true);   // yalnız GitHub'daki deneme derlemesi
 
         w.setWebViewClient(new WebViewClient() {
@@ -120,6 +121,22 @@ public class Ana extends Activity {
         if (cekilen != null && (r == null || !cekilen.equals(r[0]))) { try { getContentResolver().delete(cekilen, null, null); } catch (Exception ignored) { } }
         dosyaGeri.onReceiveValue(r);
         dosyaGeri = null; cekilen = null;
+    }
+
+    private class Ekran {
+        @android.webkit.JavascriptInterface public void tam(final boolean ac) {
+            runOnUiThread(() -> {
+                View d = getWindow().getDecorView();
+                if (Build.VERSION.SDK_INT >= 30) {
+                    android.view.WindowInsetsController c = d.getWindowInsetsController(); if (c == null) return;
+                    int t = android.view.WindowInsets.Type.systemBars();
+                    if (ac) { c.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE); c.hide(t); } else c.show(t);
+                } else {
+                    int f = View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+                    d.setSystemUiVisibility(ac ? d.getSystemUiVisibility() | f : d.getSystemUiVisibility() & ~f);
+                }
+            });
+        }
     }
 
     private boolean dolu(Uri u) {

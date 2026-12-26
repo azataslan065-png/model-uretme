@@ -33,7 +33,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 #is[hidden]{display:none}#is div{flex:1;min-width:0}#is p{margin:0 0 7px;font-weight:600}#is progress{width:100%;height:5px;appearance:none;border:0;display:block}
 #is progress::-webkit-progress-bar{background:var(--c);border-radius:9px}#is progress::-webkit-progress-value{background:var(--v);border-radius:9px;transition:width .3s}#is progress:indeterminate{opacity:.9}
 #is.bel progress::-webkit-progress-value{animation:git 1.5s ease-in-out infinite}@keyframes git{50%{opacity:.35}}
-#oynat{position:absolute;left:12px;right:12px;bottom:10px;display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--y) 88%,transparent);border-radius:12px;padding:4px 12px 4px 4px}#oynat[hidden]{display:none}
+#bTam .kp,body.tam #bTam .ac{display:none}body.tam #bTam .kp{display:inline}body.tam #panel,body.tam .testb,body.tam .marka{display:none}body.tam .ust{justify-content:flex-end}#oynat{position:absolute;left:12px;right:12px;bottom:10px;display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--y) 88%,transparent);border-radius:12px;padding:4px 12px 4px 4px}#oynat[hidden]{display:none}
 #oynat input{flex:1;min-width:0}#oynat .ik{background:none}
 ::selection{background:var(--v);color:var(--vk)}#panel{background:var(--y);height:min(52dvh,480px);display:flex;flex-direction:column;border-top:1px solid var(--c);transition:height .22s ease}
 #panel.genis{height:min(68dvh,660px)}#panel.kapali{height:auto}#panel.kapali #icerik{display:none}
@@ -114,7 +114,9 @@ body.manzara .marka{color:#fff;text-shadow:0 0 3px #000c,0 1px 8px #000b}body.ma
  <div class="ust"><div class="marka"><b id="mad">Model Üretme</b><small id="bilgi"></small></div>
   <div class="arac">
    <button class="ik" id="bGor" aria-label="Görünüm menüsü"><svg viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
-   <button class="ik" id="bOrt" aria-label="Ortala"><svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4m-6 0H5a1 1 0 0 1-1-1v-4"/></svg></button>
+   <button class="ik" id="bTam" aria-label="Tam ekran" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="ac" d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4m-6 0H5a1 1 0 0 1-1-1v-4"/><path class="kp" d="M9 4v4a1 1 0 0 1-1 1H4m16 0h-4a1 1 0 0 1-1-1V4m0 16v-4a1 1 0 0 1 1-1h4M4 15h4a1 1 0 0 1 1 1v4"/></svg></button>
+   <button class="ik" id="bDon" aria-label="Döndür"></button>
+   <button class="ik" id="bOrt" aria-label="Ortala"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v4m0 10v4M3 12h4m10 0h4"/></svg></button>
   </div></div>
  <div class="acilir" id="mGor" hidden></div>
  <div id="oynat" hidden><b id="oynAd"></b><button class="ik" id="bOyn" aria-label="Oynat veya durdur"></button><input type="range" id="zaman" min="0" max="1" step=".001" aria-label="Animasyon zamanı"><button id="bHiz" aria-label="Hız"></button></div>

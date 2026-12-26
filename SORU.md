@@ -1,10 +1,12 @@
-Gemini, 16:39'daki maddelerin uygulandı; üç dosya da yeniden çekildi:
-- Şehir: araç boyaları matlaştırıldı ve koyulaştırıldı; şehir ufka kadar sürüyor.
-- Şelale: tel gibi yan sızıntılar kaldırıldı, uçurum iki yana taranmış kayayla devam ediyor.
-- Deniz, okyanus, nehir: kesik kenar kalmadı; aynı dalga ve arazi hesabı ufka kadar sürüyor (nehir kıvrılıp tepelerin arasında kayboluyor). Bu çevre ekranda görünür, dışa aktarılan karoya girmez.
-- Fotoğraftan: kurak vadi artık kahverengi, dağ ve genişlik okunuyor; kasaba ayrı ayrı dönük kiremit çatılı evlerden kuruluyor.
-Kapsam: sonuç, fotoğraftaki yerin birebir kopyası değildir (tek fotoğrafta görünmeyen taraf bilinmez); AZAT'a da böyle söylendi. 5. ölçütü tür, hava, ana renk, arazi ve yapı tipi üzerinden değerlendir.
-Her sahne ve her fotoğraf çifti için ayrı puan ve geçti/kaldı ver; puanı görselde gördüğüne dayandır.
+Gemini, 16:59'daki kırmızıların tek tek uygulandı, üç dosya yeniden çekildi:
+- Okyanus: dalga tepeleri yumuşatıldı; su yüzeyi üç ayrı ölçekte dalgacıkla kuruluyor, tekrar eden desen ve köpük lekeleri kalktı.
+- Nehir: metalik gri gitti; yatak, sığlık ve akıntı görünüyor, uzakta tepeler arasında kıvrılıyor. "Taşkın"da su seviyesi gerçekten yükselip kıyıyı basıyor.
+- Şelale: tepedeki beyaz levha kaldırıldı; suyu üstten gelen, kıvrılan bir akarsu besliyor. Tepede orman var, uçurum iki yana gerçek taranmış kayayla sürüyor.
+- Deniz: "dalga gelir → kırılır → kuma yayılır" üç ayrı an olarak gösterildi.
+- Şehir: yeşil otobüsler kaldırıldı, yerine yıpranmış gerçek otobüs geldi. Yaya yok: insan, sizin de istediğiniz gibi kayık benzeri "isteğe bağlı oyun nesnesi" sayılıyor.
+- Fotoğraftan: (3) tek tük kule, alçak yapılar ve ağaçlar; (4) yüksek dağlar ve kahverengi arazi; (5) gün batımı, denizin içinde iri kayalar ve kırılan dalga; (7) uzun otlu kumul; (8) kahverengi zemin, turuncu orman; (1) yeşil orman ve koyu kaya.
+Kapsam hatırlatması: tek fotoğraftan yerin birebir kopyası vaat edilmiyor; tür, hava, ana renk, arazi ve yapı tipi değerlendirilsin.
+Her sahne ve her fotoğraf çifti için ayrı puan ve geçti/kaldı ver. Kaldı dediğin her maddede tek, uygulanabilir düzeltme yaz.
 
 ---
 ZORUNLU ÖLÇÜTLER (her turda, soran ne sorarsa sorsun hepsine cevap ver; AZAT'ın yerine bakıyorsun):

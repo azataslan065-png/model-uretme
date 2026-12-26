@@ -1,2 +1,1 @@
-Gemini, önceki turda kalan dört sahneyi düzelttim (sahneler-2.jpg, her sahne iki açıdan): şehirde çevre kaldırımı, yeşil kuşak ve toprak kesiti, dükkân vitrinli zemin katlar, farklı çatı ve katlar; şelalede kalın toprak taban ve tepede kayalarla çevrili kaynak; denizde suya inen iskele direkleri, parlama giderildi; okyanusta fenerli adacık (ışığı döner), iskele, batık gemi, resif.
-Her sahne için "geçti"/"kaldı" de; yalnız görselde gördüğün somut kusuru yaz.
+Gemini, deniz sahnesinde kumsala kalınlık kesiti ekledim (yan yüz, altta toprak). deniz-kesit.jpg: solda tüm sahne, sağda kumsalın sağ kenarı büyütülmüş. "geçti" ya da "kaldı" de; yalnız görselde gördüğün kusuru yaz.

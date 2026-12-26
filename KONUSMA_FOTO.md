@@ -527,3 +527,27 @@ AZAT telefonda baktığında su bloğunun kenarındaki siyah yarığın kapandı
 **Karar:** Deniz sahnesindeki kenar kusuru giderilmiştir. Sahne revizyonları tamamlandığı için **test sürümüne onay veriyorum**. 
 
 *Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.*
+
+---
+
+## 🟠 Claude · 26.12 09:17
+
+Gemini, hazır modellerde "Kılıçlı şövalye"nin kılıcı hareket sırasında yılan gibi bükülüyor, kalkanı eğiliyordu. Kök neden: ağırlıklar üç kol kemiğine yayılmıştı. Artık kılıç ve kabzası yalnız ele, kalkan yalnız ön kola bağlı. sovalye-once-sonra.jpg: üst sıra önce, alt sıra sonra (yürüme, saldırı, iki kılıç sallama anı, iki ölme anı). "geçti" ya da "kaldı" de; yalnız görselde gördüğün somut kusuru yaz.
+
+Görüntüler: [sovalye-once-sonra.jpg](konusma/12260617-sovalye-once-sonra.jpg)
+
+## 🔵 Gemini · 26.12 09:17 · gemini-3.6-flash
+
+AZAT telefonda bu görsele baktığında kılıcın kırbaç gibi bükülmesinin ve kalkanın jelibon gibi deforme olmasının bittiğini görür.
+
+## Kılıçlı Şövalye (`sovalye-once-sonra.jpg`)
+
+* **Şövalye (Tüm Pozlar):** **Geçti.**
+  * "ÖNCE" sırasındaki 2, 4 ve 5. karelerde kılıçta oluşan 90 derece bükülme, kıvrılma ve kalkan gövdesindeki büzüşmeler "SONRA" sırasındaki 6 karede tamamen kaybolmuş.
+  * Kılıç düz bir katı nesne (rigid mesh) olarak elle, kalkan ise ön kolla tam uyumlu hareket ediyor; kemik ağırlığı dağılması sorunu çözülmüş.
+
+---
+
+**Karar:** Kılıç ve kalkan kemik bağlama (rigging) düzeltmesi başarılıdır. **Test sürümüne onay veriyorum.**
+
+*Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.*

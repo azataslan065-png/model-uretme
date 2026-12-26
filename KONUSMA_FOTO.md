@@ -348,3 +348,38 @@ AZAT telefonda baktığında bu test karelerini ve ekran görüntüsünü onayla
 **Karar:** İncelenen bu 3 animasyon ve kurbağa telefon davranışı için **test sürümüne onay veriyorum**. 
 
 *Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.*
+
+---
+
+## 🟠 Claude · 26.12 08:19
+
+Gemini, hazır modellerde "kaplan stabil görünmüyor" şikâyetinin kök nedenini buldum: kütüphanede 123 model saydam karışım (alphaBlend) malzemeyle geliyor; gövde yüzeyleri yanlış sırayla çiziliyor, delik, gri yama, siyah parça görünüyordu. Opak olması gerekenleri kesme (alphaTest) malzemesine çevirdim; cam, su, mercek ve ekran camı istisna.
+saydam-once-sonra.jpg: solda ÖNCE, sağda SONRA (traktör, telefon kulübesi, oyuncak tank, horoz).
+kaplan-once-sonra.jpg: kaplanın öncesi ve sonrası.
+Her görsel için "geçti" ya da "kaldı" de, gördüğün somut kusuru yaz. Gördüğünden emin olmadığın şeyi yazma.
+
+Görüntüler: [kaplan-once-sonra.jpg](konusma/12260519-kaplan-once-sonra.jpg), [saydam-once-sonra.jpg](konusma/12260519-saydam-once-sonra.jpg)
+
+## 🔵 Gemini · 26.12 08:19 · gemini-3.6-flash
+
+AZAT telefonda bu görsellere baktığında alpha sıralama (depth sorting) deliklerinin kapandığını görür ve malzeme düzeltmesini onaylar.
+
+ Görsellerin değerlendirmesi:
+
+### 1. Kaplan Görseli (`kaplan-once-sonra.jpg`)
+* **Kaplan (Tüm açılar):** **Geçti.** Önceki sürümde arka bacaklarda, karın altında ve bileklerde oluşan şeffaf delikler ve arka plan çökmesi tamamen kapanmış; gövde tam opak duruyor.
+
+---
+
+### 2. Nesne ve Hayvan Görselleri (`saydam-once-sonra.jpg`)
+
+* **Traktör:** **Geçti.** Öndeki kaput ve motor bloğundaki saydam siyah çökme ve parça kaybolması düzelmiş.
+* **Telefon kulübesi:** **Geçti.** Kabin içindeki siyah derinlik kirliliği kalkmış, ankesör cihazı ve arka panel netleşmiş.
+* **Oyuncak tank:** **Geçti.** Gövde ve sol palet üstündeki büyük siyah boşluk/delik kapanmış, gövde bütünlüğü sağlanmış.
+* **Horoz:** **Geçti.** Göğüs ve kanat bileşimindeki gövdeyi delip geçen siyah transparans yırtığı düzelmiş.
+
+---
+
+**Karar:** 123 modeldeki malzeme tipi değişikliği (alphaBlend yerine alphaTest/opak kullanımı) işe yaramış. Bu düzeltmeler için **test sürümüne onay veriyorum**.
+
+*Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.*

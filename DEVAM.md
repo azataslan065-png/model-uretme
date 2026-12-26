@@ -137,4 +137,4 @@ Açık: koluna değen ikinci kişi ve üst üste hayvanlar ayrılmıyor (Gemini 
 ## Gerçekçi sahneler (dal: wip/gercek-sahneler, 26.12)
 - [x] Altı sahne, fotoğraftan sahne, kayıt/açma, gece, dışa aktarma, bellek temizliği
 - [ ] Gemini 5. tur (18:40) test sürümü için RET: şehir cepheleri, şelale hacmi, kasaba sokakları, kurak vadi yamaçları
-- [ ] Teste alınırken /root/app/dist/sahne klasörü test/sahne'ye kopyalanır (kullanılmayanlar ayıklanır); APK ondan sonra
+- [x] 26.12 22:00 AZAT'ın isteğiyle test sürümüne yüklendi (kendisi bakacak); sahne dosyaları test/sahne'de. Kök'e geçerken kök sahne/ klasörü de gerekir

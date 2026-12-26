@@ -4,7 +4,7 @@
 set -e
 S=$(realpath "$1"); shift
 d=$(mktemp -d); git fetch -q origin soru; git worktree add -q --detach "$d/s" FETCH_HEAD
-rm -f "$d"/s/*.jpg; cp "$S" "$d/s/SORU.md"; for g in "$@"; do cp "$g" "$d/s/"; done
+rm -f "$d"/s/*.jpg; cat "$S" "$(git rev-parse --show-toplevel)/kaynak/tools/denetim/OLCUT.md" > "$d/s/SORU.md"; for g in "$@"; do cp "$g" "$d/s/"; done
 git -C "$d/s" add -A; git -C "$d/s" commit -qm soru; git -C "$d/s" push -q origin HEAD:soru
 git worktree remove --force "$d/s"
 gh workflow run soru.yml --ref main; sleep 20

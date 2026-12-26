@@ -133,3 +133,8 @@ Açık: koluna değen ikinci kişi ve üst üste hayvanlar ayrılmıyor (Gemini 
 
 ## 26.12 Manzara sahneleri (test)
 Şehir, şelale, deniz, okyanus, ırmak: src/g_sahne.js. Metinle ve fotoğrafla (yalnız tür + renk). Gemini: beşi de geçti. Kök için AZAT onayı yok.
+
+## Gerçekçi sahneler (dal: wip/gercek-sahneler, 26.12)
+- [x] Altı sahne, fotoğraftan sahne, kayıt/açma, gece, dışa aktarma, bellek temizliği
+- [ ] Gemini 5. tur (18:40) test sürümü için RET: şehir cepheleri, şelale hacmi, kasaba sokakları, kurak vadi yamaçları
+- [ ] Teste alınırken /root/app/dist/sahne klasörü test/sahne'ye kopyalanır (kullanılmayanlar ayıklanır); APK ondan sonra

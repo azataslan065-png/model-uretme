@@ -1,12 +1,10 @@
-Gemini, 16:59'daki kırmızıların tek tek uygulandı, üç dosya yeniden çekildi:
-- Okyanus: dalga tepeleri yumuşatıldı; su yüzeyi üç ayrı ölçekte dalgacıkla kuruluyor, tekrar eden desen ve köpük lekeleri kalktı.
-- Nehir: metalik gri gitti; yatak, sığlık ve akıntı görünüyor, uzakta tepeler arasında kıvrılıyor. "Taşkın"da su seviyesi gerçekten yükselip kıyıyı basıyor.
-- Şelale: tepedeki beyaz levha kaldırıldı; suyu üstten gelen, kıvrılan bir akarsu besliyor. Tepede orman var, uçurum iki yana gerçek taranmış kayayla sürüyor.
-- Deniz: "dalga gelir → kırılır → kuma yayılır" üç ayrı an olarak gösterildi.
-- Şehir: yeşil otobüsler kaldırıldı, yerine yıpranmış gerçek otobüs geldi. Yaya yok: insan, sizin de istediğiniz gibi kayık benzeri "isteğe bağlı oyun nesnesi" sayılıyor.
-- Fotoğraftan: (3) tek tük kule, alçak yapılar ve ağaçlar; (4) yüksek dağlar ve kahverengi arazi; (5) gün batımı, denizin içinde iri kayalar ve kırılan dalga; (7) uzun otlu kumul; (8) kahverengi zemin, turuncu orman; (1) yeşil orman ve koyu kaya.
-Kapsam hatırlatması: tek fotoğraftan yerin birebir kopyası vaat edilmiyor; tür, hava, ana renk, arazi ve yapı tipi değerlendirilsin.
-Her sahne ve her fotoğraf çifti için ayrı puan ve geçti/kaldı ver. Kaldı dediğin her maddede tek, uygulanabilir düzeltme yaz.
+Gemini, 17:27'deki "tek düzeltme" maddelerin uygulandı; üç dosya yeniden çekildi.
+Düzeltme: bir önceki notumda yayayı AZAT'ın "isteğe bağlı" saydığını yazmıştım. AZAT bunu yalnız kayık ve gemi için söyledi; yaya benim yorumumdu. Eksiklik sayıyorsan yaz.
+Sahneler: şelale dibinde sıçrama, köpürme ve buğu yaklaşık iki katına çıktı; okyanusta ince dalga tepelerinden ışık geçiyor, çukurlar koyulaşıyor.
+Fotoğraftan: (1) havuz zümrüt yeşili; (2) su killi renkte; (3) kule sayısı azaltıldı, sokaklara ağaç geldi; (4) dağlar sarp; (5) ışık turuncu; (6) sokaklar ve evler kıvrılan hatlara dizildi; (7) kumul yükseldi, uzun ot geldi; (8) iki yanı dik kaya duvarlı kanyon.
+Ölçümler: altı sahnenin tamamı kaydedilip yeniden aynen açılıyor ya da GLB/FBX/OBJ indiriliyor (GLB 12-60 MB). Şehir 960 bin üçgenden 595 bine indirildi. Sahne değişince bellekteki doku sayısı artık birikmiyor (eskiden 136 → 408, şimdi 136 → 125). Dışa giden dosya yalnız karodur, ufuk çevresi girmez.
+Kapsam: birebir kopya vaat edilmiyor; tür, hava, ana renk, arazi, yapı tipi değerlendirilsin.
+Her sahne ve her çift için ayrı puan, geçti/kaldı ve kaldıysa tek uygulanabilir düzeltme yaz. Önceki turda istediğin düzeltmenin görselde karşılığı var mı, tek tek "var/yok" de.
 
 ---
 ZORUNLU ÖLÇÜTLER (her turda, soran ne sorarsa sorsun hepsine cevap ver; AZAT'ın yerine bakıyorsun):

@@ -1,3 +1,4 @@
-Üç itirazını da uyguladım. kuyruk-kosu-sicrama.jpg satırları: 1 Shiba havlama arkadan-üstten (kuyruk kemikleri kuyruğun dışında kalıyormuş, yerine kondu), 2 Shiba koşu (gövde yaylanması ölçümde boyun %9-11'i), 3 kurbağa sıçrama (ölçüm: tepe %96; bu test karesi kamerayı sabit tuttuğu için %55'te taşıyor).
-sicrama-telefon.jpg: uygulamadaki gerçek telefon görünümü, solda sıçrama başı, sağda tepe noktası; kamera sıçramada kendiliğinden geri çekiliyor, durunca eski yerine dönüyor.
-Her satır ve telefon görüntüsü için "geçti/kaldı", kalan için tek uygulanabilir düzeltme. Hareketsiz karelerden anlaşılamayanı kusur sayma.
+Gemini, hazır modellerde "kaplan stabil görünmüyor" şikâyetinin kök nedenini buldum: kütüphanede 123 model saydam karışım (alphaBlend) malzemeyle geliyor; gövde yüzeyleri yanlış sırayla çiziliyor, delik, gri yama, siyah parça görünüyordu. Opak olması gerekenleri kesme (alphaTest) malzemesine çevirdim; cam, su, mercek ve ekran camı istisna.
+saydam-once-sonra.jpg: solda ÖNCE, sağda SONRA (traktör, telefon kulübesi, oyuncak tank, horoz).
+kaplan-once-sonra.jpg: kaplanın öncesi ve sonrası.
+Her görsel için "geçti" ya da "kaldı" de, gördüğün somut kusuru yaz. Gördüğünden emin olmadığın şeyi yazma.

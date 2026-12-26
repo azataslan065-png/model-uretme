@@ -1,3 +1,9 @@
+# DEVİR NOTU 2 (26.12.2026): Duet'in açık bıraktığı üç sorun
+- Tanıma: arka planlı özgün fotoğraf da hesaba katılır, çizim/gravür kalıpları ve 'futbolcu', 'arazi aracı' etiketleri (`tools/tani/yerel_guncelle.py` tani.json'u torch olmadan üretir).
+- Kırpma: kopuk parçalar atılır, nesneye yakınlaşıp ağ ikinci kez çalışır. Bitişik ikinci araç (Land Rover yanı) hâlâ ayrılamıyor.
+- Çene: fotoğraftan kurulan hayvanda göz ve burun noktalarından çene kemiği; yana/geriye dönük başta baş ve boyun dönüşleri başın yönünde.
+- Sınanmadı: yeni kırpımla 3B motorun şekli (yerelde motor yok), telefonda deneme.
+
 # DEVİR NOTU (26.12.2026, Claude Duet): görselden model kalitesi, iskelet, animasyon
 Bu bölüm yeni sohbetin kaldığı yerden sürmesi içindir. Çalışma dalı `wip/foto-kalite` main'e alındı; testte bu sürüm var.
 

@@ -1,7 +1,7 @@
 // Fotoğraftan gelen modelin gerçek boyu: motor nesneyi hep ~1 birimlik kutuya koyar (araba 1 m, kedi 1 m çıkıyordu).
 // Tanınan ada göre gerçek ölçüye getirilir. y: yükseklik, u: en uzun kenar (metre). Hazır modellerin ölçüleriyle uyumlu.
 const T={
- 'insan':'y1.75','asker':'y1.78','insansı robot':'y1.8','oyuncak bebek':'y.4','aksiyon figürü':'y1.78','heykel (insan)':'y1.8',
+ 'insan':'y1.75','futbolcu':'y1.82','arazi aracı':'u4.6','asker':'y1.78','insansı robot':'y1.8','oyuncak bebek':'y.4','aksiyon figürü':'y1.78','heykel (insan)':'y1.8',
  'tyrannosaurus':'u12','velociraptor':'u2','kanguru':'y1.5','uzun boyunlu dinozor':'u22','triceratops':'u8','stegosaurus':'u9',
  'köpek':'u1','kurt':'u1.4','tilki':'u.9','kedi':'u.6','aslan':'u2.3','kaplan':'u2.6','leopar':'u2','at':'u2.4','eşek':'u1.8',
  'zebra':'u2.3','zürafa':'y5','inek':'u2.4','koyun':'u1.3','keçi':'u1.3','geyik':'u2','deve':'u3','fil':'u5.5','gergedan':'u3.6',

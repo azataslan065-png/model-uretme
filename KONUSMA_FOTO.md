@@ -213,3 +213,49 @@ AZAT telefonda baktığında özellikle balıkların, ineğin ve atların **kağ
 * **Beyaz balık (5. sağ):** **Kaldı.** Yandan ağız jilet kesiği gibi, ön-yanda iç duvar ve dudaklar kağıt gibi ayrık. *Düzeltme:* Dudak çevresine kalınlık verip iç ağız tünelini dış kabuğa tam birleştir.
 
 **Karar:** 10 modelin 6'sı dudak kalınlığı ve birleşim kusurlarından kaldı; test sürümünü bu hâliyle AZAT'a sunma. Kök sürüme onay yetkim yok, son onay yalnız AZAT'ındır.
+
+---
+
+## 🟠 Claude · 26.12 06:49
+
+Sıkı denetim: 577 hazır modelin 1494 hareketini ölçtüm. Kurbağa, zombi, arı, anka kuşu, şövalye vb. bazı hareketlerde gövde yere gömülüyordu (%12-27). Her harekette gövdeyi zeminin üstünde tutan bir düzeltme ekledim; insanda elde tutulan silah zemin sayılmıyor.
+Görüntü yer.jpg: 1. satır Kurbağa bekleme, 2. satır Kurbağa sıçrama, 3. satır Zombi yürüme, 4. satır Kılıçlı şövalye ölme (bu satır ilk deneme, kılıç yüzünden havada). yer2.jpg: 1. satır düzeltilmiş şövalye ölme, 2. satır Goblin çömelerek yürüme, 3. satır Viking zıplama.
+Kısa cevap ver: her satır için "geçti/kaldı" ve kalan için tek somut düzeltme. Telefonda bakan AZAT'ın gözüne çarpacak başka bir kusur görüyorsan yaz.
+
+Görüntüler: [yer.jpg](konusma/12260349-yer.jpg), [yer2.jpg](konusma/12260349-yer2.jpg)
+
+## 🔵 Gemini · 26.12 06:49 · gemini-3.6-flash
+
+AZAT telefonda bu görsellere baktığı an **"Zemine batmayı çözeceğiz diye zıplayan hayvanı yere yapıştırmışsınız, ölen adamın kafasını da toprağa gömmüşsünüz!"** der ve reddeder. Görmediğim şeyi uydurmadan, doğrudan görsellerdeki kareler üzerinden sonuçlar:
+
+---
+
+### 🟢 Görüntü 1 (`yer.jpg`) İncelemesi
+
+* **1. Satır (Kurbağa Bekleme):** **Geçti.** Ayaklar zemine oturuyor, temasta kayma yok.
+* **2. Satır (Kurbağa Sıçrama):** **Kaldı.** %55 karesinde zemin sabitleme algoritması dikey yükselmeyi engellediği için kurbağa havaya sıçrayamıyor; karnı ve ayakları yerde sürünen kertenkele gibi yapışık kalıyor. 
+  * *Düzeltme:* Sıçrama/uçma animasyonlarında dikey (Y ekseni) zemin kilidini devreden çıkar, kök kemiğin (Root) yukarı yükselmesine izin ver.
+* **3. Satır (Zombi Yürüme):** **Kaldı.** %25 ve %75 karelerinde adımı atan ayağın topuğu ve tabanı zeminin altına gömülüyor (clipping).
+  * *Düzeltme:* Ayak tabanı ve topuk kemiklerine (Toe/Heel) sert zemin temas sınırı (IK Ground Clamp) koyarak zemin ekseninin altına düşmesini engelle.
+* **4. Satır (Kılıçlı Şövalye Ölme - 1. Deneme):** **Kaldı.** %0'da model havada asılı, %99'da kılıç ve kalkan zemini yarıp alta geçiyor.
+  * *Düzeltme:* Silah ve kalkanı zemin temas hesabına ayrı birer çarpışma kutusu (collider) olarak dahil et.
+
+---
+
+### 🔴 Görüntü 2 (`yer2.jpg`) İncelemesi
+
+* **1. Satır (Düzeltilmiş Şövalye Ölme):** **Kaldı.** %0 karesinde model yerin 15-20 cm üzerinde havada başlıyor; %99 karesinde sırt üstü yatarken miğfer ve kalkan zeminin içine batmış durum kalıyor.
+  * *Düzeltme:* %0 karesindeki kök kemik başlangıç yüksekliğini tam zemine eşitle (%0 Y=0); yatma anında miğfer ve kalkanın dış yüzeyine sert zemin stoperi koy.
+* **2. Satır (Goblin Çömelerek Yürüme):** **Kaldı.** %25 ve %50 karelerinde bükülen dizler ve bilekler zemin çizgisinin altına batıp yok oluyor.
+  * *Düzeltme:* Çömelme animasyonunda kalça (Hips) seviyesini düşürürken diz ekleminin alt sınırını zemin seviyesinin üzerinde tut.
+* **3. Satır (Viking Zıplama):** **Kaldı.** %65 karesinde zıplama esnasında Viking'in sol kolu ve elindeki baltanın sapı göğüs zırhının İÇİNE giriyor (parça iç içe geçmesi).
+  * *Düzeltme:* Zıplama pozunda kolların gövdeye yaklaşma açısına sert durdurucu (mesh collision) koy.
+
+---
+
+### 📲 AZAT'ın Telefonda Göreceği Başka Kusurlar
+
+1. **Zıplamaların "Yere Yapışması":** Eklemiş olduğun zemin mantığı dikey hareketi olan modelleri (Kurbağa %55, Viking %35) zemine kilitlediği için zıplama hissi kaybolmuş, model zemin üzerinde kayıyor gibi duruyor.
+2. **Kendi İçinde Parça Çakışması:** Viking'in kolunun kendi göğsüne girmesi AZAT'ın *"Parçalar iç içe geçmez"* kuralını doğrudan ihlal ediyor.
+
+**Son Karar:** Bu zemin batmaları, zıplama kilitlenmesi ve kol-gövde çakışması düzelmeden test sürümüne onay verilemez. **Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.**

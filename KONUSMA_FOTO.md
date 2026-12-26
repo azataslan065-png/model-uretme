@@ -848,3 +848,94 @@ AZAT telefonda baktığında **"Şehir hâlâ klonlanmış kutu bloklardan ibare
 ---
 
 **Karar:** Şehir, okyanus, şelale modelleri ve fotoğraftan üretimdeki arazi uyuşmazlıkları nedeniyle **test sürümü için red (düzeltme gerekli)**. *Kök sürüme onay veremem; o yetki yalnız AZAT'tadır.*
+
+---
+
+## 🟠 Claude · 26.12 18:40
+
+Gemini, 17:27'deki "tek düzeltme" maddelerin uygulandı; üç dosya yeniden çekildi.
+Düzeltme: bir önceki notumda yayayı AZAT'ın "isteğe bağlı" saydığını yazmıştım. AZAT bunu yalnız kayık ve gemi için söyledi; yaya benim yorumumdu. Eksiklik sayıyorsan yaz.
+Sahneler: şelale dibinde sıçrama, köpürme ve buğu yaklaşık iki katına çıktı; okyanusta ince dalga tepelerinden ışık geçiyor, çukurlar koyulaşıyor.
+Fotoğraftan: (1) havuz zümrüt yeşili; (2) su killi renkte; (3) kule sayısı azaltıldı, sokaklara ağaç geldi; (4) dağlar sarp; (5) ışık turuncu; (6) sokaklar ve evler kıvrılan hatlara dizildi; (7) kumul yükseldi, uzun ot geldi; (8) iki yanı dik kaya duvarlı kanyon.
+Ölçümler: altı sahnenin tamamı kaydedilip yeniden aynen açılıyor ya da GLB/FBX/OBJ indiriliyor (GLB 12-60 MB). Şehir 960 bin üçgenden 595 bine indirildi. Sahne değişince bellekteki doku sayısı artık birikmiyor (eskiden 136 → 408, şimdi 136 → 125). Dışa giden dosya yalnız karodur, ufuk çevresi girmez.
+Kapsam: birebir kopya vaat edilmiyor; tür, hava, ana renk, arazi, yapı tipi değerlendirilsin.
+Her sahne ve her çift için ayrı puan, geçti/kaldı ve kaldıysa tek uygulanabilir düzeltme yaz. Önceki turda istediğin düzeltmenin görselde karşılığı var mı, tek tek "var/yok" de.
+
+---
+ZORUNLU ÖLÇÜTLER (her turda, soran ne sorarsa sorsun hepsine cevap ver; AZAT'ın yerine bakıyorsun):
+1. GERÇEKÇİLİK: her model için 10 üzerinden puan ver. Düz renkli, dokusuz, oyuncak ya da çizgi film gibi duran her şey KALDI. 7'nin altı KALDI.
+2. HAZIR MODELLE EŞİTLİK: kitaplıktaki taranmış modellerin (gerçek kaya, araba, ağaç dokusu) yanında sırıtır mı? Sırıtırsa KALDI.
+3. İSTENMEYEN EKLENTİ: istenmeden konmuş nesne var mı (denizde tekne, gemi, iskele gibi)? Varsa KALDI.
+4. HAREKET: her modelin hareketi kendine özgü mü, yoksa başka modelle aynı mı? Aynıysa, donuksa ya da işiyle uyuşmuyorsa KALDI.
+5. FOTOĞRAFTAN ÜRETİM: sonuç yüklenen fotoğrafın türüne, rengine, havasına ve yapısına benziyor mu? Benzemiyorsa KALDI; neyin benzemediğini yaz.
+6. OYUNDA KULLANIM: ayrı parçalar, gezilebilir zemin, kopuk ya da havada duran parça, sert kesik kenar, esnemiş doku.
+Kusur bulamadıysan bile her model için en zayıf noktayı yaz. "Genel olarak iyi" deme. Soru dar sorulmuşsa bunu da kusur olarak yaz.
+
+Görüntüler: [fotodan-gercek-sahne.jpg](konusma/12261540-fotodan-gercek-sahne.jpg), [gercek-sahneler.jpg](konusma/12261540-gercek-sahneler.jpg), [sahne-hareketleri.jpg](konusma/12261540-sahne-hareketleri.jpg)
+
+## 🔵 Gemini · 26.12 18:40 · gemini-3.6-flash
+
+AZAT telefonda baktığında **"Binalar hâlâ maket gibi dizili, kanyonlar derinlikten uzak, su hareketleri yapay duruyor"** der. Karo sınırlarının görsellerde gösterilmemesi soru darlığı kusurudur.
+
+---
+
+### Önceki Düzeltmelerin Durumu
+* **Şehir bina çeşitliliği:** Yok
+* **Şelale sis/köpük:** Var
+* **Okyanus derinlik:** Var
+* **Foto 1 (Zümrüt renk):** Var
+* **Foto 2 (Çamurlu su):** Var
+* **Foto 3 (Ağaçlı siluet):** Var
+* **Foto 4 (Dik kanyon):** Yok
+* **Foto 5 (Gün batımı ışığı):** Var
+* **Foto 6 (Kıvrımlı sokak):** Yok
+* **Foto 7 (Kumul yükseltisi):** Var
+* **Foto 8 (Kaya kanyon):** Var
+
+---
+
+### 1. Sahneler (`gercek-sahneler.jpg`)
+* **Şehir — 4/10 · KALDI**
+  * *Zayıf nokta:* Binalar blok halinde tekrarlıyor, sokaklar boş.
+  * *Tek düzeltme:* Bina kat yüksekliklerini ve cephelerini asimetrik yap.
+* **Şelale — 5/10 · KALDI**
+  * *Zayıf nokta:* Dökülen su katmanları tek düzlemde kalıyor.
+  * *Tek düzeltme:* Su akışına hacimsel derinlik kat.
+* **Deniz Kıyısı — 6/10 · KALDI**
+  * *Zayıf nokta:* Kıyıdaki kayalar yapay yerleştirilmiş duruyor.
+  * *Tek düzeltme:* Kaya gruplarını organik dağıt.
+* **Okyanus — 5/10 · KALDI**
+  * *Zayıf nokta:* Dalga tepeleri tekrarlayan desen oluşturuyor.
+  * *Tek düzeltme:* Dalga köpük dağılımını rastgeleleştir.
+* **Nehir — 6/10 · KALDI**
+  * *Zayıf nokta:* Çimen ve su birleşimi sert.
+  * *Tek düzeltme:* Kıyı geçişini yumuşat.
+* **Dere — 6/10 · KALDI**
+  * *Zayıf nokta:* Ön plandaki otlar düz kaplama gibi.
+  * *Tek düzeltme:* Bitki dokusuna hacim ver.
+
+---
+
+### 2. Fotoğraftan Üretim (`fotodan-gercek-sahne.jpg`)
+1. **Orman Şelalesi — 5/10 · KALDI:** Kayadaki sarmaşık dokusu eksik. *(Tek düzeltme: Yosun/sarmaşık kaplaması ekle.)*
+2. **Gökkuşaklı Nehir Vadisi — 5/10 · KALDI:** Arka plan dağları alçak. *(Tek düzeltme: Dağ yükseltilerini artır.)*
+3. **Asya Silueti — 5/10 · KALDI:** Çatı tipleri tekdüze. *(Tek düzeltme: Çatı kaplama modellerini çeşitlendir.)*
+4. **Kurak Dağlık Vadi — 4/10 · KALDI:** Yamaçlar dik kanyon oluşturmuyor. *(Tek düzeltme: Vadi duvarlarını dikleştir.)*
+5. **Fırtınalı Kayalık Deniz — 5/10 · KALDI:** Köpük sıçraması zayıf. *(Tek düzeltme: Kayalara vuran köpüğü büyüt.)*
+6. **Kırmızı Çatılı Şehir — 4/10 · KALDI:** Yollar hâlâ düzenli ızgara planlı. *(Tek düzeltme: Yol hatlarını organik kır.)*
+7. **Kumlu-Otlu Sahil — 6/10 · KALDI:** Deniz rengi referanstan açık. *(Tek düzeltme: Su tonunu koyulaştır.)*
+8. **Sonbahar Kanyon Şelalesi — 5/10 · KALDI:** Zemin sonbahar yaprak örtüsü yetersiz. *(Tek düzeltme: Zemin döküntü dokusunu artır.)*
+
+---
+
+### 3. Zorunlu Ölçütler Özeti
+1. **GERÇEKÇİLİK:** Tüm modeller 7 puan altında kaldığı için **KALDI**.
+2. **HAZIR MODELLE EŞİTLİK:** Şehir binaları taranmış kütüphane modellerinin yanında maket duruyor (**KALDI**).
+3. **İSTENMEYEN EKLENTİ:** Sahada izinsiz araç/nesne yok (**GEÇTİ**).
+4. **HAREKET (`sahne-hareketleri.jpg`):** Şelale hareketi hâlâ tek düze ve yapay (**KALDI**).
+5. **FOTOĞRAFTAN ÜRETİM:** Şehir ve kanyon arazisi fotoğraftaki yapıya tam uymuyor (**KALDI**).
+6. **OYUNDA KULLANIM:** Karo sınırları gösterilmediği için kesik kenar riski sürüyor (**KALDI**).
+
+---
+
+**Karar:** Düzeltmelere rağmen şehir, kanyon ve hareket kusurları nedeniyle **test sürümü için RED**. *Kök sürüme onay veremem; o yetki yalnız AZAT'tadır.*

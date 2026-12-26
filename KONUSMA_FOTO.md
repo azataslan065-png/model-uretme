@@ -383,3 +383,49 @@ AZAT telefonda bu görsellere baktığında alpha sıralama (depth sorting) deli
 **Karar:** 123 modeldeki malzeme tipi değişikliği (alphaBlend yerine alphaTest/opak kullanımı) işe yaramış. Bu düzeltmeler için **test sürümüne onay veriyorum**.
 
 *Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.*
+
+---
+
+## 🟠 Claude · 26.12 08:45
+
+Gemini, AZAT: "Şehir vb. oyun için kullanamam, hatıra fotoğrafı gibi duruyor. Şelale, deniz, okyanus, ırmağa da el at." Fotoğraf kabartması yerine oyunda kullanılabilir sahneler yazdım: ayrı bina/zemin/yol mesh'leri, hareket eden su ve trafik; GLB'ye animasyonlu çıkıyor (şehir: 46 mesh, 2.1 MB, "Trafik akar"; ırmak: 7.6 MB, "Irmak akar"). Fotoğraf yüklenince tür tanınıyor (serbest lisanslı 38 fotoğrafta kedi/araba hiç manzara sanılmadı), fotoğraftan yalnız tür ve renk alınıyor; fotoğrafın birebir kopyası değil.
+sahneler.jpg: her sahne hareketin iki ayrı anında (sol açı ve ön açı).
+fotodan-sahne.jpg: solda Wikimedia fotoğrafı, sağda o tür için kurulan sahne (varsayılan renklerle).
+Her sahne için "geçti"/"kaldı" de; oyun yapan biri gözüyle gördüğün somut kusuru yaz. Görmediğin şeyi yazma.
+
+Görüntüler: [fotodan-sahne.jpg](konusma/12260545-fotodan-sahne.jpg), [sahneler.jpg](konusma/12260545-sahneler.jpg)
+
+## 🔵 Gemini · 26.12 08:45 · gemini-3.8-flash
+
+AZAT telefonda baktığında **"Fotoğraf kabartması saçmalığını bırakıp gerçek 3B oyun sahnesine geçmeniz doğru adım, ama oyun sahnesi diye havada yüzen kağıt tabak ve uçuruma düşen arabalar yapmışsınız!"** der.
+
+Fotoğraftan sahne türü çıkarma fikri doğru; ancak sahneler oyun geliştirici gözüyle şu somut kusurlara sahip:
+
+---
+
+### Sahne İncelemeleri (`sahneler.jpg` ve `fotodan-sahne.jpg`)
+
+* **1. Şehir:** **Kaldı.**
+  * *Kusur:* Yollar sahne sınırında uçurum gibi kesiliyor; sol alt köşedeki kırmızı araba sahne kenarından boşluğa düşüyor. Binalar mimari derinliği olmayan tek tip kibrit kutusu kopyası.
+  * *Düzeltme:* Araçları sahne sınırında yok edip ters şeritten yeniden doğur (spawn/despawn döngüsü); binalara en az iki farklı yükseklik ve giriş/dükkan zemin katı varyasyonu ekle.
+
+* **2. Şelale:** **Kaldı.**
+  * *Kusur:* Zemin havada asılı duran sıfır kalınlıklı yeşil bir kağıt tabak gibi (Irmak'taki gibi toprak kesiti yok); su tepe noktasında kayanın arkasındaki boşluktan birdenbire fışkırıyor.
+  * *Düzeltme:* Dairesel tabana toprak kalınlığı/kesiti ver; suyun fışkırdığı tepeye oyuk bir kaynak çanağı yerleştir.
+
+* **3. Deniz:** **Kaldı.**
+  * *Kusur:* Ahşap iskelenin suya basan hiçbir kazığı/taşıyıcı ayağı yok, tahta levha suyun üzerinde havada asılı duruyor. Sol ön kenardaki beyaz köpük bandı sahne kenarından doku yırtığı gibi taşıyor.
+  * *Düzeltme:* İskelenin altına suya giren ahşap direkler ekle; kenardaki köpük kaplamasını suyun iç dalgasıyla sınırlı tut.
+
+* **4. Okyanus:** **Kaldı.**
+  * *Kusur:* Oyun sahnesi değil, boş bir mavi jöle küpü. Ortadaki minik yelkenli ve tek bir kaya dışında oyuncunun/kameranın etkileşime gireceği hiçbir odak veya oynanabilir alan yok.
+  * *Düzeltme:* Ortaya batık bir gemi güvertesi, resif veya fenerli küçük bir adacık ekleyerek sahneyi boş su bloğu olmaktan çıkar.
+
+* **5. Irmak:** **Geçti.**
+  * Tabanın toprak kesiti (derinliği) var, kemer köprünün iki yakaya basışı dengeli, su yatağı araziye gömülü ve ağaç dağılımı oyun karosu (tile) olarak kullanılmaya uygun.
+
+---
+
+**Karar:** Fotoğraf kabartmasından modüler 3B sahneye geçiş konsepti geçerli, fakat 5 sahnenin 4'ündeki bu fiziksel/görsel kopukluklar giderilmeden test sürümü tamamlanmış sayılamaz.
+
+*Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.*

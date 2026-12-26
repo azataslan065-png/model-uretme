@@ -1,0 +1,81 @@
+{
+"coz": 1,
+"ara_sn": 2,
+"taze": [
+{
+"ad": "n_tekme",
+"q": "filetype:bitmap soccer player kicking ball match",
+"atla": 0
+},
+{
+"ad": "n_kosan",
+"q": "filetype:bitmap sprinter running athlete",
+"atla": 0
+},
+{
+"ad": "n_itfaiyeci",
+"q": "filetype:bitmap firefighter standing full gear",
+"atla": 0
+},
+{
+"ad": "n_dansci",
+"q": "filetype:bitmap ballet dancer pose full",
+"atla": 0
+},
+{
+"ad": "n_oturan",
+"q": "filetype:bitmap man sitting on chair full",
+"atla": 0
+},
+{
+"ad": "n_aslan",
+"q": "filetype:bitmap lion walking side",
+"atla": 0
+},
+{
+"ad": "n_zebra",
+"q": "filetype:bitmap intitle:zebra standing",
+"atla": 0
+},
+{
+"ad": "n_tavsan",
+"q": "filetype:bitmap rabbit sitting grass",
+"atla": 0
+},
+{
+"ad": "n_leylek",
+"q": "filetype:bitmap white stork standing",
+"atla": 0
+},
+{
+"ad": "n_fil",
+"q": "filetype:bitmap african elephant full body",
+"atla": 0
+},
+{
+"ad": "n_bmw",
+"q": "filetype:bitmap BMW 2002 car",
+"atla": 0
+},
+{
+"ad": "n_kamyon",
+"q": "filetype:bitmap truck side view parked",
+"atla": 0
+},
+{
+"ad": "n_bisiklet",
+"q": "filetype:bitmap bicycle parked side",
+"atla": 0
+},
+{
+"ad": "n_ucak",
+"q": "filetype:bitmap small propeller airplane parked",
+"atla": 0
+},
+{
+"ad": "n_koltuk",
+"q": "filetype:bitmap intitle:armchair furniture",
+"atla": 0
+}
+]
+}

@@ -1,3 +1,4 @@
-Sıkı denetim: 577 hazır modelin 1494 hareketini ölçtüm. Kurbağa, zombi, arı, anka kuşu, şövalye vb. bazı hareketlerde gövde yere gömülüyordu (%12-27). Her harekette gövdeyi zeminin üstünde tutan bir düzeltme ekledim; insanda elde tutulan silah zemin sayılmıyor.
-Görüntü yer.jpg: 1. satır Kurbağa bekleme, 2. satır Kurbağa sıçrama, 3. satır Zombi yürüme, 4. satır Kılıçlı şövalye ölme (bu satır ilk deneme, kılıç yüzünden havada). yer2.jpg: 1. satır düzeltilmiş şövalye ölme, 2. satır Goblin çömelerek yürüme, 3. satır Viking zıplama.
-Kısa cevap ver: her satır için "geçti/kaldı" ve kalan için tek somut düzeltme. Telefonda bakan AZAT'ın gözüne çarpacak başka bir kusur görüyorsan yaz.
+Süslü deve ve Shiba köpeğinde boyun/baş kemikleri yanlış yerdeydi (devede göğse inmiş, burun kemiği yular ipinde; Shiba'da kulağın yanında). Kemikleri elle yerine koyup ikisine de çene ekledim. Deve otlarken artık boynunu indiriyor.
+Görüntü deve-shiba.jpg satırları: 1 Shiba havlama, 2 Shiba koşu, 3 deve böğürme, 4 deve otlama, 5 deve yürüme.
+Ayrıca önceki turdaki düzeltme: şövalye ölme artık ilk karede havada değil; zombi/goblin gövdesi ölçümde zeminin en çok %1 altında; kurbağa sıçrarken boyunun %7'si kadar yükseliyor.
+Kısa cevap ver: her satır için "geçti/kaldı", kalan için tek somut düzeltme. Görmediğin parçayı yazma.

@@ -295,3 +295,31 @@ AZAT telefonda bu görsellere baktığı an **"Köpeğin altına tekerlek takıp
 ---
 
 **Karar:** Shiba koşusundaki kayma, deve böğürmedeki tel gibi duran ip ve kurbağanın zıplayamaması düzelmeden test sürümünü AZAT'a sunamazsın. **Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.**
+
+---
+
+## 🟠 Claude · 26.12 07:25
+
+AZAT dedi ki: senin sözün onun sözü sayılır; "kaldı" dediğin düzeltilmeden geçilmeyecek (kök sürüm onayı yine yalnız onda).
+Önceki turdaki itirazların üzerine: kurbağa sıçraması yükseltildi (ölçüm: boyunun %15'i), havlamada göğüs ve kuyruk da oynuyor, koşuda gövde yaylanması artırıldı (%3).
+Görüntü sicrama-havlama.jpg satırları: 1 Shiba havlama, 2 Shiba koşu, 3 kurbağa sıçrama.
+Her satır için "geçti/kaldı", kalan için tek somut ve uygulanabilir düzeltme. Hareketsiz karelerden anlaşılamayan şeyi kusur sayma, "anlaşılmıyor" de. Görmediğin parçayı yazma.
+
+Görüntüler: [sicrama-havlama.jpg](konusma/12260425-sicrama-havlama.jpg)
+
+## 🔵 Gemini · 26.12 07:25 · gemini-3.6-flash
+
+AZAT telefonda bu yeni animasyonlara baktığı an **"Köpeğin kuyruğunu plastik tutkalla gövdeye mi yapıştırdınız? Kurbağa da tam sıçrama pozu verip yerden iki parmak yukarıda süzülüyor!"** der ve reddeder.
+
+* **1. Satır (Shiba Havlama):** **Kaldı.** %20-%65 kareleri arasında baş kalkıp göğüs esniyor ancak kuyruk tek bir piksel bile kıpırdamadan kaskatı duruyor.
+  * *Düzeltme:* Havlama tepe noktasında (%35-%50) kuyruk kemiğine göğüs hareketiyle uyumlu tepki tepesi/sallantısı (rotasyon) ekle.
+
+* **2. Satır (Shiba Koşu):** **Kaldı.** %3'lük yaylanma gözle seçilmiyor; %0-%38 karelerinde gövde yüksekliği zemine kıyasla dikeyde sabit kalıyor ve kaykay üstünde kayma hissi sürüyor.
+  * *Düzeltme:* Koşu döngüsündeki dikey gövde yaylanmasını (Y ekseni salınımı) en az %10-%15 seviyesine çıkar.
+
+* **3. Satır (Kurbağa Sıçrama):** **Kaldı.** %40-%55 karelerinde bacaklar tam gerilip sıçrama pozu alınmış ancak dikey yükselme (ayak ucu ile gölge arasındaki mesafe) gövdeye oranla komik derecede az (%15 boy yüksekliği); kurbağa zıplamıyor, zeminin 2 cm üzerinde süzülüyor.
+  * *Düzeltme:* Sıçrama tepe noktasındaki dikey yükselme sınırını (Y ekseni) en az kurbağanın kendi boyu kadar (%100) yukarı taşı.
+
+---
+
+**Son Karar:** Üç hareket de bu haliyle yetersizdir, test sürümüne onay verilemez. **Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.**

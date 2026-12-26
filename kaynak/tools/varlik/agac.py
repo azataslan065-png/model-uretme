@@ -57,15 +57,15 @@ def agac(x):
     PP,UU,TT,MM=[],[],[],[];o=0
     for p in j['meshes'][nd['mesh']]['primitives']:
         ad=j['materials'][p['material']]['name']
-        if 'trunk' in ad or ad==x['i'] or x.get('daldis') and 'branches' in ad:continue
+        if not x.get('ot') and ('trunk' in ad or ad==x['i']) or x.get('daldis') and 'branches' in ad:continue
         P=acc(j,B,p['attributes']['POSITION']).astype(np.float32);U=acc(j,B,p['attributes']['TEXCOORD_0']).astype(np.float32);T=acc(j,B,p['indices']).reshape(-1,3).astype(np.int64)
         TX[p['material']]=tex(p['material']);PP.append(P);UU.append(U);TT.append(T);MM.append(np.full(len(T),p['material']))
     n=np.cumsum([0]+[len(p) for p in PP]);P=np.concatenate(PP);U=np.concatenate(UU);T=np.concatenate([t+n[i] for i,t in enumerate(TT)]);M=np.concatenate(MM);print(x['ad'],len(T),flush=True)
     kok=np.array([np.median(P[:,0]),0,np.median(P[:,2])],np.float32);C=P[T].mean(1)
     # iç kısım koyu: taç merkezinden göreli uzaklık
     y0,y1=np.percentile(P[:,1],[1,99]);bn=np.clip(((P[:,1]-y0)/(y1-y0)*20).astype(int),0,19);rd=np.hypot(P[:,0]-kok[0],P[:,2]-kok[2]);mr=np.array([np.percentile(rd[bn==b],97) if (bn==b).any() else 1 for b in range(20)])+.05
-    ao=np.clip(.42+.62*(rd/mr[bn])**1.1,.4,1.05).astype(np.float32)
-    K=x.get('k',72);w=C*np.array([1,x.get('dy',1.6),1]);a,_=kume(w,K);N=2*K;kn=int(np.ceil(np.sqrt(N)));A=2048;h=A//kn;ss=2;at=np.zeros((A,A,4),np.uint8);Q=[]
+    ao=np.clip((.8 if x.get('ot') else .58)+.5*(rd/mr[bn])**1.1,.5,1.1).astype(np.float32)
+    K=x.get('k',72);w=C*np.array([1,x.get('dy',1.6),1]);a,_=kume(w,K);N=2*K;kn=int(np.ceil(np.sqrt(N)));A=512 if x.get('ot') else 2048;h=A//kn;ss=2;at=np.zeros((A,A,4),np.uint8);Q=[]
     for k in range(K):
         m=a==k
         if m.sum()<4:continue

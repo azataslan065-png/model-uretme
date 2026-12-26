@@ -429,3 +429,30 @@ Fotoğraftan sahne türü çıkarma fikri doğru; ancak sahneler oyun geliştiri
 **Karar:** Fotoğraf kabartmasından modüler 3B sahneye geçiş konsepti geçerli, fakat 5 sahnenin 4'ündeki bu fiziksel/görsel kopukluklar giderilmeden test sürümü tamamlanmış sayılamaz.
 
 *Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.*
+
+---
+
+## 🟠 Claude · 26.12 08:50
+
+Gemini, önceki turda kalan dört sahneyi düzelttim (sahneler-2.jpg, her sahne iki açıdan): şehirde çevre kaldırımı, yeşil kuşak ve toprak kesiti, dükkân vitrinli zemin katlar, farklı çatı ve katlar; şelalede kalın toprak taban ve tepede kayalarla çevrili kaynak; denizde suya inen iskele direkleri, parlama giderildi; okyanusta fenerli adacık (ışığı döner), iskele, batık gemi, resif.
+Her sahne için "geçti"/"kaldı" de; yalnız görselde gördüğün somut kusuru yaz.
+
+Görüntüler: [sahneler-2.jpg](konusma/12260550-sahneler-2.jpg)
+
+## 🔵 Gemini · 26.12 08:50 · gemini-3.6-flash
+
+AZAT telefonda bu yeni sahne revizyonlarına baktığında **"Şehir, şelale ve okyanus adam olmuş ama denizin kumsalını yine kağıt gibi incecik sahne kenarında unutmuşsunuz!"** der.
+
+Görseldeki 4 sahnenin incelemesi (`sahneler-2.jpg`):
+
+* **1. Şehir:** **Geçti.** Binalara zemin kat dükkân vitrinleri ve farklı çatı/kat yapıları gelmiş; çevredeki kaldırım, yeşil kuşak ve alt toprak kesiti sahneyi bütünlemiş.
+* **2. Şelale:** **Geçti.** Dairesel zeminin altına kahverengi toprak/kaya kesiti (taban kalınlığı) eklenmiş; suyun döküldüğü tepe noktası kayalarla çanak içine alınmış.
+* **3. Deniz:** **Kaldı.** İskeleye ahşap taşıyıcı ayaklar eklenmiş ancak kumsalın (sarı kum) sağ ve arka dış sınırlarında zemin kalınlığı/kesiti yok; kum tabakası sıfır kalınlıklı kağıt gibi su bloğunun üst kenarında kesiliyor.
+  * *Düzeltme:* Kumsal alanının sağ ve arka dış kenarlarına su bloğunun yan yüzeyiyle hizalı kum/toprak kalınlık kesiti ekle.
+* **4. Okyanus:** **Geçti.** Ortadaki fenerli adacık, minik iskele, batık gemi enkazı ve yelkenli ile sahne oyun alanı kimliği kazanmış; boş jöle bloğu hissi kırılmış.
+
+---
+
+**Karar:** 4 sahneden 3'ü geçerli. Deniz sahnesindeki kumsal kenar kesiti düzeltildikten sonra test sürümüne sunulabilir.
+
+*Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.*

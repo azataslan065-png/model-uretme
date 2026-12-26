@@ -127,3 +127,6 @@ Açık: koluna değen ikinci kişi ve üst üste hayvanlar ayrılmıyor (Gemini 
 - AZAT: her Claude-Gemini turu ana sohbette gösterilecek; adı geçen her görsel, adının yazdığı yerde, dokununca büyüyen resim olarak (mesaj, dosya, mesaj sırasıyla). Tur betiği: kaynak/tools/denetim/gemini_tur.sh
 - Yere gömülme düzeltildi (src/otur.js). Shiba/deve kemikleri elle (src/eklem-tablo.js). Açık: deve yular ipi sert, Viking zırh buruşması, şövalye kılıcı zemine giriyor, kaplan.
 - AZAT 26.12: Gemini'nin sözü kendi sözü sayılır; 'kaldı' dediği düzeltilmeden geçilmez (kök onayı yalnız AZAT'ta).
+
+- 26.12: hazır modellerdeki delik/gri yamaların kök nedeni alphaMode BLEND; hazir.js opakYap (istisna: cam, su, kahve makinesi ekranı, şişedeki mektup). 115 model önce/sonra karşılaştırıldı, Gemini geçti.
+- Sıradaki: şehir/şelale/deniz/okyanus/ırmak oyunda kullanılabilir sahne.

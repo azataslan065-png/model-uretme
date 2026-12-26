@@ -5,7 +5,7 @@ const x=await open('/out/t.html',{width:390,height:844},{deviceScaleFactor:1,has
 const w=async()=>{await p.waitForTimeout(100);await p.waitForFunction(()=>window.__y?.st.model&&!__y.st.busy,null,{timeout:120000})};
 await p.goto(`http://localhost:${x.port}/dist/index.html`);await w();
 const L=await p.evaluate(async()=>await __y.hazirYukle());
-const S=process.argv.slice(2),M=L.filter(e=>S.includes(e.t)||S.includes(e.ad)||S.includes(e.i));
+const S=process.argv.slice(2),M=L.filter(e=>!S.length||S.includes(e.t)||S.includes(e.ad)||S.includes(e.i)).slice(+(process.env.BAS||0),+(process.env.SON||1e9));
 for(const e of M){try{await p.evaluate(i=>__y.hazirAl(i),e.i);await w();
 const r=await p.evaluate(()=>{const y=__y,T=y.THREE,g=y.st.model,u=g.userData;y.oyna(null);if(!u.skeleton)return{iskelet:0};
  const mesh=[];g.traverse(o=>{if(o.isSkinnedMesh&&!o.userData.tel)mesh.push(o)});const kemik=u.skeleton.bones,v=new T.Vector3();
@@ -18,7 +18,8 @@ const r=await p.evaluate(()=>{const y=__y,T=y.THREE,g=y.st.model,u=g.userData;y.
   const mx=new T.AnimationMixer(g);y.RG_.resetPose(kemik[0]);mx.clipAction(c).play();let ger=0,enger=0,bat=0,Q=[];
   for(let f=0;f<=24;f++){mx.setTime(c.duration*Math.min(f,23.999)/24);const P=al();Q.push(kemik.map(b=>b.getWorldQuaternion(new T.Quaternion())));
    let kot=0,top=0;P.forEach((o,mi)=>{const E=kenar[mi],d=D[mi];for(let i=0;i<E.length;i+=2){const l0=uz(d,E[i],E[i+1]),l=uz(o,E[i],E[i+1]);top++;/*gözle görülür: en az %1,2 boy uzamış ve iki katından fazla*/if(l-l0>.012*H&&l>2*l0){kot++;enger=Math.max(enger,(l-l0)/H)}}for(let i=1;i<o.length;i+=3)bat=Math.max(bat,(zem-o[i])/H)});ger=Math.max(ger,kot/top)}
-  let sic=0,titr=0;kemik.forEach((b,j)=>{const ac=(p,q)=>p[j].angleTo(q[j]);let m=0;for(let f=1;f<=24;f++)m+=ac(Q[f],Q[f-1]);m/=24;for(let f=2;f<=24;f++){const fark=Math.abs(ac(Q[f],Q[f-1])-ac(Q[f-1],Q[f-2]));titr=Math.max(titr,fark)}sic=Math.max(sic,ac(Q[0],Q[24]))});
+  let sic=0,titr=0;kemik.forEach((b,j)=>{const ac=(p,q)=>p[j].angleTo(q[j]);let m=0;for(let f=1;f<=24;f++)m+=ac(Q[f],Q[f-1]);m/=24;sic=Math.max(sic,ac(Q[0],Q[24]))});
+  /*titreme: ekrandaki gibi 30 kare/sn; dönüş hızının iki kare arasında ani değişmesi*/{const N=Math.max(8,Math.min(300,Math.round(c.duration*30))),R=[];for(let f=0;f<N;f++){mx.setTime(c.duration*f/N);R.push(kemik.map(b=>b.quaternion.clone()))}kemik.forEach((b,j)=>{for(let f=2;f<N;f++)titr=Math.max(titr,Math.abs(R[f][j].angleTo(R[f-1][j])-R[f-1][j].angleTo(R[f-2][j])))})}
   mx.stopAllAction();mx.uncacheRoot(g);y.RG_.resetPose(kemik[0]);
   out.push({k:c.userData?.tr||n,ger:+(ger*1000).toFixed(2),uz:+(enger*100).toFixed(1),bat:+(bat*100).toFixed(1),titr:Math.round(titr*57.3),sic:Math.round(sic*57.3)})}
  return{kemik:kemik.length,kl:out}});

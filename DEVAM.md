@@ -122,3 +122,7 @@ Açık: koluna değen ikinci kişi ve üst üste hayvanlar ayrılmıyor (Gemini 
 - Açık: Shiba ve deve başı (burun kemiği yanlış yerde), otlamada baş yere yetişmiyor, kaplan göğüs kıvrımı, türe özel hareketler.
 
 - Otlamada baş alçalıyor (yere tam yetişmiyor). Kurbağa/tavşan sıçrıyor (arka bacak uzaması zayıf). Kaplumbağa koşmuyor, zürafada tırıs yok.
+
+## 26.12 sabah
+- AZAT: her Claude-Gemini turu ana sohbette gösterilecek; adı geçen her görsel, adının yazdığı yerde, dokununca büyüyen resim olarak (mesaj, dosya, mesaj sırasıyla). Tur betiği: kaynak/tools/denetim/gemini_tur.sh
+- Yere gömülme düzeltildi (src/otur.js). Açık: Viking zıplamada göğüs zırhı buruşuyor, şövalye ölünce kılıç zemine giriyor, kaplan, Shiba/deve baş kemiği.

@@ -1,3 +1,4 @@
+import{yereOtur}from'./otur.js';
 // İskelet, hazır animasyonlar ve otomatik ağırlık
 import {turMetni} from './turler.js';import {bacakBul,bocekKur,uzuvKur,yuzey,sertParca,kolBul,kolOrtala,bacakEklem,bacakAgirlik,kanatKur} from './bacak.js';import * as THREE from 'three';
 import {PK} from './pack.js';import {sablon,CR,klipAdlari,canliKlip,turu} from './canli.js';import {duzelt,olcum,nesneKlibi} from './hareket.js';import {agirlikKur} from './iskelet.js';import {nesneListe} from './nesneh.js';import {HK,kutupVeri,ayarla,ayarVar,zincirle} from './kutuphane.js';
@@ -34,7 +35,7 @@ function kutupKlip(o,id){const u=o.userData,b=u.skeleton.bones,e=kutupVeri(id);i
  b.forEach(x=>{x.userData.rq||=x.getWorldQuaternion(new Qn())});ad.forEach((n,k)=>{const v=e.Q[k],x=by.get(n);if(!v||!x)return;const pw=x.parent?.isBone?x.parent.userData.rq:new Qn(),ip=pw.clone().invert(),q0=x.userData.restQ||x.quaternion,m=v.length/4,w=new Float32Array(m*4),q=new Qn();for(let i=0;i<m;i++){q.fromArray(v,i*4);ip.clone().multiply(q).multiply(pw).multiply(q0).toArray(w,i*4)}tr.push(m>1?new THREE.QuaternionKeyframeTrack(n+'.quaternion',times,w):new THREE.QuaternionKeyframeTrack(n+'.quaternion',[0,e.d],[...w,...w]))});
  if(e.P){const k=b[0],r=k.userData.rest||k.position,g=by.get('kalca')||by.get('govde'),h=(g?.userData.restY||.5)*({kus:.4,balik:.35}[e.r]||1)*(e.i==='dino-death'?.55:1),v=new Float32Array(e.n*3);for(let i=0;i<e.n;i++)for(let j=0;j<3;j++)v[i*3+j]=r.getComponent(j)+e.P[i*3+j]*h;tr.push(new THREE.VectorKeyframeTrack(k.name+'.position',times,v))}
  const c=new THREE.AnimationClip(dosyaAd(e.a),e.d,tr);c.userData={tr:e.a,tek:!e.l};return c}
-export function modelKlibi(o,name,ay){const a=ay===undefined?o.userData.ayar?.[name]:ay,c=hamKlip(o,name);dikis(c,name);return ayarVar(a)?ayarla(c,o.userData.skeleton.bones,a):c}
+export function modelKlibi(o,name,ay){const a=ay===undefined?o.userData.ayar?.[name]:ay,c=hamKlip(o,name);dikis(c,name);try{yereOtur(o,c,resetPose)}catch(e){console.warn('otur',e)}return ayarVar(a)?ayarla(c,o.userData.skeleton.bones,a):c}
 // Döngülü harekette son kare ilk kareye uymuyorsa her turda bir sıçrama (titreme) görünür: fark klip boyunca yavaşça dağıtılır.
 // Yönü bilerek değişen hareket (Dönme 180°) döngü değildir, bir kez oynar.
 const TEKH=/^(Die|Sit|Stand|Pick Up|Jump|Fall|Take Off|Land|Turn)$/;

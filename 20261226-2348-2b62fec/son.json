@@ -1,0 +1,423 @@
+{
+ "sartlar": [
+  {
+   "sart": "1. Gorev: Mixamo hareketleri ve uygun ayarlar (lisans geregi serbest kutuphane + kendi Mixamo dosyasini yukleme).",
+   "durum": "gecti",
+   "kanit": "0_ekranlar_1.jpg: insanda 24 hazir ve 403 kutuphane hareketi ile 'Mixamo dosyani yukle (FBX, DAE, GLB, BVH, ZIP)' dugmesi var. 5_cubuk_hareket_ayari_indirme_secenekleri.txt: kütüphane ekleme, ayna, yerinde, kol acikligi, kirpma, tekrar ve T duruslu FBX yukleme 'hepsi gecti'. 9c_yazi_ve_kutuphane_hareketleri.txt: 19 turde kutuphane ekleme basarili."
+  },
+  {
+   "sart": "2. Gorev: Fotograftan yuz, kafa ve detaylarin 'Tripo gibi' duzgun uretilmesi (Yuksek ayar yeni_motor_* esas).",
+   "durum": "kaldi",
+   "kanit": "yeni_motor_ucak3 (8 aci tamamen siyah), yeni_motor_otobus4 (90-315 derecelerde delikli dev zemin levhasi), yeni_motor_aslan6 (45-315 derecelerde agiz at/timsah gibi uzamis, arka bacaklar bozuk), yeni_motor_kopek3 (90/270 derecede kagit gibi yassi, bas yana donuk), yeni_motor_fincan (tabak yaninda havada erimis kasik/seramik parcalari), yeni_motor_c_telefon1 (arkasi siyah/beyaz nokta, ahize ucuyor, kama govde), yeni_motor_heli6 (pervaneler yamuk/kirik), yeni_motor_c_firin1 (on cam burusuk, arkasi siyah kutle), yeni_motor_c_lamba1 (tepe ve govdeden sivri uzantilar cikiyor).",
+   "duzeltme": "Yuz/agiz ve ince parcalarda yeni motor geometrisi, zemin/arka plan maskesi temizligi ve ucak3 render/cikti hatasi duzeltilmeli."
+  },
+  {
+   "sart": "3. Gorev: Arayuz yeniden tasarimi (acilir kapanir menu, kaydirma cubuklarinin kazara bozulmamasi).",
+   "durum": "gecti",
+   "kanit": "0_ekranlar_0..2.jpg: 'Kalite ve olcu', 'Vucut', 'Hareket ayarlari', 'Iskelet ve kareler' acilir kapanir bolumler, +/- dugmeleri ve sayisal kutu var. 5_cubuk_hareket_ayari_indirme_secenekleri.txt: dikey/capraz kaydirma ve dokunma ayari bozmuyor, geri/ileri al calisiyor."
+  },
+  {
+   "sart": "4. Gorev: Hareket hizi ayari ve Mixamo indirme secenekleri.",
+   "durum": "gecti",
+   "kanit": "0_ekranlar_1.jpg ve 0_ekranlar_2.jpg: 1x hiz cubugu, Gorunum (Skin), FPS ve Kare azaltma secenekleri var. 5_cubuk_hareket_ayari_indirme_secenekleri.txt: hiz 2x, gorsuz, 24/60 kare, azaltma ve FBX geri yukleme 'hepsi gecti'."
+  },
+  {
+   "sart": "5. Gorev: Ek faydali ayarlar (birlestirme, poz sabitleme, disari/iceri aktarma, PNG/video).",
+   "durum": "gecti",
+   "kanit": "9b_collada_glb_geri_acma_ek_ayarlar.txt: Collada ve GLB geri acma (fark %0.0), hareket birlestirme, poz sabitleme, resim ve video uretimi 'hepsi gecti'."
+  },
+  {
+   "sart": "6. Gorev: Her nesne (canli ve cansiz) icin daha fazla hazir ve detayli model.",
+   "durum": "gecti",
+   "kanit": "5c_durus_ve_yon_olcumu.txt: toplam 577 model. 5_durus_00..09.jpg: hayvan, dino, kus, balik, bocek, insan, arac, bisiklet, tren, tank, ucak, heli, gemi, dolap, kapi, pencere, bina, heykel, bitki, yemek ve esya modelleri mevcut."
+  },
+  {
+   "sart": "Zorunlu test kararliligi ve kaydet/ac/tur degistir.",
+   "durum": "kaldi",
+   "kanit": "1b_yeni_motor.txt: cok sayida 404 konsol hatasi, sonunda 'TypeError: Failed to fetch', 'getBoundingClientRect' null hatasi ve toz.mjs TimeoutError cokusu var. 3_kaydet_ac_tur_degistir_disa_aktar.txt: 'SORUN 1' ve kopek3 icin 'FARK klip 6 5' (1 hareket kaybi).",
+   "duzeltme": "toz.mjs icindeki null/fetch cokusu ve 404 kaynaklar giderilmeli, kopek3 kaydet/cevir isleminde kaybolan 1 klip bulunmali."
+  },
+  {
+   "sart": "Zorunlu 1 (Yon): Durusta canlinin govde, boyun, bas ve kuyrugu ayni duz cizgide ileri bakmali.",
+   "durum": "kaldi",
+   "kanit": "5_durus_00.jpg icindeki hazir modeller duzgun hizali. Ancak fotograftan uretilen kopek3 ve yeni_motor_kopek3 modellerinde bas surekli yana donuk (0/45/135/180/225/315), yeni_motor_aslan6'da burun yana uzamis.",
+   "duzeltme": "Fotografta basi yana donuk canlilarda bas ekseni duzeltme veya poz normallestirme yapilmali."
+  },
+  {
+   "sart": "Zorunlu 2 (Yan duran nesne): Arac, sandalye, ayakkabi, kutu eksene paralel durmali.",
+   "durum": "kaldi",
+   "kanit": "5_durus_01..09.jpg icindeki hazir arac, mobilya ve ayakkabilar eksene paralel ve duz. Ancak Hizli motor fincan.jpg modelinde fincan 45/90/135/225/270 derecelerde yana capraz yatmis durumda.",
+   "duzeltme": "Hizli motordaki fincan/tabak eksen duzeltmesi (tabanEgim) guclendirilmeli."
+  },
+  {
+   "sart": "Zorunlu 3 (Butunluk): Eksik, fazla, kopuk, karismis parca veya ayni modelde iki nesne olmamali.",
+   "durum": "kaldi",
+   "kanit": "ucak3 ve yeni_motor_ucak3 tamamen siyah/bos; yeni_motor_otobus4 (zemin levhasi), yeni_motor_fincan (kopuk tabak/kasik parcalari), yeni_motor_heli6 (kirik pervane ve ekstra cubuk), yeni_motor_c_lamba1 (sivri cikintilar), yeni_motor_c_telefon1 (havada ahize), yeni_motor_minibus5 (siyah delik), yeni_motor_trex35 (sirtta delik), yeni_motor_insan4 (kafada boynuz gibi ip), taze_motosiklet (kask mantar gibi yapismis), aslan6 (eksik arka bacak, kagit gibi govde).",
+   "duzeltme": "Yeni motor ve hizli motor maske/geometri iyilestirmesi yapilmali; ucak3 bos render hatasi cozulmeli."
+  },
+  {
+   "sart": "Zorunlu 4 (Hareket): Bacak/kuyruk/kanat govdeye girmemeli, donuk olmamali, ture ve ada uymali.",
+   "durum": "kaldi",
+   "kanit": "5_yuruyen_canlilar.jpg ve 5_kosan_ve_kucuk_canlilar.jpg: Fil, Kaplan, Zurafa, Suslu deve (rahvan), Kaplumbaga, Jaguar ve T-Rex arka bacaklariyla yuruyor; Fil dörtnala/ziplama yapmiyor (5b_yuruyus_ve_fil_testi.txt). Ancak taze_gitar (el fotografi) yilan iskeleti alip 'Kobra durusu' yapiyor; 5_fil_ve_kaplumbaga_oyunda.jpg 'adim 1 sonu' karesinde Fil'in sag arka bileginde hafif burkulma var; 6_nesne_denemesi_1.jpg Mor spor ayakkabi 'adim 1 sonu' havada dik yukari ucuyor.",
+   "duzeltme": "El/bilinmeyen nesneye yilan rigi verilmesi engellenmeli; ayakkabi yuruyus adimi ve Fil arka sag ayak agirligi gozden gecirilmeli."
+  },
+  {
+   "sart": "Zorunlu 5 (Oyun denemesi): Her nesne kendi isini yapmali, Firlat dugmesi olmamali.",
+   "durum": "kaldi",
+   "kanit": "4_oyun_kontrolleri_0..2.jpg, 5_fil_ve_kaplumbaga_oyunda.jpg, 6_nesne_denemesi_0..3.jpg ve z_godot_oyna_bolumu.jpg: hicbir modelde 'Firlat' dugmesi yok; top, kilic, kupa, lamba, koltuk, sapka, el arabasi, durbun, yangin sondurucu, aloe vera, ev, satranc, dart, zar, calar saat, TV calisiyor. Ancak 6_nesne_denemesi_1.jpg Mor spor ayakkabi adim sonunda havada asili duruyor, 6_nesne_denemesi_3.jpg Bovling topu lobutlari basit duz beyaz dikdortgen bloklar gibi gorunuyor, 6_nesne_denemesi_0.jpg Klasik gitarda gorsel tepki yok, 6_nesne_denemesi_2.jpg Hamburger isirigi ici bos kesik gibi duruyor.",
+   "duzeltme": "Ayakkabi adim yuksekligi duzeltilmeli, bovling lobutlari gercekci silindir/lobut sekline getirilmeli, gitara hafif tel/titreşim tepkisi eklenebilir."
+  },
+  {
+   "sart": "Zorunlu 6 (5c_durus_ve_yon_olcumu.txt SUPHELI kontrolu): Her supheli satir levhada kontrol edilmeli.",
+   "durum": "gecti",
+   "kanit": "74 supheli satir 5_durus_04..09.jpg uzerinde kontrol edildi. DOGRU (gercekten acili/cok parcali): Fok heykeli (ustten ~9 derece yamuk, 5_durus_04), Kedi heykeli (dogal kivrim ~9 derece, 5_durus_04), Mermer bust (bas ~27 derece yana donuk, 5_durus_04), Kobra heykeli (2 ayri sutun/parca, 5_durus_04), Konserve ve sut (3 ayri urun, 5_durus_05), Yemek masasi takimi (coklu masa/sandalye, 5_durus_09). YANLIS ALARM (gorsel olarak duzgun, simetri bozuklugu veya alt parca sayisi nedeniyle isaretlenmis): Ozgurluk Heykeli (mesale kolu asimetrisi), Dogum gunu pastasi, Mikrodalga firin (5_durus_07 duz), Cekmeceli ofis masasi (5_durus_09 duz), Cop kutusu (yuvarlak), Ofis yazicisi (5_durus_08 duz), Pirinc masa lambasi, Cicekli tac (yuvarlak celenk), Ahsap cekic, Arp, Kurbagacik anahtari, Suslu hancer ve kini, Dokum soba, Eski mikrofon ve 2-4 alt parcali mobilya/esya satirlari."
+  },
+  {
+   "sart": "Zorunlu 7: En kotu 10 modeli rapor basina yaz.",
+   "durum": "gecti",
+   "kanit": "En kotu 10 model listesi ozet alaninin en basina eklendi; yuksek (yeni_motor_*) ve hizli (*) motorlar ayri degerlendirildi."
+  }
+ ],
+ "goruntuler": [
+  {
+   "ad": "yeni_motor_ucak3 (Yuksek ayar - ucak3.jpg'de de siyah/bos, Hizli: 0/10 puan!)",
+   "puan": 0,
+   "kusur": "8 acinin tamami tamamen siyah ve bos; model uretilememis veya goruntu alinmamis."
+  },
+  {
+   "ad": "ucak3 (Hizli ayar - kucuk onizlemede ucak var ama sagdaki 8 aci bos!)",
+   "puan": 0,
+   "kusur": "Sagdaki 8 yon karesinin tamami tamamen siyah/bos."
+  },
+  {
+   "ad": "taze_gitar (Hizli ayar - YANLIS etiketlenmis el fotografi!)",
+   "puan": 1,
+   "kusur": "Kaynak fotograf aslinda bir insan eli (gitar degil); uygulama bunu yilan (rig:yilan) sanip Kobra durusu eklemis. 90 ve 270 derecede bicak gibi duz/yassi."
+  },
+  {
+   "ad": "yeni_motor_otobus4 (Yuksek ayar - 4 teker ayrilmis ama zemini bozuk!)",
+   "puan": 2,
+   "kusur": "Otobusun kendisi duzgun ancak 90/135/180/225/270/315 derecelerde altindan ve yanindan delikli, buyuk bir asfalt/zemin levhasi tasiyor."
+  },
+  {
+   "ad": "yeni_motor_aslan6 (Yuksek ayar - kaynakta arka sol ayak kesik!)",
+   "puan": 2,
+   "kusur": "0/45/90/135/270/315 derecelerde yuz ve agiz at/timsah gibi one uzayip deforme olmus. Kaynakta zaten olmayan arka sol ayak disinda diger arka ayak da 225/270 derecede eksik/bozuk; 45 derecede on ayaklar birlesik."
+  },
+  {
+   "ad": "aslan6 (Hizli ayar - kaynakta arka sol ayak kesik!)",
+   "puan": 2,
+   "kusur": "90 ve 270 derecede kagit gibi ince/yassi. Arka bacaklar 180/225/315 derecelerde kutuk/eksik, yuz arka taraftan belirsiz."
+  },
+  {
+   "ad": "fincan (Hizli ayar - yamuk eksen!)",
+   "puan": 2,
+   "kusur": "Fincan 45/90/135/225/270 derecelerde yana capraz yatmis. Kahve duz kapak gibi ustu kapatmis, kasik tabaga eriyip bulasmis."
+  },
+  {
+   "ad": "yeni_motor_kopek3 (Yuksek ayar - tek foto acisi yapismis!)",
+   "puan": 3,
+   "kusur": "Bas fotograftaki gibi surekli yana donuk (0/135/180/315). 90 ve 270 derecelerde govde kagit gibi dar/yassi. Pembe dil disari ucuyor, 225 derecede on bacaklar yamuk/ince."
+  },
+  {
+   "ad": "yeni_motor_minibus5 (Yuksek ayar - onu ve on teker fotografta kesik!)",
+   "puan": 3,
+   "kusur": "On kisim ve on teker fotografta zaten yok (kesik), ancak gorunmeyen sol yanda (180/225/270) dev siyah delik/leke var. On yuz kararmis ve burusuk; tekerler ayrilmamis (teker:0)."
+  },
+  {
+   "ad": "yeni_motor_fincan (Yuksek ayar - tabak diklesmis ama parcalar dagilmis!)",
+   "puan": 4,
+   "kusur": "Tabak yatay ve fincan dik duruyor ama 45-270 derecelerde tabagin altinda/yaninda kopuk, erimis kasik ve seramik parcalari havada duruyor. Govde yuzeyi puturlu ve koyu."
+  },
+  {
+   "ad": "yeni_motor_c_telefon1 (Yuksek ayar - kutunun arkasi siyah!)",
+   "puan": 4,
+   "kusur": "Ahize mikrofona ince cubukla havada bagli (90/270), govde dikdortgen degil kama gibi egik. 180/135/225 derecelerde arka yuz simsiyah ve ortasinda beyaz delik/nokta var. Soldaki kopuk ahize yok (fotoda kopuktu)."
+  },
+  {
+   "ad": "yeni_motor_heli6 (Yuksek ayar - pervane bozuk!)",
+   "puan": 4,
+   "kusur": "Ana pervaneler 45/90/135/180/225 derecelerde yamuk, kirik ve sarkik. 135/180/225 derecelerde kuyruga uzanan fazla egik cubuk/pervane var. Inis takimlari topak halinde."
+  },
+  {
+   "ad": "yeni_motor_c_firin1 (Yuksek ayar - arkasi siyah erimis kutu!)",
+   "puan": 4,
+   "kusur": "On cam burusuk, alt kenar dalgali (45/315). 90/270 yanlar dikey cizgili ve ustu egimli/sivri. 180/225 arka yuz koyu siyah ve bombeli."
+  },
+  {
+   "ad": "yeni_motor_trex35 (Yuksek ayar - ayaklar fotografta kesik!)",
+   "puan": 4,
+   "kusur": "Alt ayaklar fotografta zaten yok (kesik). 180/225/315 derecelerde sirtin ustunde buyuk acik delik/bosluk var, kuyruk ucunda delik/beyaz leke mevcut."
+  },
+  {
+   "ad": "taze_motosiklet (Hizli ayar - tekerler ayrilmamis!)",
+   "puan": 4,
+   "kusur": "Gidondaki kask tum acilarda beyaz-mor mantar/bulut seklinde yapismis. Tekerlekler ayrilmamis (teker:0), jant telleri karisik."
+  },
+  {
+   "ad": "c_tac2 (Hizli ayar - torna kapatmis!)",
+   "puan": 4,
+   "kusur": "Ustteki hac tamamen kaybolmus. Tac acik kemerli olmak yerine kapali yumurta/kutu gibi orulmus ve ortasinda yatay bant izi var."
+  },
+  {
+   "ad": "c_firin1 (Hizli ayar - kama/erimis arka!)",
+   "puan": 4,
+   "kusur": "90/270 yanlar ince kama gibi, 180/225 arka yuz cok koyu ve dokusuz, on cam burusuk."
+  },
+  {
+   "ad": "kopek3 (Hizli ayar - bas surekli yana donuk!)",
+   "puan": 4,
+   "kusur": "90 ve 135 derecelerde kafa yana yapismis ve burun/yuz bulanik leke gibi. Govde durusu 0/180 derecede kabul edilebilir ama 270 derecede dar ve egri."
+  },
+  {
+   "ad": "minibus5 (Hizli ayar - onu ve on teker fotografta kesik!)",
+   "puan": 4,
+   "kusur": "Arka yuz (0/315) temiz, on yuz/teker fotografta yok; ancak 90/135/180 derecelerde on kisim bulanik sari kutu olarak kalmis ve sadece 2 teker ayrilmis."
+  },
+  {
+   "ad": "yeni_motor_c_lamba1 (Yuksek ayar - govdeden dikenler cikiyor!)",
+   "puan": 5,
+   "kusur": "On gorunum ve isik renkleri iyi ama 45-315 derecelerde tepe halkasindan yatay duz parca ve orta kubbeden sivri dikenler disari firliyor. Arka islemeler bulanik."
+  },
+  {
+   "ad": "c_canta1 (Hizli ayar - saplar yirtik!)",
+   "puan": 5,
+   "kusur": "90/135/225/270 derecelerde saplar ince, sacakli ve dikenli. Yan profil fazla ucgen/sisman."
+  },
+  {
+   "ad": "c_telefon1 (Hizli ayar - ses borusu duzlesmis!)",
+   "puan": 5,
+   "kusur": "Govde kutu sekli yeni motordan daha duzgun ancak siyah mikrofon kismi duzlesmis topak gibi, arka yuz koyu/duz."
+  },
+  {
+   "ad": "yeni_motor_c_dolap2 (Yuksek ayar - on guzel, yanlar erimis!)",
+   "puan": 6,
+   "kusur": "On yuz (0/45/315) cok keskin ve detayli. Yanlar (90/135/225/270) asagi cekilmis bulanik doku ve ustlerde garip kabarti var; arka (180) cok koyu."
+  },
+  {
+   "ad": "yeni_motor_c_gramofon1 (Yuksek ayar - metal mat, arka beyaz leke!)",
+   "puan": 6,
+   "kusur": "Genel form 8 acida basarili. Ancak pirinc parlakligi gitmis (mat alci gibi), borunun arkasinda (135/180/225) sari lekeler ve kol tabaninda beyaz erimis kutle var."
+  },
+  {
+   "ad": "yeni_motor_insan4 (Yuksek ayar - tepede boynuz gibi ip!)",
+   "puan": 6,
+   "kusur": "Govde oranlari ve eklem cizgileri basarili. Ancak kafanin ustundeki aski ipi 45/90/135/270/315 derecelerde kalin kivrik boynuz/atkuyrugu gibi one egilmis. Ayaklar kutuk, eller eldiven gibi birlesik."
+  },
+  {
+   "ad": "c_dolap2 (Hizli ayar - yanlar bulanik!)",
+   "puan": 6,
+   "kusur": "On yuz temiz, kutu duzgun; yan yuzler bulanik ahsap lekesi ve ust kenarda kabarti var, arka yuz koyu."
+  },
+  {
+   "ad": "heli6 (Hizli ayar - rotor yeni motordan daha duzgun!)",
+   "puan": 6,
+   "kusur": "Ana pervane yeni motordaki kadar yamuk degil ama puruzlu. 90/135 derecelerde govde ve arka kisim lekeli, inis takimlari topak."
+  },
+  {
+   "ad": "insan4 (Hizli ayar - kucuk govde/etek artigi!)",
+   "puan": 6,
+   "kusur": "Genel insan formu temiz, kafadaki ip ufak dik cikinti olmus. Orta uygulama karesinde bacak arasi/kasik bolgesinde hafif sarkma artigi var, yandan ince."
+  },
+  {
+   "ad": "kamyon2 (Hizli ayar - dorse yazisi karisik!)",
+   "puan": 6,
+   "kusur": "Genel tir bicimi iyi ama yeni motordan daha bulanik. 180/270 derecelerde dorse yanindaki yazi karisik/terslesmis, arka kapilar (225) bulanik."
+  },
+  {
+   "ad": "rex4 (Hizli ayar - kaide yapismis!)",
+   "puan": 6,
+   "kusur": "Fotograftaki dikdortgen kaide ayaklarda kalmis. Kuyruk ucunda pembe yuzgec/parlama artigi var, genel govde ve kafa temiz."
+  },
+  {
+   "ad": "trex35 (Hizli ayar - ayaklar fotografta kesik!)",
+   "puan": 6,
+   "kusur": "Ayaklar fotografta zaten yok (kesik). Yeni motordaki sirt deligi burada yok; arka yuz biraz koyu ve camurlu."
+  },
+  {
+   "ad": "yeni_motor_c_canta1 (Yuksek ayar - basarili!)",
+   "puan": 7,
+   "kusur": "8 acida sekil ve deri dokusu gayet iyi. Yalnizca 90/135/225/270 derecelerde saplarda hafif bukulme/yapraklanma var."
+  },
+  {
+   "ad": "yeni_motor_c_kapi2 (Yuksek ayar - duz kanat!)",
+   "puan": 7,
+   "kusur": "Kalinligi ve kenarlari cok duzgun. Arka yuz (180) on yuzun birebir ayni kopyasi, cerceve kenari duz bej."
+  },
+  {
+   "ad": "yeni_motor_rex4 (Yuksek ayar - kaide temizlenmis!)",
+   "puan": 7,
+   "kusur": "Kaide buyuk olcude temizlenmis, dinozor govde/bacak/bas 8 acida basarili. Kuyruk ucunda pembe/beyaz yuzgec artigi var, 135/180 derecelerde bir kol kucuk."
+  },
+  {
+   "ad": "c_araba2 (Hizli ayar - plaka ve far tahmini iyi!)",
+   "puan": 7,
+   "kusur": "Arka plaka okunakli, on yuzdeki tahmin far/izgara/plaka gayet inandirici. Yan ve tavan (135/270) hafif lekeli/bulanik."
+  },
+  {
+   "ad": "c_dolap1 (Hizli ayar - temiz kutu!)",
+   "puan": 7,
+   "kusur": "Cekmeceler ve horoz deseni cok net. Arka yuzde (180) on yuz mavi-gri golge gibi tekrarlanmis, iki yana fazladan kulp kabartisi eklenmis."
+  },
+  {
+   "ad": "c_gramofon1 (Hizli ayar - temiz sekil!)",
+   "puan": 7,
+   "kusur": "8 acida bicim temiz. Pirinc doku mat bej gorunuyor, kol ayrintisi arkalarda zayif."
+  },
+  {
+   "ad": "c_kapi2 (Hizli ayar - duz kanat!)",
+   "puan": 7,
+   "kusur": "Temiz duz kanat ve pervaz. Arka yuz on yuzun ayni kopyasi."
+  },
+  {
+   "ad": "c_koltuk1 (Hizli ayar - temiz sandalye!)",
+   "puan": 7,
+   "kusur": "8 acida bacaklar ve sirtlik saglam ve simetrik; arka yuz hafif koyu ve ince."
+  },
+  {
+   "ad": "c_lamba1 (Hizli ayar - yeni motordan daha temiz!)",
+   "puan": 7,
+   "kusur": "Yeni motordaki sivri dikenler yok, sekil duzgun. Ancak govdedeki ajurlu delikler arka yuzlerde kaybolmus."
+  },
+  {
+   "ad": "golfA (Hizli ayar - dengeli!)",
+   "puan": 7,
+   "kusur": "4 teker ve oranlar duzgun, far/stop belirgin. Tavan ve cam bolgesi hafif puslu/bulanik."
+  },
+  {
+   "ad": "otobus4 (Hizli ayar - yeni motordan cok temiz!)",
+   "puan": 7,
+   "kusur": "Yeni motordaki dev zemin levhasi burada YOK, govde gayet duzgun. Tek kusur tekerleklerin ayrilmamis olmasi (teker:0)."
+  },
+  {
+   "ad": "yeni_motor_c_koltuk1 (Yuksek ayar - en iyi esyalardan!)",
+   "puan": 8,
+   "kusur": "8 acida ayaklar, kolcaklar, oymali sirt ve sari minder cok tutarli. Arka yuz biraz koyu, 45/315 derecede sag kolcakta minik puruz."
+  },
+  {
+   "ad": "yeni_motor_c_tac2 (Yuksek ayar - hac ve kadife harika!)",
+   "puan": 8,
+   "kusur": "8 acida hac saglam, kadife ve mucevher detaylari cok guzel. Arka alt kenardan (90-315) ince sarkik tel artigi uzaniyor (fotodaki sag kenar izinden)."
+  },
+  {
+   "ad": "yeni_motor_golfA (Yuksek ayar - cok gercekci!)",
+   "puan": 8,
+   "kusur": "4 teker, izgara, farlar ve arka stoplar 8 acida butun ve temiz. Arka cam (225/270) hafif bulanik."
+  },
+  {
+   "ad": "yeni_motor_kamyon2 (Yuksek ayar - yazi aynalanmamis!)",
+   "puan": 8,
+   "kusur": "Tir orani, tekerler ve kabin cok temiz. 'MTC plus s.r.o.' yazisi her iki yanda (90/135/270) duz okunuyor! Yalniz arka kapi (225) sade/bulanik mavi."
+  },
+  {
+   "ad": "2_kapaklari_acik_c_dolap1 (Oynar parca testi!)",
+   "puan": 8,
+   "kusur": "4 cekmece de duzgun one aciliyor; orta cekmece kulpsuz olsa da aciliyor, horoz resmi net."
+  },
+  {
+   "ad": "2_kapaklari_acik_c_dolap2 (Oynar parca testi!)",
+   "puan": 8,
+   "kusur": "On oymali kapak soldaki menteseden duzgun aciliyor; ic derinlik biraz sade ama inandirici."
+  },
+  {
+   "ad": "5_durus_00..09 (577 hazir model kontrolu!)",
+   "puan": 8,
+   "kusur": "Cok buyuk cogunluk duz, paralel ve saglam. Viktorya sokak lambasi, Kupa bardak, Mizrak, Sokak lambasi, Cehennem kurdu ve Klavye koyu/ince oldugu icin zor gorunuyor; Pizza kamyoneti ustunde yana tasan buyuk pizza dilimi var."
+  },
+  {
+   "ad": "5_yuruyen_canlilar / 5_kosan_ve_kucuk_canlilar",
+   "puan": 8,
+   "kusur": "Fil, Kaplan, Zurafa, Suslu deve (rahvan), Kaplumbaga, Jaguar ve T-Rex arka bacaklari aktif hareket ediyor. Tavuk ve Ordek adimlari cok kucuk/hafif."
+  },
+  {
+   "ad": "5_fil_ve_kaplumbaga_oyunda",
+   "puan": 8,
+   "kusur": "Filde Ziplama/Firlat yok (Hortum kaldirma, Hortumla yeme, Hizlan); Kaplumbagada sadece Hizlan. Fil 'adim 1 sonu' karesinde sag arka bilekte hafif burkulma var."
+  },
+  {
+   "ad": "6_nesne_denemesi_0..3",
+   "puan": 7,
+   "kusur": "Firlat dugmesi hicbirinde yok, tum ozel dugmeler calisiyor. Kusurlar: Mor spor ayakkabi adim sonunda havada dik duruyor, Bovling lobutlari kaba beyaz dikdortgen bloklar, Hamburger isirigi ici bos kesik, Klasik gitar sadece ses (gorsel tepki yok)."
+  },
+  {
+   "ad": "0_ekranlar_0..2 (Arayuz!)",
+   "puan": 8,
+   "kusur": "Acilir kapanir bolumler, +/- dugmeleri, sayisal kutu ve Mixamo yukleme alani duzenli. 0_ekranlar_0 kare 2'de kaydirma sonrasi ust satir yarim kesik gorunuyor."
+  },
+  {
+   "ad": "1_cansiz_ve_hazir_0..2",
+   "puan": 8,
+   "kusur": "Kategori filtreleri, renk/puruzluluk ayari ve hazir/fotograftan dolap-kapi kurulumu duzgun. 1_cansiz_ve_hazir_2'de '4 parca bulundu' / '1 parca bulundu' bildirimi ilk hareket satirini kismen ortuyor."
+  },
+  {
+   "ad": "3_her_tur_kutuphane_0..1",
+   "puan": 8,
+   "kusur": "Her ture ozel kutuphane hareketleri duzgun ekleniyor. Bildirim kutusu alt satirlari kismen ortuyor."
+  },
+  {
+   "ad": "4_oyun_kontrolleri_0..2 / z_godot_oyna_bolumu",
+   "puan": 8,
+   "kusur": "Her ture ozel kontroller (direksiyon, gidon, palet, dumen, yuzme, ucma, yurume) mevcut ve calisiyor. Pervazli oda kapisi son karede kamera cime donmus; lokomotifte fren basili oldugu icin hiz 0 km/sa."
+  }
+ ],
+ "ek_bulgular": [
+  {
+   "onem": "yuksek",
+   "bulgu": "ucak3 hem Hizli hem Yuksek motorda 8 acida tamamen siyah/bos cikti.",
+   "kanit": "ucak3.jpg ve yeni_motor_ucak3.jpg (0-315 derecelerin tamami siyah)."
+  },
+  {
+   "onem": "yuksek",
+   "bulgu": "taze_gitar test dosyasi aslinda bir insan eli fotografi ve uygulama eli yilan (kobra) sanarak yanlis iskelet/hareket takti.",
+   "kanit": "1_tanima_ve_hareket.txt ('taze_gitar ... tur:yilan, rig:yilan, Kobra durusu') ve taze_gitar.jpg."
+  },
+  {
+   "onem": "yuksek",
+   "bulgu": "Yeni motor test betigi cokuyor ve cok sayida 404 konsol hatasi veriyor.",
+   "kanit": "1b_yeni_motor.txt: '[k] Failed to load resource ... 404', 'TypeError: Failed to fetch', 'getBoundingClientRect' null hatasi ve toz.mjs TimeoutError."
+  },
+  {
+   "onem": "orta",
+   "bulgu": "Kaydet/cevir/disa aktar testinde kopek3 modelinde 1 hareket klibi kayboluyor.",
+   "kanit": "3_kaydet_ac_tur_degistir_disa_aktar.txt: 'FARK klip 6 5' ve 'SORUN 1'."
+  },
+  {
+   "onem": "orta",
+   "bulgu": "Bazi arac fotograflarinda tekerlekler ayrilmiyor (teker:0 veya 2).",
+   "kanit": "1_tanima_ve_hareket.txt: otobus4 teker:0, taze_motosiklet teker:0, minibus5 teker:2. 1b_yeni_motor.txt: minibus5 teker:0."
+  },
+  {
+   "onem": "orta",
+   "bulgu": "Mor spor ayakkabi modeli aslinda pembe renkli ve adim sonunda havada asili kaliyor.",
+   "kanit": "5_durus_07.jpg ve 6_nesne_denemesi_1.jpg (Mor spor ayakkabi 'adim 1 sonu')."
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "Koyu/ince bazi hazir modeller siyah zeminde cok zor seciliyor (Viktorya sokak lambasi, Kupa bardak, Mizrak, Sokak lambasi, Klavye, Cehennem kurdu).",
+   "kanit": "5_durus_00.jpg, 5_durus_04.jpg, 5_durus_07.jpg, 5_durus_08.jpg."
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "Collada testinde birden fazla Three.js ornegi uyarisi ve eski ColladaLoader uyarisi var; Godot testinde normalized normal uyarilari var.",
+   "kanit": "9b_collada_glb_geri_acma_ek_ayarlar.txt ve 4_godot.txt."
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "Toast bildirim kutulari dar telefon ekraninda listenin satirlarini kismen ortuyor.",
+   "kanit": "1_cansiz_ve_hazir_2.jpg, 3_her_tur_kutuphane_0.jpg ve 3_her_tur_kutuphane_1.jpg."
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "4_godot.txt icindeki yavru kopek ham JSON bilgisinde 'Otlama' ve 'Kukreme' adlari gorunuyor (arayuzde Koklama ve Havlama olarak dogru cevriliyor).",
+   "kanit": "4_godot.txt ('dort acildi [Yavru kopek... [Otlama, Kukreme]]') ve z_godot_oyna_bolumu.jpg."
+  },
+  {
+   "onem": "dusuk",
+   "bulgu": "Pizza kamyoneti ustten bakista yana belirgin tasan pizza dilimi sekli gosteriyor.",
+   "kanit": "5_durus_01.jpg (Pizza kamyoneti, 3. sutun ustten gorunum)."
+  }
+ ],
+ "ozet": "EN KOTU 10 MODEL: 1) yeni_motor_ucak3 (Yuksek, 0/10: 8 aci siyah/bos) 2) ucak3 (Hizli, 0/10: 8 aci siyah/bos) 3) taze_gitar (Hizli, 1/10: aslinda el fotografi, yilan sanilmis, kagit gibi yassi) 4) yeni_motor_otobus4 (Yuksek, 2/10: altinda dev delikli zemin levhasi) 5) yeni_motor_aslan6 (Yuksek, 2/10: agiz uzayip bozulmus, arka bacaklar eksik) 6) aslan6 (Hizli, 2/10: yandan kagit gibi ince, arka bacaklar eksik) 7) fincan (Hizli, 2/10: yana yatmis, kahve kapak gibi, kasik erimis) 8) yeni_motor_kopek3 (Yuksek, 3/10: bas surekli yana donuk, yandan yassi, dil disari ucuyor) 9) yeni_motor_minibus5 (Yuksek, 3/10: onu fotografta kesik ama gorunmeyen yanda dev siyah delik) 10) yeni_motor_fincan (Yuksek, 4/10: tabagin yaninda havada kopuk erimis parcalar). GENEL SONUC: Arayuz tasarimi, cubuk korumasi, Mixamo yukleme/indirme secenekleri, 577 hazir modelin buyuk bolumunun duzgun durusu, oyun kontrollerinde 'Firlat' olmamasi ve yeni_motor_kamyon2 (yazilar duz okunuyor!), yeni_motor_golfA, yeni_motor_c_koltuk1, yeni_motor_c_tac2 gibi guclu ornekler cok iyi ilerleme gosteriyor. Buna karsin fotograftan uretimde (hem Yuksek hem Hizli ayarda) ciddi kalite aciklari suruyor; 1b_yeni_motor.txt testindeki cokus/404 hatalari, kopek3'te klip kaybi (6->5), taze_gitar'in yilan sanilmasi ve Mor spor ayakkabi/Bovling lobutu kusurlari giderilmeden tam 'gecti' verilemez.",
+ "model": "gemini-helium",
+ "jeton": 182539
+}

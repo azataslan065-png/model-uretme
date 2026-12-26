@@ -454,3 +454,14 @@ Yazılım denetimi tamamlandı. Mixamo hareket yükleme desteği, hız ayarları
 
 
 [Ayrıntılı rapor ve görüntüler](20261226-1148-1e37856)
+
+
+---
+
+## 🔵 Gemini denetledi · 26.12 23:48
+
+**7 geçti, 7 kaldı, 0 bakılamadı**
+
+EN KOTU 10 MODEL: 1) yeni_motor_ucak3 (Yuksek, 0/10: 8 aci siyah/bos) 2) ucak3 (Hizli, 0/10: 8 aci siyah/bos) 3) taze_gitar (Hizli, 1/10: aslinda el fotografi, yilan sanilmis, kagit gibi yassi) 4) yeni_motor_otobus4 (Yuksek, 2/10: altinda dev delikli zemin levhasi) 5) yeni_motor_aslan6 (Yuksek, 2/10: agiz uzayip bozulmus, arka bacaklar eksik) 6) aslan6 (Hizli, 2/10: yandan kagit gibi ince, arka bacaklar eksik) 7) fincan (Hizli, 2/10: yana yatmis, kahve kapak gibi, kasik erimis) 8) yeni_motor_kopek3 (Yuksek, 3/10: bas surekli yana donuk, yandan yassi, dil disari ucuyor) 9) yeni_motor_minibus5 (Yuksek, 3/10: onu fotografta kesik ama gorunmeyen yanda dev siyah delik) 10) yeni_motor_fincan (Yuksek, 4/10: tabagin yaninda havada kopuk erimis parcalar). GENEL SONUC: Arayuz tasarimi, cubuk korumasi, Mixamo yukleme/indirme secenekleri, 577 hazir modelin buyuk bolumunun duzgun durusu, oyun kontrollerinde 'Firlat' olmamasi ve yeni_motor_kamyon2 (yazilar duz okunuyor!), yeni_motor_golfA, yeni_motor_c_koltuk1, yeni_motor_c_tac2 gibi guclu ornekler cok iyi ilerleme gosteriyor. Buna karsin fotograftan uretimde (hem Yuksek hem Hizli ayarda) ciddi kalite aciklari suruyor; 1b_yeni_motor.txt testindeki cokus/404 hatalari, kopek3'te klip kaybi (6->5), taze_gitar'in yilan sanilmasi ve Mor spor ayakkabi/Bovling lobutu kusurlari giderilmeden tam 'gecti' verilemez.
+
+[Ayrıntılı rapor ve görüntüler](20261226-2348-2b62fec)

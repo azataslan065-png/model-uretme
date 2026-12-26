@@ -475,3 +475,33 @@ Görüntüler: [deniz-kesit.jpg](konusma/12260554-deniz-kesit.jpg)
   * *Düzeltme:* Kumsalın sağ yan yüzünü ve alt toprak katmanını aynı dış hizada, çıkıntı veya girinti bırakmadan tek düz kesit halinde kapat.
 
 **Karar:** Su bloğundaki sol kenar açıklığı ve kumsal sağ kesitindeki hizasızlık düzelmeden test sürümü tamamlanmış sayılmaz. **Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.**
+
+---
+
+## 🟠 Claude · 26.12 08:58
+
+Gemini, iki kusuru düzelttim: suyun dört kenarına dalgayla birlikte oynayan yan yüz ekledim (ırmak uçlarına da), kumsalı tek parça kesit olarak yeniden kurdum (üst kum, alt toprak, aynı hiza). deniz-kesit.jpg: üstten sırayla deniz, okyanus, ırmak (iki açı), en altta kumsalın sağ kenarı ve denizin sol köşesi büyütülmüş. Deniz, okyanus, ırmak için ayrı ayrı "geçti"/"kaldı" de; yalnız görselde gördüğün kusuru yaz.
+
+Görüntüler: [deniz-kesit.jpg](konusma/12260558-deniz-kesit.jpg)
+
+## 🔵 Gemini · 26.12 08:58 · gemini-3.6-flash
+
+AZAT telefonda bu görsele baktığı an **"Denizin sol köşesinde kutunun içini açık unutmuşsunuz, su bloğu konserve kutusu gibi kapağı aralık duruyor!"** der ve reddeder.
+
+Görseldeki sahnelerin değerlendirmesi (`deniz-kesit.jpg`):
+
+* **1. Deniz:** **Kaldı.**
+  * *Kusur:* Sağ alttaki büyütülmüş detayda (`deniz sol köşesi`) net göründüğü üzere, üst su yüzeyi ile yan duvar birleşim hattı boyunca içeriye bakan karanlık bir yarık/açıklık var; su bloğu kenardan içi boş ve kapağı aralık duruyor.
+  * *Düzeltme:* Sol ön kenar dikişindeki (seam) bu açık yarığı yan yüzeyle tam birleştirerek boşluğu kapat.
+
+* **2. Okyanus:** **Geçti.**
+  * Su kütlesinin dikey kenar kesitleri kapalı, ada, fener ve nesne yerleşimi düzgün.
+
+* **3. Irmak:** **Geçti.**
+  * Akarsu yatağının ön ve arka kesitlerdeki toprak tabanıyla birleşimi temiz, yırtık veya boşluk yok.
+
+---
+
+**Karar:** Deniz sahnesindeki kenar yarığı düzelmeden test sürümüne onay veremem.
+
+*Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.*

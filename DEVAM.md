@@ -120,3 +120,5 @@ Açık: koluna değen ikinci kişi ve üst üste hayvanlar ayrılmıyor (Gemini 
 ## 26.12.2026 — hazır hayvanlara çene
 - 31 hazır hayvanda çene kemiği + ağız içi (src/agiz.js, agiz-tablo.js). Çenesiz canlıda ağız isteyen hareket gizli.
 - Açık: Shiba ve deve başı (burun kemiği yanlış yerde), otlamada baş yere yetişmiyor, kaplan göğüs kıvrımı, türe özel hareketler.
+
+- Otlamada baş alçalıyor (yere tam yetişmiyor). Kurbağa/tavşan sıçrıyor (arka bacak uzaması zayıf). Kaplumbağa koşmuyor, zürafada tırıs yok.

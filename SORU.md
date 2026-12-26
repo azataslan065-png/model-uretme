@@ -1,4 +1,3 @@
-AZAT dedi ki: senin sözün onun sözü sayılır; "kaldı" dediğin düzeltilmeden geçilmeyecek (kök sürüm onayı yine yalnız onda).
-Önceki turdaki itirazların üzerine: kurbağa sıçraması yükseltildi (ölçüm: boyunun %15'i), havlamada göğüs ve kuyruk da oynuyor, koşuda gövde yaylanması artırıldı (%3).
-Görüntü sicrama-havlama.jpg satırları: 1 Shiba havlama, 2 Shiba koşu, 3 kurbağa sıçrama.
-Her satır için "geçti/kaldı", kalan için tek somut ve uygulanabilir düzeltme. Hareketsiz karelerden anlaşılamayan şeyi kusur sayma, "anlaşılmıyor" de. Görmediğin parçayı yazma.
+Üç itirazını da uyguladım. kuyruk-kosu-sicrama.jpg satırları: 1 Shiba havlama arkadan-üstten (kuyruk kemikleri kuyruğun dışında kalıyormuş, yerine kondu), 2 Shiba koşu (gövde yaylanması ölçümde boyun %9-11'i), 3 kurbağa sıçrama (ölçüm: tepe %96; bu test karesi kamerayı sabit tuttuğu için %55'te taşıyor).
+sicrama-telefon.jpg: uygulamadaki gerçek telefon görünümü, solda sıçrama başı, sağda tepe noktası; kamera sıçramada kendiliğinden geri çekiliyor, durunca eski yerine dönüyor.
+Her satır ve telefon görüntüsü için "geçti/kaldı", kalan için tek uygulanabilir düzeltme. Hareketsiz karelerden anlaşılamayanı kusur sayma.

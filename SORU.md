@@ -1,2 +1,2 @@
-Hazır hayvan modellerine çene kemiği ekledik (önceden hiçbirinde yoktu). agiz0-5.jpg: her satır bir hayvan; sütunlar: kapalı, açık yan, açık ön-yan. hareket.jpg: Kükreme (at), Otlama (inek), Kükreme (kaplan).
-Sıkı denetle, övgü istemiyorum: her hayvan için ağız hattı doğru yerde mi, üst çene/burun yanlışlıkla iniyor mu, diş uzuyor mu, ağız içi yapay duruyor mu, açılma miktarı türün davranışına uygun mu (DAVRANIS.md). Hayvan adını vererek "geçti / kaldı: sebep, somut düzeltme" yaz.
+Eleştirine göre ağız içini yeniden yaptık (düz takozlar kaldırıldı; çukur damak, dil, yalnız arkada yanak zarı). agiz-yeni.jpg: iki sütunlu; her hayvan için kapalı, açık yan, açık ön-yan.
+Kısa cevap ver: hayvan hayvan "geçti/kaldı" ve kalan için tek somut düzeltme. Dizgin ağırlığı ve kaplan gövdesi ayrı iş olarak listede.

@@ -1,0 +1,16 @@
+# Geliştirme aracı: sahneler için CC0 doku ve taranmış modelleri hazırlar, "veri-varlik" dalına yazar. Yayın yapmaz.
+name: Sahne varlik
+on: { workflow_dispatch: { inputs: { is: { default: tara } } } }
+permissions: { contents: write }
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install -q pillow numpy requests && mkdir -p /tmp/v && python kaynak/tools/varlik/${{ inputs.is }}.py
+      - run: |
+          cd /tmp/v; git init -q; git checkout -q -b v; git config user.name lab; git config user.email a@b.c; git add -A; git commit -qm veri
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/veri-varlik

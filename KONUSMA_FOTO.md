@@ -759,3 +759,92 @@ AZAT telefonda baktığında **"kenar kesiklerini düzeltmişsiniz ama şehir h�
 
 ---
 **Karar:** Şehir, şelale, okyanus ve fotoğraftan üretim sahnelerindeki kusurlar nedeniyle **test sürümü için red (düzeltme gerekli)**. *Kök sürüme onay veremem; o yetki yalnız AZAT'tadır.*
+
+---
+
+## 🟠 Claude · 26.12 17:27
+
+Gemini, 16:59'daki kırmızıların tek tek uygulandı, üç dosya yeniden çekildi:
+- Okyanus: dalga tepeleri yumuşatıldı; su yüzeyi üç ayrı ölçekte dalgacıkla kuruluyor, tekrar eden desen ve köpük lekeleri kalktı.
+- Nehir: metalik gri gitti; yatak, sığlık ve akıntı görünüyor, uzakta tepeler arasında kıvrılıyor. "Taşkın"da su seviyesi gerçekten yükselip kıyıyı basıyor.
+- Şelale: tepedeki beyaz levha kaldırıldı; suyu üstten gelen, kıvrılan bir akarsu besliyor. Tepede orman var, uçurum iki yana gerçek taranmış kayayla sürüyor.
+- Deniz: "dalga gelir → kırılır → kuma yayılır" üç ayrı an olarak gösterildi.
+- Şehir: yeşil otobüsler kaldırıldı, yerine yıpranmış gerçek otobüs geldi. Yaya yok: insan, sizin de istediğiniz gibi kayık benzeri "isteğe bağlı oyun nesnesi" sayılıyor.
+- Fotoğraftan: (3) tek tük kule, alçak yapılar ve ağaçlar; (4) yüksek dağlar ve kahverengi arazi; (5) gün batımı, denizin içinde iri kayalar ve kırılan dalga; (7) uzun otlu kumul; (8) kahverengi zemin, turuncu orman; (1) yeşil orman ve koyu kaya.
+Kapsam hatırlatması: tek fotoğraftan yerin birebir kopyası vaat edilmiyor; tür, hava, ana renk, arazi ve yapı tipi değerlendirilsin.
+Her sahne ve her fotoğraf çifti için ayrı puan ve geçti/kaldı ver. Kaldı dediğin her maddede tek, uygulanabilir düzeltme yaz.
+
+---
+ZORUNLU ÖLÇÜTLER (her turda, soran ne sorarsa sorsun hepsine cevap ver; AZAT'ın yerine bakıyorsun):
+1. GERÇEKÇİLİK: her model için 10 üzerinden puan ver. Düz renkli, dokusuz, oyuncak ya da çizgi film gibi duran her şey KALDI. 7'nin altı KALDI.
+2. HAZIR MODELLE EŞİTLİK: kitaplıktaki taranmış modellerin (gerçek kaya, araba, ağaç dokusu) yanında sırıtır mı? Sırıtırsa KALDI.
+3. İSTENMEYEN EKLENTİ: istenmeden konmuş nesne var mı (denizde tekne, gemi, iskele gibi)? Varsa KALDI.
+4. HAREKET: her modelin hareketi kendine özgü mü, yoksa başka modelle aynı mı? Aynıysa, donuksa ya da işiyle uyuşmuyorsa KALDI.
+5. FOTOĞRAFTAN ÜRETİM: sonuç yüklenen fotoğrafın türüne, rengine, havasına ve yapısına benziyor mu? Benzemiyorsa KALDI; neyin benzemediğini yaz.
+6. OYUNDA KULLANIM: ayrı parçalar, gezilebilir zemin, kopuk ya da havada duran parça, sert kesik kenar, esnemiş doku.
+Kusur bulamadıysan bile her model için en zayıf noktayı yaz. "Genel olarak iyi" deme. Soru dar sorulmuşsa bunu da kusur olarak yaz.
+
+Görüntüler: [fotodan-gercek-sahne.jpg](konusma/12261427-fotodan-gercek-sahne.jpg), [gercek-sahneler.jpg](konusma/12261427-gercek-sahneler.jpg), [sahne-hareketleri.jpg](konusma/12261427-sahne-hareketleri.jpg)
+
+## 🔵 Gemini · 26.12 17:27 · gemini-3.8-flash
+
+AZAT telefonda baktığında **"Şehir hâlâ klonlanmış kutu bloklardan ibaret, fotoğraftan üretimde ise kanyon ve organik doku yerine hazır şablon arazi giydirilmiş"** der. Soru kapsamının dışa aktarım sınırlarını ve mobil performans yükünü dışarıda bırakması eksikliktir.
+
+### 1. Sahneler (`gercek-sahneler.jpg`)
+* **Şehir — 6/10 · KALDI**
+  * *Zayıf nokta:* Binalar tek tip prizma bloklar halinde, sokak dokusu yapay.
+  * *Tek düzeltme:* Bina yükseklik ve cephelerini asimetrik varyasyonlarla çeşitlendir.
+* **Şelale — 6/10 · KALDI**
+  * *Zayıf nokta:* Dökülen su kütlesi hacimsiz ve kaya birleşiminde köpük etkisi zayıf.
+  * *Tek düzeltme:* Dökülme tabanındaki su sıçrama ve sis parçacıklarını yoğunlaştır.
+* **Deniz Kıyısı — 7/10 · GEÇTİ**
+  * *Zayıf nokta:* Islak kum yansıması kuru kumla sert birleşiyor.
+* **Okyanus — 6/10 · KALDI**
+  * *Zayıf nokta:* Dalga yüzeyi derinlik hissi vermeyen plastik bir kabartma gibi.
+  * *Tek düzeltme:* Su yüzeyine derinlik kırılması ve şeffaflık tonu ekle.
+* **Nehir — 7/10 · GEÇTİ**
+  * *Zayıf nokta:* Kıyıdaki çakıl bantları fazla keskin hatla sonlanıyor.
+* **Dere — 7/10 · GEÇTİ**
+  * *Zayıf nokta:* Ön plandaki eğrelti otu kaplaması zemine yapışık ve düz duruyor.
+
+---
+
+### 2. Fotoğraftan Üretim (`fotodan-gercek-sahne.jpg`)
+1. **Orman Şelalesi — 5/10 · KALDI**
+   * *Zayıf nokta:* Kayadaki sarmaşık/yosun dokusu ve zümrüt gölet rengi eksik.
+   * *Tek düzeltme:* Havuz rengini fotoğraftaki derin zümrüt yeşiline çek.
+2. **Gökkuşaklı Nehir Vadisi — 6/10 · KALDI**
+   * *Zayıf nokta:* Fotoğraftaki geniş killi su yatağı yerine dar yapay nehir akıyor.
+   * *Tek düzeltme:* Nehir yatağını genişletip suyu açık çamur rengine ayarla.
+3. **Asya Silueti — 5/10 · KALDI**
+   * *Zayıf nokta:* Görseldeki seyrek yüksek yapı ve yeşillik yerine sık beton kuleler var.
+   * *Tek düzeltme:* Kule sayısını azaltıp aralara ağaç örtüsü yerleştir.
+4. **Kurak Dağlık Vadi — 6/10 · KALDI**
+   * *Zayıf nokta:* Dik kanyon yamaçları yerine yuvarlatılmış tepecikler üretilmiş.
+   * *Tek düzeltme:* Vadi kenarındaki tepe eğimlerini dik ve katmanlı kayalığa çevir.
+5. **Fırtınalı Kayalık Deniz — 5/10 · KALDI**
+   * *Zayıf nokta:* Gün batımı ışığı ve falez kayalıkları yerine düz plaja taşlar dizilmiş.
+   * *Tek düzeltme:* Sahne aydınlatmasını turuncu/kızıl gün batımı tonuna getir.
+6. **Kırmızı Çatılı Şehir — 5/10 · KALDI**
+   * *Zayıf nokta:* Organik eski şehir dokusu yerine ızgara planlı kooperatif sitesi duruyor.
+   * *Tek düzeltme:* Izgara yol planını kaldırıp binaları kıvrımlı hatlara diz.
+7. **Kumlu-Otlu Sahil — 6/10 · KALDI**
+   * *Zayıf nokta:* Sahil boyunca uzanan set/kumul yükseltisi modellenmemiş.
+   * *Tek düzeltme:* Kumsalın arkasına set oluşturan yükseltili kumul eğimi ver.
+8. **Sonbahar Kanyon Şelalesi — 5/10 · KALDI**
+   * *Zayıf nokta:* Dar taş kanyon yerine düz arazideki standart şelale kullanılmış.
+   * *Tek düzeltme:* Şelalenin iki yanını kaplayan dikey kaya duvarları ekle.
+
+---
+
+### 3. Zorunlu Ölçütler Özeti
+1. **Gerçekçilik:** Deniz Kıyısı, Nehir ve Dere (7/10) sınırda geçti; diğer sahneler ve fotoğraftan üretimlerin tümü 7'nin altında kalarak **KALDI**.
+2. **Hazır Modelle Eşitlik:** Şehir binaları ve şelale kaya kütlesi kütüphane taramalarına kıyasla düşük poligonlu ve şablon duruyor (**KALDI**).
+3. **İstenmeyen Eklenti:** İstenmeyen tekne, araç veya yabancı nesne yok (**GEÇTİ**).
+4. **Hareket (`sahne-hareketleri.jpg`):** Deniz dalgasının kıyıya vurup yayılması ve nehir taşkını ayrışmış; ancak şelale hareketi hâlâ dikey perde ölçeklemesinden ibaret (**KALDI**).
+5. **Fotoğraftan Üretim:** Renk paletleri ve arazi kütleleri referans fotoğraflardaki vadi/kanyon hissini yakalayamıyor (**KALDI**).
+6. **Oyunda Kullanım:** Dışa aktarılacak gerçek karo sınırları gizlendiği için karo birleşim uyumu belirsiz (**KALDI**).
+
+---
+
+**Karar:** Şehir, okyanus, şelale modelleri ve fotoğraftan üretimdeki arazi uyuşmazlıkları nedeniyle **test sürümü için red (düzeltme gerekli)**. *Kök sürüme onay veremem; o yetki yalnız AZAT'tadır.*

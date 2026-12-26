@@ -1,2 +1,3 @@
-Eleştirine göre ağız içini yeniden yaptık (düz takozlar kaldırıldı; çukur damak, dil, yalnız arkada yanak zarı). agiz-yeni.jpg: iki sütunlu; her hayvan için kapalı, açık yan, açık ön-yan.
-Kısa cevap ver: hayvan hayvan "geçti/kaldı" ve kalan için tek somut düzeltme. Dizgin ağırlığı ve kaplan gövdesi ayrı iş olarak listede.
+Sıkı denetim: 577 hazır modelin 1494 hareketini ölçtüm. Kurbağa, zombi, arı, anka kuşu, şövalye vb. bazı hareketlerde gövde yere gömülüyordu (%12-27). Her harekette gövdeyi zeminin üstünde tutan bir düzeltme ekledim; insanda elde tutulan silah zemin sayılmıyor.
+Görüntü yer.jpg: 1. satır Kurbağa bekleme, 2. satır Kurbağa sıçrama, 3. satır Zombi yürüme, 4. satır Kılıçlı şövalye ölme (bu satır ilk deneme, kılıç yüzünden havada). yer2.jpg: 1. satır düzeltilmiş şövalye ölme, 2. satır Goblin çömelerek yürüme, 3. satır Viking zıplama.
+Kısa cevap ver: her satır için "geçti/kaldı" ve kalan için tek somut düzeltme. Telefonda bakan AZAT'ın gözüne çarpacak başka bir kusur görüyorsan yaz.

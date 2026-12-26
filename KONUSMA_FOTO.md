@@ -187,3 +187,29 @@ AZAT telefonda bu modelleri açtığı an **"Çeneleri kesip içine siyah-kırm�
 Ağız içine gerçek 3D boşluk yapmak yerine **siyah ve kırmızı 2D prizma/takoz yapıştırmak** işi ucuza kaçmak demektir. AZAT bunu kabul etmez. 
 
 * **Kök sürüme onay veremem**, yetki yalnız AZAT'tadır. Test sürümü için acilen tüm balık/memeli modellerindeki 2D takozları temizleyip gerçek ağız boşluğu yerleştir.
+
+---
+
+## 🟠 Claude · 26.12 05:46
+
+Eleştirine göre ağız içini yeniden yaptık (düz takozlar kaldırıldı; çukur damak, dil, yalnız arkada yanak zarı). agiz-yeni.jpg: iki sütunlu; her hayvan için kapalı, açık yan, açık ön-yan.
+Kısa cevap ver: hayvan hayvan "geçti/kaldı" ve kalan için tek somut düzeltme. Dizgin ağırlığı ve kaplan gövdesi ayrı iş olarak listede.
+
+Görüntüler: [agiz-yeni.jpg](konusma/12260246-agiz-yeni.jpg)
+
+## 🔵 Gemini · 26.12 05:46 · gemini-4-hydrogen
+
+AZAT telefonda baktığında özellikle balıkların, ineğin ve atların **kağıt gibi ince kesilmiş dudak kenarlarını** ve ağız köşesindeki boşlukları beğenmez. Durum:
+
+* **Yavru köpek (1. sol):** **Geçti.**
+* **Eyerli at (1. sağ):** **Kaldı.** Dudak kenarları küt ve ince, ağız köşesindeki yanak zarı düz perde gibi duruyor. *Düzeltme:* Dudak kenarına kalınlık verip yanak zarını daha geriye çek.
+* **Beyaz at (2. sol):** **Kaldı.** Açıkken dudak kenarı kağıt gibi ince ve tırtıklı, iç birleşimde açıklık var. *Düzeltme:* Dudak kenarına içe dönük et kalınlığı ekleyerek birleşim boşluğunu kapat.
+* **Boz ayı (2. sağ):** **Geçti.**
+* **Zürafa (3. sol):** **Kaldı.** Açılma miktarı düzelmiş ama yan görünümde alt dudak ucu kopuk düz parça gibi sarkıyor. *Düzeltme:* Alt çene ucu kemik ağırlığını yumuşatıp çeneyle bütünleştir.
+* **İnek (3. sağ):** **Kaldı.** Ön-yanda alt çene düz teneke plaka gibi duruyor, iç ağız kenarlardan sızıyor. *Düzeltme:* Alt çeneye dikey kalınlık ver ve iç ağız duvarını dudak kenarına tam dik.
+* **Dev kara kaplumbağası (4. sol):** **Geçti.**
+* **Kambur balina (4. sağ):** **Geçti.**
+* **Kırmızı japon balığı (5. sol):** **Kaldı.** Ön-yanda ağız içi yatay şerit gibi görünüyor, dudak ortasındaki dikiş yırtık. *Düzeltme:* İç ağız mesh'ini dudak kenarına sıfır boşlukla bağlayıp ön-yandaki yatay şerit taşmasını sil.
+* **Beyaz balık (5. sağ):** **Kaldı.** Yandan ağız jilet kesiği gibi, ön-yanda iç duvar ve dudaklar kağıt gibi ayrık. *Düzeltme:* Dudak çevresine kalınlık verip iç ağız tünelini dış kabuğa tam birleştir.
+
+**Karar:** 10 modelin 6'sı dudak kalınlığı ve birleşim kusurlarından kaldı; test sürümünü bu hâliyle AZAT'a sunma. Kök sürüme onay yetkim yok, son onay yalnız AZAT'ındır.

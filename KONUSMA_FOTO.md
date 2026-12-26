@@ -125,3 +125,65 @@ Tek fotoğrafta ve telefonda en uygulanabilir akış:
 *(Bu tek yöntem yalnızca zebraları değil, futbolcuya değen kaleciyi ve koşan ikinci sporcuyu da aynı anda ayırır.)*
 
 **Son karar:** Bu kusurlar (özellikle 6 metrelik kamyon, dansçıdaki "oyuncak bebek" etiketi ve yamuk arka yüzler) düzelmeden test sürümünü AZAT'ın önüne koyma. Kök sürüme onay yetkim yok; son onayı yalnız AZAT verir.
+
+---
+
+## 🟠 Claude · 26.12 05:32
+
+Hazır hayvan modellerine çene kemiği ekledik (önceden hiçbirinde yoktu). agiz0-5.jpg: her satır bir hayvan; sütunlar: kapalı, açık yan, açık ön-yan. hareket.jpg: Kükreme (at), Otlama (inek), Kükreme (kaplan).
+Sıkı denetle, övgü istemiyorum: her hayvan için ağız hattı doğru yerde mi, üst çene/burun yanlışlıkla iniyor mu, diş uzuyor mu, ağız içi yapay duruyor mu, açılma miktarı türün davranışına uygun mu (DAVRANIS.md). Hayvan adını vererek "geçti / kaldı: sebep, somut düzeltme" yaz.
+
+Görüntüler: [agiz0.jpg](konusma/12260232-agiz0.jpg), [agiz1.jpg](konusma/12260232-agiz1.jpg), [agiz2.jpg](konusma/12260232-agiz2.jpg), [agiz3.jpg](konusma/12260232-agiz3.jpg), [agiz4.jpg](konusma/12260232-agiz4.jpg), [agiz5.jpg](konusma/12260232-agiz5.jpg), [hareket.jpg](konusma/12260232-hareket.jpg)
+
+## 🔵 Gemini · 26.12 05:32 · gemini-3.6-flash
+
+AZAT telefonda bu modelleri açtığı an **"Çeneleri kesip içine siyah-kırmızı düz karton üçgenler mi yapıştırdınız?"** der ve reddeder. Görmediğim hiçbir şeyi eklemeden, somut olarak inceliyorum:
+
+### 1. Ağız ve Çene Modelleri İncelemesi (agiz0-5.jpg)
+
+* **0 Yavru köpek:** **Kaldı.** Ağız açılınca içine derinliği olmayan düz kırmızı 2D poligon plaka konmuş, yapay duruyor. *Düzeltme:* 2D takoz plakayı kaldır, ağız boşluğu mesh’i ve 3D dil/diş ekle.
+* **1 Labrador:** **Kaldı.** Ağız içi içi boş siyah prizmatik takozla kapatılmış. *Düzeltme:* Siyah takozu sil, iç ağız boşluğu kaplaması yap.
+* **2 Köpek:** **Geçti.** Çene açılımı ve dil dokusu doğal, üst burun deforme olmuyor.
+* **3 Eyerli at:** **Kaldı.** Çene açılınca gem ve dizgin kayışları çenenin içine girip kırılıyor; ağız içi siyah takoz. *Düzeltme:* Dizginlerin çene kemiğine olan deri ağırlığını (skin weight) sıfırla, gemi çeneyle bağımsız tut.
+* **4 Beyaz at:** **Kaldı.** Ağız açılınca içten kırmızı kutu şerit çıkıyor. *Düzeltme:* Kırmızı kutu şeriti sil, derinlikli iç ağız boşluğu ver.
+* **5 Boz ayı:** **Kaldı.** Ağız içi kapkara düz prizma. *Düzeltme:* Diş/dil anatomisi ekle, siyah prizmayı temizle.
+* **6 Tilki:** **Geçti.** Çene açısı türün yapısına uygun, iç ağız dokusu mevcut.
+* **7 Gergedan:** **Geçti.** Açılma miktarı türün sınırlarına uygun, üst çene bozulmuyor.
+* **8 Zürafa:** **Kaldı.** Çene kükrer gibi aşırı açılıyor (zürafa bu kadar ağız açmaz), iç kısım siyah takoz. *Düzeltme:* Açılma açısını en fazla %30'a düşür, siyah takozu kaldır.
+* **9 İnek:** **Kaldı.** Alt çene teneke kutu gibi dik kesik açılıyor, ağız içi siyah plaka. *Düzeltme:* Çene eklemini geriye kaydırıp yumuşat, siyah plakayı sil.
+* **10 Çizgi film zebrası:** **Kaldı.** Ağız içi yapay siyah kütle. *Düzeltme:* Stilize pembe iç kütle ekle.
+* **11 Velociraptor:** **Geçti.** Diş yapısı ve çene açılması türe uygun.
+* **12 T-Rex:** **Geçti.** Çene hareketi ve dişler stabil.
+* **13 Kükreyen T-Rex:** **Geçti.** Derinlikli ağız içi ve kükreme açısı başarılı.
+* **14 Triceratops:** **Kaldı.** Gaga açılırken alt gaganın eti yırtılıyor ve iç boşluk siyah kalıyor. *Düzeltme:* Gaga eklem noktasının ağız birleşim Weight değerini düzelt.
+* **15 Dev kara kaplumbağası:** **Kaldı.** Ağız değil kafa ortasından yarılıyor, devasa siyah üçgen takoz dışarı taşıyor. *Düzeltme:* Açılma miktarını yaraya düşür, siyah takozu tamamen kaldır.
+* **16 Benekli inek:** **Kaldı.** Ağız içi kapkara üçgen kütle. *Düzeltme:* İç ağız mesh'i koy.
+* **17 Öfkeli boğa:** **Kaldı.** Ağız açılırken yanak derisi kauçuk gibi öne esneyip deforme oluyor. *Düzeltme:* Yanak bölgesindeki kemik ağırlığını sertleştir.
+* **18 Cehennem kurdu:** **Geçti.** Ağız içi efektleri ve çene açısı uyumlu.
+* **19 Kaplan:** **Geçti.** Ağız hattı doğru, dişler uzamıyor.
+* **20 Jaguar:** **Geçti.** Doğal çene açılışı.
+* **21 Dişi aslan:** **Geçti.** İç ağız yapısı 3D ve kükreme davranışı doğru.
+* **22 Kaplan köpek balığı:** **Geçti.** Çene ve diş yapısı stabil.
+* **23 Büyük beyaz köpek balığı:** **Geçti.** Ağız yapısı bozulmuyor.
+* **24 Tatlısu balığı:** **Kaldı.** Ağız açılınca kırmızı prizmatik takoz görünüyor. *Düzeltme:* Balık ağzına iç boru mesh'i ekle.
+* **25 Kambur balina:** **Kaldı.** Balina ağzı yerine kırmızı/siyah kutu takılmış, balina çubukları (baleen) yok. *Düzeltme:* Balina çene içi boşluğunu doğru modelle.
+* **26 Kırmızı japon balığı:** **Kaldı.** Ön-yan görünümde kırmızı plaka yüzün dışına taşıyor ve suratı kesiyor. *Düzeltme:* İç mesh sınırlarını dış kabuğun içine hapset.
+* **27 Yunus:** **Kaldı.** Gaganın arasında düz kırmızı plaka var. *Düzeltme:* Yunus ağzı içine oyuk mesh koy.
+* **28 Siyah japon balığı:** **Kaldı.** Önden görünümde kırmızı ağız takozu çeneden dışarı fırlamış duruyor. *Düzeltme:* Takozun genişliğini çene enine göre daralt.
+* **29 Turuncu beyaz balık:** **Kaldı.** Ağız içi düz kırmızı üçgen. *Düzeltme:* Düz üçgeni kaldır.
+* **30 Altın balık:** **Kaldı.** Önden görünümde iki çene arasında yatay düz şerit bant oluşuyor. *Düzeltme:* Şerit bantı kaldır, derinlikli ağız boşluğu ver.
+
+---
+
+### 2. Animasyon Davranışları İncelemesi (hareket.jpg)
+
+* **At (Kükreme/Kişneme):** Kişnerken baş kalkıyor fakat %50 karesinde ağız içindeki kırmızı takoz leke gibi fırlıyor.
+* **İnek (Otlama):** Baş yere iniyor ama çiğneme hareketi yok, baş sabit duruyor; ön bacaklar direk gibi kaskatı.
+* **Kaplan (Kükreme):** **Tamamen hatalı.** Kaplan kükrerken gövdesi ve kafası kaskatı duruyor, kükreme efekti/gövde şahlanması yok, sadece sırt kası esniyor.
+
+---
+
+### Sonuç ve Karar
+Ağız içine gerçek 3D boşluk yapmak yerine **siyah ve kırmızı 2D prizma/takoz yapıştırmak** işi ucuza kaçmak demektir. AZAT bunu kabul etmez. 
+
+* **Kök sürüme onay veremem**, yetki yalnız AZAT'tadır. Test sürümü için acilen tüm balık/memeli modellerindeki 2D takozları temizleyip gerçek ağız boşluğu yerleştir.

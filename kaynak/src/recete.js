@@ -1,6 +1,6 @@
 // Claude'un yazdığı tasarım tarifini (JSON) 3B modele çeviren motor
-import * as THREE from 'three';import {Kit,V,T,mix,cl,rng,kutu,torna,sil,kure,simit,cek,kirik,yuzey,kart,yaprakDoku} from './kit.js';import {ARAC} from './g_arac.js';import {DOGA,kayaGeo} from './g_doga.js';import {guessJoints,isaretle,autoSkin,storeRest} from './rig.js';
-export const HAZIR={...ARAC,...DOGA};const PI=Math.PI,D=PI/180;
+import * as THREE from 'three';import {Kit,V,T,mix,cl,rng,kutu,torna,sil,kure,simit,cek,kirik,yuzey,kart,yaprakDoku} from './kit.js';import {ARAC} from './g_arac.js';import {DOGA,kayaGeo} from './g_doga.js';import {SAHNE} from './g_sahne.js';import {guessJoints,isaretle,autoSkin,storeRest} from './rig.js';
+export const HAZIR={...ARAC,...DOGA,...SAHNE};const PI=Math.PI,D=PI/180;
 export function varsayilan(id,o={}){const g=HAZIR[id],p={};for(const k in g.s||{})p[k]=g.s[k].d;for(const k in g.b||{})p[k]=g.b[k][1];for(const k in g.c||{})p[k]=g.c[k][1];if(g.tip)p.tip=g.tip[2];for(const k in o||{}){if(k==='tip'&&!g.tip?.[1][o.tip])continue;if(g.s?.[k])p[k]=cl(+o[k]||g.s[k].d,g.s[k].a,g.s[k].b);else if(k in p)p[k]=o[k]}return p}
 const say=(x,d=0)=>Number.isFinite(+x)&&x!==null&&x!==''?+x:d,uc=(a,d=[0,0,0])=>Array.isArray(a)?[say(a[0],d[0]),say(a[1],d[1]),say(a[2],d[2])]:typeof a==='number'?[a,a,a]:d,poz=x=>Math.max(1e-4,Math.abs(say(x,.1)));
 const nokta=(l,n)=>(Array.isArray(l)?l:[]).filter(Array.isArray).map(q=>Array.from({length:n},(_,i)=>say(q[i]))).filter((q,i,a)=>!i||Math.hypot(...q.map((x,j)=>x-a[i-1][j]))>1e-6);
@@ -41,7 +41,7 @@ function parca(k,q,ek,dr=0){if(!q||typeof q!=='object'||dr>6)return;if(++ek.n>60
   case'organik':organik(k,q,m);break;
   case'kaya':k.add(m,kayaGeo(uc(q.b,[1,1,1]).map(poz),cl(say(q.puruz,1),0,2),say(q.tohum,ek.n),Math.min(1,k.q*.6)));break;
   case'yaprak':yaprak(k,q,ek);break;case'yazi':yazi(k,q,ek);break;
-  case'hazir':{const id=q.ad;if(HAZIR[id]){const p=varsayilan(id,q.p),on='h'+(++ek.h)+'_',a=k.add.bind(k),d0=k.def;const def={};const tmp=k.add;k.def=null;k.add=function(ad,g,mm,o){return Kit.prototype.add.call(k,on+ad,g,mm,o)};try{Object.assign(def,HAZIR[id].f(k,p))}finally{k.add=tmp;k.def=d0}for(const x in def)ek.def[on+x]=def[x]}break}
+  case'hazir':{const id=q.ad;if(HAZIR[id]){const p=varsayilan(id,q.p),on=SAHNE[id]?(++ek.h,''):'h'+(++ek.h)+'_',a=k.add.bind(k),d0=k.def;const def={};const tmp=k.add;k.def=null;k.add=function(ad,g,mm,o){return Kit.prototype.add.call(k,on+ad,g,mm,o)};try{Object.assign(def,HAZIR[id].f(k,p))}finally{k.add=tmp;k.def=d0}for(const x in def)ek.def[on+x]=def[x]}break}
   case'grup':break;default:if(q.s)ek.hata.push('bilinmeyen şekil: '+String(q.s).slice(0,20))}}catch(e){ek.hata.push(String(q.s)+': '+e.message)}
   for(const a of Array.isArray(q.alt)&&q.s!=='kure'?q.alt:[])parca(k,a,ek,dr+1)};
  const yer=()=>k.it(kon(q.p,q.r_||q.don,q.o),ciz);const tek=f=>{const a=String(q.ayna||'');const y=[[1,1]];if(a.includes('x'))y.push([-1,1]);if(a.includes('z'))y.push(...y.map(([x,z])=>[x,-z]));for(const[x,z]of y){if(x===1&&z===1)f();else{const A=k.P.clone(),S=new THREE.Matrix4().makeScale(x,1,z),M0=ek.M,e0=ek.ek,b0=k.bone;ek.M=A.clone().multiply(S).multiply(A.invert()).multiply(M0);ek.ek=e0+(x<0?'x':'')+(z<0?'z':'');if(q.e)k.bone=eklemBul(k,ek,String(q.e),ek.ek,ek.M);k.it(S,f);ek.M=M0;ek.ek=e0;k.bone=b0}}};

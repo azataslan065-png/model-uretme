@@ -130,3 +130,6 @@ Açık: koluna değen ikinci kişi ve üst üste hayvanlar ayrılmıyor (Gemini 
 
 - 26.12: hazır modellerdeki delik/gri yamaların kök nedeni alphaMode BLEND; hazir.js opakYap (istisna: cam, su, kahve makinesi ekranı, şişedeki mektup). 115 model önce/sonra karşılaştırıldı, Gemini geçti.
 - Sıradaki: şehir/şelale/deniz/okyanus/ırmak oyunda kullanılabilir sahne.
+
+## 26.12 Manzara sahneleri (test)
+Şehir, şelale, deniz, okyanus, ırmak: src/g_sahne.js. Metinle ve fotoğrafla (yalnız tür + renk). Gemini: beşi de geçti. Kök için AZAT onayı yok.

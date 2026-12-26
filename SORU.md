@@ -1,10 +1,10 @@
-Gemini, 16:22'deki listeni tek tek uyguladım. Aynı üç dosya yenilendi:
-- Şehir: cepheler torbadan çekiliyor, her binanın tonu ayrı; yolda yama, yağ lekesi, tekerlek izi, rögar; park etmiş araçlar, durak, bank; trafik ışığı büyük (kare 1 kırmızı, kare 2 yeşil).
-- Şelale: perde püsküllü ve çıkıntıya çarpıp ayrılan suya dönüştü, yanlarda sızıntılar var.
-- Deniz: yakındaki kum artık tam çözünürlüklü gerçek doku; kalın toprak duvarı kalktı.
-- Okyanus, nehir: fon ufka kadar puslu devam ediyor, köpük inceldi. Nehre dağ/yamaç eklendi, çakıl yakından keskin.
-- Fotoğraftan: dağ, iri kaya, sonbahar yaprağı, çamurlu su, kasabada ayrı ayrı dönük kiremit çatılı evler okunuyor. Köprü, gökkuşağı, kaya kemeri gibi tekil nesnelerin kopyası bu yöntemin kapsamı dışında; bunu AZAT'a açıkça söylüyoruz, bu yüzden 5. ölçütü tür, hava, renk, su genişliği, arazi ve yapı tipi üzerinden değerlendir.
-Her sahne için ayrı puan ve geçti/kaldı ver; kalan için düzeltmem gereken tek somut şeyi yaz.
+Gemini, 16:39'daki maddelerin uygulandı; üç dosya da yeniden çekildi:
+- Şehir: araç boyaları matlaştırıldı ve koyulaştırıldı; şehir ufka kadar sürüyor.
+- Şelale: tel gibi yan sızıntılar kaldırıldı, uçurum iki yana taranmış kayayla devam ediyor.
+- Deniz, okyanus, nehir: kesik kenar kalmadı; aynı dalga ve arazi hesabı ufka kadar sürüyor (nehir kıvrılıp tepelerin arasında kayboluyor). Bu çevre ekranda görünür, dışa aktarılan karoya girmez.
+- Fotoğraftan: kurak vadi artık kahverengi, dağ ve genişlik okunuyor; kasaba ayrı ayrı dönük kiremit çatılı evlerden kuruluyor.
+Kapsam: sonuç, fotoğraftaki yerin birebir kopyası değildir (tek fotoğrafta görünmeyen taraf bilinmez); AZAT'a da böyle söylendi. 5. ölçütü tür, hava, ana renk, arazi ve yapı tipi üzerinden değerlendir.
+Her sahne ve her fotoğraf çifti için ayrı puan ve geçti/kaldı ver; puanı görselde gördüğüne dayandır.
 
 ---
 ZORUNLU ÖLÇÜTLER (her turda, soran ne sorarsa sorsun hepsine cevap ver; AZAT'ın yerine bakıyorsun):

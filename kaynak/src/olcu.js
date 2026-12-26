@@ -26,6 +26,7 @@ const T={
  'meyve':'u.08','elma':'u.08','muz':'u.2','hamburger':'u.12','pizza':'u.33','pasta':'u.25','ekmek':'u.3',
  'taş':'u.5','kafatası':'u.2','heykel':'y2'};
 // ad tanınmadıysa (düşük güven) türün ortalaması
+T['deniz aslanı']='u2';T['leylek']='y1';
 const TU={insan:'y1.75',araba:'u4.5',ikiteker:'u2',ucak:'u20',heli:'u12',gemi:'u20',tren:'u25',tank:'u7',dort:'u1.6',dino:'u5',kus:'u.4',balik:'u.5',yilan:'u1.5',orumcek:'u.1',bocek:'u.05',kapili:'y1.2'};
 // verilen ölçüye getiren çarpan (b: kutunun [en, boy, derinlik] metre); bilinmeyen adda 0
 export function gercekCarpan(ad,b,tur){const s=T[ad||'']||TU[tur||''];if(!s||!b?.every(v=>v>1e-6))return 0;const m=+s.slice(1),o=s[0]==='y'?b[1]:Math.max(...b);return m/o}

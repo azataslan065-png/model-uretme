@@ -2,6 +2,7 @@
 L='''
 insan|insan|person;man;woman;child
 insan|asker|soldier
+insan|futbolcu|football player;soccer player;american football player;athlete in a sports uniform
 insan|insansı robot|humanoid robot
 insan|oyuncak bebek|doll
 insan|aksiyon figürü|action figure
@@ -32,6 +33,7 @@ dort|fil|elephant
 dort|gergedan|rhinoceros
 dort|su aygırı|hippopotamus
 dort|ayı|bear
+dort|deniz aslanı|sea lion;seal
 dort|panda|panda
 dort|tavşan|rabbit
 dort|fare|mouse animal;rat
@@ -51,7 +53,8 @@ kus|ördek|duck
 kus|kaz|goose;swan
 kus|penguen|penguin
 kus|devekuşu|ostrich
-kus|flamingo|flamingo
+kus|flamingo|pink flamingo
+kus|leylek|stork;white stork
 kus|güvercin|pigeon
 balik|balık|fish
 balik|köpek balığı|shark
@@ -70,9 +73,10 @@ araba|araba|car;sedan car;hatchback car;station wagon
 araba|spor araba|sports car;racing car
 araba|klasik araba|vintage car
 araba|cip|SUV;jeep
+araba|arazi aracı|Land Rover;off-road vehicle;4x4 truck
 araba|minibüs|van;minivan
 araba|kamyonet|pickup truck
-araba|kamyon|truck
+araba|kamyon|truck;lorry;lorry with a tarpaulin
 araba|otobüs|bus
 araba|itfaiye aracı|fire truck
 araba|ambulans|ambulance
@@ -173,4 +177,4 @@ tas|kafatası|skull
 tas|heykel|sculpture
 '''
 R=[(a,b,c.split(';')) for a,b,c in (l.split('|') for l in L.strip().split('\n'))]
-P=['a photo of a {}.','a 3D render of a {}.','a {} isolated on a plain background.','a toy {}.','a photo of a {} from the side.']
+P=['a photo of a {}.','a 3D render of a {}.','a {} isolated on a plain background.','a toy {}.','a photo of a {} from the side.','a drawing of a {}.','an old engraving of a {}.']

@@ -23,5 +23,6 @@ for a in S['cephe']:
             f=[n for n in N if k in n and n.endswith('.jpg')]
             if f: Image.open(io.BytesIO(z.read(f[0]))).convert('L' if ad in'pm' else 'RGB').save(f'{O}/{a}_{ad}.webp',quality=q)
     except Exception as e: print('HATA',a,e)
+subprocess.run(f'pip install -q numba && python {B}/agac.py',shell=True)
 os.makedirs('/tmp/is',exist_ok=True)
 subprocess.run(f"cp {B}/* /tmp/is/ && cd /tmp/is && npm init -y >/dev/null && npm i --no-audit --no-fund @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 @gltf-transform/functions@4.5.1 meshoptimizer@1.3.0 sharp@0.34.5 && NODE_OPTIONS=--max-old-space-size=12000 node al.mjs",shell=True,check=True)

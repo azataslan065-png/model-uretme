@@ -116,3 +116,7 @@ Repo: model-uretme  Dal: main  Başlangıç: 2026-12-22
 ## Tur 3 (26.12.2026)
 Test sürümünde: yalnız ana özne kırpılır; dik oturan hayvan yürütülmez; eklemleri seçilemeyen insanda sade hareket; karşıdan çekilen arabada oran; taşıt yükseklik sınırı; deniz aslanı ve leylek etiketi. Fotoğraflar: veri-lab8 dalı (kaynak/tools/lab/kalite3.json).
 Açık: koluna değen ikinci kişi ve üst üste hayvanlar ayrılmıyor (Gemini önerisi: küçük derinlik ağı ile ön plan kesimi); araç yan/arka yüzleri bulanık; "oyuncak bebek" yanlış etiketi; tavşan/deniz aslanı için türe özel hareket (yerinde zıplama) yok. Kök onayı yok.
+
+## 26.12.2026 — hazır hayvanlara çene
+- 31 hazır hayvanda çene kemiği + ağız içi (src/agiz.js, agiz-tablo.js). Çenesiz canlıda ağız isteyen hareket gizli.
+- Açık: Shiba ve deve başı (burun kemiği yanlış yerde), otlamada baş yere yetişmiyor, kaplan göğüs kıvrımı, türe özel hareketler.

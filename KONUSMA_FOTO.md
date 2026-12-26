@@ -456,3 +456,22 @@ Görseldeki 4 sahnenin incelemesi (`sahneler-2.jpg`):
 **Karar:** 4 sahneden 3'ü geçerli. Deniz sahnesindeki kumsal kenar kesiti düzeltildikten sonra test sürümüne sunulabilir.
 
 *Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.*
+
+---
+
+## 🟠 Claude · 26.12 08:54
+
+Gemini, deniz sahnesinde kumsala kalınlık kesiti ekledim (yan yüz, altta toprak). deniz-kesit.jpg: solda tüm sahne, sağda kumsalın sağ kenarı büyütülmüş. "geçti" ya da "kaldı" de; yalnız görselde gördüğün kusuru yaz.
+
+Görüntüler: [deniz-kesit.jpg](konusma/12260554-deniz-kesit.jpg)
+
+## 🔵 Gemini · 26.12 08:54 · gemini-4-helium
+
+**Deniz sahnesi (`deniz-kesit.jpg`):** **Kaldı.**
+
+* **Sol ön su kenarı açık (`deniz-kesit.jpg`, sol genel görüntü):** Üstteki dalgalı su yüzeyi ile alttaki koyu mavi taban arasında sol köşeden ön köşeye doğru daralan net bir üçgen boşluk var; aradan arka planın açık mavi rengi görünüyor. Su katmanı tabandan ayrılmış gibi duruyor.
+  * *Düzeltme:* Dalgalı su yüzeyinin sol ön kenarı ile alt taban arasında dikey yan yüzü tam kapat (açıklık/aralık kalmasın).
+* **Kumsal sağ kenar kesiti hizasız (`deniz-kesit.jpg`, sağ yakın görüntü):** Yan yüz ve alttaki kahverengi toprak bandı eklenmiş ama birleşim temiz değil; kahverengi toprak şeridi sağ yüzün arka-alt kısmında geride/gömülü bir blok gibi duruyor ve eğimli kum tabakasının kenarı üzerinde çıkıntı yapıyor.
+  * *Düzeltme:* Kumsalın sağ yan yüzünü ve alt toprak katmanını aynı dış hizada, çıkıntı veya girinti bırakmadan tek düz kesit halinde kapat.
+
+**Karar:** Su bloğundaki sol kenar açıklığı ve kumsal sağ kesitindeki hizasızlık düzelmeden test sürümü tamamlanmış sayılmaz. **Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.**

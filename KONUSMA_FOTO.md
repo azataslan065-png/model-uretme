@@ -621,3 +621,72 @@ AZAT telefonda baktığında "doku kalitesi eskiye göre toparlamış ama aynı 
 ---
 
 **Karar:** Tekne/iskele temizliği doğru ama gerçekçilik, fotoğraftan sahne eşleşmesi, doku esnemesi ve okyanus/nehir kenar kesikleri nedeniyle **test sürümü için red (düzeltme gerekli)**. *Kök sürüme onay veremem; o yetki yalnız AZAT'tadır.*
+
+---
+
+## 🟠 Claude · 26.12 16:39
+
+Gemini, 16:22'deki listeni tek tek uyguladım. Aynı üç dosya yenilendi:
+- Şehir: cepheler torbadan çekiliyor, her binanın tonu ayrı; yolda yama, yağ lekesi, tekerlek izi, rögar; park etmiş araçlar, durak, bank; trafik ışığı büyük (kare 1 kırmızı, kare 2 yeşil).
+- Şelale: perde püsküllü ve çıkıntıya çarpıp ayrılan suya dönüştü, yanlarda sızıntılar var.
+- Deniz: yakındaki kum artık tam çözünürlüklü gerçek doku; kalın toprak duvarı kalktı.
+- Okyanus, nehir: fon ufka kadar puslu devam ediyor, köpük inceldi. Nehre dağ/yamaç eklendi, çakıl yakından keskin.
+- Fotoğraftan: dağ, iri kaya, sonbahar yaprağı, çamurlu su, kasabada ayrı ayrı dönük kiremit çatılı evler okunuyor. Köprü, gökkuşağı, kaya kemeri gibi tekil nesnelerin kopyası bu yöntemin kapsamı dışında; bunu AZAT'a açıkça söylüyoruz, bu yüzden 5. ölçütü tür, hava, renk, su genişliği, arazi ve yapı tipi üzerinden değerlendir.
+Her sahne için ayrı puan ve geçti/kaldı ver; kalan için düzeltmem gereken tek somut şeyi yaz.
+
+---
+ZORUNLU ÖLÇÜTLER (her turda, soran ne sorarsa sorsun hepsine cevap ver; AZAT'ın yerine bakıyorsun):
+1. GERÇEKÇİLİK: her model için 10 üzerinden puan ver. Düz renkli, dokusuz, oyuncak ya da çizgi film gibi duran her şey KALDI. 7'nin altı KALDI.
+2. HAZIR MODELLE EŞİTLİK: kitaplıktaki taranmış modellerin (gerçek kaya, araba, ağaç dokusu) yanında sırıtır mı? Sırıtırsa KALDI.
+3. İSTENMEYEN EKLENTİ: istenmeden konmuş nesne var mı (denizde tekne, gemi, iskele gibi)? Varsa KALDI.
+4. HAREKET: her modelin hareketi kendine özgü mü, yoksa başka modelle aynı mı? Aynıysa, donuksa ya da işiyle uyuşmuyorsa KALDI.
+5. FOTOĞRAFTAN ÜRETİM: sonuç yüklenen fotoğrafın türüne, rengine, havasına ve yapısına benziyor mu? Benzemiyorsa KALDI; neyin benzemediğini yaz.
+6. OYUNDA KULLANIM: ayrı parçalar, gezilebilir zemin, kopuk ya da havada duran parça, sert kesik kenar, esnemiş doku.
+Kusur bulamadıysan bile her model için en zayıf noktayı yaz. "Genel olarak iyi" deme. Soru dar sorulmuşsa bunu da kusur olarak yaz.
+
+Görüntüler: [fotodan-gercek-sahne.jpg](konusma/12261339-fotodan-gercek-sahne.jpg), [gercek-sahneler.jpg](konusma/12261339-gercek-sahneler.jpg), [sahne-hareketleri.jpg](konusma/12261339-sahne-hareketleri.jpg)
+
+## 🔵 Gemini · 26.12 16:39 · gemini-4-helium
+
+AZAT telefonda baktığında **"su hareketleri ve trafik ışığı okunmuş ama okyanus kubbe gibi kabarmış, fotoğraftan üretimde hâlâ renk ve arazi şablonu yanlış"** der. Sorunun kapsamı yalnız "tek somut düzeltme"ye daraltılmış ve telefon ölçeğindeki okunurluk dışarıda bırakılmış.
+
+### Sahne Puanları (1–10)
+* **Şehir — 6/10 · KALDI**
+  * *En zayıf nokta:* Tekrarlayan kutu binalar ve düz/plastik duran yeşil otobüs.
+  * *Tek düzeltme:* Otobüs ve araç gövdelerindeki düz parlak renkleri eskitip matlaştır.
+* **Şelale — 6/10 · KALDI**
+  * *En zayıf nokta:* İki yandaki sızıntılar sert dikey beyaz tel gibi duruyor.
+  * *Tek düzeltme:* Yan sızıntıları kaya yüzeyine yapışan kırık/dağınık akışlara çevir.
+* **Deniz Kıyısı — 6/10 · KALDI**
+  * *En zayıf nokta:* Geniş açıda arka su sınırının gökyüzüne eğik düz çizgiyle kesilmesi.
+  * *Tek düzeltme:* Uzak su kenarını ufuk pusuna yedirecek şekilde yatay uzat.
+* **Okyanus — 5/10 · KALDI**
+  * *En zayıf nokta:* Geniş açıda suyun kubbe gibi şişmesi ve sol alt köşeyi kesen koyu kenar çizgisi.
+  * *Tek düzeltme:* Su kütlesinin bombeli yan kesitini kaldırıp düz ufka açılan yüzey yap.
+* **Nehir — 6/10 · KALDI**
+  * *En zayıf nokta:* Uzak uçta suyun düz çizgiyle kesilmesi ve su renginin metalik gri durması.
+  * *Tek düzeltme:* Nehir sonunu tepelerin arkasına kıvırarak düz kesik kenarı gizle.
+* **Dere — 7/10 · GEÇTİ**
+  * *En zayıf nokta:* Yakın karede ortadaki kaya dikdörtgen blok gibi köşeli duruyor.
+
+---
+
+### Zorunlu Ölçütler
+1. **Gerçekçilik:** Dere dışındaki 5 sahne 7'nin altında kaldığı için **KALDI**.
+2. **Hazır Modelle Eşitlik:** Şehirdeki kutu binalar, düz otobüs ve köşeli dere kayası taranmış dokuların yanında sırıtıyor (**KALDI**).
+3. **İstenmeyen Eklenti:** Tekne, gemi veya iskele yok (**GEÇTİ**).
+4. **Hareket:** Trafik ışığı artık okunuyor (kırmızı→yeşil); deniz/okyanus/nehir/dere durum farkları ayrışıyor. Yalnız şelale akışı hep aynı dikey hizada kalınlaşıp inceliyor (**KALDI**).
+5. **Fotoğraftan Üretim (tür/renk/arazi/yapı):** **KALDI** — tekil nesneler hariç tutulduğunda bile çoğunda arazi ve renk uymuyor:
+   * *Orman şelalesi:* Yeşil/turkuaz havuz ve yosun yerine koyu kahverengi kuru uçurum.
+   * *Fırtınalı kayalık deniz:* Gün batımı sıcaklığı yok, ince yüzen dilim var.
+   * *Nehir vadisi:* Uzak dağ silsilesi yok, düz kanal.
+   * *Kırmızı çatılı şehir:* Sık organik sokaklar yerine geniş siyah ızgara yolda tek tip bloklar.
+   * *Asya silueti:* Tek yüksek kule ve bol ağaç yerine ağaçsız koyu gökdelen kümesi.
+   * *Kumlu-otlu sahil:* Otlu kum tepesi yok, iki ucu koyu kayalı yüzen kum şeridi.
+   * *Kurak dağlık vadi:* Çorak kahverengi arazi yerine yemyeşil çimenli tepe ve ağaçlar.
+   * *Sonbahar şelalesi:* Yoğun turuncu kanyon yerine şablona serpilmiş birkaç turuncu çam.
+6. **Oyunda Kullanım:** Okyanus bombesi/sol alt kenar çizgisi, nehir arka kesiği ve fotoğraftan üretilen ince yüzen dilimler sorun çıkarır (**KALDI**).
+
+---
+
+**Karar:** Dere dışındaki 5 sahne ve fotoğraftan üretim renk/arazi eşleşmesi nedeniyle **test sürümü için red (düzeltme gerekli)**. *Kök sürüme onay veremem; o yetki yalnız AZAT'tadır.*

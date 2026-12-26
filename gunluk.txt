@@ -1,0 +1,71 @@
+TAZE n_tekme File:2 guys playing soccer - good.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/2_guys_playing_soccer_-_good.jpg/960px-2_guys_playing_soccer_-_good.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE n_kosan File:Brad Kahlefeldt and Ned Mortimer running in the 50m running sprint.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Brad_Kahlefeldt_and_Ned_Mortimer_running_in_the_50m_running_sprint.jpg/960px-Brad_Kahlefeldt_and_Ned_Mortimer_running_in_the_50m_running_sprint.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE n_dansci File:Ballet dancer Katharine Cook striking a pose, 1931 (29892825481).jpg https://upload.wikimedia.org/wikipedia/commons/a/aa/Ballet_dancer_Katharine_Cook_striking_a_pose%2C_1931_%2829892825481%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled
+TAZE n_oturan File:A man sitting erect on a chair; representing pride as a type Wellcome V0009473ER.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/A_man_sitting_erect_on_a_chair%3B_representing_pride_as_a_type_Wellcome_V0009473ER.jpg/960px-A_man_sitting_erect_on_a_chair%3B_representing_pride_as_a_type_Wellcome_V0009473ER.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE n_aslan File:Big male New Zealand Sea Lion walking on the beach.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Big_male_New_Zealand_Sea_Lion_walking_on_the_beach.jpg/960px-Big_male_New_Zealand_Sea_Lion_walking_on_the_beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE n_zebra File:Zebra Standing in Tall Grass.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Zebra_Standing_in_Tall_Grass.jpg/960px-Zebra_Standing_in_Tall_Grass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE n_tavsan File:Domestic white rabbit sitting in a meadow.jpg https://upload.wikimedia.org/wikipedia/commons/b/b1/Domestic_white_rabbit_sitting_in_a_meadow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled
+TAZE n_leylek File:White stork bird standing in one leg (2013).jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/White_stork_bird_standing_in_one_leg_%282013%29.jpg/960px-White_stork_bird_standing_in_one_leg_%282013%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE n_fil File:Kruger National Park (ZA), Elefant -- 2024 -- 0649.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Kruger_National_Park_%28ZA%29%2C_Elefant_--_2024_--_0649.jpg/960px-Kruger_National_Park_%28ZA%29%2C_Elefant_--_2024_--_0649.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE n_bmw File:BMW Z4 M40i.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/BMW_Z4_M40i.jpg/960px-BMW_Z4_M40i.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE n_kamyon File:Parked In Side Street - geograph.org.uk - 1331863.jpg https://upload.wikimedia.org/wikipedia/commons/5/5f/Parked_In_Side_Street_-_geograph.org.uk_-_1331863.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled
+TAZE n_bisiklet File:Kameari Park Front Police Box bicycle right side 20250706.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Kameari_Park_Front_Police_Box_bicycle_right_side_20250706.jpg/960px-Kameari_Park_Front_Police_Box_bicycle_right_side_20250706.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE n_ucak File:Albatros D.Va - DPLA - f03cea926ecb01a9bc4e7181ed00b54d (page 2).jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Albatros_D.Va_-_DPLA_-_f03cea926ecb01a9bc4e7181ed00b54d_%28page_2%29.jpg/960px-Albatros_D.Va_-_DPLA_-_f03cea926ecb01a9bc4e7181ed00b54d_%28page_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+TAZE n_koltuk File:Armchair MET ADA4728.jpg https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Armchair_MET_ADA4728.jpg/960px-Armchair_MET_ADA4728.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+yazıldı decoder.onnx 173796
+yazıldı n_tekme_ham.jpg 225696
+yazıldı n_tekme.webp 53866
+SURE n_tekme 20.87261700630188 (1, 3, 40, 64, 64)
+yazıldı n_tekme.tp 983040
+yazıldı n_kosan_ham.jpg 243716
+yazıldı n_kosan.webp 83162
+SURE n_kosan 11.579365730285645 (1, 3, 40, 64, 64)
+yazıldı n_kosan.tp 983040
+yazıldı n_dansci_ham.jpg 114325
+yazıldı n_dansci.webp 34636
+SURE n_dansci 11.13523817062378 (1, 3, 40, 64, 64)
+yazıldı n_dansci.tp 983040
+yazıldı n_oturan_ham.jpg 309355
+yazıldı n_oturan.webp 50658
+SURE n_oturan 11.194486379623413 (1, 3, 40, 64, 64)
+yazıldı n_oturan.tp 983040
+yazıldı n_aslan_ham.jpg 146853
+yazıldı n_aslan.webp 91958
+SURE n_aslan 11.210000038146973 (1, 3, 40, 64, 64)
+yazıldı n_aslan.tp 983040
+yazıldı n_zebra_ham.jpg 210205
+yazıldı n_zebra.webp 94686
+SURE n_zebra 11.231916666030884 (1, 3, 40, 64, 64)
+yazıldı n_zebra.tp 983040
+yazıldı n_tavsan_ham.jpg 52862
+yazıldı n_tavsan.webp 13534
+SURE n_tavsan 11.260728359222412 (1, 3, 40, 64, 64)
+yazıldı n_tavsan.tp 983040
+yazıldı n_leylek_ham.jpg 177781
+yazıldı n_leylek.webp 27376
+SURE n_leylek 11.31751561164856 (1, 3, 40, 64, 64)
+yazıldı n_leylek.tp 983040
+yazıldı n_fil_ham.jpg 324485
+yazıldı n_fil.webp 59094
+SURE n_fil 11.255664825439453 (1, 3, 40, 64, 64)
+yazıldı n_fil.tp 983040
+yazıldı n_bmw_ham.jpg 165656
+yazıldı n_bmw.webp 91440
+SURE n_bmw 11.219197750091553 (1, 3, 40, 64, 64)
+yazıldı n_bmw.tp 983040
+yazıldı n_kamyon_ham.jpg 108772
+yazıldı n_kamyon.webp 63174
+SURE n_kamyon 11.271634578704834 (1, 3, 40, 64, 64)
+yazıldı n_kamyon.tp 983040
+yazıldı n_bisiklet_ham.jpg 238930
+yazıldı n_bisiklet.webp 127182
+SURE n_bisiklet 11.326165914535522 (1, 3, 40, 64, 64)
+yazıldı n_bisiklet.tp 983040
+yazıldı n_ucak_ham.jpg 91894
+yazıldı n_ucak.webp 59214
+SURE n_ucak 11.39143180847168 (1, 3, 40, 64, 64)
+yazıldı n_ucak.tp 983040
+yazıldı n_koltuk_ham.jpg 149100
+yazıldı n_koltuk.webp 71352
+SURE n_koltuk 11.37595510482788 (1, 3, 40, 64, 64)
+yazıldı n_koltuk.tp 983040

@@ -29,5 +29,5 @@ const T={
 T['deniz aslanı']='u2';T['leylek']='y1';
 const TU={insan:'y1.75',araba:'u4.5',ikiteker:'u2',ucak:'u20',heli:'u12',gemi:'u20',tren:'u25',tank:'u7',dort:'u1.6',dino:'u5',kus:'u.4',balik:'u.5',yilan:'u1.5',orumcek:'u.1',bocek:'u.05',kapili:'y1.2'};
 // verilen ölçüye getiren çarpan (b: kutunun [en, boy, derinlik] metre); bilinmeyen adda 0
-export function gercekCarpan(ad,b,tur){const s=T[ad||'']||TU[tur||''];if(!s||!b?.every(v=>v>1e-6))return 0;const m=+s.slice(1),o=s[0]==='y'?b[1]:Math.max(...b);return m/o}
+export function gercekCarpan(ad,b,tur){const s=T[ad||'']||TU[tur||''];if(!s||!b?.every(v=>v>1e-6))return 0;const m=+s.slice(1),o=s[0]==='y'?b[1]:Math.max(...b);/*taşıt, gerçek en yüksek boyunu aşamaz: kısa ya da çapraz kurulan kamyon 5 m yüksekliğe çıkıyordu*/const tv={kamyon:3.6,'otobüs':3.4,'kamyonet':2.3,araba:1.8}[ad||''];return Math.min(m/o,tv?tv/b[1]:1/0)}
 export const olcuBilinir=(ad,tur)=>!!(T[ad||'']||TU[tur||'']);

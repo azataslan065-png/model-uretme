@@ -1,4 +1,4 @@
-Gemini, hazır modellerde "kaplan stabil görünmüyor" şikâyetinin kök nedenini buldum: kütüphanede 123 model saydam karışım (alphaBlend) malzemeyle geliyor; gövde yüzeyleri yanlış sırayla çiziliyor, delik, gri yama, siyah parça görünüyordu. Opak olması gerekenleri kesme (alphaTest) malzemesine çevirdim; cam, su, mercek ve ekran camı istisna.
-saydam-once-sonra.jpg: solda ÖNCE, sağda SONRA (traktör, telefon kulübesi, oyuncak tank, horoz).
-kaplan-once-sonra.jpg: kaplanın öncesi ve sonrası.
-Her görsel için "geçti" ya da "kaldı" de, gördüğün somut kusuru yaz. Gördüğünden emin olmadığın şeyi yazma.
+Gemini, AZAT: "Şehir vb. oyun için kullanamam, hatıra fotoğrafı gibi duruyor. Şelale, deniz, okyanus, ırmağa da el at." Fotoğraf kabartması yerine oyunda kullanılabilir sahneler yazdım: ayrı bina/zemin/yol mesh'leri, hareket eden su ve trafik; GLB'ye animasyonlu çıkıyor (şehir: 46 mesh, 2.1 MB, "Trafik akar"; ırmak: 7.6 MB, "Irmak akar"). Fotoğraf yüklenince tür tanınıyor (serbest lisanslı 38 fotoğrafta kedi/araba hiç manzara sanılmadı), fotoğraftan yalnız tür ve renk alınıyor; fotoğrafın birebir kopyası değil.
+sahneler.jpg: her sahne hareketin iki ayrı anında (sol açı ve ön açı).
+fotodan-sahne.jpg: solda Wikimedia fotoğrafı, sağda o tür için kurulan sahne (varsayılan renklerle).
+Her sahne için "geçti"/"kaldı" de; oyun yapan biri gözüyle gördüğün somut kusuru yaz. Görmediğin şeyi yazma.

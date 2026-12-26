@@ -1,0 +1,2 @@
+// Kemik yeri yanlış bulunan hazır hayvanlarda elle işaretlenmiş baş-boyun eklemleri: [öne (z, orta=0), yukarı] / boy
+export const ELLE={"o44ef2ea4": {"omuz": [0.0, 0.828], "boyun": [0.112, 0.687], "boyun_2": [0.306, 0.701], "bas": [0.44, 0.915], "burun": [0.604, 0.925]}, "o80419f7e": {"omuz": [0.102, 0.524], "boyun": [0.127, 0.578], "boyun_2": [0.159, 0.639], "bas": [0.199, 0.699], "burun": [0.452, 0.753]}};

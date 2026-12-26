@@ -1,0 +1,9 @@
+// Yan görünümde baş kemiklerini işaretler. Argüman: model adları
+import{open}from'../run.mjs';import fs from'fs';
+const x=await open('/out/t.html',{width:390,height:844},{deviceScaleFactor:1}),p=x.p;
+const w=async()=>{await p.waitForTimeout(150);await p.waitForFunction(()=>window.__y?.st.model&&!__y.st.busy,null,{timeout:120000})};
+await p.goto(`http://localhost:${x.port}/dist/index.html`);await w();const L=await p.evaluate(()=>__y.hazirYukle());let k=0;
+for(const ad of process.argv.slice(2)){await p.evaluate(i=>__y.hazirAl(i),L.find(e=>e.ad===ad).i);await w();
+ const r=await p.evaluate(()=>{const y=__y,T=y.THREE,g=y.st.model,u=g.userData;y.oyna(null);y.RG_.resetPose(u.skeleton.bones[0]);g.updateMatrixWorld(true);const b=new T.Box3().setFromObject(g),s=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3()),W=900,h=Math.max(s.y,s.z)*1.08/2,cam=new T.OrthographicCamera(-h,h,h,-h,.01,1000);cam.position.set(c.x+s.length()*3,c.y,c.z);cam.lookAt(c);const pr=y.R.getPixelRatio();y.R.setPixelRatio(1);y.R.setSize(W,W,false);y.R.render(y.S,cam);const cv=document.createElement('canvas');cv.width=cv.height=W;const cx=cv.getContext('2d');cx.fillStyle='#888';cx.fillRect(0,0,W,W);cx.drawImage(y.R.domElement,0,0);y.R.setPixelRatio(pr);y.boyut?.();const poz={};for(const bn of u.skeleton.bones){if(!/^(omuz|boyun|boyun_2|bas|burun|kulak_l|cene)$/.test(bn.name))continue;const v=bn.getWorldPosition(new T.Vector3()).project(cam),X=(v.x+1)/2*W,Y=(1-v.y)/2*W;poz[bn.name]=[Math.round(X),Math.round(Y)];cx.fillStyle='#0f0';cx.fillRect(X-4,Y-4,8,8);cx.fillStyle='#ff0';cx.font='18px sans-serif';cx.fillText(bn.name,X+6,Y)}return{im:cv.toDataURL('image/jpeg',.9),poz,kutu:[b.min.toArray(),b.max.toArray()]}});
+ fs.writeFileSync(`/tmp/tn/d/k${k++}.jpg`,Buffer.from(r.im.split(',')[1],'base64'));console.log(ad,JSON.stringify(r.poz))}
+await x.done();

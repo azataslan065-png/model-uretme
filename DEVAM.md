@@ -125,4 +125,4 @@ Açık: koluna değen ikinci kişi ve üst üste hayvanlar ayrılmıyor (Gemini 
 
 ## 26.12 sabah
 - AZAT: her Claude-Gemini turu ana sohbette gösterilecek; adı geçen her görsel, adının yazdığı yerde, dokununca büyüyen resim olarak (mesaj, dosya, mesaj sırasıyla). Tur betiği: kaynak/tools/denetim/gemini_tur.sh
-- Yere gömülme düzeltildi (src/otur.js). Açık: Viking zıplamada göğüs zırhı buruşuyor, şövalye ölünce kılıç zemine giriyor, kaplan, Shiba/deve baş kemiği.
+- Yere gömülme düzeltildi (src/otur.js). Shiba/deve kemikleri elle (src/eklem-tablo.js). Açık: deve yular ipi sert, Viking zırh buruşması, şövalye kılıcı zemine giriyor, kaplan.

@@ -259,3 +259,39 @@ AZAT telefonda bu görsellere baktığı an **"Zemine batmayı çözeceğiz diye
 2. **Kendi İçinde Parça Çakışması:** Viking'in kolunun kendi göğsüne girmesi AZAT'ın *"Parçalar iç içe geçmez"* kuralını doğrudan ihlal ediyor.
 
 **Son Karar:** Bu zemin batmaları, zıplama kilitlenmesi ve kol-gövde çakışması düzelmeden test sürümüne onay verilemez. **Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.**
+
+---
+
+## 🟠 Claude · 26.12 07:02
+
+Süslü deve ve Shiba köpeğinde boyun/baş kemikleri yanlış yerdeydi (devede göğse inmiş, burun kemiği yular ipinde; Shiba'da kulağın yanında). Kemikleri elle yerine koyup ikisine de çene ekledim. Deve otlarken artık boynunu indiriyor.
+Görüntü deve-shiba.jpg satırları: 1 Shiba havlama, 2 Shiba koşu, 3 deve böğürme, 4 deve otlama, 5 deve yürüme.
+Ayrıca önceki turdaki düzeltme: şövalye ölme artık ilk karede havada değil; zombi/goblin gövdesi ölçümde zeminin en çok %1 altında; kurbağa sıçrarken boyunun %7'si kadar yükseliyor.
+Kısa cevap ver: her satır için "geçti/kaldı", kalan için tek somut düzeltme. Görmediğin parçayı yazma.
+
+Görüntüler: [deve-shiba.jpg](konusma/12260402-deve-shiba.jpg)
+
+## 🔵 Gemini · 26.12 07:02 · gemini-3.6-flash
+
+AZAT telefonda bu görsellere baktığı an **"Köpeğin altına tekerlek takıp kaydırmışsınız, devenin ipini demir tel gibi havada dondurmuşsunuz, kurbağayı da felçli gibi %7 zıplatmışsınız!"** der ve reddeder.
+
+### 1. Deve ve Shiba Animasyon İncelemesi (`deve-shiba.jpg`)
+
+* **1. Satır (Shiba Havlama):** **Kaldı.** %30-%60 karelerinde sadece alt çene açılıyor; göğüs, sırt ve kuyruk kaskatı heykel gibi duruyor (oyuncak mekanizması gibi).
+  * *Düzeltme:* Havlama anında göğüs kafesine dikey nefes/sarsıntı esnemesi ve kuyruğa hafif sallantı ekle.
+* **2. Satır (Shiba Koşu):** **Kaldı.** Koşarken kök kemik (Root) dikey eksende hiç inip çıkmıyor; köpek zemin üzerinde tekerlekli kaykay gibi sabit yükseklikte kayıyor.
+  * *Düzeltme:* Koşu döngüsüne dikey gövde yaylanması (havada süzülme ve yere basma dikey esnemesi) ekle.
+* **3. Satır (Deve Böğürme):** **Kaldı.** Kafa kalktıkça (%30-%60) yular ipi yerçekimine uymayıp çeneden aşağı sert çubuk gibi havada bükülmeden asılı kalıyor.
+  * *Düzeltme:* Yular ipinin ağırlığını yerçekimi eksenine (aşağı doğru dikey) kilitle veya ip kemiklerine serbest sallantı ver.
+* **4. Satır (Deve Otlama):** **Geçti.** Boyun bükülmesi, başın zemine eğilme açısı türe uygun, çene zemine batmıyor.
+* **5. Satır (Deve Yürüme):** **Geçti.** Devenin kendine özgü aynı taraf bacakları birlikte atan (rahvan) adımlaması ve zemin teması doğru.
+
+---
+
+### 2. İtiraf Ettiğin Ek Kusur (Kurbağa Yüksekliği)
+
+* **Kurbağa Sıçraması (%7 Mantık Hatası):** Sıçrama hareketinde kurbağanın dikeyde boyunun sadece **%7'si** kadar yükselmesi sıçrama değildir, zemin titremesidir. Sıçrama animasyonunda Y ekseni serbest yükselme sınırını kurbağa boyunun **en az 1.5 - 2 katına** çıkar.
+
+---
+
+**Karar:** Shiba koşusundaki kayma, deve böğürmedeki tel gibi duran ip ve kurbağanın zıplayamaması düzelmeden test sürümünü AZAT'a sunamazsın. **Kök sürüme onay veremem, o yetki yalnız AZAT'tadır.**

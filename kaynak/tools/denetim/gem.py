@@ -1,11 +1,12 @@
 # Gemini'ye ortak çağrı: güçlü modeller önce, hafifler yalnız uzun beklemeden sonra
 import os,json,time,re,base64,urllib.request,urllib.error
+DENETCI='gemini-4-hydrogen' # tek ve sabit denetçi: model değişince ölçü de değişiyordu
 U='https://generativelanguage.googleapis.com/v1beta/models/'
 def resim(f):return{'inlineData':{'mimeType':'image/jpeg','data':base64.b64encode(open(f,'rb').read()).decode()}}
 def sor(P,sema=None,sic=.2,tur=12,guclu=6):
     g={'contents':[{'role':'user','parts':P}],'generationConfig':{'temperature':sic,**({'responseMimeType':'application/json','responseSchema':sema} if sema else {})}}
     for t in range(tur):
-        for m in ['gemini-4-hydrogen','gemini-4-helium']+(['gemini-3.8-flash','gemini-3.7-flash'] if t>=guclu else []):
+        for m in [DENETCI]:
             try:
                 q=urllib.request.Request(U+m+':generateContent',json.dumps(g).encode(),{'x-goog-api-key':os.environ['GEMINI_API_KEY'],'content-type':'application/json'});j=json.load(urllib.request.urlopen(q,timeout=600));y=''.join(p.get('text','') for p in j['candidates'][0]['content']['parts'] if not p.get('thought')).strip()
                 return(json.loads(y) if sema else y),j.get('modelVersion',m)

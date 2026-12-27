@@ -37,7 +37,7 @@ Neye bak: yırtılan ya da esneyen deri, başka uzva yapışan parça, ters bük
 Önceki turlardan açık kusurlar (tekrar oynat; düzeldiyse aynı model ve hareketle durum=duzeldi yaz): {json.dumps(acik,ensure_ascii=False)}
 MODELLER (tür: adlar, bir bölümü):
 {liste}"""
-C=[{'role':'user','parts':[{'text':ilk}]}];B=[];GUN=[];gid=0;kl=simdi('%Y%m%d-%H%M');os.makedirs(f'{W}/canli/{kl}',exist_ok=True);mod=['gemini-4-hydrogen','gemini-4-helium','gemini-3.8-flash','gemini-3.7-flash','gemini-3.6-flash'];kul='';bak=[0,0]
+C=[{'role':'user','parts':[{'text':ilk}]}];B=[];GUN=[];gid=0;kl=simdi('%Y%m%d-%H%M');os.makedirs(f'{W}/canli/{kl}',exist_ok=True);mod=['gemini-4-hydrogen'];kul='';bak=[0,0]
 def sor():
     global kul
     for d in range(14):

@@ -1,5 +1,6 @@
 # Gemini denetçisi: görev metni + değişen kod + GitHub'ın kendi ürettiği test sonuçları ve görüntüler -> rapor
 import os,sys,json,base64,subprocess,time,urllib.request,urllib.error,glob,io,re,datetime
+DENETCI='gemini-4-hydrogen' # tek ve sabit denetçi: model değişince ölçü de değişiyordu
 from PIL import Image,ImageDraw
 K=os.environ['GEMINI_API_KEY'];C=sys.argv[1];CIK=sys.argv[2];U='https://generativelanguage.googleapis.com/v1beta/models/'
 G=open('GOREV.md').read();taban=(re.search(r'^Taban:\s*(\w+)',G,re.M) or [0,'HEAD~1'])[1];sha=subprocess.check_output(['git','rev-parse','--short','HEAD'],text=True).strip()
@@ -31,7 +32,7 @@ govde={'contents':[{'role':'user','parts':P}],'generationConfig':{'responseMimeT
 R=None;gun=[]
 for tur in range(12):
     # hafif modeller kusur kaçırıyor: önce güçlü ikisi birkaç kez denenir
-    for m in ['gemini-4-hydrogen','gemini-4-helium']+(['gemini-3.8-flash','gemini-3.7-flash','gemini-3.6-flash'] if tur>4 else []):
+    for m in [DENETCI]:
         try:
             q=urllib.request.Request(U+m+':generateContent',json.dumps(govde).encode(),{'x-goog-api-key':K,'content-type':'application/json'});j=json.load(urllib.request.urlopen(q,timeout=600));t=''.join(p.get('text','') for p in j['candidates'][0]['content']['parts'] if not p.get('thought'));R=json.loads(t);R['model']=j.get('modelVersion',m);R['jeton']=j.get('usageMetadata',{}).get('promptTokenCount');break
         except urllib.error.HTTPError as e:msg=e.read().decode(errors='ignore');h=f'{m} {e.code} '+' '.join(sorted(set(re.findall(r'"(?:quotaId|quotaValue|retryDelay)": *"([^"]*)"',msg))))+' '+re.sub(r'\s+',' ',msg)[:120]

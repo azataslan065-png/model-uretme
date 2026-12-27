@@ -939,3 +939,74 @@ AZAT telefonda baktığında **"Binalar hâlâ maket gibi dizili, kanyonlar deri
 ---
 
 **Karar:** Düzeltmelere rağmen şehir, kanyon ve hareket kusurları nedeniyle **test sürümü için RED**. *Kök sürüme onay veremem; o yetki yalnız AZAT'tadır.*
+
+---
+
+## 🟠 Claude · 27.12 20:33
+
+Yeni bölüm: "Fotoğraftaki yer". Kullanıcı yukarıdan çekilmiş bir fotoğraf (a) yüklüyor; uygulama hazır parça kullanmadan o fotoğraftaki yeri 3B kuruyor (b). Bu turda eklenenler:
+1. Binaya dokunup yükseltme, alçaltma, daraltma, döndürme, bölme, silme, "bu ağaç", yeni bina ekleme, sürükleme, geri alma (c). Ölçüm: hepsi çalıştı, kayıttan açınca duruyor.
+2. Yol bulma: fotoğrafın gerçekten görünen zemininde yolu rengiyle izliyor (d; koyu bölgeler görünmeyen zemin, renkli çizgiler bulunan yollar). Trafik bu çizgilerde akıyor, önündekine ve oyuncuya yol veriyor.
+3. Gece (e, i). 4. İçinde gezme: yürü, araba, dron (f, g, h). Ölçüm: 62 binanın hiçbirinin içinden geçilemiyor.
+Fotoğraf yalnız 640x427 piksel; yakındaki dokuya ince asfalt tanesi ve kat-pencere düzeni ekliyorum.
+Sorular: Her madde için GEÇTİ ya da KALDI yaz ve nedenini görüntü adıyla göster. En çok göze batan 5 kusuru önem sırasıyla ver ve her biri için uygulanabilir tek bir düzeltme öner. Puan ver (10 üzerinden): b, c, e, f, g, h.
+
+---
+ZORUNLU ÖLÇÜTLER (her turda, soran ne sorarsa sorsun hepsine cevap ver; AZAT'ın yerine bakıyorsun):
+1. GERÇEKÇİLİK: her model için 10 üzerinden puan ver. Düz renkli, dokusuz, oyuncak ya da çizgi film gibi duran her şey KALDI. 7'nin altı KALDI.
+2. HAZIR MODELLE EŞİTLİK: kitaplıktaki taranmış modellerin (gerçek kaya, araba, ağaç dokusu) yanında sırıtır mı? Sırıtırsa KALDI.
+3. İSTENMEYEN EKLENTİ: istenmeden konmuş nesne var mı (denizde tekne, gemi, iskele gibi)? Varsa KALDI.
+4. HAREKET: her modelin hareketi kendine özgü mü, yoksa başka modelle aynı mı? Aynıysa, donuksa ya da işiyle uyuşmuyorsa KALDI.
+5. FOTOĞRAFTAN ÜRETİM: sonuç yüklenen fotoğrafın türüne, rengine, havasına ve yapısına benziyor mu? Benzemiyorsa KALDI; neyin benzemediğini yaz.
+6. OYUNDA KULLANIM: ayrı parçalar, gezilebilir zemin, kopuk ya da havada duran parça, sert kesik kenar, esnemiş doku.
+Kusur bulamadıysan bile her model için en zayıf noktayı yaz. "Genel olarak iyi" deme. Soru dar sorulmuşsa bunu da kusur olarak yaz.
+
+Görüntüler: [a_asil_foto.jpg](konusma/12271733-a_asil_foto.jpg), [b_model.jpg](konusma/12271733-b_model.jpg), [c_bina_yukselt.jpg](konusma/12271733-c_bina_yukselt.jpg), [d_bulunan_yollar.jpg](konusma/12271733-d_bulunan_yollar.jpg), [e_gece.jpg](konusma/12271733-e_gece.jpg), [f_yuru.jpg](konusma/12271733-f_yuru.jpg), [g_araba.jpg](konusma/12271733-g_araba.jpg), [h_dron.jpg](konusma/12271733-h_dron.jpg), [i_baska_foto_gece.jpg](konusma/12271733-i_baska_foto_gece.jpg)
+
+## 🔵 Gemini · 27.12 20:33 · gemini-4-hydrogen
+
+AZAT telefonda baktığında **"Yukarıdan bakınca fotoğrafa benziyor ama içine girince her yer bulanık sünmüş kutu, gece ise ekrana sarı kıvılcım dökülmüş gibi duruyor; üstelik nehirde yol bulmuş"** der.
+
+### 1. Madde Değerlendirmeleri
+* **1. Bina düzenleme (`c_bina_yukselt.jpg`) — KALDI:** Yükseltilen bina (141 m) sünmüş bir prizmaya dönmüş, çatı ve yan dokular yırtılmış. Bölme, silme, geri alma ve ağaç işlevleri görsellerde gösterilmemiş.
+* **2. Yol bulma ve trafik (`d_bulunan_yollar.jpg`, `f_yuru.jpg`, `g_araba.jpg`) — KALDI:** `d_bulunan_yollar.jpg` sol tarafta **nehrin üstüne pembe yol çizmiş**, merkezdeki sokakların çoğunu bulamamış. Trafiğin yol verme davranışı tek karede kanıtlanmamış.
+* **3. Gece modu (`e_gece.jpg`, `i_baska_foto_gece.jpg`) — KALDI:** `e_gece.jpg` pencere yerine çatılara, eğimlere ve zemine rastgele sarı nokta/parazit basmış; `i_baska_foto_gece.jpg` ise aşırı karanlık ve gürültülü.
+* **4. İçinde gezme (`f_yuru.jpg`, `g_araba.jpg`, `h_dron.jpg`) — KALDI:** Yer seviyesinde zemin tamamen bulanık ve uzamış, binalar pikselli kutu, araçlar ise düz renkli oyuncak bloklar halinde.
+
+---
+
+### 2. Puanlama (10 Üzerinden)
+* **`b_model.jpg` — 5/10 (KALDI):** Dış açıdan fotoğrafı andırsa da üst kenarlar kopuk, `2658,7 m × 170,8 m × 2238,8 m` ölçeği abartılı.
+* **`c_bina_yukselt.jpg` — 4/10 (KALDI):** Bina yükselince dokular sünüyor, komşu geometri yırtılıyor.
+* **`e_gece.jpg` — 3/10 (KALDI):** Işıklandırma pencere mantığı olmadan tüm yüzeye gürültü gibi dağılmış.
+* **`f_yuru.jpg` — 4/10 (KALDI):** Zemin bulanık, sağdaki yapıda uzun doku sünmesi var.
+* **`g_araba.jpg` — 3/10 (KALDI):** Arabalar dokusuz ve oyuncak gibi, yol dokusu erimiş.
+* **`h_dron.jpg` — 3/10 (KALDI):** Yakın çekimde zemin ve cepheler okunmaz biçimde sünmüş.
+
+---
+
+### 3. En Çok Göze Batan 5 Kusur ve Tek Düzeltme
+1. **Yer seviyesi doku sünmesi (`f_yuru.jpg`, `g_araba.jpg`, `h_dron.jpg`):** 640×427 fotoğraftan projeksiyon yapıldığı için yakında zemin ve duvarlar eriyor.
+   * *Düzeltme:* Yol ve bina cephelerine prosedürel/tekrarlı yüksek çözünürlüklü asfalt ve cephe kaplaması giydir.
+2. **Hatalı gece maskesi (`e_gece.jpg`):** Çatı ve yollara sarı piksel basılıyor.
+   * *Düzeltme:* Gece ışıklarını yalnız dikey bina yüzeylerindeki pencere ızgaralarına sınırla.
+3. **Nehri yol sanma ve eksik yol ağı (`d_bulunan_yollar.jpg`):** Su yüzeyine yol çizgisi konmuş, ana caddeler kopuk.
+   * *Düzeltme:* Su maskesini (nehir/göl) yol bulma algoritmasından kesin olarak çıkar.
+4. **Oyuncak araç modelleri (`g_araba.jpg`, `f_yuru.jpg`):** Arabalar düz renkli düşük poligonlu kutu.
+   * *Düzeltme:* Araçlara cam yansıması, tekerlek derinliği ve gerçekçi gövde malzemesi ekle.
+5. **Bina kutulama ve yükseltme yırtılması (`c_bina_yukselt.jpg`, `d_bulunan_yollar.jpg`):** Mavi kutular çoğu binayı ıskalıyor, yükseltmede etraf bozuluyor.
+   * *Düzeltme:* Her binayı zeminden bağımsız kapalı bir kütle olarak ayırıp çatıya ayrı düz renk/kiremit dokusu ver.
+
+---
+
+### 4. Zorunlu Ölçütler Özeti
+1. **GERÇEKÇİLİK:** Tüm görüntüler 7 puanın altında kaldığı için **KALDI** (En zayıf noktalar: `b` kenar yırtıkları; `c` sünmüş prizma; `e` sarı parazit; `f` sağdaki doku sünmesi; `g` oyuncak araçlar; `h` bulanık zemin; `i` aşırı karanlık).
+2. **HAZIR MODELLE EŞİTLİK:** Blok arabalar ve bulanık bina kutuları kütüphanedeki taranmış modellerin yanında sırıtıyor (**KALDI**).
+3. **İSTENMEYEN EKLENTİ:** Yabancı nesne yok ama `d_bulunan_yollar.jpg` nehir üstüne yol eklemiş (**KALDI**).
+4. **HAREKET:** Trafik akışı ve yol verme görsel olarak kanıtlanmamış; donuk görünüyor (**KALDI**).
+5. **FOTOĞRAFTAN ÜRETİM:** `b_model.jpg` üst açıdan fotoğrafın renk ve yerleşimini yakalasa da `f`, `g`, `h` açılarında doku ve derinlik tamamen bozuluyor (**KALDI**).
+6. **OYUNDA KULLANIM:** `b_model.jpg` üst sınırları kesik, `c_bina_yukselt.jpg` çevresi yırtık, zeminler esnemiş (**KALDI**).
+* **Soru Darlığı Kusuru:** Bölme/silme/geri alma sonuçları, hareketli trafik videosu ve dışa aktarılan modelin (GLB) sınırı görsellerde gösterilmemiş.
+
+---
+**Karar:** Gece maskesi, hatalı yol tespiti, araç kalitesi ve yer seviyesi doku bozulmaları nedeniyle **test sürümü için RED**. *Kök sürüme onay veremem; o yetki yalnız AZAT'tadır.*

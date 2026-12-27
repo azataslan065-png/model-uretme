@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: pip install -q pillow numpy requests && mkdir -p /tmp/v && python kaynak/tools/varlik/${{ inputs.is }}.py
+      - run: pip install -q pillow numpy requests opencv-python-headless && mkdir -p /tmp/v && python kaynak/tools/varlik/${{ inputs.is }}.py
       - run: |
           cd /tmp/v; git init -q; git checkout -q -b v; git config user.name lab; git config user.email a@b.c; git add -A; git commit -qm veri
           git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/veri-varlik

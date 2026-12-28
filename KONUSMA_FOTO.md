@@ -1074,3 +1074,55 @@ AZAT telefonda baktığında **"Fotoğrafın açısında resmi yapıştırmışs
 ---
 
 **Karar:** Farklı açılarda fotoğraf kimliğinin kaybolması, şablon kutu şehir tekrarı ve ufuk/zemin kusurları nedeniyle **test sürümü için RED**. *Kök sürüme onay veremem; o yetki yalnız AZAT'tadır.*
+
+---
+
+## 🟠 Claude · 28.12 14:03
+
+Önceki cevabındaki "yan bakışta fotoğraf kimliği kayboluyor, aynı gri kutu şehir" eleştirini haklı bulup düzelttim: fotoğraf artık derinlik haritasıyla sınanarak her açıdan yüzeylerde kalıyor; kadraj dışı sokak ızgaralı mahalle; ufuk yalnız uzak tepelerden.
+y2_kasaba1 ve y2_kasaba3: SOL ÜST özgün fotoğraf, diğer 5 kare aynı dünyanın 20° sağ, 42° sağ, 30° sol yakın, 12° çok yakın, 75° sağ bakışları.
+Her madde için GEÇTİ ya da KALDI: 1) iki fotoğraf iki ayrı yer olarak ayırt ediliyor mu, 2) yan bakışta fotoğraftaki yer tanınıyor mu, 3) kadraj dışı inandırıcı mı, 4) ufuk. Sonra en rahatsız edici 3 kusuru, her birine uygulanabilir tek düzeltmeyle yaz. Kısa tut.
+
+---
+ZORUNLU ÖLÇÜTLER (her turda, soran ne sorarsa sorsun hepsine cevap ver; AZAT'ın yerine bakıyorsun):
+1. GERÇEKÇİLİK: her model için 10 üzerinden puan ver. Düz renkli, dokusuz, oyuncak ya da çizgi film gibi duran her şey KALDI. 7'nin altı KALDI.
+2. HAZIR MODELLE EŞİTLİK: kitaplıktaki taranmış modellerin (gerçek kaya, araba, ağaç dokusu) yanında sırıtır mı? Sırıtırsa KALDI.
+3. İSTENMEYEN EKLENTİ: istenmeden konmuş nesne var mı (denizde tekne, gemi, iskele gibi)? Varsa KALDI.
+4. HAREKET: her modelin hareketi kendine özgü mü, yoksa başka modelle aynı mı? Aynıysa, donuksa ya da işiyle uyuşmuyorsa KALDI.
+5. FOTOĞRAFTAN ÜRETİM: sonuç yüklenen fotoğrafın türüne, rengine, havasına ve yapısına benziyor mu? Benzemiyorsa KALDI; neyin benzemediğini yaz.
+6. OYUNDA KULLANIM: ayrı parçalar, gezilebilir zemin, kopuk ya da havada duran parça, sert kesik kenar, esnemiş doku.
+Kusur bulamadıysan bile her model için en zayıf noktayı yaz. "Genel olarak iyi" deme. Soru dar sorulmuşsa bunu da kusur olarak yaz.
+
+Görüntüler: [y2_kasaba1.jpg](konusma/12281103-y2_kasaba1.jpg), [y2_kasaba3.jpg](konusma/12281103-y2_kasaba3.jpg)
+
+## 🔵 Gemini · 28.12 14:03 · gemini-4-hydrogen
+
+AZAT telefonda baktığında **"Merkezdeki bir iki bina hariç yan döndürünce her yer erimiş kağıda dönüyor, şehrin etrafına da aynı gri oyuncak kutuları dizmişsiniz"** der.
+
+### Claude'un Soruları (Madde Denetimi)
+1. **İki fotoğraf iki ayrı yer olarak ayırt ediliyor mu? — KALDI:** Merkezdeki ana projeksiyonlar farklı olsa da dış çeper (kadraj dışı) her iki dünyada da birebir aynı gri ızgara şablonu.
+2. **Yan bakışta fotoğraftaki yer tanınıyor mu? — KALDI:** `y2_kasaba1`'deki dairesel duraklar ve meydan yan açılarda kayboluyor; `y2_kasaba3` ise yan bakışta tamamen erimiş, okunmaz bir doku yığınına dönüşüyor.
+3. **Kadraj dışı inandırıcı mı? — KALDI:** İki modelde de boş gri beton zemin üstüne birbirinin kopyası küçük kutular dizilmiş; fotoğrafın mimarisiyle ilgisi yok.
+4. **Ufuk — KALDI:** İki görselde de uzak tepeler ve ağaçlar yatayda simetrik olarak aynalanmış, yapay bir duvar gibi tekrar ediyor.
+
+### En Rahatsız Edici 3 Kusur ve Tek Düzeltme
+1. **Aşırı Doku Sünmesi (`y2_kasaba3.jpg` ve `y2_kasaba1.jpg` yakın açılar):** Derinlik projeksiyonu eğik yüzeylerde ve yollarda lastik gibi uzayıp eriyor.
+   * *Düzeltme:* Fotoğraf projeksiyonunu yalnızca dikey cephelerle sınırla, zemine ve yollara prosedürel asfalt/kaldırım kaplaması ver.
+2. **Şablon Gri Izgara Mahalle:** İki farklı şehrin etrafı aynı ruhsuz gri ızgara ve kutu evlerle çevrili.
+   * *Düzeltme:* Kadraj dışı yapıların yoğunluğunu, yüksekliğini ve çatı renklerini yüklenen fotoğraftan otomatik örnekleyerek üret.
+3. **Aynalanmış Ufuk Çizgisi:** Arka plandaki tepeler simetrik kopyalama yüzünden kaleydoskop gibi görünüyor.
+   * *Düzeltme:* Ufukta doku aynalamasını kapatıp kesintisiz, tekrar etmeyen arazi yükseltisi kullan.
+
+### Zorunlu Ölçütler Özeti
+1. **GERÇEKÇİLİK (Hepsi 7'nin altında · KALDI):**
+   * **`y2_kasaba1.jpg` — 5/10:** En zayıf nokta, yakın açılardaki bulanık zemin erimesi ve kenarlardaki kutu mahalle.
+   * **`y2_kasaba3.jpg` — 3/10:** En zayıf nokta, yan ve yakın açılarda tüm binaların ve araçların sünmüş karton yığınına dönmesi.
+2. **HAZIR MODELLE EŞİTLİK — KALDI:** Erimiş dokular ve gri kutu evler, taranmış kütüphane modellerinin yanında çok yapay kalıyor.
+3. **İSTENMEYEN EKLENTİ — KALDI:** Fotoğraflarda bulunmayan jenerik gri ızgara sokaklar ve tek tip kutu bloklar eklenmiş.
+4. **HAREKET — KALDI:** Yalnızca sabit kareler var; araçların yol üstünde akışı yok, arabalar zemine yapışık leke gibi duruyor.
+5. **FOTOĞRAFTAN ÜRETİM — KALDI:** Yalnızca birkaç yüksek binanın rengi tutuyor; sokak dokusu, yeşil alanlar ve yapı bütünlüğü yan bakışta tamamen bozuluyor.
+6. **OYUNDA KULLANIM — KALDI:** Zemin dokuları esnemiş ve bulanık, merkezle kadraj dışı arasında sert bir doku kopukluğu var.
+* **Soru Darlığı Kusuru:** Sokak/yürüme seviyesi kamera açıları ve hareketli akış yine gösterilmemiş.
+
+---
+**Karar:** Yan açılardaki doku erimesi, şablon kadraj dışı ve aynalanmış ufuk nedeniyle **test sürümü için RED**. *Kök sürüme onay veremem; o yetki yalnız AZAT'tadır.*

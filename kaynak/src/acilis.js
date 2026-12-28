@@ -19,10 +19,9 @@ function menu(a){const m=E.querySelector('.kpm'),b=E.querySelector('.kpb');if(a&
   +A.satir.sec('grafik','Grafik kalitesi',{oto:'Otomatik',dusuk:'Hızlı',orta:'Dengeli',yuksek:'Yüksek'})
   +A.satir.ac('titre','Titreşim')
   +A.satir.dug('izle','Videoyu yeniden izle')
-  +A.satir.dug('tum','Bütün ayarlar','Uygulamayı açar ve ayarlar ekranına gider','›')
   +`</div><p>Sürüm ${window.MODEL_SURUM||''}</p>`;
  A.bagla(m,{},k=>{if(k==='tema')temaUy()});
- m.querySelectorAll('[data-is]').forEach(x=>x.onclick=()=>{const i=x.dataset.is;if(i==='kapat')menu(0);else if(i==='tum'){if(!hazir)return;menu(0);basla('ayar')}else{menu(0);yeniden()}});m.querySelector('button').focus({preventScroll:true})}
+ m.querySelectorAll('[data-is]').forEach(x=>x.onclick=()=>{const i=x.dataset.is;if(i==='kapat')menu(0);else{menu(0);yeniden()}});m.querySelector('button').focus({preventScroll:true})}
 function yeniden(){const v=document.createElement('video');v.playsInline=true;v.className='tek';v.innerHTML='<source src="acilis.mp4" type="video/mp4"><source src="acilis.webm" type="video/webm">';v.muted=!A.al('vses');const b=()=>{v.classList.add('son');setTimeout(()=>v.remove(),450)};v.onended=b;v.onclick=e=>{e.stopPropagation();b()};v.lastElementChild.onerror=b;E.append(v);v.play()?.catch(b)}
 E.addEventListener('click',e=>{if(e.target.closest('.kpm'))return;if(e.target.closest('.kpb')){menu(!E.classList.contains('mac'));return}if(E.classList.contains('mac')){menu(0);return}
  if(as==='video'){/*dokunma videoyu geçmez; sessiz başladıysa sesini açar*/if(V.muted&&A.al('vses'))V.muted=false}else basla()});

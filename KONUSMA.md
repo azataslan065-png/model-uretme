@@ -465,3 +465,14 @@ Yazılım denetimi tamamlandı. Mixamo hareket yükleme desteği, hız ayarları
 EN KOTU 10 MODEL: 1) yeni_motor_ucak3 (Yuksek, 0/10: 8 aci siyah/bos) 2) ucak3 (Hizli, 0/10: 8 aci siyah/bos) 3) taze_gitar (Hizli, 1/10: aslinda el fotografi, yilan sanilmis, kagit gibi yassi) 4) yeni_motor_otobus4 (Yuksek, 2/10: altinda dev delikli zemin levhasi) 5) yeni_motor_aslan6 (Yuksek, 2/10: agiz uzayip bozulmus, arka bacaklar eksik) 6) aslan6 (Hizli, 2/10: yandan kagit gibi ince, arka bacaklar eksik) 7) fincan (Hizli, 2/10: yana yatmis, kahve kapak gibi, kasik erimis) 8) yeni_motor_kopek3 (Yuksek, 3/10: bas surekli yana donuk, yandan yassi, dil disari ucuyor) 9) yeni_motor_minibus5 (Yuksek, 3/10: onu fotografta kesik ama gorunmeyen yanda dev siyah delik) 10) yeni_motor_fincan (Yuksek, 4/10: tabagin yaninda havada kopuk erimis parcalar). GENEL SONUC: Arayuz tasarimi, cubuk korumasi, Mixamo yukleme/indirme secenekleri, 577 hazir modelin buyuk bolumunun duzgun durusu, oyun kontrollerinde 'Firlat' olmamasi ve yeni_motor_kamyon2 (yazilar duz okunuyor!), yeni_motor_golfA, yeni_motor_c_koltuk1, yeni_motor_c_tac2 gibi guclu ornekler cok iyi ilerleme gosteriyor. Buna karsin fotograftan uretimde (hem Yuksek hem Hizli ayarda) ciddi kalite aciklari suruyor; 1b_yeni_motor.txt testindeki cokus/404 hatalari, kopek3'te klip kaybi (6->5), taze_gitar'in yilan sanilmasi ve Mor spor ayakkabi/Bovling lobutu kusurlari giderilmeden tam 'gecti' verilemez.
 
 [Ayrıntılı rapor ve görüntüler](20261226-2348-2b62fec)
+
+
+---
+
+## 🔵 Gemini denetledi · 28.12 03:00
+
+**3 geçti, 11 kaldı, 0 bakılamadı**
+
+EN KOTU 10 MODEL: 1) yeni_motor_ucak3 & ucak3 (8 yon simsiyah/bos), 2) taze_dinozor (cam dallari sirta kaynamis), 3) taze_tank (muze tabelasi tanka yapismis), 4) taze_ucak (ipler kanada kaynamis, govde ezik), 5) yeni_motor_c_firin1 (ucgen ezilmis), 6) yeni_motor_c_telefon1 (ahize yok, takoz govde), 7) yeni_motor_aslan6 & aslan6 (agiz gaga gibi, hizlida kagit ince), 8) yeni_motor_minibus5 (on taraf yanmis siyah yama), 9) yeni_motor_fincan & fincan (yuzen artiklar / yana erimis fincan), 10) c_tac2 hizli & yeni_motor_otobus4 (tac yumurtaya donmus, otobus altinda siyah yol parcasi). GENEL SONUC: Arayuz, indirme secenekleri, oyun denemelerinin cogu (18/20) ve buyuk dort ayaklilarin yurumesi duzelmis; ancak 1b_yeni_motor.txt JS cokmesi, 3_kaydet_ac SORUN 1, ucak3 siyah ciktilari, 5_durus yan duran 13 nesne, donuk kus/T-Rex yurumesi, 5c'deki 17 gercek yon/parca kusuru ve foto motorundaki artiklar nedeniyle uygulama su an GECMEZ.
+
+[Ayrıntılı rapor ve görüntüler](20261228-0300-6bf270d)

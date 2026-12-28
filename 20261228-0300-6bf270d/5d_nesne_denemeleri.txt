@@ -1,0 +1,21 @@
+#{"hazir":1,"n":577}
+#{"model":"Futbol topu","tur":"esya","oyun":1,"cik":"/tmp/dn_0.jpg","sayfa_hatasi":[]}
+#{"model":"Altın kabzalı kılıç","tur":"esya","oyun":1,"cik":"/tmp/dn_1.jpg","sayfa_hatasi":[]}
+#{"model":"Kupa bardak","tur":"esya","oyun":1,"cik":"/tmp/dn_2.jpg","sayfa_hatasi":[]}
+#{"model":"Gaz lambası","tur":"esya","oyun":1,"cik":"/tmp/dn_3.jpg","sayfa_hatasi":[]}
+#{"model":"Klasik gitar","tur":"esya","oyun":1,"cik":"/tmp/dn_4.jpg","sayfa_hatasi":[]}
+#{"model":"Koltuk","tur":"esya","oyun":1,"cik":"/tmp/dn_5.jpg","sayfa_hatasi":[]}
+#{"model":"Kovboy şapkası","tur":"esya","oyun":1,"cik":"/tmp/dn_6.jpg","sayfa_hatasi":[]}
+#{"model":"Mor spor ayakkabı","tur":"esya","oyun":1,"cik":"/tmp/dn_7.jpg","sayfa_hatasi":[]}
+#{"model":"El arabası","tur":"esya","oyun":1,"cik":"/tmp/dn_8.jpg","sayfa_hatasi":[]}
+#{"model":"Dürbün","tur":"esya","oyun":1,"cik":"/tmp/dn_9.jpg","sayfa_hatasi":[]}
+#{"model":"Yangın söndürücü","tur":"esya","oyun":1,"cik":"/tmp/dn_10.jpg","sayfa_hatasi":[]}
+#{"model":"Hamburger","tur":"yemek","oyun":1,"cik":"/tmp/dn_11.jpg","sayfa_hatasi":[]}
+#{"model":"Aloe vera","tur":"bitki","oyun":1,"cik":"/tmp/dn_12.jpg","sayfa_hatasi":[]}
+#{"model":"Eski ahşap ev","tur":"yapi","oyun":1,"cik":"/tmp/dn_13.jpg","sayfa_hatasi":[]}
+#{"model":"Satranç takımı","tur":"esya","oyun":1,"cik":"/tmp/dn_14.jpg","sayfa_hatasi":[]}
+#{"model":"Dart tahtası","tur":"esya","oyun":1,"cik":"/tmp/dn_15.jpg","sayfa_hatasi":[]}
+#{"model":"Karpuz zar","tur":"esya","oyun":1,"cik":"/tmp/dn_16.jpg","sayfa_hatasi":[]}
+#{"model":"Çalar saat","tur":"esya","oyun":1,"cik":"/tmp/dn_17.jpg","sayfa_hatasi":[]}
+#{"model":"Eski televizyon","tur":"esya","oyun":1,"cik":"/tmp/dn_18.jpg","sayfa_hatasi":[]}
+#{"model":"Bovling topu","tur":"esya","oyun":1,"cik":"/tmp/dn_19.jpg","sayfa_hatasi":[]}

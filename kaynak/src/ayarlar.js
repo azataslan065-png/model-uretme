@@ -34,8 +34,6 @@ export function kur({FMT,surum,depo,yap,lisans}){
    S.liste('disa','Varsayılan biçim',Object.fromEntries(Object.entries(FMT).map(([k,[a]])=>[k,a])),'Aktar bölümü bu biçimle açılır')
    +S.sec('dfps','Hareketlerin kare hızı',{0:'Asıl',24:'24',30:'30',60:'60'})
    +S.ac('dskin','Hareketle birlikte model de insin','Kapalıysa yalnız iskelet ve hareket iner')],
-  ['acilis','Açılış ekranı',()=>A.al('vses')?'Video sesli':'Video sessiz','<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M10 9.500l5 2.500-5 2.500z"/>',()=>
-   S.ac('vses','Video sesi','Tarayıcı ilk dokunuştan önce sese izin vermeyebilir; uygulamada çalar')],
   ['depo','Depolama ve yedek',()=>'','<path d="M4 7c0-1.700 3.600-3 8-3s8 1.300 8 3-3.600 3-8 3-8-1.300-8-3zM4 7v10c0 1.700 3.600 3 8 3s8-1.300 8-3V7M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/>',()=>
    S.bilgi('Kayıtlı model','…','ayn')+S.bilgi('Kullanılan alan','…','aya')
    +S.dug('yedek','Yedek al','Bütün modellerin ve ayarların tek dosyada iner')

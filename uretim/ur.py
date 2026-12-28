@@ -368,7 +368,7 @@ def bitir(ad,klasor,sinir,cam=(),gor=((35,12),(215,14)),kok=True,gorboy=560 if T
         for o in ob:
             if not o.parent:o.parent=e
     if disa: bpy.ops.object.select_all(action='DESELECT');[o.select_set(True) for o in bpy.context.scene.objects];bpy.ops.export_scene.gltf(filepath=y,export_format='GLB',use_selection=True,export_apply=True,export_yup=True,export_animations=False,export_image_format='AUTO',export_tangents=False,export_cameras=False,export_lights=False)
-    print(f'{ad}: {n} üçgen / {sinir} {"TAMAM" if n<=sinir else "AŞTI"} | boyut x{b[0]-a[0]:.3f} y{b[1]-a[1]:.3f} z{b[2]-a[2]:.3f} taban {a[2]:.4f} | {os.path.getsize(y)/1e6:.1f} MB | {sorted(o.name for o in ob)[:14]}')
+    print(f'{ad}: {n} üçgen / {sinir} {"TAMAM" if n<=sinir else "AŞTI"} | boyut x{b[0]-a[0]:.3f} y{b[1]-a[1]:.3f} z{b[2]-a[2]:.3f} taban {a[2]:.4f} | {(os.path.getsize(y) if os.path.exists(y) else 0)/1e6:.1f} MB | {sorted(o.name for o in ob)[:14]}')
     dunya(guc);studyo();os.makedirs(OUT+'onizleme',exist_ok=True);D=[]
     for i,g in enumerate(gor): kamera(g[:2],g[2] if len(g)>2 else 28,ob);f=f'{OUT}onizleme/{ad}_{i}.jpg';ciz(f,gorboy,gorboy,12 if T_ else 28);D.append(cv2.imread(f))
     for i,(g,h,r) in enumerate(yakin): kamera(g,24,ob,hedef=h,boy=r);f=f'{OUT}onizleme/{ad}_y{i}.jpg';ciz(f,gorboy,gorboy,12 if T_ else 28);D.append(cv2.imread(f))

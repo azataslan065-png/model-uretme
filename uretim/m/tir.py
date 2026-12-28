@@ -41,7 +41,7 @@ L.append(kut((.022,.02,z1-z0-.1),(0,b1+.004,(z0+z1)/2),'siyah',0));L.append(sil(
 for y in(3.85,5.18,6.51): L+=[sil(.075,1.9,(0,y,R),'sasi',10,'x')]+[kut((.09,.9,.09),(q*.5,y-.1,R+.18),'sasi',.01) for q in(-1,1)]
 for y in np.arange(b0+.6,b1,1.9): L.append(kut((2.4,.07,.11),(0,y,z0-.05),'sasi',0))
 L.append(kut((.9,.36,.40),(0,-.6,.90),'sasi',.02));L.append(sil(.05,.12,(0,yB+.05,1.10),'sasi',10));L.append(sil(.32,1.0,(-.72,1.3,.82),'sari' if 0 else 'alum',14,'y',pah=.03))
-dr=birles(L,'dorse');pisir('tir','dorse',[dr],2048,.006)
+from arac import ayir;ayir(L);dr=birles(L,'dorse');pisir('tir','dorse',[dr],2048,.006)
 tekerler('tir',{'teker_on_sol':(1.06,yA),'teker_on_sag':(-1.06,yA)},R,.29,.30,'kamyon');tekerler('tir_a',{'teker_arka_sol':(1.06,yB,1),'teker_arka_sag':(-1.06,yB,1)},R,.27,.30,'kamyon_arka')
 DT=tekerler('tir_d',{f'dorse_teker{i+1}_{n}':(q*1.07,y) for i,y in enumerate((3.85,5.18,6.51)) for q,n in((1,'sol'),(-1,'sag'))},R,.36,.30,'kamyon',n=20,bij=False)
 pv=(0,yB+.05,1.12);tut(dr,pv)

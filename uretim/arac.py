@@ -131,6 +131,13 @@ def dil(o,L):
             p=[0,0,0];p[k]=lo[k]+(hi[k]-lo[k])*i/(m+1);r=bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=p,plane_no=nr,dist=1e-5);e=[x for x in r['geom_cut'] if isinstance(x,bmesh.types.BMEdge)]
             if e: bmesh.ops.split_edges(bm,edges=e)
         bm.to_mesh(o.data);bm.free()
+def ayir(L):
+    """çakışan yüzeyleri (z-savaşı, kararan pişirme) önlemek için her parçayı mikron farkla şişir"""
+    for i,o in enumerate(_d(L)):
+        n=len(o.data.vertices)
+        if not n: continue
+        c=np.zeros(n*3,np.float32);o.data.vertices.foreach_get('co',c);c=c.reshape(-1,3);lo,hi=c.min(0),c.max(0);m=(lo+hi)/2;s_=hi-lo;b=((i*7)%13+1)*AYIR/13*min(1,max(s_)*4);k=np.where(s_>1e-5,(s_+2*b)/np.maximum(s_,1e-5),1);k=np.where(s_<.004,1,k);o.data.vertices.foreach_set('co',((c-m)*k+m).ravel().astype(np.float32));o.data.update()
+AYIR=.0016
 class Tasit:
     """gövde + ayrı kapı/cam/teker düzeneği"""
     def __init__(s,ad,G,mat='govde_b',cam_in=.010):
@@ -158,6 +165,7 @@ class Tasit:
             if drl: s.D.append(boru([(q*a,b,c_) for a,b,c_ in drl],.011,'fark',6))
     def bitir(s,sinir,grup=1,dilim=0,atlas=2048,cam=((.10,.12,.12),.42,.04),pahr=.006,klasor='yalikent',**k):
         if s.cam: _sil(s.cam)
+        ayir(s.D)
         if dilim: [dil(o,dilim) for o in _d(s.D)]
         if grup>1:
             L=sorted(_d(s.D),key=lambda o:-alan(o));Z=[[] for _ in range(grup)];t=[0.]*grup
@@ -247,4 +255,4 @@ def zlf(S,mat,n=16,aci=60,x=0.,**k):
     return loft(K,mat,aci=aci,**k)
 def ek_pisir(T,ad,L,pivot,atlas=1024):
     """ayrı hareketli parça: kendi dokusu ve dönme noktası"""
-    o=birles(L,ad);pisir(T.ad,ad,[o],atlas,.003);tut(o,pivot);return o
+    ayir(L);o=birles(L,ad);pisir(T.ad,ad,[o],atlas,.003);tut(o,pivot);return o

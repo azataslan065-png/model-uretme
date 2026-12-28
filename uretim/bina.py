@@ -30,7 +30,7 @@ def karo(ad,tur,renk,T=2.,yatay=False,boy=2048,hk=1.,fn=None,**k):
     M('_k',tur,renk,kir=0,esk=0,**k);d=MATS['_k']
     if fn: d['fn']=lambda P,N,q:fn(P,N,q,g)
     c,r,m,h=ur.boya(d,P,N,np.ones(S*S,np.float32),np.zeros(S*S,np.float32));ur.gur=e
-    h=(h*hk).reshape(S,S).astype(np.float32);px=T/S;gx=(np.roll(h,-1,1)-np.roll(h,1,1))/(2*px);gy=(np.roll(h,1,0)-np.roll(h,-1,0))/(2*px);n=np.stack([-gx,-gy,np.ones_like(gx)],-1);n/=np.linalg.norm(n,axis=-1,keepdims=True)
+    r=np.broadcast_to(r,(S*S,));m=np.broadcast_to(m,(S*S,));h=(h*hk).reshape(S,S).astype(np.float32);px=T/S;gx=(np.roll(h,-1,1)-np.roll(h,1,1))/(2*px);gy=(np.roll(h,1,0)-np.roll(h,-1,0))/(2*px);n=np.stack([-gx,-gy,np.ones_like(gx)],-1);n/=np.linalg.norm(n,axis=-1,keepdims=True)
     y='/root/fab/tmp/karo_'+ad+'_';L=cv2.GaussianBlur(h,(0,0),max(1,.02/px),borderType=cv2.BORDER_REFLECT);ao=np.clip(1-np.clip(L-h,0,1)/.02,.35,1)
     w=lambda nm,a:cv2.imwrite(y+nm+'.jpg',np.clip(a[...,::-1]*255+.5,0,255).astype(np.uint8),[1,90])
     w('b',ur.srgb(np.clip(c.reshape(S,S,3),0,1)));w('o',np.stack([ao,r.reshape(S,S),m.reshape(S,S)],-1));w('n',n*.5+.5)
@@ -144,6 +144,7 @@ class Bina(Tasit):
         if grup>1 or dilim: [dil(o,dilim) for o in _d(s.D)] if dilim else 0
         P=[]
         if s.D:
+            ayir(s.D)
             L=sorted(_d(s.D),key=lambda o:-alan(o));t=0;kk=0;Z=[[] for _ in range(grup)];top=sum(alan(o) for o in L)/grup
             for o in L:
                 Z[kk].append(o);t+=alan(o)
@@ -159,7 +160,7 @@ class Bina(Tasit):
         if P: P[0].name='ayrinti'
         return bitir(s.ad,klasor,sinir,**k)
 from ur import _d
-from arac import alan,dil
+from arac import alan,dil,ayir
 import numba as nb
 
 def silindir(B,r0,r1,z0,z1,mat,n=24,p=(0,0),nz=None,a0=0,a1=2*PI,ic=False,at=()):
@@ -173,8 +174,9 @@ def silindir(B,r0,r1,z0,z1,mat,n=24,p=(0,0),nz=None,a0=0,a1=2*PI,ic=False,at=())
             f=bm.faces.new(q);f.smooth=True
             for l,(a,b) in zip(f.loops,g): l[uv].uv=((a0+(a1-a0)*a/n)*tur/T,(z0+(z1-z0)*b/nz)/T)
     o=B._k(bm,mat);o['uvli']=1;B.K.append(o);return o
-def disk(B,r0,r1,z,mat,n=24,p=(0,0),alt=False,sek=0.):
+def disk(B,r0,r1,z,mat,n=24,p=(0,0),alt=False,sek=0.,bos=()):
     bm=bmesh.new();A=np.arange(n)/n*2*PI+sek;R=[[bm.verts.new((p[0]+math.cos(a)*r,p[1]+math.sin(a)*r,z)) for a in A] if r>0 else [bm.verts.new((p[0],p[1],z))] for r in(r0,r1)]
     for i in range(n):
+        if any(b0<=(A[i]+PI/n)%(2*PI)<=b1 for b0,b1 in bos): continue
         q=list(dict.fromkeys([R[0][i%len(R[0])],R[1][i],R[1][(i+1)%n],R[0][(i+1)%len(R[0])]]));bm.faces.new(q[::-1] if alt else q)
     B.K.append(B._k(bm,mat))

@@ -1,6 +1,6 @@
 // Ayar deposu: giriş ekranı ve uygulama aynı kaydı kullanır
 const D=(typeof DEPO!=='undefined'?DEPO:'model-uretme');
-export const VARS={video:1,vses:1,tema:'koyu',yazi:1,solak:0,sakin:0,titre:1,
+export const VARS={vses:1,tema:'koyu',yazi:1,solak:0,sakin:0,titre:1,
  grafik:'oto',golge:1,izgara:0,don:0,fps:0,fpsg:0,
  hassas:1,ters:0,hiz:1,sallan:1,saat:'oto',bulan:1,parla:1,sis:1,
  kalite:'high',fkal:'hizli',ekle:1,sonac:1,

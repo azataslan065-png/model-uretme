@@ -1,0 +1,3 @@
+c_dolap1 [["1. çekmece açılır",1.2],["2. çekmece açılır",1.2],["3. çekmece açılır",1.2],["4. çekmece açılır",1.2]] [["1. çekmece açılır",0.22,0.67,0.54,0.85],["2. çekmece açılır",-0.54,0.59,-0.23,0.87],["3. çekmece açılır",-0.15,0.59,0.15,0.87],["4. çekmece açılır",-0.53,0.26,0.52,0.52]] null
+c_dolap2 [["Kapı açılır",1.2]] [["Kapı açılır",-0.34,0.47,0.32,1.51]] null
+sayfa hatası yok

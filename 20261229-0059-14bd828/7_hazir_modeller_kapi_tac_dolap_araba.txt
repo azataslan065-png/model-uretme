@@ -1,0 +1,4 @@
+TAMAM dolap kaydet/aç: hareketler aynı Üst sol kapı açılır,Üst sağ kapı açılır,Alt sol kapı açılır,Alt sağ kapı açılır,Vitrin dönüşü,Sırayla açılıp kapanır
+TAMAM kaynak adı kalır 
+TAMAM hata yok null
+hepsi geçti

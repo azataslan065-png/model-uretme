@@ -1,116 +1,144 @@
 # Gemini denetim raporu
-28.12.2026 03:00 · sürüm `6bf270d` · gemini-4-hydrogen
+29.12.2026 00:59 · sürüm `14bd828` · gemini-4-hydrogen
 
-**3 geçti, 11 kaldı, 0 bakılamadı**
+**4 geçti, 8 kaldı, 1 bakılamadı**
 
-EN KOTU 10 MODEL: 1) yeni_motor_ucak3 & ucak3 (8 yon simsiyah/bos), 2) taze_dinozor (cam dallari sirta kaynamis), 3) taze_tank (muze tabelasi tanka yapismis), 4) taze_ucak (ipler kanada kaynamis, govde ezik), 5) yeni_motor_c_firin1 (ucgen ezilmis), 6) yeni_motor_c_telefon1 (ahize yok, takoz govde), 7) yeni_motor_aslan6 & aslan6 (agiz gaga gibi, hizlida kagit ince), 8) yeni_motor_minibus5 (on taraf yanmis siyah yama), 9) yeni_motor_fincan & fincan (yuzen artiklar / yana erimis fincan), 10) c_tac2 hizli & yeni_motor_otobus4 (tac yumurtaya donmus, otobus altinda siyah yol parcasi). GENEL SONUC: Arayuz, indirme secenekleri, oyun denemelerinin cogu (18/20) ve buyuk dort ayaklilarin yurumesi duzelmis; ancak 1b_yeni_motor.txt JS cokmesi, 3_kaydet_ac SORUN 1, ucak3 siyah ciktilari, 5_durus yan duran 13 nesne, donuk kus/T-Rex yurumesi, 5c'deki 17 gercek yon/parca kusuru ve foto motorundaki artiklar nedeniyle uygulama su an GECMEZ.
+EN KOTU 10 MODEL: 1) ucak3 ve yeni_motor_ucak3 (8 yon simsiyah/bos); 2) taze_at (8 yon simsiyah/bos, Tren sanilmis); 3) yeni_motor_aslan6 ve aslan6 (Yuksek ayarda at gibi uzayan bozuk burun, Hizli ayarda 90/270 derecede kagit gibi yassi; arka sag ayak fotografta yok); 4) taze_ayi (gogsunde dev kaya yapismis, sadece Durus/Bekleme var); 5) fincan ve yeni_motor_fincan (Yuksek ayarda yuzen kopuk seritler, Hizli ayarda fincan yamuk ve kahvesi tasmis); 6) yeni_motor_otobus4 (altinda dev gri asfalt parcasi yapismis); 7) yeni_motor_minibus5 ve minibus5 (yanda siyah yirtik, onu ezik; on kisim fotografta yok); 8) taze_caydanlik (kulube Kamyon sanilmis, yazi ikilenmis); 9) yeni_motor_c_firin1 ve c_firin1 (yanlar yamuk takoz, alt kenar erimis); 10) yeni_motor_c_telefon1 ve c_telefon1 (egik govde, cokuk ahize, simsiyah arka yuzde beyaz nokta). GENEL DURUM: Arayuz tasarimi, kaydirma korumasi, Mixamo/hareket ayarlari, indirme secenekleri (FBX/DAE/GLB/FPS/skin/T-pozu) ve 20 nesnelik oyun denemesi (6_nesne_denemesi_0..3, Firlat yok) basarili. Ancak 1b_yeni_motor testi cokmus, 3_kaydet_ac_tur_degistir_disa_aktar SORUN 1 ile kalmis, Tavuk yuruyusu donuk kalmis ve yeni_motor ile taze_ modellerde agir bozulmalar var. 5c_durus_ve_yon_olcumu.txt DOGRULAMASI (5_durus_00..09 uzerinden): Gercek yon kusuru olanlar (DOGRU): Mermer bust (27), Ozgurluk Heykeli (48), Fok heykeli (9), Kedi heykeli (-9), Arp (-90), Ofis yazicisi (-90), Cicekli tac (-81), Dokum soba (-24), Eski mikrofon (-18), Yemek masasi takimi (-90). Gercek coklu/ayri parca kusuru olanlar (DOGRU): Konserve ve sut (3 parca), Suslu hancer ve kini (2 parca), Cay takimi, Ansiklopedi takimi, Satranc takimi. Yanlis alarm olanlar (YANLIS — tek ve duz duran esya ama sag-sol asimetrik veya alt mesh sayisi 2-4): Ahşap cekic, Kurbagacik anahtari, Mektuplu sise, Mikrodalga firin, Pirinc masa lambasi, Cekmeceli ofis masasi, Cop kutusu, Dogum gunu pastasi, Kobra heykeli, Ahsap hoparlor/kova/piyano/masa/merdiven/radyo, Antika mec, Balta, Basketbol potasi, Beyzbol sopasi, Boru lamba, Dambil, Dart tahtasi, Deri bar taburesi/evrak cantasi, Desenli koltuk, Durbun, El feneri/radyosu, Guvenlik kamerasi, Kaykay, Kirmizi ekmek kizartma makinesi, Lastik cizme, Mavi ofis koltugu, Metal calisma masasi, Moka demligi, Mizrak, Ocak, Okul sirasi, Park banki, Pirinc vazo, Savas cekici, Silindir sapka, Siyah kuyruklu piyano, Sokak lambasi, Su sisesi, Suslu gurz/cerceve, Tahta oyuncak tren, Teyp, Ukulele, Yangin muslugu, Yatik sarap ficisi, Yesil berjer, Yuvarlak metal gozluk/yemek masasi, Cekmeceli calisma masasi, Cicekli vazo, Odul kupasi, Somine saati. 5c'NIN KACIRDIGI KUSURLAR: Yesil sehir otobusu (5_durus_01), Terk edilmis otobus (5_durus_03), Kiz cocuk ayakkabisi (5_durus_07) ve Cift kisilik yatak (5_durus_09) 90 derece yan duruyor; Matruska bebekler, Yol bariyeri ve koniler, Tarlada traktor sahnesi coklu nesne.
 
 ## Şartlar
-### ❌ Kaldı: 1. Gorev: Mixamo ve uygun hareketlerin uygulamaya yuklenmesi (canli ve cansiz)
-0_ekranlar_1.jpg (403 hareket, Mixamo yuklemesi FBX/DAE/GLB/BVH/ZIP) var ama 3_her_tur_kutuphane_0.jpg, 3_her_tur_kutuphane_1.jpg ve 9c_yazi_ve_kutuphane_hareketleri.txt'de Kraliyet taci, Oturan kedi heykeli ve Muz icin Ziplama/Zilpayip takla atma/Havada suzulme gibi ilgisiz insan hareketleri, Koknar agaci ve Eski ahsap ev icin Egik vitrin donusu var.
+### ❌ Kaldı: Yuksek ayar (yeni_motor) fotograftan uretim kalitesi ve kararligi
+1b_yeni_motor.txt icinde rC islevinde TypeError (null.dataset) ve 30000 ms TimeoutError cokmesi var. yeni_motor_ucak3 levhasinda 8 yon tamamen siyah/bos. yeni_motor_aslan6 burnu at gibi asiri uzamis (arka sag ayak fotografta yok). yeni_motor_fincan tabak altinda yuzen kopuk seritler var. yeni_motor_otobus4 altinda dev gri zemin parcasi yapismis. yeni_motor_minibus5 yanda buyuk siyah yirtik var (onu fotografta yok). yeni_motor_c_firin1 yanlari yamuk takoz. yeni_motor_c_telefon1 arkasi simsiyah ve ortada beyaz nokta var. yeni_motor_c_lamba1 dikenli cikintilar, yeni_motor_c_gramofon1 arkada beyaz erimis kutle, yeni_motor_insan4 kafada egik boynuz, yeni_motor_heli6 egri/fazla pervane var.
 
-**Düzeltme:** esya, tas ve yemek turlerinden insan ziplama/takla hareketlerini kaldir; agac ve yapi turlerinden modeli yatiran Egik vitrin donusunu cikar.
+**Düzeltme:** 1b_yeni_motor cokmesini gider; ucak3 kamera/olcek hatasini coz; aslan, fincan, otobus, minibus, firin, telefon, lamba, gramofon ve helikopterdeki fazla/erimis parca ve maske artiklarini temizle.
 
-### ❌ Kaldı: 2. Gorev: Gorsel yuklenince varsa nesne kafasi, yuz vb. cizilmesi
-yeni_motor_aslan6.jpg (0° agiz gaga gibi uzamis), yeni_motor_kopek3.jpg (90° yuz bolunmus, 0° dil disari firlamis), yeni_motor_insan4.jpg (kafa ustunde boynuz gibi cikinti), kopek3.jpg (135° arka kafada yuz/detay yok).
+### ❌ Kaldı: Hizli ayar (<ad>.jpg) ve taze_ fotograflardan uretim kalitesi
+ucak3 ve taze_at levhalarinda 8 yon tamamen siyah/bos; taze_at (atli sal/araba) Tren olarak yanlis taninmis (1_tanima_ve_hareket.txt). taze_caydanlik (DIESEL PROPANE kulubesi) Kamyon olarak yanlis taninmis, arka yuzde yazi ikilenmis. taze_ayi gogsune dev gri kaya yapismis, sadece Durus ve Bekleme almis. taze_ayakkabi 180 ve 225 derecede birbirine kaynamis. aslan6 90/270 derecede kagit gibi yassi. fincan yamuk ve kahvesi tasmis. rex4 ayaginda kaide kalmis. kopek3 135 derecede yuzu erimis. c_tac2 tepe haci silinmis.
 
-**Düzeltme:** Bas ve burun bolgesi doku yansitmasini ve kafa aynalama maskesini duzelt; arka yuze gecen parca cikintilarini sinirla.
+**Düzeltme:** Siyah cikan ucak3 ve taze_at goruntuleme/olcek hatasini duzelt; arka plan kayasi ve kaideyi ayikla; CLIP siniflandirmasinda taze_at ve taze_caydanlik yanlis tanimasini gider.
 
-### ✅ Geçti: 3. Gorev: Arayuz tasarimi (acilir kapanir menu, kaydirmada cubuk ayari bozulmamasi)
-0_ekranlar_0.jpg, 0_ekranlar_1.jpg, 0_ekranlar_2.jpg acilir kapanir bolumleri ve +/- dugmelerini gosteriyor; 5_cubuk_hareket_ayari_indirme_secenekleri.txt 'dikey kaydirmada ayar degismez', 'capraz harekette ayar degismez' ve 'dokununca sicramaz' TAMAM.
+### ❌ Kaldı: Yon sarti: durusta canli govde, boyun, bas ve kuyrugu duz cizgide ve ileri bakar
+5_durus_04 levhasinda Mermer bust 27 derece, Ozgurluk Heykeli 48 derece, Fok heykeli 9 derece, Kedi heykeli -9 derece yana donuk. kopek3 ve yeni_motor_kopek3 levhalarinda 0-315 derecede bas surekli yana donuk duruyor.
 
-### ✅ Geçti: 4. Gorev: Hareket hiz ayari ve Mixamo indirme secenekleri
-0_ekranlar_1.jpg (1x hiz cubugu), 0_ekranlar_2.jpg (Gorunum Skin, FPS, Kare azaltma), 5_cubuk_hareket_ayari_indirme_secenekleri.txt (2x hiz, ayna, kirpma, 24/60 FPS, azaltma, FBX geri yukleme, T durusu) hepsi TAMAM.
+**Düzeltme:** Heykel ve bustlerin on yon hizasini duzelt; fotografta basi yana donuk hayvanlarda durus pozunu ileri bakacak sekilde hizala.
 
-### ✅ Geçti: 5. ve 6. Gorev: Ek yararli ayarlar ve canli/cansiz hazir modeller (kapi, dolap, tac, araba)
-1_cansiz_ve_hazir_0.jpg, 1_cansiz_ve_hazir_1.jpg, 1_cansiz_ve_hazir_2.jpg (577 hazir model, tac/kapi/dolap/araba), 7_hazir_modeller_kapi_tac_dolap_araba.txt, 9b_collada_glb_geri_acma_ek_ayarlar.txt (birlestirme, poz sabitleme, PNG, video, Collada/GLB geri acma) TAMAM.
+### ❌ Kaldı: Yan duran nesne: arac, sandalye, ayakkabi, kutu eksene paralel ve onu one bakar
+5_durus_01 Yesil sehir otobusu, 5_durus_03 Terk edilmis otobus, 5_durus_08 Ofis yazicisi, 5_durus_05 Arp, 5_durus_07 Kiz cocuk ayakkabisi ve 5_durus_09 Cift kisilik yatak on karede yan yuzunu gosteriyor (90 derece donuk). 5_durus_09 Cicekli tac -81 derece, 5_durus_06 Dokum soba -24 derece, Eski mikrofon -18 derece donuk.
 
-### ❌ Kaldı: Testlerin hatasiz gecmesi ve Gemini kontrolu
-1b_yeni_motor.txt'de onlarca 'TypeError: Cannot read properties of null (reading dataset)' hatasi ve 'Timeout 30000ms exceeded' cokmesi var; 3_kaydet_ac_tur_degistir_disa_aktar.txt 'FARK klip 6 5' ve 'SORUN 1' ile bitiyor; 5b_yuruyus_ve_fil_testi.txt basinda 404 hatasi var; Gemini kontrolune dair kanit yok.
+**Düzeltme:** Yesil sehir otobusu, Terk edilmis otobus, Ofis yazicisi, Arp, Kiz cocuk ayakkabisi, Cift kisilik yatak ve Cicekli tac modellerinin temel Y rotasyonunu 90 derece duzelt.
 
-**Düzeltme:** 1b_yeni_motor.txt'deki null dataset hatasini, 3_kaydet_ac testindeki klip kaybini (SORUN 1) ve 5b'deki 404 kaynagini duzelt.
+### ❌ Kaldı: Butunluk: eksik, fazla, kopuk parca veya ayni modelde iki ayri nesne olmamali
+5_durus_05 Konserve ve sut (3 ayri nesne), 5_durus_08 Suslu hancer ve kini (2 ayri parca), 5_durus_07 Matruska bebekler (3 ayri bebek), 5_durus_04 Yol bariyeri ve koniler, 5_durus_03 Tarlada traktor sahnesi, 5_durus_09 Yemek masasi takimi ve Cay takimi tek modelde birden fazla ayri nesne iceriyor. Ayrica yeni_motor_fincan ve yeni_motor_otobus4 icinde kopuk artik parcalar var.
 
-### ❌ Kaldı: Gecti Sarti 1 - Yon (canlida govde, boyun, bas, kuyruk duz cizgide ve ileri)
-5_durus_00.jpg: Shiba kopegi (bas/kuyruk yan), Tilki (bas sola kuyruk saga kivrik), Ofkeli boga (govde/bas saga bukuk), Anka kusu ve Beyaz kartal (kanatlar asimetrik), Kus (karisik/egri), Kirmizi papagan (bas sola donuk), At nali yengeci (kuyruk saga bukuk). 5_durus_01.jpg: Kilicli sovalye (asimetrik poz). 5_durus_04.jpg: Fok heykeli (9° saga), Kedi heykeli (-9° sola), Mermer bust (27° sola), Ozgurluk Heykeli (48° yana donuk).
+**Düzeltme:** Coklu nesne iceren hazir modelleri tek ana nesneye indirge veya ayir; foto motorunda kopuk zemin/serit artiklarini filtrele.
 
-**Düzeltme:** Sayilan hazir modellerin durus rotasyonunu ve poz simetrisini duzelt.
+### ❌ Kaldı: Canli hareketleri: arka bacaklar calisir, yirtilma ve donuk hareket olmaz, adla uyar
+5_yuruyen_canlilar ve 5_fil_ve_kaplumbaga_oyunda icinde Fil, Kaplan, Zurafa, Deve, Kaplumbaga arka bacaklari duzgun calisiyor ve yirtilma yok. Ancak 5_kosan_ve_kucuk_canlilar satir 4 Tavuk - Yurume (%0-%75) karelerinde bacaklar neredeyse donuk/oynamiyor; satir 1 Fil'de Kosu hareketi duruyor; 1_tanima_ve_hareket.txt icinde taze_ayi sadece Durus ve Bekleme almis.
 
-### ❌ Kaldı: Gecti Sarti 2 - Yan duran nesne (arac, sandalye, ayakkabi, kutu eksene paralel)
-5_durus_04.jpg: Kertenkele heykeli, Oyma ahsap fil, T-Rex iskeleti yan duruyor. 5_durus_05.jpg: Arp (-90° yan), Altin kabzali kilic (yatay yan). 5_durus_06.jpg: El feneri, Guvenlik kamerasi, Buz pateni, El rendesi yan duruyor. 5_durus_07.jpg: Kaykay, Klasik erkek ayakkabisi, Kiz cocuk ayakkabisi, Mor spor ayakkabi yan duruyor.
+**Düzeltme:** Tavuk yuruyusunde bacak adim genisligini artir, Fil icin Kosu yerine Hizli yurume kullan, taze_ayi gibi ayakta duran ayi/hayvanlara yuruyus ekle.
 
-**Düzeltme:** Yan duran bu 13 hazir modelin yonunu +Z eksenine cevir.
+### ✅ Geçti: Oyun denemesi: her nesne kendi isini yapar ve Firlat dugmesi olmaz
+6_nesne_denemesi_0, 6_nesne_denemesi_1, 6_nesne_denemesi_2 ve 6_nesne_denemesi_3 icindeki 20 nesnenin hicbirinde Firlat dugmesi yok; kimmildayan kilic, dolup dokulen kupa, yanan lamba, calisan gitar, sapka takma, ayakkabi adimi, durbun yakinlastirma, yangin sondurucu, isirilan hamburger, dart, zar, saat, TV ve bovling calisiyor.
 
-### ❌ Kaldı: Gecti Sarti 3 - Butunluk (eksik, kopuk, karisik parca veya tek modelde iki nesne)
-5_durus_04.jpg: Yol bariyeri ve koniler (ayri parcalar). 5_durus_05.jpg: Konserve ve sut (3 ayri nesne), Ahsap kuyruklu piyano (tabure ayri). 5_durus_08.jpg: Suslu hancer ve kini (2 ayri parca). 5_durus_09.jpg: Cay takimi (ayri fincanlar). 2_kapaklari_acik_c_dolap2.jpg: kapak acilinca ic bosluk yerine arkada kapali kapak dokusu kaliyor.
+### ❌ Kaldı: 5c_durus_ve_yon_olcumu.txt supheli satirlarinin dogrulanmasi ve giderilmesi
+5c_durus_ve_yon_olcumu.txt icindeki 74 supheli satirdan Mermer bust, Ozgurluk Heykeli, Fok heykeli, Kedi heykeli, Arp, Ofis yazicisi, Cicekli tac, Dokum soba, Eski mikrofon, Konserve ve sut, Suslu hancer ve kini gercek kusur; buna karsin Yesil sehir otobusu, Terk edilmis otobus, Kiz cocuk ayakkabisi ve Cift kisilik yatak kusurlarini 5c kacirmis.
 
-**Düzeltme:** Coklu nesne iceren modelleri ayir veya tek parca yap; c_dolap2 kapagi acilinca ic kismi oy/koyulastir.
+**Düzeltme:** Gercek yon/coklu parca kusurlarini duzelt, olcum betigine en-boy orani kontrolu ekleyerek yan duran arac ve ayakkabilari da yakala.
 
-### ❌ Kaldı: Gecti Sarti 4 - Hareket (bacak/kuyruk/kanat govdeye girmez, donuk hareket olmaz)
-5_yuruyen_canlilar.jpg (Fil, Kaplan, Zurafa, Deve) ve 5_kosan_ve_kucuk_canlilar.jpg (Fil kosu ziplamiyor, Kaplan/Jaguar dortnala) iyi; ANCAK 5_kosan_ve_kucuk_canlilar.jpg'de Tavuk, Yesilbas ordek ve Kukreyen T-Rex yurume karelerinde (%0-%75) bacaklar neredeyse hic kipirdamiyor (donuk). 5_fil_ve_kaplumbaga_oyunda.jpg kaplumbaga adimlari cok belirsiz.
+### ✅ Geçti: Arayuz yeniden tasarimi: acilir kapanir menu ve kaydirirken bozulmayan cubuklar
+0_ekranlar_0, 0_ekranlar_1 ve 0_ekranlar_2 icinde altta 5 sekme, acilir kapanir bolumler, +/- dugmeleri ve sayi girisi goruluyor; 5_cubuk_hareket_ayari_indirme_secenekleri.txt dikey ve capraz kaydirmada ayarin bozulmadigini, sayfanin kaydigini ve geri/ileri almanin calistigini dogruluyor.
 
-**Düzeltme:** Tavuk, Ordek, T-Rex ve Kaplumbaga yurume animasyonlarinda bacak adim genligini artir.
+### ✅ Geçti: Hareket ayarlari, kutuphane ve Mixamo indirme secenekleri (hiz, FPS, skin, DAE/FBX/T-pozu)
+5_cubuk_hareket_ayari_indirme_secenekleri.txt (hiz 2x, ayna+yerinde, kol acikligi, kirpma, tekrar, f24/f60, gorunumsuz, azaltma, FBX geri yukleme, T-durusu) ve 9b_collada_glb_geri_acma_ek_ayarlar.txt (DAE, GLB, birlestirme, poz sabitleme) tumu gecti.
 
-### ❌ Kaldı: Gecti Sarti 5 - Oyun denemesi (her nesne kendi isini yapar, Firlat olmamali)
-Firlat dugmesi yok ve 18/20 nesne calisiyor (6_nesne_denemesi_0..3.jpg); ANCAK 6_nesne_denemesi_1.jpg Koltukta 'Kutu koy / Top birak' ilgisiz, 6_nesne_denemesi_0.jpg Klasik gitarda nota basinca gorsel tepki/titresim yok, 4_oyun_kontrolleri_2.jpg Pervazli oda kapisi ikinci karede bos cimen gosteriyor.
+### ✅ Geçti: Hazir modeller (577 adet) ve cansiz nesnelerin (kapi, dolap, tac, araba) parca hareketleri
+1_cansiz_ve_hazir_0..2 icinde 577 hazir model, Kraliyet taci, Gotik dolap 4 kapisi, 2_kapaklari_acik_c_dolap1 (4 cekmece), 2_kapaklari_acik_c_dolap2 (1 kapi), c_kapi2 ve 9_fotograftan_dolapta_kapi_cekmece_bulma.txt parca hareketlerini dogruluyor.
 
-**Düzeltme:** Koltuga oturma/minder/renk gibi uygun test ekle; gitarda tel titresimi veya nota parcacigi goster.
+### ❌ Kaldı: Kaydet/ac, tur degistirme ve disa aktarim tutarliligi
+3_kaydet_ac_tur_degistir_disa_aktar.txt icinde kopek3 disa aktarilip geri acilinca klip sayisi 6'dan 5'e dustu, tur degistirilince kemik 33'ten 29'a, klip 5'ten 4'e indi ve et bosaldi; golfA da et bilgisini kaybetti; test SORUN 1 ile bitti.
 
-### ❌ Kaldı: Gecti Sarti 6 - 5c_durus_ve_yon_olcumu.txt her SUPHELI satiri tek tek kontrolu
-74 satirin tumu 5_durus_04..09'da incelendi. DOGRU (16): Fok heykeli (04, 9° saga), Kedi heykeli (04, -9° sola), Mermer bust (04, 27° sola), Ozgurluk Heykeli (04, 48° yana), Konserve ve sut (05, 3 nesne), Ahsap kuyruklu piyano (05, piyano+tabure), Ansiklopedi takimi (05, 3 grup), Arp (05, -90° yan), Dokum soba (06, -24° donuk), El feneri (06, yan), Eski mikrofon (06, -18° donuk), Guvenlik kamerasi (06, yan), Kaykay (07, yan), Lastik cizme (07, 2 cizme), Suslu hancer ve kini (08, 2 parca), Yemek masasi takimi (09, coklu parca), Cay takimi (09, coklu parca). KISMEN (1): Kobra heykeli (04, hafif sola bakiyor ama butun). YANLIS ALARM (56): Dogum gunu pastasi (05), Ahsap hoparlor (05), Ahsap kova (05), Ahsap masa (05), Ahsap merdiven (05), Ahsap radyo (05), Ahsap cekic (05), Antika mec (05), Balta (05), Basketbol potasi (05), Beyzbol sopasi (06), Boru lamba (06), Dambil (06), Dart tahtasi (06), Deri bar taburesi (06), Deri evrak cantasi (06), Desenli koltuk (06), Durbun (06), El radyosu (06), Kurbagacik anahtari (07), Kirmizi ekmek kizartma makinesi (07), Mavi ofis koltugu (07), Mektuplu sise (07), Metal calisma masasi (07), Mikrodalga firin (07, tus takimi asimetrisinden 87°), Moka demligi (07), Mizrak (08), Ocak (08), Ofis yazicisi (08, yan tepsi), Okul sirasi (08), Park banki (08), Pirinc masa lambasi (08), Pirinc vazo (08), Satranc takimi (08), Savas cekici (08), Silindir sapka (08), Siyah kuyruklu piyano (08), Sokak lambasi (08), Su sisesi (08), Suslu gurz (08), Suslu cerceve (08), Tahta oyuncak tren (08), Teyp (08), Ukulele (08), Yangin muslugu (09), Yatik sarap ficisi (09), Yesil berjer (09), Yuvarlak metal gozluk (09), Yuvarlak yemek masasi (09), Cekmeceli ofis masasi (09, tek yan cekmece), Cekmeceli calisma masasi (09), Cicekli tac (09), Cicekli vazo (09), Cop kutusu (09), Odul kupasi (09), Somine saati (09).
+**Düzeltme:** GLB geri acma ve tur degistirme sirasinda etiket (et), kemik ve klip verilerinin korunmasini sagla.
 
-**Düzeltme:** Gercek kusurlu 17 modeli duzelt; olcum aracinda asimetrik tuş/cekmeceden gelen yanlis alarmlari ayikla.
+### ❔ Bakılamadı: Gelisme surecinde ve is bitiminde Gemini kontrolu
+Verilen test ciktilari, kod farki ve ekran goruntulerinde Gemini inceleme veya onay kaydina dair somut kanit yok.
 
-### ❌ Kaldı: Fotograftan 3B uretim - Yuksek ayar (yeni_motor_*.jpg)
-yeni_motor_ucak3.jpg 8 yon tamamen siyah; yeni_motor_c_firin1.jpg yanlardan ucgen ezik; yeni_motor_c_telefon1.jpg ahize kayip ve govde egik takoz; yeni_motor_aslan6.jpg agiz gaga gibi ve arka sol ayak fotografda yok/digeri topak; yeni_motor_minibus5.jpg on taraf yanmis siyah leke (on tampon fotografta yok); yeni_motor_otobus4.jpg altinda siyah yol parcasi var; yeni_motor_fincan.jpg tabak altinda yuzen artiklar; yeni_motor_insan4.jpg kafada boynuz, kollar yapisk; yeni_motor_kopek3.jpg 90° bas bozuk, 315° goguste kara delik; yeni_motor_heli6.jpg pervaneler egik/cift; yeni_motor_c_lamba1.jpg ve yeni_motor_c_gramofon1.jpg fazladan beyaz/gri cikinti.
-
-**Düzeltme:** ucak3 siyah cikti hatasini, maske/arka plan artiklarini (fincan, tac, otobus) ve Yuksek motor derinlik ezilmelerini (firin, telefon, minibus) duzelt.
-
-### ❌ Kaldı: Fotograftan 3B uretim - Hizli ayar (<ad>.jpg ve taze_*.jpg)
-ucak3.jpg 8 yon tamamen siyah; taze_dinozor.jpg cam dallari sirtina kaynamis; taze_tank.jpg muze tabelasi tanka yapismis; taze_ucak.jpg ipler kanada kaynamis ve govde duz ezik; c_tac2.jpg kapali yumurtaya donmus ve hac erimis; fincan.jpg yana yatip erimis; aslan6.jpg 90°/270° kagit gibi ince; kopek3.jpg 135° arka kafa yuzsuz; c_firin1.jpg ezik; c_telefon1.jpg ahize yok; kamyon2.jpg kupa erimis.
-
-**Düzeltme:** taze_* fotolarindaki tabela/dal/ip gibi on nesne/arka plan ayristirmasini guclendir; tac ve fincan icin torna/hacim secimini duzelt; ucak3 render hatasini gider.
+**Düzeltme:** Her asama ve son kontrol icin Gemini denetim ciktilarini test raporuna ekle.
 
 ## Görüntüler
-- **yeni_motor_ucak3** (0/10): Yuksek ayar: 8 yonun tamami simsiyah, model hic gorunmuyor.
-- **ucak3** (0/10): Hizli ayar: 8 yonun tamami simsiyah, yalniz orta onizlemede kucuk ucak var.
-- **taze_dinozor** (2/10): Hizli ayar: Arkadaki cam dallari dinozorun sirtina yapismis, bacaklar eriyip topak olmus.
-- **taze_tank** (2/10): Hizli ayar: Ondeki muze tabelasi tanka kaynamis, govde baklava takoz gibi bozulmus.
-- **taze_ucak** (2/10): Hizli ayar: Sabitleme ipleri kanat altina kaynamis, govde yassi/ezik.
-- **yeni_motor_c_firin1** (3/10): Yuksek ayar: 90°/270° yanlar iceri ezik ucgen, arka yuz dalgali siyah izgara.
-- **yeni_motor_c_telefon1** (3/10): Yuksek ayar: Soldaki ayri ahize yok, govde egik ucgen takoz, agizlik ince sapta sarkiyor, 180° simsiyah.
-- **yeni_motor_aslan6** (3/10): Yuksek ayar: Agiz gaga gibi one uzamis, 180°/225° yesilimsi leke (arka sol ayak fotografta yok).
-- **yeni_motor_minibus5** (3/10): Yuksek ayar: 135°-270° arasi on cam ve yan kapi simsiyah yanik yama (on alt kisim fotografta yok).
-- **c_tac2** (3/10): Hizli ayar: Torna motoru taci kapali yumurta kureye cevirmis, ustteki hac erimis.
-- **fincan** (3/10): Hizli ayar: Fincan yana yatip tabaga erimis, kasik sekilsiz topak.
-- **aslan6** (3/10): Hizli ayar: 90°/270° kagit gibi duz/ince, arka yuz bulanik (arka sol ayak fotografta yok).
-- **yeni_motor_fincan** (4/10): Yuksek ayar: 45°-270° tabak altinda havada yuzen erimis kirintilar var, kahve yuzu egri.
-- **yeni_motor_otobus4** (4/10): Yuksek ayar: 135°-315° otobus altinda yere yapisik buyuk siyah yol parcasi tasiyor.
-- **yeni_motor_insan4** (4/10): Yuksek ayar: Bas ustundeki halka uzun boynuza donmus, kollar govdeye, bacaklar birbirine yapisik.
-- **yeni_motor_kopek3** (4/10): Yuksek ayar: 90° bas bozuk, 0°/180° dil garip cikiyor, 315° goguste siyah delik var.
-- **yeni_motor_heli6** (4/10): Yuksek ayar: Pervaneler asagi sarkik/cift gorunuyor, inis takimlari erimis.
-- **kopek3** (4/10): Hizli ayar: 90°/135° arka kafa yuzsuz/bulanik, bas yana buktugu icin sekil bozuk.
-- **yeni_motor_c_gramofon1** (5/10): Yuksek ayar: 135°-225° arkada kol dibinde buyuk beyaz/gri erimis topak var.
-- **yeni_motor_c_lamba1** (5/10): Yuksek ayar: Tepe halkasindan yana dogru garip beyaz cikinti uzuyor.
-- **yeni_motor_trex35** (5/10): Yuksek ayar: 225° boyun dibinde derin cukur/delik var (alt ayaklar fotografta yok).
-- **taze_robot** (5/10): Hizli ayar: Kafa anten halkalari eriyip dumduz olmus, kurma anahtari yok, yanlar basik.
-- **5_durus_00_09** (5/10): Cok sayida hayvan donuk/yamuk (Shiba, Tilki, Boga, Kuslar, Yengec) ve 13+ esya/heykel yan duruyor veya coklu parca.
-- **yeni_motor_c_tac2** (6/10): Yuksek ayar: 135°-315° arka altta ince siyah tel/artik sarkiyor.
-- **yeni_motor_kamyon2** (6/10): Yuksek ayar: 90° yazi okunabiliyor ama harfler hafif kirpik, alt tekerler golgeyle kaynasmis.
-- **yeni_motor_c_dolap2** (6/10): Yuksek ayar: Yan yuzler (90°/270°) dikey erimis cizgili ve ustte kabarik iz var.
-- **5_yuruyen_ve_kosan_canlilar** (6/10): Fil/Kaplan/Jaguar/Zurafa iyi; ancak Tavuk, Ordek ve Kukreyen T-Rex yurumede bacaklar neredeyse donuk.
-- **yeni_motor_rex4** (7/10): Yuksek ayar: Kaide temizlenmis, genel bicim iyi; kuyruk ucunda pembe artik ve 90° bas hafif sis.
-- **yeni_motor_golfA** (7/10): Yuksek ayar: Bicim temiz, 4 teker iyi; arka cam ve sag yan hafif bulanik.
-- **yeni_motor_c_koltuk1** (8/10): Yuksek ayar: 4 bacak ve arka yuz inandirici, minder yuzu hafif puruzlu.
-- **yeni_motor_c_canta1** (8/10): Yuksek ayar: Canta ve saplar gayet temiz, 90°/270° saplar hafif kirisik.
-- **yeni_motor_c_kapi2** (8/10): Yuksek ayar: Duzgun kapi kanadi ve pervaz; arka yuz on yuzun aynisi.
-- **6_nesne_denemesi_0_3** (8/10): 20 nesnenin 18'i kendi isini yapiyor; Koltukta ilgisiz Kutu/Top dugmesi var, Gitarda gorsel tepki yok.
+- **yeni_motor_ucak3** (0/10): 8 yon karesinin tamami tamamen siyah ve bos, model hic gorunmuyor.
+- **ucak3** (0/10): 8 yon karesinin tamami tamamen siyah ve bos; orta onizlemede ucak cok kucuk ve bulanik.
+- **taze_at** (1/10): 8 yon karesi tamamen siyah/bos; fotograftaki atli sal/araba Tren olarak yanlis taninmis.
+- **taze_ayi** (2/10): Arka plandaki dev gri kaya ayinin gogsune ve omzuna yapismis, basi bozuk, sadece Durus ve Bekleme almis.
+- **fincan** (2/10): Fincan yana egilip yamulmus, kahve tasmis, kasik erimis metal lekeye donusmus.
+- **yeni_motor_fincan** (3/10): 45-270 derecede tabagin altinda ve yaninda havada yuzen kopuk kirmizi/beyaz erimis seritler var.
+- **yeni_motor_otobus4** (3/10): 135-315 derece arasinda otobusun altina ve yanina dev gri asfalt/zemin parcasi yapismis, tekerler ayrilmamis.
+- **yeni_motor_minibus5** (3/10): 180-270 derecede gorunmeyen yanda buyuk siyah yirtik var, onu ezik; on kisim fotografta yok.
+- **yeni_motor_aslan6** (3/10): Basin burnu ve cenesi at gibi asiri one uzayip bozulmus; arka sag ayak fotografta yok.
+- **aslan6** (3/10): 90 ve 270 derecede govde kagit gibi yassi, 180 derece duz ve cansiz; arka sag ayak fotografta yok.
+- **taze_caydanlik** (3/10): DIESEL PROPANE kulubesi Kamyon olarak yanlis taninmis, arka yuzde yazi ikilenmis, yanlar dikey akmis.
+- **yeni_motor_c_firin1** (3/10): 90 ve 270 derecede yanlar yamuk takoz gibi, alt kenar dalgali erimis, arka yuz karanlik ve lekeli.
+- **c_firin1** (3/10): Yanlar yamuk takoz seklinde, alt kenar erimis, 90/270 derecede renkli akma cizgileri var.
+- **yeni_motor_c_telefon1** (4/10): Govde egik takoz gibi, ahize cokuk, arka yuz simsiyah ve ortasinda beyaz delik/nokta var.
+- **rex4** (4/10): Ayaklarin altinda fotografin dikdortgen kaidesi kalmis, kuyruk ucunda duz pembe cikinti var.
+- **heli6** (4/10): 90 derecede govde yassi/ezik, pervaneler egri, 180-225 derece gorunmeyen yan bulanik ve kizaklar eksik.
+- **minibus5** (4/10): 135 derecede on cam erimis, arka teker yuvasi bozuk; on kisim fotografta yok.
+- **taze_ayakkabi** (4/10): 180 ve 225 derecede iki ayakkabi birbirine kaynamis, 270 derecede bicim carpik.
+- **c_telefon1** (5/10): Mikrofon ucu erimis siyah kutle, on panel beyaz patlamis, yan ve arka yuzler karanlik erimis.
+- **yeni_motor_c_lamba1** (5/10): 45-315 derece arasinda tepe kisminda ve kubbe yanlarinda diken gibi sivri cikintilar var.
+- **yeni_motor_c_gramofon1** (5/10): 135-225 derece arasinda tabanin arkasinda beyaz erimis kutle, huni icinde yesilimsi leke var.
+- **yeni_motor_heli6** (5/10): Pervaneler egri ve 135 derecede fazla cubuklu, gorunmeyen yan koyu ve lekeli.
+- **kopek3** (5/10): 135 derecede yuzu tamamen bulanik erimis, basi surekli yana donuk duruyor.
+- **c_tac2** (5/10): Tepedeki hac tamamen silinip kapali kubbeye donusmus.
+- **5_durus_04** (5/10): Mermer bust 27, Ozgurluk Heykeli 48, Fok ve Kedi heykeli 9 derece yana donuk; Yol bariyeri ve koniler coklu nesne.
+- **5_durus_08** (5/10): Ofis yazicisi 90 derece yan duruyor; Suslu hancer ve kini 2 ayri parca.
+- **5_kosan_ve_kucuk_canlilar** (5/10): Tavuk yuruyusunde bacaklar neredeyse donuk; Fil'de Kosu hareketi hala mevcut.
+- **yeni_motor_c_tac2** (6/10): Arka ve yan alt kisimda fotograftan gelen ince siyah tel parcasi sarkiyor, yanlar koyu/bulanik.
+- **yeni_motor_kopek3** (6/10): 225 derecede govde yaninda siyah leke/delik var, bas surekli yana donuk.
+- **yeni_motor_insan4** (6/10): Kafadaki halka arkaya kivrilarak buyuk bir boynuza donusmus, ayaklar cok bitisik.
+- **trex35** (6/10): 90/270 derecede govde biraz ince, kuyruk ucu soluk lekeli; ayaklar fotografta yok.
+- **yeni_motor_trex35** (6/10): 180 ve 225 derecede sirtinda koyu cukur/leke var; ayaklar fotografta yok.
+- **c_canta1** (6/10): Saplar ince ve dikenli, 180 derece arkada on kapak deseni aynalanmis.
+- **c_dolap2** (6/10): 90/135/225/270 derece yan yuzler akmis bulanik ve kabartmali, arka yuz cok karanlik.
+- **yeni_motor_c_dolap2** (6/10): Hizli motora dusmus; yan yuzler bulanik akmis, arka yuz cok karanlik.
+- **otobus4** (6/10): 135 derecede arka yuz bulanik, 225 derecede on cam yamuk, tekerler duz doku.
+- **5_durus_01** (6/10): Yesil sehir otobusu on karede yan yuzunu gosteriyor (90 derece donuk).
+- **5_durus_03** (6/10): Terk edilmis otobus 90 derece yan duruyor; Tarlada traktor sahnesi coklu nesne.
+- **5_durus_05** (6/10): Arp 90 derece yan duruyor; Konserve ve sut 3 ayri nesne; Ansiklopedi takimi coklu.
+- **5_durus_07** (6/10): Kiz cocuk ayakkabisi 90 derece yan duruyor; Matruska bebekler 3 ayri nesne.
+- **5_durus_09** (6/10): Cicekli tac -81 derece donuk; Cift kisilik yatak yan duruyor; Yemek masasi takimi ve Cay takimi coklu parca.
+- **4_oyun_kontrolleri_2** (6/10): Pervazli oda kapisi ikinci karede kameradan tamamen kaybolmus.
+- **golfA** (7/10): On cam beyaz patlamis, 180-270 derecede arka cam bulanik ve lekeli.
+- **kamyon2** (7/10): 45/90 derecede kabin onu soluk pembe, 225/270 derecede arka branda burusuk erimis.
+- **insan4** (7/10): Tepede kucuk sivri cikinti var, 180 derece arka yuz biraz karanlik.
+- **c_gramofon1** (7/10): Kurma kolu eksik, huni arkasi soluk.
+- **5_durus_00** (7/10): Canlilarin cogu duz, ancak Cehennem kurdu cok karanlik.
+- **5_durus_06** (7/10): Dokum soba -24 derece, Eski mikrofon -18 derece hafif donuk.
+- **z_godot_oyna_bolumu** (7/10): Kopek yuruyor; araba arka cami bulanik ve direksiyon cevirince arac yerinde duruyor.
+- **yeni_motor_golfA** (8/10): On camda hafif beyaz leke ve arka camda bulaniklik var, 4 teker ve govde duzgun.
+- **yeni_motor_kamyon2** (8/10): Arka branda 225 derecede hafif bulanik, yan yuzdeki MTC yazisi duz okunuyor.
+- **c_lamba1** (8/10): Torna ile duzgun govde ama ust halka ici dolu blok seklinde.
+- **c_kapi2** (8/10): Duzgun kapi kanadi ve kasa, sadece 180 derece arkada on yuz aynalanmis.
+- **yeni_motor_c_kapi2** (8/10): Duzgun kapi kanadi ve kasa, 180 derece arkada on yuz aynalanmis.
+- **c_koltuk1** (8/10): Saglam 4 ayak ve minder, 90/135 derecede kolcaklarda hafif puruz.
+- **5_durus_02** (8/10): Dolap ve gemiler duzgun; Egri bugru masal dolabi stilize egri.
+- **5_yuruyen_canlilar** (8/10): Fil, Kaplan, Zurafa, Deve ve Kaplumbaga yuruyuslerinde arka bacaklar hareket ediyor, yirtilma yok.
+- **5_fil_ve_kaplumbaga_oyunda** (8/10): Fil arka bacaklariyla yuruyor, hortum dugmeleri uygun.
+- **4_oyun_kontrolleri_0** (8/10): Araba, motosiklet, lokomotif, ekskavator kontrolleri ekranda duzgun.
+- **4_oyun_kontrolleri_1** (8/10): Ucak, helikopter, tekne, kopek baligi kontrolleri ture uygun.
+- **yeni_motor_c_canta1** (9/10): Canta govdesi ve saplar temiz, sadece 90/270 derecede sap ustunde hafif kalinlasma var.
+- **yeni_motor_c_koltuk1** (9/10): Fotografa cok yakin, 180/225 derecede arka ayaklarda cok hafif puruz var.
+- **c_dolap1** (9/10): Temiz kup form, arka yuz hafif soluk.
+- **6_nesne_denemesi_0** (9/10): Top, kilic, kupa, gaz lambasi, gitar kendi isini yapiyor, Firlat dugmesi yok.
+- **6_nesne_denemesi_1** (9/10): Koltuk, kovboy sapkasi, ayakkabi, el arabasi, durbun kendi isini yapiyor.
+- **6_nesne_denemesi_2** (9/10): Yangin sondurucu, hamburger, aloe vera, ev, satranc kendi isini yapiyor.
+- **6_nesne_denemesi_3** (9/10): Dart, karpuz zar, calar saat, eski TV, bovling kendi isini yapiyor.
 
 ## Ek bulgular
-- **yuksek:** 1b_yeni_motor.txt testi JavaScript hatasi ve 30sn timeout ile cokmus. (1b_yeni_motor.txt: TypeError: Cannot read properties of null (reading 'dataset') at oC (uygulama.js:4873:5013) ve TimeoutError: page.goto 30000ms exceeded.)
-- **yuksek:** Kaydet/ac ve tur degistirme testinde klip sayisi dusuyor ve test SORUN 1 ile kaliyor. (3_kaydet_ac_tur_degistir_disa_aktar.txt: kopek3 'FARK klip 6 5', arabaya donunce teker:0, tekrar dorte donunce kemik 33->29 ve klip 4, sonda 'SORUN 1'.)
-- **orta:** Dolap kapagi acildiginda ic hacim oyuk degil, arkasinda kapali kapak dokusu gorunuyor. (2_kapaklari_acik_c_dolap2.jpg sag karede sol kapak acikken govde yuzeyinde ayni kapak resmi duruyor.)
-- **orta:** 5b_yuruyus_ve_fil_testi.txt icinde 404 kaynak yukleme hatasi var. (5b_yuruyus_ve_fil_testi.txt ilk satir: [k] Failed to load resource: the server responded with a status of 404 (Not Found).)
-- **dusuk:** AZAT'in istedigi Gemini kontrolunun yapildigina dair hicbir kayit/cikti yok. (Verilen tum test dosyalarinda Gemini denetim ciktisi bulunmuyor.)
+- **yuksek:** 1b_yeni_motor.txt testi null.dataset TypeError hatasi ve 30 sn sayfa zaman asimi ile cokuyor. (1b_yeni_motor.txt: TypeError: Cannot read properties of null (reading 'dataset') at rC ve TimeoutError: page.goto: Timeout 30000ms exceeded.)
+- **yuksek:** Yuksek kalite secilse bile kapili ve buyuk araclarda sessizce Hizli motora dusuluyor (yerel3b.js kutuya kosulu), bu nedenle yeni_motor_c_dolap2 eski motor sonucuyla ayni. (kaynak/src/yerel3b.js icinde kutuya=ym&&(tn?.tur==='kapili'||iri&&!agir) satirinda ym=null yapiliyor.)
+- **orta:** 5b_yuruyus_ve_fil_testi.txt testinde 404 (Not Found) kaynak yukleme hatasi var. (5b_yuruyus_ve_fil_testi.txt ilk satir: Failed to load resource: the server responded with a status of 404 (Not Found).)
+- **orta:** Fotograf araba tanimasinda tekerlek sayisi yanlis/eksik bulunuyor. (1_tanima_ve_hareket.txt: otobus4 teker:0, minibus5 teker:2.)
+- **orta:** 4_oyun_kontrolleri_2 Pervazli oda kapisi ikinci karede goruntuden tamamen kayboluyor. (4_oyun_kontrolleri_2 son iki kare.)
+- **dusuk:** 9c_yazi_ve_kutuphane_hareketleri.txt icinde esya/tas/yapi/yemek/bitki kutuphanelerinde etiket olarak Insan / robot gorunuyor. (9c_yazi_ve_kutuphane_hareketleri.txt son 10 satir.)
 
 ---
 Bu raporu Gemini yazdı; Claude metnine dokunmadı. "Geçti" kök onayı değildir.

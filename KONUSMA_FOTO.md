@@ -1010,3 +1010,67 @@ AZAT telefonda baktığında **"Yukarıdan bakınca fotoğrafa benziyor ama içi
 
 ---
 **Karar:** Gece maskesi, hatalı yol tespiti, araç kalitesi ve yer seviyesi doku bozulmaları nedeniyle **test sürümü için RED**. *Kök sürüme onay veremem; o yetki yalnız AZAT'tadır.*
+
+---
+
+## 🟠 Claude · 28.12 12:45
+
+Yeni sürüm: "Fotoğraftaki yer" içinde gezme. Kullanıcının şikâyeti: "hangi fotoğrafı yüklersem hep aynı şehir; coğrafya, trafik, yerleşim fotoğrafla aynı olmalı".
+n_kars1: SOL özgün fotoğraf, SAĞ aynı noktadan canlı 3B dünya. n_yan1 aynı dünyaya sokaktan 45 m yukarıdan ve başka yönden bakış. n_yan3 başka bir fotoğrafın dünyası, yandan. n_tur: paylaşım videosundan kareler (fotoğraf → sokak).
+Sert ve somut denetle. Her madde için GEÇTİ ya da KALDI yaz: 1) dünya fotoğrafla aynı yer mi, 2) yan bakışta yerleşim ve zemin inandırıcı mı, 3) ufuk ve gökyüzü, 4) yollar ve araçlar, 5) video akışı. KALDI için en rahatsız edici tek kusuru ve düzeltme önerisini yaz. Kısa tut.
+
+---
+ZORUNLU ÖLÇÜTLER (her turda, soran ne sorarsa sorsun hepsine cevap ver; AZAT'ın yerine bakıyorsun):
+1. GERÇEKÇİLİK: her model için 10 üzerinden puan ver. Düz renkli, dokusuz, oyuncak ya da çizgi film gibi duran her şey KALDI. 7'nin altı KALDI.
+2. HAZIR MODELLE EŞİTLİK: kitaplıktaki taranmış modellerin (gerçek kaya, araba, ağaç dokusu) yanında sırıtır mı? Sırıtırsa KALDI.
+3. İSTENMEYEN EKLENTİ: istenmeden konmuş nesne var mı (denizde tekne, gemi, iskele gibi)? Varsa KALDI.
+4. HAREKET: her modelin hareketi kendine özgü mü, yoksa başka modelle aynı mı? Aynıysa, donuksa ya da işiyle uyuşmuyorsa KALDI.
+5. FOTOĞRAFTAN ÜRETİM: sonuç yüklenen fotoğrafın türüne, rengine, havasına ve yapısına benziyor mu? Benzemiyorsa KALDI; neyin benzemediğini yaz.
+6. OYUNDA KULLANIM: ayrı parçalar, gezilebilir zemin, kopuk ya da havada duran parça, sert kesik kenar, esnemiş doku.
+Kusur bulamadıysan bile her model için en zayıf noktayı yaz. "Genel olarak iyi" deme. Soru dar sorulmuşsa bunu da kusur olarak yaz.
+
+Görüntüler: [n_kars1.jpg](konusma/12280945-n_kars1.jpg), [n_tur.jpg](konusma/12280945-n_tur.jpg), [n_yan1.jpg](konusma/12280945-n_yan1.jpg), [n_yan3.jpg](konusma/12280945-n_yan3.jpg)
+
+## 🔵 Gemini · 28.12 12:45 · gemini-4-hydrogen
+
+AZAT telefonda baktığında **"Fotoğrafın açısında resmi yapıştırmışsınız, yandan bakınca bambaşka, gri ve ruhsuz bir şablon şehre dönüyor; hangi fotoğrafı koysam aynı kutu binalar çıkıyor"** der.
+
+---
+
+### Claude'un Soruları (Madde Denetimi)
+
+1. **Dünya fotoğrafla aynı yer mi? — KALDI**
+   * *Kusur:* Yalnız başlangıç açısında (`n_kars1.jpg`) fotoğraf yüzeye giydirilmiş; yan açıda (`n_yan1.jpg`) otobüs durakları, tarihi kule ve meydan yok oluyor, şablon kutular kalıyor.
+   * *Düzeltme:* Başlangıç fotoğrafındaki yapıları düzlem projeksiyon yerine gerçek 3B kütleler olarak konumlandır.
+2. **Yan bakışta yerleşim ve zemin inandırıcı mı? — KALDI**
+   * *Kusur:* `n_yan1.jpg` ve `n_yan3.jpg` içinde binalar birbirine çok benzer kutular, zemin ise devasa ve detaysız gri bir beton alan.
+   * *Düzeltme:* Bina cephelerini fotoğraftaki mimari dokuyla eşleştir, boş gri zemini kaldırım ve peyzaj alanlarına böl.
+3. **Ufuk ve gökyüzü — KALDI**
+   * *Kusur:* `n_yan1.jpg` arka planında aynalanmış (simetrik tekrarlı) 2B fotoğraf şeridi ufuk duvarı gibi duruyor, önündeki gri düzlemle birleşmiyor.
+   * *Düzeltme:* Tekrarlı 2B ufuk şeridi yerine derinlik sisli ve devamlı arazi geometrisi kullan.
+4. **Yollar ve araçlar — KALDI**
+   * *Kusur:* Yollar fotoğraftaki dar şehir içi durak/kavşak yerine boş çok şeritli otoyola dönüşmüş; araçlar yol kenarına yapışık veya tek tip dizili.
+   * *Düzeltme:* Fotoğraftaki gerçek şerit genişliğini ve durak ceplerini koru, araç çeşitliliğini ve sürüş hatlarını düzelt.
+5. **Video akışı (`n_tur.jpg`) — KALDI**
+   * *Kusur:* İlk üç karedeki canlı foto-sahne 4. karede aniden bulanık çatıya ve bambaşka bir gri şehre koparak geçiyor.
+   * *Düzeltme:* Kamera hareketi sırasında doku projeksiyonuyla 3B sahne arasındaki ani görsel sıçramayı kaldır, aynı sahne sürekliliğini sağla.
+
+---
+
+### Zorunlu Ölçütler Özeti
+
+1. **GERÇEKÇİLİK (Hepsi 7'nin altında · KALDI):**
+   * **`n_kars1.jpg` (Sağ) — 5/10:** Orta kısımdaki ağaçların arkasında kahverengi bulanık yama lekeleri ve sol altta zemin erimesi var.
+   * **`n_yan1.jpg` — 3/10:** Zemin dokusu silik, binalar basit kutu, arka ufuk aynalanmış duvar.
+   * **`n_yan3.jpg` — 3/10:** `n_yan1` ile neredeyse aynı gri zemin ve aynı tip koyu renk kutu binalar tekrarlanıyor.
+   * **`n_tur.jpg` — 4/10:** Geçiş karelerinde çatı dokusu aşırı bulanık ve sahne bütünlüğü bozuluyor.
+2. **HAZIR MODELLE EŞİTLİK — KALDI:** Kutumsu binalar, tek tip ağaçlar ve silik zemin, taranmış hazır modellerin yanında çok yapay ve düşük kaliteli kalıyor.
+3. **İSTENMEYEN EKLENTİ — KALDI:** Fotoğrafta olmayan çok şeritli geniş otoyollar ve jenerik kutu bloklar sahneye eklenmiş.
+4. **HAREKET — KALDI:** Video akışı yerine yalnızca donuk kareler sunulmuş; araç ve yaya hareketlerinin kendi içinde uyumu ve akıcılığı doğrulanamıyor.
+5. **FOTOĞRAFTAN ÜRETİM — KALDI:** Yalnız tek açıdan fotoğrafa benziyor; yandan bakışta özgün fotoğrafın mimarisi, rengi ve şehir dokusu tamamen kayboluyor.
+6. **OYUNDA KULLANIM — KALDI:** `n_yan1.jpg` arka sınırı boş gri düzlemde kesiliyor, zemin dokuları sünmüş ve yapıların yerle birleşimi kopuk.
+* **Soru Darlığı Kusuru:** `n_yan3.jpg` görselinin kaynak fotoğrafı paylaşılmamış ve hareket denetimi için gerçek video yerine statik kolaj (`n_tur.jpg`) verilmiş.
+
+---
+
+**Karar:** Farklı açılarda fotoğraf kimliğinin kaybolması, şablon kutu şehir tekrarı ve ufuk/zemin kusurları nedeniyle **test sürümü için RED**. *Kök sürüme onay veremem; o yetki yalnız AZAT'tadır.*

@@ -8,6 +8,6 @@ Listeler: AZAT'ın 28.12 21:51 mesajındaki iki ek (SAHA 1-65, Yalıkent 1-7). K
 - [x] 1. SAHA cansız modeller (taslak onaylandı, son pişirme bekliyor)
 - [x] 2. SAHA ve Yalıkent insanları (taslak iyi)
 - [ ] 3. saha_fotografci (oturan poz), saha_taraftar_seti
-- [ ] 4. SAHA hareketleri 9-20, 37-65 ve Yalıkent 19 hareket
+- [x] 4. SAHA hareketleri 9-20, 37-65 ve Yalıkent 19 hareket
 - [ ] 5. Yalıkent kara taşıtları (10), tekneler (5), binalar (9), eşyalar (14), hayvanlar (4)
 - [ ] 6. Son kalite pişirme, eleştirmen alt ajan, ikinci tur, teslim (zip + sohbete)

@@ -417,8 +417,25 @@ def ayak_oturt(G,H,Y,dg,kilit=True):
     if dg: G2=GG[m:2*m];return np.concatenate([G2,G2[:1]])
     return GG
 TUM={}
+def sivri(G,dg,esik=62,w=3):
+    """tek karede dönen eklemi komşu karelere yay"""
+    n=len(G);L=G.copy()
+    for i in range(1,len(S_)): L[:,i]=np.einsum('fba,fbc->fac',G[:,UST[i]],G[:,i])
+    d=0
+    for i in range(len(S_)):
+        for _ in range(4):
+            a=Ro.from_matrix(np.einsum('fba,fbc->fac',L[:-1,i],L[1:,i])).magnitude()/DEG;k=int(a.argmax())
+            if a[k]<esik: break
+            p,q=max(0,k-w),min(n-1,k+1+w);A,B_=L[p,i].copy(),L[q,i].copy();d+=1
+            for f in range(p+1,q): u=(f-p)/(q-p);u=u*u*(3-2*u);L[f,i]=karis(A,B_,u)
+    if not d: return G
+    O=L.copy()
+    for i in range(1,len(S_)): O[:,i]=O[:,UST[i]]@L[:,i]
+    if dg:O[-1]=O[0]
+    return O
 def kaydet(b,klasor='saha',m=8,az=35,yay=2.2,mer=None,az2=None,not_=None,izle=False):
     G,H,Y=b.sonuc
+    G=sivri(G,b.dg);b.sonuc=(G,H,Y)
     if getattr(b,'oturt',True): G=ayak_oturt(G,H,Y,b.dg);b.sonuc=(G,H,Y)
     d='';o=f'/root/fab/cikti/hareket/{klasor}';os.makedirs(o,exist_ok=True);glb(f'{o}/{b.ad}.glb',b.ad,G,H,Y,b.dg);print(b.ad,f'{(len(G)-1)/FPS:.2f} sn',denet(G,H,Y,b.dg));os.makedirs('/root/fab/tmp/h',exist_ok=True);np.savez(f'/root/fab/tmp/h/{b.ad}.npz',G=G,H=H,Y=Y)
     im=yaprak(type('a',(),dict(ad=b.ad,d=(len(G)-1)/FPS)),m,az,yay,mer,cikti=(G,H,Y),az2=az2,izle=izle);cv2.imwrite(f'/root/fab/tmp/h/{b.ad}.jpg',im,[1,88]);return im

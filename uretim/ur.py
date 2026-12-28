@@ -130,8 +130,19 @@ def loft(K,mat='',kapak=True,aci=60,**k):
         if e: bmesh.ops.holes_fill(bm,edges=e,sides=0)
         bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(o.data);bm.free();o.data.set_sharp_from_angle(angle=math.radians(aci))
     return o
+def _hac(o):
+    bm=bmesh.new();bm.from_mesh(o.data);v=bm.calc_volume(signed=False);bm.free();return v
 def bol(o,k,op='DIFFERENCE',sil_=True):
-    m=o.modifiers.new('b','BOOLEAN');m.object=k;m.operation=op;m.solver='EXACT';uygula(o)
+    """boolean; sonuç hacmi mantıksızsa öbür çözücüyle yeniden dener"""
+    vo,vk=_hac(o),_hac(k);yed=o.data.copy();ok=False
+    for sv in('EXACT','MANIFOLD','FLOAT'):
+        try:
+            m=o.modifiers.new('b','BOOLEAN');m.object=k;m.operation=op;m.solver=sv;uygula(o);v=_hac(o);d=.004*vo+1e-7
+            ok=(v<=min(vo,vk)+d and v>1e-9) if op=='INTERSECT' else (v>=max(0,vo-vk)-d and v<=vo+d and len(o.data.polygons)>3 and v>1e-9)
+        except (RuntimeError,TypeError): ok=False
+        if ok: break
+        o.modifiers.clear();o.data=yed.copy()
+    if not ok: print('    UYARI: kesim başarısız',o.name,op,round(vo,4),round(vk,4))
     if sil_: bpy.data.objects.remove(k)
     o.data.set_sharp_from_angle(angle=math.radians(38));return o
 def yumusat(o,n=1,aci=60):

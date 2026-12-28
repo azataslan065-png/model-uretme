@@ -117,6 +117,20 @@ def yazbitir(ad,sinir,klasor='yalikent',**k): return bitir(ad,klasor,sinir,**k)
 def cz(h,x,m=1.,g=.004,d=.003): return h-np.exp(-(x/g)**2)*d*m
 def _sil(*o):
     for x in o: bpy.data.objects.remove(x)
+from ur import _d
+def alan(o): 
+    a=np.zeros(len(o.data.polygons));o.data.polygons.foreach_get('area',a);return a.sum()
+def dil(o,L):
+    """uzun düz parçaları L metrede bir kesip UV adalarını ayır (doku çözünürlüğü için)"""
+    n=len(o.data.vertices);c=np.zeros(n*3);o.data.vertices.foreach_get('co',c);c=c.reshape(-1,3);lo,hi=c.min(0),c.max(0)
+    for k in range(3):
+        m=int((hi[k]-lo[k])/L)
+        if m<1: continue
+        bm=bmesh.new();bm.from_mesh(o.data);nr=[0,0,0];nr[k]=1
+        for i in range(1,m+1):
+            p=[0,0,0];p[k]=lo[k]+(hi[k]-lo[k])*i/(m+1);r=bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=p,plane_no=nr,dist=1e-5);e=[x for x in r['geom_cut'] if isinstance(x,bmesh.types.BMEdge)]
+            if e: bmesh.ops.split_edges(bm,edges=e)
+        bm.to_mesh(o.data);bm.free()
 class Tasit:
     """gövde + ayrı kapı/cam/teker düzeneği"""
     def __init__(s,ad,G,mat='govde_b',cam_in=.010):
@@ -142,11 +156,25 @@ class Tasit:
             for x,y,z,r in kase:
                 s.D.append(torna([(r*.22,r*.75),(r*.55,r*.55),(r*.88,r*.18),(r,0),(r*1.08,-.004),(r*1.1,.02)],'krom',14,(q*x,y,z),(-90,0,0),alt=False,ust=False));s.D.append(kure(r*.42,(q*x,y+r*.45,z),'fark',10))
             if drl: s.D.append(boru([(q*a,b,c_) for a,b,c_ in drl],.011,'fark',6))
-    def bitir(s,sinir,atlas=2048,cam=((.10,.12,.12),.42,.04),pahr=.006,klasor='yalikent',**k):
+    def bitir(s,sinir,grup=1,dilim=0,atlas=2048,cam=((.10,.12,.12),.42,.04),pahr=.006,klasor='yalikent',**k):
         if s.cam: _sil(s.cam)
-        det=birles(s.D,'parca');dis=([s.g] if s.g else [])+[a for a,_,_ in s.KP]
+        if dilim: [dil(o,dilim) for o in _d(s.D)]
+        if grup>1:
+            L=sorted(_d(s.D),key=lambda o:-alan(o));Z=[[] for _ in range(grup)];t=[0.]*grup
+            top=sum(alan(o) for o in L)/grup;kk=0
+            for o in L:
+                Z[kk].append(o);t[kk]+=alan(o)
+                if t[kk]>=top and kk<grup-1:kk+=1
+            P=[]
+            for i,z in enumerate(Z):
+                if not z: continue
+                b=birles(z,f'parca{i}');pisir(s.ad,f'parca{i}',[b],atlas,pahr,isikguc=2.5,pay=.0015);P.append(b)
+            for e in s.EK: pisir(s.ad,'ek_'+e.name,[e],1024,pahr)
+            det=birles(P,'parca')
+        else: det=birles(s.D,'parca')
+        dis=([s.g] if s.g else [])+[a for a,_,_ in s.KP]
         if dis: s.g.name='govde';pisir(s.ad,'govde',dis,atlas,pahr,isikguc=2.5)
-        pisir(s.ad,'parca',[det]+s.EK,atlas,pahr,isikguc=2.5)
+        if grup<2: pisir(s.ad,'parca',[det]+s.EK,atlas,pahr,isikguc=2.5)
         if s.g: gv=birles([s.g,det],'govde')
         else: det.name='govde'
         cm=birles(s.CM,'cam') if s.CM else None;mt=cammat('cam',*cam)

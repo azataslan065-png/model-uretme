@@ -3,7 +3,7 @@ from bina import *
 yeni();mal()
 k_tugla('tugla',(.40,.115,.065));k_siva('siva_ic',(.66,.64,.58));k_siva('siva_kr',(.70,.66,.56));k_beton('epoksi',(.30,.31,.32),3.,True,pur=.35);k_karo('fayans',(.62,.62,.58),2.4,.40);k_beton('cati',(.20,.20,.20),3.,True,pur=.9);k_beton('beton',(.44,.43,.41));k_karo('tavank',(.70,.70,.68),2.4,.60,(.35,.35,.35),True,.8,.004)
 def ks(P,N,q): z=P[:,2];q['h']=cz(q['h'],(z/.55%1-.5)*.55,np.abs(N[:,1])>.5,.008,.006);return q
-M('kirmizi','boya',(.50,.015,.012),pur=.32,kir=.3,fn=ks);M('kirm','boya',(.50,.015,.012),pur=.35,kir=.2);M('beyaz','boya',(.75,.75,.73),pur=.35,kir=.2);M('sari','boya',(.75,.50,.02),pur=.4,kir=.4);M('led','isik',(.8,.85,.9),isik=(.8,.85,.9));M('gri','boya',(.20,.21,.22),pur=.4,kir=.3);M('ahs','ahsap',(.36,.22,.11),pur=.5);M('mont','kumas',(.10,.09,.06),ip=300);M('serit','boya',(.75,.78,.05),pur=.4);M('hort','kumas',(.55,.50,.36),ip=300);M('mavi','isik',(.02,.1,.75),isik=(.02,.14,1.))
+M('kirmizi','boya',(.50,.015,.012),pur=.32,kir=.3,fn=ks);M('kirm','boya',(.50,.015,.012),pur=.35,kir=.2);M('beyaz','boya',(.75,.75,.73),pur=.35,kir=.2);M('sari','boya',(.75,.50,.02),pur=.4,kir=.4);M('led','isik',(.8,.85,.9),isik=(.8,.85,.9));M('gri','boya',(.20,.21,.22),pur=.4,kir=.3);M('ahs','ahsap',(.36,.22,.11),pur=.5);M('mont','kumas',(.10,.09,.06),ip=300);M('serit','boya',(.75,.78,.05),pur=.4);M('hort','kumas',(.55,.50,.36),ip=300);M('mavi','isik',(.02,.1,.75),isik=(.004,.05,.50))
 B=Bina('itfaiye_binasi');D=B.D
 # plan: garaj x −7.2..4.2 (iki bölme), ofis x 4.2..9.6 (iki kat); derinlik y −6..6
 X0,X1,X2=-7.2,4.2,9.6;Y0,Y1=-6.,6.;HG,HO=5.6,7.0

@@ -8,12 +8,12 @@ def yb(P,N,q):
     for sx in(-1,1): q=cep(q,x*sx-.095,z-s.omuz[1]+.35,.058,.070,on,.030)
     q['h']=cizgi(cizgi(q['h'],s.ag('yelek_','etek',P)-.018),s.ag('yelek_','kol',P)-.014);return q
 M('ceket','kumas',(.030,.034,.042),ip=1300,kivrim=.008,fn=cb,kir=.08);M('yelek','kumas',(.30,.34,.10),ip=1100,kivrim=.005,fn=yb,kir=.08);M('alt','kumas',(.050,.055,.070),ip=1000,kivrim=.008,kir=.12);M('ayk','deri',(.05,.048,.045),pur=.55,fn=s.ayk_boya('bag',g=(.06,.05,.04),tb=(.03,.03,.03),bagr=(.12,.12,.12)))
-s.ayakkabi('spor','ayk',600);s.alt('pant','alt',paca=s.bilek+.004,bol=(.014,.032),us=.55,hedef=1100,kare=34);s.ust('ceket_','ceket',kol=.52,yaka=.016,etek_=.10,hedef=1650,bol=(.020,.030),katman=.002);s.ust('yelek_','yelek',kol=-.004,yaka=-.012,egim=.75,etek_=.06,hedef=850,bol=(.020,.028),katman=.020)
+s.ayakkabi('spor','ayk',600);s.alt('pant','alt',paca=s.bilek+.004,bol=(.014,.032),us=.55,hedef=950,kare=34);s.ust('ceket_','ceket',kol=.52,yaka=.016,etek_=.10,hedef=1400,bol=(.020,.030),katman=.002);s.ust('yelek_','yelek',kol=-.004,yaka=-.012,egim=.75,etek_=.06,hedef=850,bol=(.020,.028),katman=.020)
 s.yakacik('ceket_','ceket',dik=.030,kat=.0,ac=.012) if 0 else None
 
 cj=next(o for o in s.lo if o.name.startswith('ceket_'));co=np.zeros(len(cj.data.vertices)*3);cj.data.vertices.foreach_get('co',co);co=co.reshape(-1,3);nr=np.zeros_like(co).ravel();cj.data.vertices.foreach_get('normal',nr);nr=nr.reshape(-1,3);w=yum(s.omuz[0]*1.06,s.omuz[0]*.86,np.abs(co[:,0]))*yum(s.omuz[1]+.05,s.omuz[1]-.02,co[:,2]);co-=nr*(w*.016)[:,None];cj.data.vertices.foreach_set('co',co.ravel());cj.data.update()
 H0=bA(s.E['Head']);L0=np.linalg.norm(np.array(s.E['Head'])-s.E['Hips']);RG=np.array(s.goz(),float)-H0
-s.bitir_kisi('skin_middleage_caucasian_male.jpg',12000,sac='short02',sacrenk=(.06,.042,.028),sachedef=600,sakal=sakalci(s,.5,(56,48,48),.05),tenhedef=3500,koru=.55,yuzyakin=False)
+s.bitir_kisi('skin_middleage_caucasian_male.jpg',12000,sac='short02',sacrenk=(.06,.042,.028),sachedef=600,sakal=sakalci(s,.5,(56,48,48),.05),tenhedef=3300,koru=.55,yuzyakin=False)
 ob=s.parca;G0=bA(s.E['Head'])+RG*np.linalg.norm(np.array(s.E['Head'])-s.E['Hips'])/L0;print('G0',G0)
 # ---- oturuş
 p=Poz(s);LR=(('Left',1),('Right',-1));a,b=kutu(ob);yuk=.36
@@ -21,7 +21,7 @@ hp=p.bas('Hips');p.pb('Hips').matrix=p.arm.matrix_world.inverted()@Mt.Translatio
 E_=lambda n,*k:p.e(n,*k)
 E_('Hips',-6);E_('Spine',20);E_('Spine1',12);E_('Spine2',6);E_('Neck',-14);E_('Head',-14)
 for t,m in LR:
-    an=p.bas(t+'Foot');p.ik(t+'UpLeg',t+'Leg',t+'Foot',(m*.225,-.40+(m<0)*-.05,.095),(m*.55,-1,.9));F=p.bas(t+'ToeBase')-p.bas(t+'Foot');p.yon(t+'Foot',t+'ToeBase',(m*.10,-.16,-.085+.0))
+    an=p.bas(t+'Foot');F0=bA(s.E[t+'Foot']);D0=bA(s.E[t+'ToeBase'])-F0;hz=float(np.hypot(D0[0],D0[1]));p.ik(t+'UpLeg',t+'Leg',t+'Foot',(m*.225,-.40+(m<0)*-.05,float(F0[2])),(m*.55,-1,.9));p.yon(t+'Foot',t+'ToeBase',(m*hz*.53,-hz*.85,float(D0[2])))
 # göz ve makine
 import itertools
 goz=[p.nokta('Head',G0*A_) for A_ in(np.array([1,1,1]),np.array([-1,1,1]))];gs=goz[1] if goz[1][0]<goz[0][0] else goz[0]   # sağ göz (−x)
@@ -45,7 +45,7 @@ p.yon('RightHand','RightHandMiddle1',(.30,-.85,.40),burk=0);p.yon('LeftHand','Le
 def avuc(t,hd,ek): # avuç içi normalini hedefe çevirecek burkma
     el=p.bas(t+'Hand');m=p.bas(t+'HandMiddle1')-el;m/=np.linalg.norm(m);y=p.bas(t+'HandIndex1')-p.bas(t+'HandPinky1');n=np.cross(y,m)*(1 if t=='Left' else -1);n-=m*(n@m);n/=np.linalg.norm(n);h=np.array(hd,float);h-=m*(h@m);h/=np.linalg.norm(h);a=math.degrees(math.atan2(np.cross(n,h)@m,n@h));p.don(t+'Hand',Ro.from_rotvec(m*math.radians(a)).as_matrix());return a
 print('burk',avuc('RightHand'[:5],(1,-.1,-.05),0),avuc('Left',(0,0,1),0))
-p.parmak('Right',34);p.parmak('Left',36)
+p.parmak('Right',52);p.parmak('Left',36)
 # tabure
 W,Dp=.19,.15;sz=yuk-.045;K+=[loft([[(x*W,y*Dp+.045,sz-.020*(1-abs(x)**2)+v) for y,v in((-1,0),(1,0),(1,.012),(-1,.012))] for x in np.linspace(-1,1,7)],'bez',aci=70)]
 for q in(-1,1):

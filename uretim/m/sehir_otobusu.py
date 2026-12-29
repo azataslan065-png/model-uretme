@@ -43,7 +43,7 @@ D.append(kut((1.7,2.6,.24),(0,-2.6,zt+.11),'govde_b',.08,seg=2));D.append(kut((1
 for x in(-.4,.4): D.append(sil(.30,.03,(x,-2.6,zt+.235),'siyah',20));D.append(sil(.24,.03,(x,3.6,zt+.20),'siyah',18))
 D.append(kut((.7,.6,.06),(0,.6,zt+.04),'siyah',.02))
 # içerisi
-zf=.36;D.append(kut((2.44,L-.3,.04),(0,0,zf),'zemin',0));D.append(kut((2.44,2.9,.42),(0,4.35,zf+.21),'zemin',.0));D.append(kut((2.44,1.0,.20),(0,2.45,zf+.10),'zemin',0)) if 0 else 0
+zf=.36;D.extend([kut((1.30,L-.3,.04),(0,0,zf),'zemin',0),*[kut((.60,b_-a_,.04),(q_*.93,(a_+b_)/2,zf),'zemin',0) for q_ in(-1,1) for a_,b_ in((-L/2+.15,yA-.57),(yA+.57,yB-.57),(yB+.57,L/2-.15))]]);D.append(kut((2.44,2.9,.42),(0,4.35,zf+.21),'zemin',.0));D.append(kut((2.44,1.0,.20),(0,2.45,zf+.10),'zemin',0)) if 0 else 0
 D.append(kut((2.36,L-.5,.03),(0,0,2.80),'ic2',0))
 for y in(yA,yB):
     for q in(-1,1): D.append(birles([kut((.24,1.24,.74),(q*.65,y,zf+.39),'ic2',.03),kut((.68,1.24,.04),(q*.88,y,1.115),'ic2',.01),kut((.44,.04,.74),(q*.98,y-.60,zf+.39),'ic2',0),kut((.44,.04,.74),(q*.98,y+.60,zf+.39),'ic2',0)]))

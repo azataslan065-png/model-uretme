@@ -13,7 +13,7 @@ def ub(P,N,q):
 def pb(P,N,q):
     q=pantolon_boya(s)(P,N,q);z=P[:,2];q=bant(q,np.ones(len(z)),z-s.diz+.20);dz=yum(.075,.073,np.abs(z-s.diz-.02))*(N[:,1]<-.1)*yum(.075,.073,np.abs(np.abs(P[:,0])-s.fx));q['c']=kar(q['c'],np.array([.03,.03,.032]),dz);q['h']=q['h']+dz*.0015;return q
 M('ceketm','kumas',R,ip=700,kivrim=.008,fn=ub,kir=.25,pur=.85);M('pantm','kumas',R,ip=700,kivrim=.008,fn=pb,kir=.3,pur=.85);M('ykm','kumas',(.03,.03,.032),ip=800);M('kask','boya',onalti('b5121b'),pur=.22,esk=.25,kir=.2,altrenk=(.05,.02,.02));M('vizor','ekran',(.10,.075,.03),pur=.05);M('siyahp','plastik',(.02,.02,.022),pur=.4)
-bot(s,renk=(.022,.021,.02),hedef=1300,boyun_=.26);s.alt('pant','pantm',paca=s.bilek+.105,bol=(.030,.030),us=.45,hedef=2100,kare=34,bukul=.3);u=s.ust('ceket','ceketm',kol=s.kollen-.004,yaka=.016,etek_=.150,hedef=3900,bol=(.028,.026),acil=.02,katman=.006,bukul=.3);ETK=u['etek'];s.yakacik(u,'ykm',dik=.050,kat=0)
+bot(s,renk=(.022,.021,.02),hedef=1300,boyun_=.19);s.alt('pant','pantm',paca=s.bilek+.105,bol=(.030,.030),us=.45,hedef=2100,kare=34,bukul=.3);u=s.ust('ceket','ceketm',kol=s.kollen-.004,yaka=.016,etek_=.150,hedef=3900,bol=(.028,.026),acil=.02,katman=.006,bukul=.3);ETK=u['etek'];s.yakacik(u,'ykm',dik=.050,kat=0)
 # itfaiye kaskı
 b=s.bas();c=(0,b['cy']+.004,b['kas']+.016);rx,ry=b['rx']+.028,b['ry']+.028;H=b['tp']-c[2]+.042;n=30;A=np.arange(n)/n*2*PI
 def r(k,z,ek=0): return [(math.sin(a)*(rx*k+ek*(1+.1*abs(math.sin(a)))),c[1]-math.cos(a)*(ry*k+ek+(.045*max(0,-math.cos(a))**2+.010*max(0,math.cos(a))**2)*(ek>0)),c[2]+z-(.030*max(0,-math.cos(a))**2 if ek>0 else 0)) for a in A]

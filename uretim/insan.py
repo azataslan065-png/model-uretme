@@ -227,7 +227,7 @@ def tenmat(s,f,renk=None,sakal=None,ek=None,boy=2048,pur=.46,tn=1.):
     if renk is not None: a*=np.array(renk)[::-1]
     # el/tırnak ucundaki kirli koyuluk ve bacak kızarıklığı
     gx_,gy_=np.meshgrid(np.arange(boy)/boy,np.arange(boy)/boy);tg=np.median(a[int(.22*boy):int(.40*boy),int(.25*boy):int(.50*boy)].reshape(-1,3),0);im_=np.abs(a-a[2,2]).sum(2)>10
-    for m_,w_ in((((gx_<.64)&(gy_>.50)&(gy_<.872)&~((gx_>.25)&(gx_<.44)&(gy_>.635)&(np.abs(gx_-.355)<(gy_-.60)*.42)),.65)),(((gy_>.80)&(gx_<.78)&~((gx_>.13)&(gy_<.828)&(gx_<.34)))|((gy_>.83)&(gx_<.78)),.50)):
+    for m_,w_ in((((gx_<.64)&(gy_>.50)&(gy_<.872)&~((gx_>.25)&(gx_<.44)&(gy_>.635)&(np.abs(gx_-.355)<(gy_-.60)*.42)),.85)),(((gy_>.80)&(gx_<.78)&~((gx_>.13)&(gy_<.828)&(gx_<.34)))|((gy_>.83)&(gx_<.78)),.85)):
         k_=(m_&im_).astype(np.float32);b_=cv2.blur(a*k_[...,None],(121,121))/np.maximum(cv2.blur(k_,(121,121)),1e-3)[...,None];ra=np.clip((gy_-.50)/.12,0,1) if w_>.6 else 1.;a=a+((tg-b_)*(w_*k_*ra)[...,None]).astype(np.float32)
     k_=(gy_>.80)&(gx_<.78)&im_;l_=a.mean(2);b_=cv2.blur(a,(61,61));w_=np.clip((b_.mean(2)*.86-l_)/18,0,1)*k_*.75;a=a*(1-w_[...,None])+b_*w_[...,None]*.93
     if ek or sakal:

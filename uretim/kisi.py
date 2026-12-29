@@ -1,7 +1,7 @@
 # Giysi dolabı: Insan üstüne hazır parçalar
 from insan import *
 from ur import _ob,_mat
-BOL=1 if T_ else 2
+BOL=int(os.environ.get('BOL','1'))
 from insan import _nor as _nor_
 import ur as _ur
 _ur.AYIR_ON=False
@@ -90,10 +90,10 @@ class Kisi(Insan):
     def _son(s,o,hedef,kal,ic,pay=None):
         # açık ağızları yumuşat
         bm=bmesh.new();bm.from_mesh(o.data)
-        for _ in range(10):
+        for tu in range(60):
             n={}
             for v in bm.verts:
-                if v.is_boundary:
+                if v.is_boundary and (tu<10 or (v.co.z<s.hip+.12 and abs(v.co.x)<.27 and v.co.z>s.diz)):
                     k=[e.other_vert(v) for e in v.link_edges if e.is_boundary]
                     if len(k)==2: n[v]=v.co*.5+(k[0].co+k[1].co)*.25
             for v,c in n.items(): v.co=c
@@ -144,10 +144,11 @@ class Kisi(Insan):
         s.lo.append(o);s.hi.append(o);s.gizle|=s.V0[:13380,1]<s.bilek-.005;s.ay=o;L=v[v[:,0]>0];s.ayy=(-L[:,2]).min(),(-L[:,2]).max();s.fx=(s.E['LeftFoot'][0]+s.E['LeftToeBase'][0])/2+.006
         s.cx=lambda y:float(np.median(L[(np.abs(-L[:,2]-y)<.02)&(L[:,1]<s.TB+.02)][:,0]));c_=o.copy();c_.data=o.data.copy();bpy.context.collection.objects.link(c_);c_.hide_render=True;s.alt_.append(c_);return o
     def disler(s,mat):
+        DV=bl(ks(s.ay))
         for sx in(-1,1):
             for ty,w in((.12,.018),(.26,.028),(.40,.027),(.80,.021),(.92,.017)):
                 y=s.ayy[0]+(s.ayy[1]-s.ayy[0])*ty
-                for k in(-1,1): s.par(sil(.0075,.012,(sx*(s.cx(y)+k*w),y,s.TB-.0035),mat,6,r2=.0055,rot=(180,0,0)),('Left' if sx>0 else 'Right')+('ToeBase' if ty<.3 else 'Foot'))
+                for k in(-1,1): X_=sx*(s.cx(y)+k*w);yk_=np.hypot(DV[:,0]-X_,DV[:,1]-y);zz=DV[yk_<.016,2].min() if (yk_<.016).any() else s.TB;s.par(sil(.0075,max(.012,zz-s.TB+.014),(X_,y,(zz+.002+s.TB-.0095)/2),mat,6,r2=.0055,rot=(180,0,0)),('Left' if sx>0 else 'Right')+('ToeBase' if ty<.3 else 'Foot'))
     def par(s,o,kemik=None): s.ekle(o,kemik);s.lo.append(o);s.hi.append(o);return o
     def ayk_boya(s,tur,g=(.02,.02,.022),tb=(.33,.34,.35),bagr=(.62,.62,.62),pur=.35,tabh=.017,cizgi=None):
         def f(P,N,q):

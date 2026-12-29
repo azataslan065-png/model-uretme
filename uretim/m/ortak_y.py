@@ -33,7 +33,7 @@ def rozet(s,x,z,mat='altin',T=None):
 def bot(s,mat='bot',hedef=1500,renk=(.02,.017,.015),boyun_=0,alt='shoes04',tb=(.02,.02,.02)):
     M(mat,'deri',renk,pur=.5,fn=s.ayk_boya('bag',g=renk,tb=tb,bagr=(.05,.04,.03),tabh=.022),kir=.3);o=s.ayakkabi('bot',mat,hedef,alt=alt)
     if boyun_:
-        f=lambda V:np.where(s.gv,np.minimum(s.bilek+boyun_-V[:,1],V[:,1]-(s.bilek-.03)),-9.);s.siki('konc',mat,f,.012,500,6)
+        f=lambda V:np.where(s.gv,np.minimum(s.bilek+boyun_-V[:,1],V[:,1]-(s.bilek-.03)),-9.);s.siki('konc',mat,f,.007,500,6)
     return o
 def pantolon_boya(s,kargo=True,dz=1.):
     def pb(P,N,q):

@@ -6,7 +6,7 @@ def bf(P,N,q):
     x,y,z=P.T;q['c']=np.where(((z<1.22)*(np.abs(N[:,2])<.7))[:,None]>0,YE,q['c']);return q
 def kf(P,N,q):
     x,y,z=P.T;yn=np.abs(N[:,0])>.6;s=yn*(z>2.0)*(z<2.16);q['c']=np.where(s[:,None]>0,np.array([.72,.73,.70]),q['c']);pa=yum(.35,.8,gur(P,[2.5,2.5,.5],4,5))*yum(2.2,1.0,z);q['c']=kar(q['c'],np.array([.10,.085,.06]),pa*.45);q['r']=np.clip(q['r']+pa*.25,0,1);return q
-mal((.76,.77,.74),kir=.6,fn=bf);M('kasa','boya',(.05,.24,.09),pur=.38,esk=.35,kir=.9,fn=kf);M('kasa_ic','metal',(.30,.29,.27),pur=.55,kir=1.,esk=.5);M('turuncu','boya',(.75,.30,.03),pur=.35);M('tepe','isik',(.9,.42,.02),isik=(1.,.38,.02))
+mal((.76,.77,.74),kir=.6,fn=bf);M('kasa','boya',(.05,.24,.09),pur=.38,esk=.35,kir=.9,fn=kf);M('kasa_ic','metal',(.30,.29,.27),pur=.55,kir=1.,esk=.5);M('turuncu','boya',(.75,.30,.03),pur=.35);M('tepe','isik',(.9,.42,.02),isik=(.42,.12,.0))
 T=Tasit('cop_kamyonu',kabin_govde(y0,1.95,W,zt));kabin(T,y0,1.95,W,zt=zt,ay=yA,tip=2);D=T.D;D+=sasi_kamyon(y0+.4,3.2,R,[yB,yC])
 # gövde: hafif bombeli sıkıştırma kasası + dikmeler
 def kesit(w,z0,z1): return [(-w+.06,z0),(-w,z0+.10),(-w-.0,z0+.9),(-w+.05,z1-.16),(-w+.20,z1),(w-.20,z1),(w-.05,z1-.16),(w,z0+.9),(w,z0+.10),(w-.06,z0)]

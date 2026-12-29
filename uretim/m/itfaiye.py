@@ -7,7 +7,7 @@ def bf(P,N,q):
     ar=(N[:,1]>.6)*(y>3.5);s=np.floor((np.abs(x)+z)/.20)%2==0;q['c']=np.where((ar*s)[:,None]>0,SA,q['c']);q['c']=np.where((N[:,2]>.7)[:,None]*(z>2.6)[:,None]>0,q['c']*.92,q['c']);return q
 def kepenk(P,N,q):
     z=P[:,2];t=(z/.05)%1;q['h']=q['h']+.006*np.sqrt(np.clip(1-(2*t-1)**2,0,1));q['c']=q['c']*(.72+.28*yum(0,.2,np.minimum(t,1-t)))[:,None];return q
-mal((.50,.012,.010),fn=bf);M('kepenk','metal',(.60,.61,.62),pur=.34,kir=.3,fn=kepenk);M('mavi','isik',(.02,.10,.75),isik=(.02,.14,1.));M('hortum','kumas',(.55,.50,.38),ip=500);M('sari','boya',(.70,.48,.03),pur=.35)
+mal((.50,.012,.010),fn=bf);M('kepenk','metal',(.60,.61,.62),pur=.34,kir=.3,fn=kepenk);M('mavi','isik',(.02,.10,.75),isik=(.004,.05,.50));M('hortum','kumas',(.55,.50,.38),ip=500);M('sari','boya',(.70,.48,.03),pur=.35)
 T=Tasit('itfaiye',kabin_govde(y0,2.45,W,zt));kabin(T,y0,2.45,W,zt=zt,ay=yA,crew=True);D=T.D;D+=sasi_kamyon(y0+.4,b1-.05,R,[yB])
 # üst yapı
 L=b1-b0;cy=(b0+b1)/2;D.append(kut((2*W-.04,L,.10),(0,cy,.98),'govde_b',.01));D.append(kut((2*W-.02,L,.36),(0,cy,2.70),'govde_b',.04,seg=2));D.append(kut((2*W-.30,L-.12,1.62),(0,cy,1.76),'sasi',0))

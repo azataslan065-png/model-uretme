@@ -6,7 +6,7 @@ def bf(P,N,q):
     x,y,z=P.T;s=(z-.62-.10*np.sin(y*2.2+1.2));q['c']=np.where((np.abs(s)<.035)[:,None],LA,q['c']);q['c']=np.where((np.abs(s-.055)<.010)[:,None],np.array([.55,.02,.02]),q['c']);return q
 def cf(P,N,q):
     x,y,z=P.T;yn=np.abs(N[:,0])>.5;b=yn*(((z>.585)*(z<.675))|((z>.56)*(z<.57)));q['c']=np.where((b>0)[:,None],LA,q['c']);q['h']=cz(q['h'],z-.735,(N[:,2]<.8)*1.,.003,.003);return q
-mal((.78,.79,.79),kir=.2,fn=bf);M('canta','boya',(.78,.79,.79),pur=.3,kir=.2,fn=cf);M('mavi','isik',(.02,.10,.75),isik=(.02,.14,1.));M('kirmizi','isik',(.75,.02,.02),isik=(1.,.03,.02));M('motor','metal',(.36,.37,.38),pur=.42,kir=.6);M('sele','deri',(.03,.03,.032),pur=.6)
+mal((.78,.79,.79),kir=.2,fn=bf);M('canta','boya',(.78,.79,.79),pur=.3,kir=.2,fn=cf);M('mavi','isik',(.02,.10,.75),isik=(.004,.05,.50));M('kirmizi','isik',(.75,.02,.02),isik=(1.,.03,.02));M('motor','metal',(.36,.37,.38),pur=.42,kir=.6);M('sele','deri',(.03,.03,.032),pur=.6)
 def kan(P,N,q): q['h']=q['h']+.004*np.cos(P[:,0]/.012*2*PI)*(np.abs(P[:,0])>.14);q['c']=q['c']*(1-.35*(np.cos(P[:,0]/.012*2*PI)<0)*(np.abs(P[:,0])>.14))[:,None];return q
 M('silindir','metal',(.42,.43,.44),pur=.45,kir=.5,fn=kan)
 T=Tasit('polis_motoru',None);D=T.D;yA,yB=-.78,.74;RA,RB=.315,.305

@@ -7,7 +7,7 @@ def bf(P,N,q):
 def pl(P,N,q):  # damalı sac
     x,y,z=P.T;u=(x+y)/.05;v=(x-y)/.05;a=(np.floor(u)+np.floor(v))%2;k=np.where(a>0,np.exp(-((u%1-.5)/.16)**2)*(np.abs(v%1-.5)<.38),np.exp(-((v%1-.5)/.16)**2)*(np.abs(u%1-.5)<.38));q['h']=q['h']+(N[:,2]>.7)*k*.0025;q['r']=np.clip(q['r']+gur(P,[1.5,.6,1],4)*.2-.1,.2,1);return q
 def ikaz(P,N,q): s=np.floor((P[:,0]+P[:,1]+P[:,2])/.12)%2==0;q['c']=np.where(s[:,None],np.array([.75,.52,.02]),SI);return q
-mal((.80,.50,.015),kir=.45,fn=bf);M('yatak','metal',(.40,.41,.42),pur=.62,kir=.6,esk=.3,fn=pl);M('ikaz','boya',(.7,.5,.02),pur=.4,fn=ikaz);M('tepe','isik',(.9,.42,.02),isik=(1.,.38,.02));M('halat','metal',(.35,.35,.36),pur=.4);M('sari','boya',(.80,.50,.015),pur=.35,kir=.6,esk=.3)
+mal((.80,.50,.015),kir=.45,fn=bf);M('yatak','metal',(.40,.41,.42),pur=.62,kir=.6,esk=.3,fn=pl);M('ikaz','boya',(.7,.5,.02),pur=.4,fn=ikaz);M('tepe','isik',(.9,.42,.02),isik=(.42,.12,.0));M('halat','metal',(.35,.35,.36),pur=.4);M('sari','boya',(.80,.50,.015),pur=.35,kir=.6,esk=.3)
 T=Tasit('cekici',kabin_govde(y0,1.85,W,zt,1.45,.44,.40));kabin(T,y0,1.85,W,z0=.44,zt=zt,zc=1.45,R=R,ay=yA,zemin=.96,tip=1);D=T.D;D+=sasi_kamyon(y0+.4,3.3,R,[yB],W=1.1)
 # yatak
 b0,b1=-1.55,3.55;zy=1.12

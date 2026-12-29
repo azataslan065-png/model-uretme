@@ -1,0 +1,3 @@
+"Şablon gri mahalle, iki şehrin çevresi aynı" maddeni haklı bulup düzelttim: kadrajın dışı artık fotoğraftaki şehrin kendi binaları, yolları ve renkleriyle, kenardan katlanarak sürüyor. Cephe karıncalanması ve ufuktaki bina tekrarı da giderildi.
+y3_kasaba1 ve y3_kasaba3: SOL ÜST özgün fotoğraf; diğerleri aynı dünyanın 20° sağ, 42° sağ, 30° sol yakın, 12° çok yakın, 75° sağ bakışı.
+GEÇTİ/KALDI yaz: 1) iki dünya ayrı yer mi, 2) çevre fotoğrafın şehrine uyuyor mu, 3) yan bakışta yer tanınıyor mu, 4) ufuk. Önceki turla karşılaştır: ne düzeldi, ne kötüleşti? Kalan en önemli 3 kusur ve tek düzeltme. Kısa tut.

@@ -116,7 +116,7 @@ class Kanal:
             m=len(t)-1;T=np.r_[t[:-1]-dongu,t[:-1],t[:-1]+dongu,t[0]+2*dongu];v=np.r_[v[:-1],v[:-1],v[:-1],v[:1]];t=T
         p=(PchipInterpolator if tur=='p' else CubicSpline)(t,v,axis=0);a,b=t[0],t[-1];s.f=lambda x:p(min(max(x,a),b))
     def __call__(s,t): return s.f(t)
-VARS=dict(hp=[0,None,0],hr=[0,0,0],ch=[0,0,0],hd=[0,0,0],fl=[.10,0,0],fr=[-.10,0,0],al=[8,0],ar=[-8,0],kl=[0],kr=[0],el=[.12,-.93,.10],er=[.12,-.93,.10],pl=[.35,-.35,-1],pr=[.35,-.35,-1],wl=[0,0,0,0],wr=[0,0,0,0],bl=[0,0,0],br=[0,0,0],yl=[.25],yr=[.25],sl=[0,0],sr=[0,0],ml=[1],mr=[1],tl=[0],tr=[0])
+VARS=dict(hp=[0,None,0],hr=[0,0,0],ch=[0,0,0],hd=[0,0,0],fl=[.10,0,0],fr=[-.10,0,0],al=[8,0],ar=[-8,0],kl=[0],kr=[0],el=[.12,-.93,.10],er=[.12,-.93,.10],pl=[.35,-.35,-1],pr=[.35,-.35,-1],wl=[0,0,0,0],wr=[0,0,0,0],bl=[0,0,0],br=[0,0,0],yl=[.25],yr=[.25],sl=[0,0],sr=[0,0],ml=[1],mr=[1],tl=[0],tr=[0],il=[-1],ir=[-1])
 def ik(a,b,c_len,d_len,kutup):
     """iki kemikli IK: a kök, b hedef; döner: orta eklem, uç"""
     v=b-a;L=np.linalg.norm(v);M=(c_len+d_len)*.9985
@@ -149,13 +149,13 @@ def kol(I,G,P,y,hedef,kutup,bilekr,yum,yay,om=(0,0),oto=True):
     # bilek: (bükme, yana, burma); burmanın yarısı ön kola
     bu=bilekr[2]*sg;fg2=Ro.from_rotvec(f*bu*.5*DEG).as_matrix()@fg;G[IX[y+'ForeArm']]=fg2;el=Ro.from_rotvec(f*bu*DEG).as_matrix()@fg;ff,nn=I.el[y];ya=np.cross(ff,nn);el=el@Ro.from_rotvec(ya*bilekr[0]*DEG).as_matrix()@Ro.from_rotvec(nn*bilekr[1]*sg*DEG).as_matrix();G[IX[y+'Hand']]=el
     parmaklar(I,G,y,el,yum,yay)
-def parmaklar(I,G,y,el,yum,yay=0):
+def parmaklar(I,G,y,el,yum,yay=-1):
     ff,nn=I.el[y];sg=1 if y=='Left' else -1
     for q,f in enumerate(('Index','Middle','Ring','Pinky')):
         g=el
+        yu=yay if (f=='Index' and yay>=0) else yum
         for i,m in((1,62),(2,88),(3,58)):
-            e=n_((I.J[IX[f'{y}Hand{f}{i+1}']] if i<3 else I.U[IX[f'{y}Hand{f}{i}']])-I.J[IX[f'{y}Hand{f}{i}']]);ax=n_(np.cross(e,nn));g=g@Ro.from_rotvec(ax*(yum*m)*DEG).as_matrix()
-            if i==1: g=g@Ro.from_rotvec(nn*(1.2-q)*yay*DEG*sg).as_matrix()
+            e=n_((I.J[IX[f'{y}Hand{f}{i+1}']] if i<3 else I.U[IX[f'{y}Hand{f}{i}']])-I.J[IX[f'{y}Hand{f}{i}']]);ax=n_(np.cross(e,nn));g=g@Ro.from_rotvec(ax*(yu*m)*DEG).as_matrix()
             G[IX[f'{y}Hand{f}{i}']]=g
     g=el
     for i,m in((1,24),(2,34),(3,40)):
@@ -202,7 +202,7 @@ class An:
             if TB is not None and w<1:
                 for a in('UpLeg','Leg','Foot','ToeBase'): G[IX[y+a]]=g0[IX[y+a]]
             if w>0:
-                m,A=bilek_(I,y,s.al('f'+l,t),s.al('a'+l,t));tb=s.al('t'+l,t)[0];pit=s.al('a'+l,t)[1];yk=s.al('f'+l,t)[1];tb=tb+max(0,pit)*np.clip(1-yk/.06,0,1);tb=max(tb,pit-math.degrees(math.asin(min(1,max(yk,0)/.072))));tb=min(tb,60)
+                m,A=bilek_(I,y,s.al('f'+l,t),s.al('a'+l,t));tb=s.al('t'+l,t)[0];pit=s.al('a'+l,t)[1];yk=s.al('f'+l,t)[1];tb=tb+max(0,pit)*np.clip(1-yk/.06,0,1);tb=max(tb,pit-math.degrees(math.asin(min(1,max(yk,0)/.072)))) if yk<.075 else tb;tb=min(tb,60)
                 if w<1:
                     Pm=I.fk(G,hp);m=Pm[IX[y+'Foot']]*(1-w)+m*w;A=karis(G[IX[y+'Foot']],A,w);diz=n_(np.cross(np.cross(Pm[IX[y+'Foot']]-Pm[IX[y+'UpLeg']],Pm[IX[y+'Leg']]-Pm[IX[y+'UpLeg']]),Pm[IX[y+'Foot']]-Pm[IX[y+'UpLeg']])) if 0 else None;bacak(I,G,hp,y,m,A,float(tb),s.al('k'+l,t)[0])
                 else: bacak(I,G,hp,y,m,A,float(tb),s.al('k'+l,t)[0])
@@ -213,7 +213,7 @@ class An:
                 for a in S_:
                     if a.startswith(y) and ('Arm' in a or 'Hand' in a or 'Shoulder' in a): G[IX[a]]=g0[IX[a]]
             if w>0:
-                Gs=G.copy();e=s.al('e'+l,t);L=I.len[y]['ub']+I.len[y]['lb'];om=P[IX['Spine2']]+c@(I.J[IX[y+'Arm']]-I.J[IX['Spine2']]);h=om+c@(np.array([sg*e[0],e[1],e[2]])*L);W=s.al('w'+l,t);h=h*(1-W[3])+W[:3]*W[3];p=s.al('p'+l,t);kol(I,Gs,P,y,h,c@np.array([sg*p[0],p[1],p[2]]),s.al('b'+l,t),s.al('y'+l,t)[0],0,s.al('s'+l,t))
+                Gs=G.copy();e=s.al('e'+l,t);L=I.len[y]['ub']+I.len[y]['lb'];om=P[IX['Spine2']]+c@(I.J[IX[y+'Arm']]-I.J[IX['Spine2']]);h=om+c@(np.array([sg*e[0],e[1],e[2]])*L);W=s.al('w'+l,t);h=h*(1-W[3])+W[:3]*W[3];p=s.al('p'+l,t);kol(I,Gs,P,y,h,c@np.array([sg*p[0],p[1],p[2]]),s.al('b'+l,t),s.al('y'+l,t)[0],s.al('i'+l,t)[0],s.al('s'+l,t))
                 for a in S_:
                     if a.startswith(y) and ('Arm' in a or 'Hand' in a or 'Shoulder' in a): i=IX[a];G[i]=Gs[i] if w>=1 else karis(G[i],Gs[i],w)
         return G,hp
@@ -336,7 +336,7 @@ class B:
     def k(s,t,**c):
         for a,v in c.items(): s.K.setdefault(a,[]).append((t,np.atleast_1d(np.array(v,float))))
         return s
-    def hazir(s,t,z=0,x=0,yaw=0,kol=True,ayak=True,govde=True,y=.935,**ek):
+    def hazir(s,t,z=0,x=0,yaw=0,kol=True,ayak=True,govde=True,y=.957,**ek):
         c,sn=math.cos(yaw*DEG),math.sin(yaw*DEG);W=lambda a,b:(x+a*c+b*sn,0,z-a*sn+b*c);d={}
         if govde:d.update(hp=(x,y,z),hr=(yaw,4,0),ch=(0,6,0),hd=(0,-6,0))
         if ayak:d.update(fl=W(.145,.07),fr=W(-.145,.02),al=(yaw+12,0),ar=(yaw-14,0),kl=4,kr=4)

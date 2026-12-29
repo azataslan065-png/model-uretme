@@ -11,4 +11,4 @@ def ub(P,N,q):
 def pb(P,N,q): q=pantolon_boya(s)(P,N,q);z=P[:,2];return reflektor(q,yum(.0235,.0225,np.abs(z-s.diz+.17)))
 M('ceketm','kumas',KR,ip=1000,kivrim=.006,fn=ub,kir=.08,pur=.7);M('pantm','kumas',(.018,.022,.036),ip=1000,kivrim=.006,fn=pb,kir=.1);M('ykm','kumas',KR,ip=1000)
 bot(s,renk=(.018,.018,.019),hedef=1600);s.alt('pant','pantm',paca=s.bilek+.004,bol=(.012,.030),us=.55,hedef=2300,kare=34);u=s.ust('ceket','ceketm',kol=s.kollen-.004,yaka=.012,etek_=.055,hedef=4000,bol=(.018,.020),katman=.004);ETK=u['etek'];s.yakacik(u,'ykm',dik=.034,kat=.032,ac=.008,uc=.008);s.saat()
-s.bitir_kisi('skin_young_caucasian_male2.jpg',20000,'yalikent',sac='short01',sacrenk=(.05,.034,.022),sachedef=2000,sakal=sakalci(s,.22,(62,54,56),0),tenhedef=6600,ekyakin=[((25,6),(0,0,1.2),.42),((160,8),(0,0,1.1),.5)])
+s.bitir_kisi('skin_young_caucasian_male2.jpg',20000,'yalikent',sac='short02',sacrenk=(.05,.034,.022),sachedef=2000,sakal=sakalci(s,.22,(62,54,56),0),tenhedef=6600,ekyakin=[((25,6),(0,0,1.2),.42),((160,8),(0,0,1.1),.5)])

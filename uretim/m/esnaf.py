@@ -9,7 +9,7 @@ Y_=onalti('1f6a3a');M('gomlekm','kumas',(.66,.67,.67),ip=1700,kivrim=.005,fn=gb,
 M('ayk','deri',(.03,.02,.014),pur=.5,fn=s.ayk_boya('bag',g=(.03,.02,.014),tb=(.02,.018,.016),bagr=(.03,.02,.014),tabh=.014))
 s.ayakkabi('klasik','ayk',1500,alt='shoes03');s.alt('pant','pantm',paca=s.bilek+.0,bol=(.012,.030),us=.55,hedef=2300,kare=34);u=s.ust('gomlek','gomlekm',kol=.33,yaka=.014,etek_=0,alt=.0,hedef=3100,bol=(.013,.014),katman=.002);s.yakacik(u,'ykm',dik=.018,kat=.036,ac=.008,uc=.022,on=.014,n=22);s.onluk('onluk','onlukm',en=.150,boy=.36,gogus=.092,hedef=1500,katman=.006)
 T=agac(s.hi[2:]);tp=s.omuz[1]-.090;by=s.boyun[1]
-Y=[indir(T,(.084,-.6,tp),(0,1,0),.004),indir(T,(.088,-.6,tp+.04),(0,1,0),.004),indir(T,(.090,-.035,2.),(0,0,-1),.005,2),indir(T,(.088,.012,2.),(0,0,-1),.005,2),indir(T,(.062,.6,by-.020),(0,-1,0),.005),indir(T,(0,.6,by-.034),(0,-1,0),.005)];Q=egri(Y,4);nn=[]
+Y=[indir(T,(.084,-.6,tp),(0,1,0),.004),indir(T,(.088,-.6,tp+.04),(0,1,0),.004),indir(T,(.090,-.035,2.),(0,0,-1),.005,2),indir(T,(.088,.012,2.),(0,0,-1),.005,2),indir(T,(.062,.6,by-.020),(0,-1,0),.005),indir(T,(0,.6,by-.034),(0,-1,0),.005)];T=agac(s.hi+s.lo);Q=s.disari(egri(Y,5),.005,T);nn=[]
 for p in Q: nn.append(np.array(T.find_nearest(Vc(p))[1]))
 b=serit(Q,np.array(nn),.022,.0025,'bagm',kapali=False);s.par(b);s.par(ayna(b))
 c=(0,-s.E['Hips'][2],s.hip+.075);P,N=halka(agac(s.hi),c,(0,0,1),.004,30,ic=False,R=.6);s.par(serit(P,N,.024,.0025,'bagm'),'Hips');i=int(np.argmax(P[:,1]));p=P[i]

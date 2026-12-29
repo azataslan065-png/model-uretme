@@ -13,15 +13,15 @@ u=s.ust('ceket','ceketm',kol=s.kollen-.008,yaka=.008,etek_=.052,hedef=4200,bol=(
 # şal yaka: V açıklığı boyunca katlanan devrik
 o=s.alt_[-1];T=agac(o);by=s.boyun[1];P=[];NN=[]
 for x,z in((.004,by-.288),(.020,by-.235),(.041,by-.170),(.060,by-.110),(.074,by-.060)): P.append(indir(T,(x+.006,-.6,z),(0,1,0),.003));NN.append((0,-1,.1))
-P+=[indir(T,(.082,-.018,2.),(0,0,-1),.004,2),indir(T,(.066,.046,2.),(0,0,-1),.010,2),indir(T,(.0,.6,by+.020),(0,-1,0),.004)];NN+=[(.1,-.2,1),(.3,.3,1),(0,1,.3)]
-Q=egri(P,5);Nn=np.stack([np.interp(np.linspace(0,1,len(Q)),np.linspace(0,1,len(NN)),np.array(NN,float)[:,i]) for i in range(3)],1);Nn/=np.linalg.norm(Nn,axis=1,keepdims=True);t=np.linspace(0,1,len(Q));gen=np.interp(t,[0,.12,.42,.52,.58,.75,1],[.004,.030,.062,.066,.048,.042,.040]);Tn=np.gradient(Q,axis=0);Tn/=np.linalg.norm(Tn,axis=1,keepdims=True);yn=np.cross(Tn,Nn);yn*=np.sign(yn[:,:1]+1e-6) if 0 else 1
+P+=[indir(T,(.082,-.018,2.),(0,0,-1),.004,2)];NN+=[(.1,-.2,1)]
+Q=egri(P,5);Nn=np.stack([np.interp(np.linspace(0,1,len(Q)),np.linspace(0,1,len(NN)),np.array(NN,float)[:,i]) for i in range(3)],1);Nn/=np.linalg.norm(Nn,axis=1,keepdims=True);t=np.linspace(0,1,len(Q));gen=np.interp(t,[0,.16,.55,.70,.85,1],[.004,.030,.062,.066,.052,.034]);Tn=np.gradient(Q,axis=0);Tn/=np.linalg.norm(Tn,axis=1,keepdims=True);yn=np.cross(Tn,Nn);yn*=np.sign(yn[:,:1]+1e-6) if 0 else 1
 G=[];
 for j,w in enumerate((0,.33,.7,1.)):
     L=[]
     for i in range(len(Q)):
-        rd=np.array([Q[i][0],Q[i][1]-.0,0]);rd=rd/(np.linalg.norm(rd)+1e-6);d=yn[i]*(1 if yn[i][0]>0 else -1);u_=np.clip((t[i]-.50)/.12,0,1);d=d*(1-u_)+(rd*.75+np.array([0,0,-.75]))*u_;d/=np.linalg.norm(d);p=Q[i]+d*gen[i]*w;h=T.find_nearest(Vc(p));p=np.array(h[0]+h[1]*(.003+.008*math.sin(PI*min(1,w*1.05))+(.004 if w>0 else .002)));L.append(p)
+        rd=np.array([Q[i][0],Q[i][1]-.0,0]);rd=rd/(np.linalg.norm(rd)+1e-6);d=yn[i]*(1 if yn[i][0]>0 else -1);u_=np.clip((t[i]-.80)/.3,0,1);d=d*(1-u_)+(rd*.75+np.array([0,0,-.75]))*u_;d/=np.linalg.norm(d);p=Q[i]+d*gen[i]*w;h=T.find_nearest(Vc(p));p=np.array(h[0]+h[1]*(.003+.008*math.sin(PI*min(1,w*1.05))+(.004 if w>0 else .002)));L.append(p)
     G.append(L)
-l=yuzey(np.array(G),'ykm',.0025,orta=True);s.par(l);s.par(ayna(l))
+l=yuzey(np.array(G),'ykm',.0025,orta=True);s.par(l);s.par(ayna(l));s.yakacik(u,'ykm',dik=.014,kat=.042,ac=.009,uc=0,on=.045,n=22)
 # ince kolye
 Y=[indir(agac(s.hi+[s.carp]),(x,-.6,z),(0,1,0),.002) for x,z in((.052,by-.018),(.040,by-.045),(.022,by-.068),(.0,by-.080))];k=boru(egri(Y,3),.0011,'altin',4);s.par(k,None);s.par(ayna(k),None);s.par(kure(.0045,tuple(Y[-1]+[0,-.001,-.005]),'altin',8),None)
 s.bitir_kisi('skin_young_caucasian_female.jpg',20000,'yalikent',sac='toigo_inverted_bob',sacrenk=(.060,.030,.016),sachedef=1900,kas='eyebrow001',kasrenk=(.045,.028,.018),kirp='eyelashes02',goz='brownlight',tenhedef=5400,ekyakin=[((20,6),(0,0,1.18),.40),((160,8),(0,0,1.1),.5)])

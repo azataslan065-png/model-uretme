@@ -32,7 +32,7 @@ class Kisi(Insan):
     def disbukey(s,o,ust_=.17):
         """kalça altında kumaş iki kaba et arasına girmesin: yatay kesiti dışbükeyleştir"""
         from scipy.spatial import ConvexHull
-        V=ks(o);h=s.hip;cz=s.E['Hips'][2];m=np.nonzero(V[:,1]<h+ust_)[0]
+        V=ks(o);h=s.hip;cz=s.E['Hips'][2];m=np.nonzero((V[:,1]<h+ust_)&(np.abs(V[:,0])<.255))[0]
         if len(m)<12: return
         on_=V[m];Q=on_[:,[0,2]]-[0,cz];ys=on_[:,1];T_=np.arctan2(Q[:,1],Q[:,0]);R=np.hypot(Q[:,0],Q[:,1]);yeni_=R.copy()
         for i in range(len(m)):

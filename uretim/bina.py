@@ -150,12 +150,12 @@ class Bina(Tasit):
                 Z[kk].append(o);t+=alan(o)
                 if t>=top*(kk+1) and kk<grup-1: kk+=1
             for i,z in enumerate(Z):
-                if z: b=birles(z,f'ayrinti{i}');pisir(s.ad,f'ayrinti{i}',[b],atlas,pahr,isikguc=3.,pay=.002);P.append(b)
+                if z: b=birles(z,f'ayrinti{i}');pisir(s.ad,f'ayrinti{i}',[b],atlas,pahr,isikguc=1.3,pay=.002,cift=True);P.append(b)
         # köşe rengine AO
         sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=24 if TASLAK_ else 96;w=bpy.data.worlds.new('ao') if not sc.world else sc.world;w.light_settings.distance=2.2;sec(kb);bpy.context.view_layer.objects.active=kb
         for o in s.CM: o.hide_render=True
         bpy.ops.object.bake(type='AO',target='VERTEX_COLORS');[setattr(o,'hide_render',False) for o in s.CM]
-        n=len(ag.data);c=np.zeros(n*4,np.float32);ag.data.foreach_get('color',c);c=c.reshape(-1,4);a=np.clip(c[:,0],0,1);print('   AO köşe ort',round(float(a.mean()),3),'köşe',n);a=.42+.58*np.clip(a*1.08,0,1)**.9;c[:,:3]=a[:,None];c[:,3]=1;ag.data.foreach_set('color',c.ravel())
+        n=len(ag.data);c=np.zeros(n*4,np.float32);ag.data.foreach_get('color',c);c=c.reshape(-1,4);a=np.clip(c[:,0],0,1);print('   AO köşe ort',round(float(a.mean()),3),'köşe',n);a=.58+.42*np.clip(a*1.08,0,1)**.8;c[:,:3]=a[:,None];c[:,3]=1;ag.data.foreach_set('color',c.ravel())
         if s.CM: cm=birles(s.CM,'cam');boya_(cm,'cam');cm.data.materials[0]=cammat('cam',*cam)
         if P: P[0].name='ayrinti'
         return bitir(s.ad,klasor,sinir,**k)

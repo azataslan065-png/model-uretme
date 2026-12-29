@@ -1,7 +1,7 @@
 import sys;sys.path[:0]=['/root/fab','/root/fab/m']
 from _kusgovde import *
 yeni()
-GO=dict(govde=(0,.03,.235),sirt=(0,.10,.245),boyun=(0,-.085,.275),bas=(0,-.140,.360),gaga=(0,-.228,.345),cene=(0,-.168,.348),kuyruk=(0,.185,.232),kuyrukuc=(0,.30,.22),omuz=(.040,-.045,.272),dirsek=(.155,.020,.285),bilek=(.330,-.050,.288),el=(.445,.005,.285),kalca=(.026,.045,.190),dizk=(.030,.062,.098),ayakb=(.032,.045,.016),parmak=(.032,-.010,.004))
+GO=dict(govde=(0,.03,.235),sirt=(0,.10,.245),boyun=(0,-.085,.275),bas=(0,-.140,.360),gaga=(0,-.228,.345),cene=(0,-.168,.348),kuyruk=(0,.185,.232),kuyrukuc=(0,.30,.22),omuz=(.040,-.045,.272),dirsek=(.155,.020,.285),bilek=(.330,-.050,.288),el=(.445,.005,.285),kalca=(.026,.045,.190),dizk=(.030,.062,.098),ayakb=(.036,.045,.016),parmak=(.032,-.010,.004))
 BE=np.array([.80,.80,.79]);GR=np.array([.30,.33,.37]);SI=np.array([.018,.018,.020])
 def renk(tr,u,a,c,d,g):
     o=np.ones(a.shape+(3,));
@@ -20,7 +20,7 @@ def govde(Y,o):
     # kanat kemik eti
     P=lambda n:A(*o[n]);k(P('omuz')-A(.02,-.015,.01),P('dirsek'),.026,.0150,'SolKol',.025,True);k(P('dirsek'),P('bilek'),.0150,.0110,'SolOnkol',.008,True);k(P('bilek'),P('el'),.0110,.0045,'SolEl',.004,True)
     k(P('kalca')+A(0,0,.018),P('dizk')+A(0,0,.012),.028,.0085,'SolBacak',.014,True);k(P('dizk')+A(0,0,.010),P('ayakb')+A(0,0,.006),.0056,.0050,'SolIncik',.003,True)
-    for x,y in((-.028,-.046),(.0,-.058),(.026,-.050)): k(P('ayakb')+A(0,-.002,-.002),P('ayakb')+A(x,y,-.0115),.0058,.0032,'SolAyak',.003,True)
+    for x,y in((-.021,-.050),(.0,-.058),(.026,-.050)): k(P('ayakb')+A(0,-.002,-.002),P('ayakb')+A(x,y,-.0115),.0058,.0032,'SolAyak',.003,True)
     k(P('ayakb')+A(0,.004,-.001),P('ayakb')+A(0,.016,-.006),.0042,.0022,'SolAyak',.002,True)
 def cizim(P,N,q):
     x,y,z=P.T;ax=np.abs(x);g=gur(P,(260,60,200),3,4);c=np.ones((len(x),1))*BE*(.90+.16*g)[:,None];st=yum(.262,.275,z+.02*(g-.5))*yum(-.085,-.05,y)*(ax<.2)*yum(.215,.19,y);kn=yum(.055,.075,ax)*yum(-.75,-.2,N[:,2]);c=kar(c,GR*(.88+.24*g)[:,None],np.clip(np.maximum(st,kn),0,1))
@@ -34,12 +34,12 @@ M('goz','ekran',(.7,.6,.2),pur=.05,fn=gzf);M('perde','deri',(.66,.35,.30),pur=.5
 def ek():
     g=[kure(.0064,(s*.0222,-.1590,.3712),'goz',12) for s in(1,-1)];p=[]
     for s in(1,-1):
-        a=A(.032*s,.043,.013);u=[a+A(x*s,y,-.0095) for x,y in((-.028,-.046),(-.013,-.045),(0,-.058),(.013,-.047),(.026,-.050))];bm=bmesh.new();v=[bm.verts.new(tuple(a))]+[bm.verts.new(tuple(q)) for q in u]
+        a=A(.036*s,.043,.013);u=[a+A(x*s,y,-.0095) for x,y in((-.021,-.050),(-.010,-.046),(0,-.058),(.013,-.047),(.026,-.050))];bm=bmesh.new();v=[bm.verts.new(tuple(a))]+[bm.verts.new(tuple(q)) for q in u]
         for i in range(4): bm.faces.new((v[0],v[i+1],v[i+2]) if s>0 else (v[0],v[i+2],v[i+1]))
         o=ur._ob(bm,'perde',duz=False);m=o.modifiers.new('s','SOLIDIFY');m.thickness=.002;m.offset=0;uygula(o);p.append(o)
     a=birles(g,'gozler');b=birles(p,'perde');return [a,b]
 def pw(V,W,I): W[V[:,0]>0,I.ix['SolAyak']]=1;W[V[:,0]<=0,I.ix['SagAyak']]=1;return W
-o=dict(GO,npri=10,nsec=15,nter=5,nc=24,nkuy=10,uca=66,lp0=.150,lp1=.235,gp=.0215,ls0=.125,ls1=.135,gs=.0300,lt=.125,c1=.095,ol=1.,ol2=1.,kuya=16,kuyg=.016,lk=.125,gk=.0230,renk=renk,kutu=((-.47,-.245,-.004),(.47,.235,.415)),ptf=(150,45,110),ptu=.0045,bz=.12,gy=-.168,mat='kusg',ek=ek,ekkemik=dict(gozler='Bas',perde=pw),tau=.0055,topla=(22,62,66),topukk=.004,boyunL=.12,
+o=dict(GO,npri=10,nsec=15,nter=5,nc=24,nkuy=10,uca=66,lp0=.150,lp1=.235,gp=.0215,ls0=.125,ls1=.135,gs=.0300,lt=.125,c1=.095,ol=1.,ol2=1.,kuya=16,kuyg=.016,lk=.125,gk=.0230,renk=renk,kutu=((-.47,-.245,-.004),(.47,.235,.415)),ptf=(150,45,110),ptu=.0045,bz=.12,gy=-.168,mat='kusg',ek=ek,ekkemik=dict(gozler='Bas',perde=pw),tau=.0055,topla=(34,66,66),topukk=.004,boyunL=.12,
  kapali=dict(roll=66,one=-7,Kol=(0,0,72),Onkol=(0,0,-146),El=(0,0,156),elf=(-74,-62,-49,-36,-24),onf=(68,69,70,71),ony=0,ust=-70))
 def klip(K):
     p=K.p;ay=lambda dz=0:{t:(tuple(p('ayakb')*A(m*.9,1,1)),0) for t,m in(('Sol',1),('Sag',-1))};ka=(1,1);du=dict(katla=ka,ayak=ay(),govde=(-6,0,0),boyun=(-4,0,0),bas=(8,0,0),kuyruk=2,yelpaze=9)

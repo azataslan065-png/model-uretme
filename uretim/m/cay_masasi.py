@@ -26,5 +26,5 @@ for x,y,yn in((-.15,-.06,20),(.15,.05,200)):
     a=math.radians(yn);D.append(boru([(x+math.cos(a)*.036,y+math.sin(a)*.036-.0,.7735),(x+math.cos(a)*.036+math.sin(a)*.05,y+math.sin(a)*.036-math.cos(a)*.05,.7785)],.0016,'krom',5));D.append(kure(.007,(x+math.cos(a)*.036,y+math.sin(a)*.036,.7735),'krom',8,(1,1.4,.35)))
     for k in(0,1): D.append(kut((.016,.011,.010),(x-math.cos(a)*.036+k*.004,y-math.sin(a)*.036+k*.013,.774),'seker',.001,rot=(0,0,yn+k*20)))
 D+=[torna([(0,.756),(.030,.756),(.042,.785),(.044,.80),(.041,.80),(.036,.782),(0,.770)],'krom',20,(.02,.16,0),aci=60)]+[kut((.016,.016,.012),(.02+dx,.16+dy,.782+dz),'seker',.0015,rot=(10*dx*100,0,40*dy*100)) for dx,dy,dz in((-.012,0,0),(.012,.008,0),(0,-.014,.002),(.004,.006,.012))]
-c=birles(cay,'cay');mt=cammat('cay',(.26,.028,.002),.95,.04);boya_(c,'cam');c.data.materials[0]=mt;c.name='cay'
-T.bitir(8000,cam=((.80,.86,.86),.07,.02),pahr=.0015,yakin=[((20,28),(0,0,.78),.30),((60,14),(-.3,0,.35),.5)])
+c=birles(cay,'cay');mt=cammat('cay',(.165,.0095,.0012),.985,.03);boya_(c,'cam');c.data.materials[0]=mt;c.name='cay'
+T.bitir(8000,cam=((.35,.37,.37),.05,.02),pahr=.0015,yakin=[((20,28),(0,0,.78),.30),((60,14),(-.3,0,.35),.5)])

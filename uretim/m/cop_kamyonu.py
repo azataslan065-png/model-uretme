@@ -7,7 +7,7 @@ def bf(P,N,q):
 def kf(P,N,q):
     x,y,z=P.T;yn=np.abs(N[:,0])>.6;s=yn*(z>2.0)*(z<2.16);q['c']=np.where(s[:,None]>0,np.array([.72,.73,.70]),q['c']);pa=yum(.35,.8,gur(P,[2.5,2.5,.5],4,5))*yum(2.2,1.0,z);q['c']=kar(q['c'],np.array([.10,.085,.06]),pa*.45);q['r']=np.clip(q['r']+pa*.25,0,1);return q
 mal((.76,.77,.74),kir=.6,fn=bf);M('kasa','boya',(.05,.24,.09),pur=.38,esk=.35,kir=.9,fn=kf);M('kasa_ic','metal',(.30,.29,.27),pur=.55,kir=1.,esk=.5);M('turuncu','boya',(.75,.30,.03),pur=.35);M('tepe','isik',(.9,.42,.02),isik=(1.,.38,.02))
-T=Tasit('cop_kamyonu',kabin_govde(y0,1.95,W,zt));kabin(T,y0,1.95,W,zt=zt,ay=yA);D=T.D;D+=sasi_kamyon(y0+.4,3.2,R,[yB,yC])
+T=Tasit('cop_kamyonu',kabin_govde(y0,1.95,W,zt));kabin(T,y0,1.95,W,zt=zt,ay=yA,tip=2);D=T.D;D+=sasi_kamyon(y0+.4,3.2,R,[yB,yC])
 # gövde: hafif bombeli sıkıştırma kasası + dikmeler
 def kesit(w,z0,z1): return [(-w+.06,z0),(-w,z0+.10),(-w-.0,z0+.9),(-w+.05,z1-.16),(-w+.20,z1),(w-.20,z1),(w-.05,z1-.16),(w,z0+.9),(w,z0+.10),(w-.06,z0)]
 D.append(onp(kesit(1.18,1.06,3.12),b0,2.62,'kasa',pah=.0))
@@ -21,7 +21,7 @@ for q in(-1,1):
     D.append(yan([(2.70,1.20),(2.70,3.0),(2.82,3.0),(2.82,1.20)],q*1.17,q*1.24,'kasa',pah=.01));D.append(yan([(3.55,2.68),(3.66,2.82),(4.30,1.94),(4.42,1.34),(4.30,1.32),(4.18,1.86)],q*1.17,q*1.23,'kasa',pah=.01))
     D+=[boru([(q*1.21,2.95,2.96),(q*1.21,3.50,2.05)],.055,'turuncu',10),boru([(q*1.21,3.50,2.05),(q*1.21,3.88,1.42)],.032,'krom',10),sil(.07,.10,(q*1.21,2.95,2.96),'sasi',10,'x'),sil(.06,.10,(q*1.21,3.88,1.42),'sasi',10,'x')]
     # personel basamağı + tutamak
-    D.append(kut((.34,.42,.05),(q*1.02,4.42,.52),'alum',.008));D.append(boru([(q*1.02,4.28,.52),(q*1.02,4.05,.72)],.03,'sasi',6));D.append(boru([(q*1.26,4.18,1.30),(q*1.34,4.24,1.34),(q*1.34,3.86,2.20),(q*1.26,3.80,2.16)],.017,'turuncu',8))
+    D.append(kut((.34,.42,.05),(q*1.02,4.42,.52),'alum',.008));D+=[boru([(q*1.02+k*.12,4.30,.52),(q*1.02+k*.12,4.08,.80)],.022,'sasi',6) for k in(-1,1)];D.append(boru([(q*1.26,4.18,1.30),(q*1.34,4.24,1.34),(q*1.34,3.86,2.20),(q*1.26,3.80,2.16)],.017,'turuncu',8))
     D+=stop_kutu((q*.98,4.335,1.14),.13,.34);D.append(kut((.16,.10,.10),(q*.95,3.15,3.22),'tepe',.03));D+=[camurluk(yB,R,q,1.23,.56,aci0=.25),camurluk(yC,R,q,1.23,.56,aci0=.25)]
     # konteyner kaldırma kolları
     D.append(yan(yv([(4.24,1.02),(4.62,.94),(4.66,1.02),(4.34,1.18)],.02),q*.66,q*.74,'turuncu',pah=.008));D.append(boru([(q*.70,4.10,.76),(q*.70,4.44,1.00)],.028,'krom',8))

@@ -38,4 +38,4 @@ for s in(-1,1):
     for z in np.linspace(.2,H-.2,8): I.append(kanca((s*xd,yc+gy/2-.004,z),(s,0)))
 g=birles(I,'kale')
 print('iç genişlik',2*(xd-gx/2),'iç yükseklik',zd-gx/2)
-pisir('saha_kale','kale',[g],2048,.003,pay=.002);bitir('saha_kale','saha',4000,gor=((25,12),(200,16)),yakin=[((25,5),(3.6,-.8,2.35),.5),((205,14),(3.4,.8,.4),.8)])
+pisir('saha_kale','kale',[g],2048,.003,pay=.002,cift=True);bitir('saha_kale','saha',4000,gor=((25,12),(200,16)),yakin=[((25,5),(3.6,-.8,2.35),.5),((205,14),(3.4,.8,.4),.8)])

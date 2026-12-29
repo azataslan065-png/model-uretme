@@ -73,7 +73,7 @@ def lastik_fn(P,N,q):
 def teker(R_,g,jr,tip='oto',ad='teker',kol=5,n=28,bij=True):
     """merkezde, ekseni x; dış yüz +x"""
     ur._LR=R_;h=g/2;L=[torna([(jr,-h*.86),(jr*1.04,-h*.93),(R_*.86,-h*1.0),(R_*.955,-h*.90),(R_,-h*.66),(R_,h*.66),(R_*.955,h*.90),(R_*.86,h*1.0),(jr*1.04,h*.93),(jr,h*.86)],'lastik',n,rot=(0,90,0),alt=False,ust=False,aci=50)]
-    L.append(torna([(jr*.98,-h*.8),(jr*.93,-h*.4),(jr*.93,h*.55),(jr*1.0,h*.80),(jr*1.045,h*.90),(jr*1.0,h*.94),(jr*.95,h*.80)],'jant',24,rot=(0,90,0),alt=False,ust=False))
+    L.append(torna([(jr*.98,-h*.8),(jr*.93,-h*.4),(jr*.93,h*.55),(jr*1.0,h*.80),(jr*1.045,h*.90),(jr*1.0,h*.94),(jr*.95,h*.80)][::-1],'jant',24,rot=(0,90,0),alt=False,ust=False))
     if tip=='oto':
         L.append(torna([(jr*.93,h*.05),(jr*.30,h*.10),(0,h*.10)],'siyah',20,rot=(0,90,0),alt=False,ust=False));L.append(torna([(jr*.27,h*.55),(jr*.25,h*.78),(jr*.12,h*.84),(0,h*.85)],'jant',14,rot=(0,90,0),alt=False,ust=False))
         for i in range(kol):
@@ -97,7 +97,7 @@ def teker(R_,g,jr,tip='oto',ad='teker',kol=5,n=28,bij=True):
     return birles(L,ad)
 def tekerler(ad,yerler,R_,g,jr,tip='oto',atlas=1024,kol=5,n=28,bij=True):
     """yerler: {isim:(x,y,ikiz?)} ; tek pişer, kopyalanır. pivot tekerde"""
-    t=teker(R_,g,jr,tip,'t1',kol,n,bij);pisir(ad,'teker',[t],atlas,.003);O=[]
+    t=teker(R_,g,jr,tip,'t1',kol,n,bij);pisir(ad,'teker',[t],atlas,.003,cift=True);O=[]
     for n,(x,y,*ik) in yerler.items():
         s=1 if x>0 else -1;q=kop(t,(0,0,0),(0,0,0 if s>0 else 180))
         if ik and ik[0]: q2=kop(t,(-s*(g*1.12),0,0),(0,0,0 if s<0 else 180));q=birles([q,q2])
@@ -131,13 +131,7 @@ def dil(o,L):
             p=[0,0,0];p[k]=lo[k]+(hi[k]-lo[k])*i/(m+1);r=bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=p,plane_no=nr,dist=1e-5);e=[x for x in r['geom_cut'] if isinstance(x,bmesh.types.BMEdge)]
             if e: bmesh.ops.split_edges(bm,edges=e)
         bm.to_mesh(o.data);bm.free()
-def ayir(L):
-    """çakışan yüzeyleri (z-savaşı, kararan pişirme) önlemek için her parçayı mikron farkla şişir"""
-    for i,o in enumerate(_d(L)):
-        n=len(o.data.vertices)
-        if not n: continue
-        c=np.zeros(n*3,np.float32);o.data.vertices.foreach_get('co',c);c=c.reshape(-1,3);lo,hi=c.min(0),c.max(0);m=(lo+hi)/2;s_=hi-lo;b=((i*7)%13+1)*AYIR/13*min(1,max(s_)*4);k=np.where(s_>1e-5,(s_+2*b)/np.maximum(s_,1e-5),1);k=np.where(s_<.004,1,k);o.data.vertices.foreach_set('co',((c-m)*k+m).ravel().astype(np.float32));o.data.update()
-AYIR=.0016
+from ur import ayir
 class Tasit:
     """gövde + ayrı kapı/cam/teker düzeneği"""
     def __init__(s,ad,G,mat='govde_b',cam_in=.010):
@@ -176,13 +170,13 @@ class Tasit:
             P=[]
             for i,z in enumerate(Z):
                 if not z: continue
-                b=birles(z,f'parca{i}');pisir(s.ad,f'parca{i}',[b],atlas,pahr,isikguc=2.5,pay=.0015);P.append(b)
+                b=birles(z,f'parca{i}');pisir(s.ad,f'parca{i}',[b],atlas,pahr,isikguc=1.15,pay=.0015,cift=True);P.append(b)
             for e in s.EK: pisir(s.ad,'ek_'+e.name,[e],1024,pahr)
             det=birles(P,'parca')
         else: det=birles(s.D,'parca')
         dis=([s.g] if s.g else [])+[a for a,_,_ in s.KP]
-        if dis: s.g.name='govde';pisir(s.ad,'govde',dis,atlas,pahr,isikguc=2.5)
-        if grup<2: pisir(s.ad,'parca',[det]+s.EK,atlas,pahr,isikguc=2.5)
+        if dis: s.g.name='govde';pisir(s.ad,'govde',dis,atlas,pahr,isikguc=1.15,cift=s.G is None)
+        if grup<2: pisir(s.ad,'parca',[det]+s.EK,atlas,pahr,isikguc=1.15,cift=True)
         if s.g: gv=birles([s.g,det],'govde')
         else: det.name='govde'
         cm=birles(s.CM,'cam') if s.CM else None;mt=cammat('cam',*cam)
@@ -205,7 +199,7 @@ def stop_kutu(p,w,h,dik=True):
     return L
 def ayna_dis(p,q,w=.20,h=.36,kol=.16,dik=True):
     x,y,z=p;return [boru([(x,y,z-h*.35),(x+q*kol*.6,y-.03,z-h*.38),(x+q*kol,y-.02,z-h*.2)],.016,'siyah',6),kut((w,.11,h),(x+q*(kol+w*.35),y,z),'siyah',.035,seg=2),kut((w*.8,.006,h*.84),(x+q*(kol+w*.35),y+.057,z),'ayna',.004)]
-def kabin(T_,y0,b=1.95,W=1.24,z0=.50,zt=2.86,zc=1.62,R=.50,ay=None,crew=False,zemin=1.10,izgara=True,cam_ust=None,kar=0.):
+def kabin(T_,y0,b=1.95,W=1.24,z0=.50,zt=2.86,zc=1.62,R=.50,ay=None,crew=False,zemin=1.10,izgara=True,cam_ust=None,kar=0.,tip=0):
     """kamyon kabini: kapılar, cam, ızgara, lamba, ayna, basamak, koltuk"""
     D=T_.D;ay=ay or y0+1.32;zu=cam_ust or zt-.28;r=R+.09
     T_.teker_bosluk([ay],r,R,.62,1.6,W=W)
@@ -223,14 +217,18 @@ def kabin(T_,y0,b=1.95,W=1.24,z0=.50,zt=2.86,zc=1.62,R=.50,ay=None,crew=False,ze
     if crew:
         for x in(.8,.27,-.27,-.8): D.append(koltuk((x,y0+2.42,zemin-.02),g=.48,h=.42))
     if izgara:
-        D.append(kut((1.50,.05,.56),(0,y0+.0,zc-.36),'siyah',.03,seg=2))
-        for i in range(5): D.append(kut((1.42,.03,.035),(0,y0-.030,zc-.58+i*.11),'krom' if i==4 else 'sasi',.01))
+        if tip==1:   # geniş yatay petekli, krom çerçeveli
+            D.append(kut((1.72,.05,.40),(0,y0+.0,zc-.44),'siyah',.05,seg=2));D.append(boru([(q*.88,y0-.028,zc-.44+w*.20) for q,w in((-1,-1),(1,-1),(1,1),(-1,1))],.016,'krom',6,kapali=True));D+=[kut((1.66,.02,.022),(0,y0-.022,zc-.58+i*.07),'sasi',.004) for i in range(5)]+[kut((.018,.02,.36),(-.72+i*.16,y0-.022,zc-.44),'sasi',0) for i in range(10)]+[kut((1.2,.03,.05),(0,y0-.012,zc-.14),'siyah',.012)]
+        elif tip==2:  # iki kademeli, orta gövde renkli bar
+            D+=[kut((1.56,.05,.24),(0,y0+.0,zc-.23),'siyah',.04,seg=2),kut((1.70,.05,.24),(0,y0-.0,zc-.53),'siyah',.04,seg=2)]+[kut((1.46,.03,.028),(0,y0-.028,zc-.30+i*.07),'alum',.008) for i in range(3)]+[kut((1.60,.03,.028),(0,y0-.028,zc-.60+i*.07),'alum',.008) for i in range(3)]
+        else: D.append(kut((1.50,.05,.56),(0,y0+.0,zc-.36),'siyah',.03,seg=2))
+        for i in range(0 if tip else 5): D.append(kut((1.42,.03,.035),(0,y0-.030,zc-.58+i*.11),'krom' if i==4 else 'sasi',.01))
     D.append(kut((2*W-.02,.26,.42),(0,y0+.03,z0+.07),'siyah',.07,seg=2));D.append(kut((.9,.03,.13),(0,y0-.105,z0-.02),'sasi',.02))
     for q in(-1,1):
-        D+=lamba_kutu((q*(W-.33),y0-.07,z0+.13),.46,.21,1,2);D.append(kut((.10,.03,.10),(q*(W-.05),y0-.02,z0+.32),'sinyal',.015));D+=ayna_dis((q*W,y0+.30,zc+.42),q,.20,.44,.14);D.append(kut((.07,.05,.09),(q*(W+.005),y0+.62,zc-.42),'sinyal',.012))
+        D+=lamba_kutu((q*(W-.33),y0-.07,z0+.13),.46,.21,1,2) if tip==0 else lamba_kutu((q*(W-.27),y0-.05,z0+.22),.34,.34,1,2,r=.075)+[kut((.30,.02,.03),(q*(W-.27),y0-.105,z0+.35),'fark',.006)] if tip==1 else lamba_kutu((q*(W-.36),y0-.07,z0+.16),.58,.17,1,3);D.append(kut((.10,.03,.10),(q*(W-.05),y0-.02,z0+.32),'sinyal',.015));D+=ayna_dis((q*W,y0+.30,zc+.42),q,.20,.44,.14);D.append(kut((.07,.05,.09),(q*(W+.005),y0+.62,zc-.42),'sinyal',.012))
         for z in(z0+.02,z0+.32): D.append(kut((.20,.40,.05),(q*(W-.10),y0+.50,z),'alum',.01))
     for x in(-.45,.35): D.append(boru([(x,y0-.02,zc+.07),(x+.35,y0+.02,zc+.18),(x+.62,y0+.06,zc+.34)],.010,'siyah',5))
-    D.append(plaka(y0-.125,z0+.0));D.append(boru([(-W+.2,y0+.16,zu+.16),(W-.2,y0+.16,zu+.16)],.012,'siyah',5) if 0 else kut((2*W-.34,.18,.05),(0,y0+.17,zu+.10),'camk',.02))
+    D.append(plaka(y0-.125,z0+.0));D.append(boru([(-W+.2,y0+.16,zu+.16),(W-.2,y0+.16,zu+.16)],.012,'siyah',5) if 0 else kut((2*W-.34,.18,.05),(0,y0+.17,zu+.10),'camk',.02));D+=[kut((.05,.30,.035),(q*(W-.24),y0+.30,zu+.095),'siyah',.008) for q in(-1,1)]
 def kabin_govde(y0,b,W,zt,zc=1.62,z0=.50,egim=.30,bomb=.04):
     Y=[y0,y0+.06,y0+.12,y0+.18,y0+.24,y0+.32,y0+.42,y0+.55,y0+.8,y0+1.2,y0+b*.8,y0+b];return Govde(Y,(np.array([y0,y0+.04,y0+egim,y0+egim+.16,y0+egim+.5,y0+b]),np.array([zc+.02,zc+.10,zt-.24,zt-.07,zt,zt])),z0,(np.array([y0,y0+.15,y0+.4,y0+b]),np.array([W-.10,W-.03,W,W])),bel=zc,tum=.07,rt=.10,rb=.06,ro=.09,ra=.06,bomb=bomb,karin=.008,kal=.04)
 def sasi_kamyon(y0,y1,R,arka,z=None,W=1.2):
@@ -255,4 +253,4 @@ def zlf(S,mat,n=16,aci=60,x=0.,**k):
     return loft(K,mat,aci=aci,**k)
 def ek_pisir(T,ad,L,pivot,atlas=1024):
     """ayrı hareketli parça: kendi dokusu ve dönme noktası"""
-    ayir(L);o=birles(L,ad);pisir(T.ad,ad,[o],atlas,.003);tut(o,pivot);return o
+    ayir(L);o=birles(L,ad);pisir(T.ad,ad,[o],atlas,.003,cift=True);tut(o,pivot);return o

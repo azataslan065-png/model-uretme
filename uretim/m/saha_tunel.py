@@ -26,7 +26,7 @@ for x,z in((-W+.05,1.5),(W-.05,1.5),(0,2.52)): I.append(boru([(x,RY[0],z),(x,RY[
 I+=[kut((4.3,6,.04),(0,0,.02),'zemin',.008),kut((3.46,5.98,.012),(0,0,.047),'hali',0)]
 for s in(-1,1):
     I.append(kut((.05,5.8,.10),(s*1.885,0,.20),'koyu',.006));I.append(kut((.016,5.7,.045),(s*1.853,0,.21),'isikserit',0))
-    I.append(kut((.05,5.8,.06),(s*1.72,0,1.98+.12),'koyu',0,rot=(0,s*38,0)));I.append(kut((.034,5.7,.014),(s*1.703,0,2.078),'isikserit',0,rot=(0,s*38,0)))
+    I.append(kut((.05,5.8,.06),(s*1.795,0,2.10),'koyu',0,rot=(0,s*38,0)));I.append(kut((.034,5.7,.014),(s*1.778,0,2.078),'isikserit',0,rot=(0,s*38,0)))
 # ağız çerçevesi ve pano
 k=kemer(.03,24);I.append(boru([(x,-2.94,z) for x,z in k],1,'koyu',profil=[(-.055,-.04),(.055,-.04),(.055,.05),(-.055,.05)],yukari=None,aci=50))
 I.append(kut((3.3,.09,.62),(0,-2.95,2.69),'koyu',.012,seg=2));I.append(kut((3.18,.02,.50),(0,-2.992,2.69),'pano',.004))

@@ -19,7 +19,7 @@ B.zemin(-W+.3,Y0,W-.3,Y1,.04,'zem')
 # cam cepheler: ön ve arka, dikmeler + kayıtlar, ön ortada döner/sürgülü giriş açıklığı
 def camcep(y,s,kap):
     global D
-    n=22;X=np.linspace(-W+.3,W-.3,n+1);h=zf(y)-.1;Z=[.04,.45,2.75,4.7,h]
+    n=22;X=np.linspace(-W+.3,W-.3,n+1);h=zf(y)-.37;Z=[.04,.45,2.75,4.7,h]
     for i,x in enumerate(X): D.append(kut((.07,.18,h),(x,y,h/2),'gri',0))
     for i,(a,b) in enumerate(zip(X,X[1:])):
         k=any(p<=i<q for p,q in kap)

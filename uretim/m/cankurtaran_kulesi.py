@@ -20,7 +20,7 @@ for x in(-W,W):
     for y in(Y0,Y1): D.append(kut((.12,.12,H),(x,y,zf+H/2),'kah',.01))
 D+=[koy(birles([kut((.80,.045,1.95),(.40,0,.99),'kah',.006),kut((.56,.05,.6),(.40,0,1.45),'bah',.006),sil(.02,.08,(.72,-.05,.98),'krom',8,'y')]),(-W+.14,Y0+.05,zf),(0,0,115))]
 # açık kepenkler (yanlar)
-for q in(-1,1): D.append(koy(kut((.03,1.65,.60),(0,0,.30),'kah',.008),(q*(W+.05),.60,zf+2.02),(0,q*62,0)))
+for q in(-1,1): D.append(koy(kut((.03,1.65,.60),(0,0,.30),'kah',.008),(q*(W+.05),.60,zf+2.04),(0,q*96,0)))
 # çatı: kırma, saçaklı
 ov=.45;zt=zf+H;A=[(-W-ov,Y0-ov-.35),(W+ov,Y0-ov-.35),(W+ov,Y1+ov),(-W-ov,Y1+ov)];ym=(Y0+Y1)/2-.18;R0,R1=(0,ym-.35,zt+.85),(0,ym+.35,zt+.85);zq=zt-.02
 a=[(*p,zq) for p in A]

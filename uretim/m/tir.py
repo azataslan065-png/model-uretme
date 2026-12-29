@@ -6,7 +6,7 @@ def kf(P,N,q):
     x,y,z=P.T;yn=np.abs(N[:,0])>.6;t=(y/.61)%1;q['h']=cz(q['h'],(t-.5)*.61,yn,.006,.002);pa=yum(.45,.85,gur(P,[1.5,1.5,.4],4,3))*yum(3.2,1.2,z);q['c']=kar(q['c'],np.array([.32,.30,.26]),pa*.35);return q
 mal((.04,.13,.36),kir=.35,fn=bf);M('kasa','boya',(.76,.77,.76),pur=.40,kir=.5,fn=kf);M('yans','ekran',(.70,.02,.015),pur=.25);M('yansb','boya',(.85,.85,.82),pur=.3)
 G=Govde([y0+t for t in(0,.06,.12,.18,.24,.32,.42,.55,.8,1.2,1.7,2.28)],(np.array([y0,y0+.04,y0+.36,y0+.75,y0+1.1,y0+2.28]),np.array([1.72,1.80,2.72,3.30,zt-.03,zt])),.50,(np.array([y0,y0+.15,y0+.4,y0+2.28]),np.array([W-.10,W-.03,W,W])),bel=1.70,tum=.10,rt=.16,rb=.06,ro=.09,ra=.06,bomb=.05,karin=.008,kal=.04)
-T=Tasit('tir',G);kabin(T,y0,2.28,W,zt=3.0,zc=1.70,ay=yA,zemin=1.16,cam_ust=2.66);D=T.D
+T=Tasit('tir',G);kabin(T,y0,2.28,W,zt=3.0,zc=1.70,ay=yA,zemin=1.16,cam_ust=2.66,tip=1);D=T.D
 # yatak + tepe rüzgârlığı farları, güneşlik, yan rüzgârlıklar
 D.append(kut((2.1,.62,.14),(0,y0+1.90,1.62),'koltuk',.04,seg=2));D.append(kut((2.0,.5,.06),(0,y0+1.95,2.62),'ic2',.01))
 for q in(-1,1):

@@ -2,9 +2,9 @@ import sys;sys.path[:0]=['/root/fab','/root/fab/m']
 from arac import *
 yeni();L_,W=5.9,1.0
 def bf(P,N,q):
-    x,y,z=np.abs(P[:,0]),P[:,1],P[:,2];yn=np.abs(N[:,0])>.5;KI=np.array([.55,.018,.015]);SA=np.array([.72,.80,.04])
+    x,y,z=np.abs(P[:,0]),P[:,1],P[:,2];yn=np.abs(N[:,0])>.5;KI=np.array([.52,.012,.012]);SA=np.array([.78,.78,.76])
     # kırmızı-sarı dama şerit (Battenburg benzeri, yazısız)
-    b=yn*(z>.98)*(z<1.30)*(y>-1.95);k=(np.floor((y+10)/.40)+np.floor((z-.98)/.16))%2==0;q['c']=np.where((b&k)[:,None],SA,np.where((b&~k)[:,None],KI,q['c']))
+    b=yn*(((z>1.02)*(z<1.24))|((z>.92)*(z<.96)))*(y>-2.35);q['c']=np.where((b>0)[:,None],KI,q['c'])
     q['c']=kar(q['c'],KI,(yum(.030,.027,np.abs(z-2.30))*yn));ar=(N[:,1]>.6);bn=ar*(z>.55)*(z<1.25);s=np.floor((x+ (1.25-z))/.16)%2==0;q['c']=np.where((bn&s)[:,None],KI,np.where((bn&~s)[:,None],SA,q['c']))
     on=(N[:,1]<-.35)*(z<1.32)*(z>.98)*(y<-2.2);q['c']=np.where((on*(x<.0))[:,None]>0,KI,q['c'])
     for y0 in(-.55,.95,): q['h']=cz(q['h'],y-y0,yn*(z>.5))
@@ -30,15 +30,15 @@ for s in(-1,1):
     D.append(kut((.14,.02,.05),(s*.70,-3.005,.42),'far',.01))
     D.append(kut((.10,.03,.46),(s*.905,2.945,1.30),'stop',.012));D.append(kut((.10,.034,.11),(s*.905,2.946,1.10),'sinyal',.01));D.append(kut((.03,2.7,.06),(s*1.0,-.12,.42),'siyah',.012));D.append(kut((.022,3.6,.07),(s*1.012,.86,.72),'siyah',.01))
     # ayna
-    D.append(kut((.06,.09,.05),(s*1.0,-1.92,1.36),'siyah',.012));D.append(kut((.20,.10,.30),(s*1.14,-1.95,1.46),'siyah',.035,seg=2));D.append(kut((.155,.006,.245),(s*1.142,-1.898,1.46),'ayna',.004))
+    D+=ayna_dis((s*.96,-1.93,1.46),s,.19,.30,.11)
     D.append(kut((.03,.16,.03),(s*1.005,-1.20,1.10),'siyah',.01))
 D.append(kut((.03,.16,.03),(-1.005,-.88,1.10),'siyah',.01));D.append(kut((.03,.03,.18),(.09,2.965,1.12),'siyah',.01));D.append(kut((.03,1.5,.03),(-1.0,1.2,1.38),'siyah',.006))
 # tepe lambaları, klima
-D.append(kut((1.42,.30,.05),(0,-.92,2.455),'siyah',.02));
+D.append(kut((1.42,.30,.05),(0,-.92,2.425),'siyah',.02));
 for s in(-1,1):
-    D.append(kut((.50,.26,.12),(s*.42,-.92,2.53),'mavi',.035,seg=2));D.append(kut((.30,.09,.09),(s*.70,2.80,2.50),'mavi',.02))
+    D.append(kut((.50,.26,.12),(s*.42,-.92,2.50),'mavi',.035,seg=2));D.append(kut((.30,.09,.09),(s*.70,2.80,2.50),'mavi',.02))
     for y in(-.2,1.4): D.append(kut((.03,.24,.09),(s*.945,y,2.29),'mavi',.012))
-D.append(kut((.34,.26,.09),(0,-.92,2.51),'alum',.02));D.append(kut((.9,.8,.10),(0,.7,2.50),'govde_b',.04,seg=2))
+D.append(kut((.34,.26,.09),(0,-.92,2.48),'alum',.02));D.append(kut((.9,.8,.10),(0,.7,2.50),'govde_b',.04,seg=2))
 D.append(kut((1.70,.34,.03),(0,3.02,.40),'alum',.006))
 # silecek, plaka
 for x in(-.30,.34): D.append(boru([(x,-2.20,1.285),(x+.30,-2.02,1.44),(x+.42,-1.90,1.54)],.008,'siyah',5))

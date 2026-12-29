@@ -2,6 +2,8 @@
 from insan import *
 from ur import _ob,_mat
 BOL=1 if T_ else 2
+import ur as _ur
+_ur.AYIR_ON=False
 class Kisi(Insan):
     def __init__(s,ad,uzun,cins='male',**k):
         yeni();super().__init__(ad,uzun,cins,**k);s.V0=s.V();s.carp=purussuz(s);E=s.E;s.hip=E['Hips'][1];s.diz=E['LeftLeg'][1];s.boyun=E['Neck'];s.omuz=E['LeftArm'];s.bilek=E['LeftFoot'][1];s.gv=agk(s,KOL)[:13380]<.35

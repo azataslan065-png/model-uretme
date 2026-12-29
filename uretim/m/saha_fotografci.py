@@ -26,7 +26,7 @@ for t,m in LR:
 import itertools
 goz=[p.nokta('Head',G0*A_) for A_ in(np.array([1,1,1]),np.array([-1,1,1]))];gs=goz[1] if goz[1][0]<goz[0][0] else goz[0]   # sağ göz (−x)
 print('göz',goz);yn=np.array([0,-1,-.03]);yn/=np.linalg.norm(yn);C=gs+yn*.075
-M('govde_k','plastik',(.022,.022,.024),pur=.55,kir=.1);M('mercek','boya',(.70,.70,.68),pur=.38,kir=.12);M('lastik_','kaucuk',(.02,.02,.021));M('camm','ekran',(.03,.02,.05),pur=.04);M('metal','metal',(.45,.46,.47),pur=.35);M('karbon','plastik',(.03,.03,.034),pur=.35);M('bez','kumas',(.035,.05,.09),ip=700);M('kirm','plastik',(.45,.02,.02),pur=.4)
+M('govde_k','plastik',(.022,.022,.024),pur=.55,kir=.1);M('mercek','boya',(.055,.057,.062),pur=.38,kir=.12);M('lastik_','kaucuk',(.02,.02,.021));M('camm','ekran',(.03,.02,.05),pur=.04);M('metal','metal',(.45,.46,.47),pur=.35);M('karbon','plastik',(.03,.03,.034),pur=.35);M('bez','kumas',(.035,.05,.09),ip=700);M('kirm','plastik',(.20,.21,.22),pur=.4)
 K=[]
 def ek_(o): K.append(o);return o
 # makine: yerel eksen −y ileri; merkez = vizör

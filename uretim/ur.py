@@ -87,9 +87,21 @@ def torna(pr,mat='',n=24,p=(0,0,0),rot=(0,0,0),aci=38,fn=None,**k):
         for j in range(n):
             q=[a[j%len(a)],a[(j+1)%len(a)],b[(j+1)%len(b)],b[j%len(b)]];u=list(dict.fromkeys(q))
             if len(u)>2: bm.faces.new(u)
+    ak=len(L[0])>1 and not k.get('alt',True) or len(L[-1])>1 and not k.get('ust',True)
     if len(L[0])>1 and k.pop('alt',True): bm.faces.new(L[0][::-1])
     if len(L[-1])>1 and k.pop('ust',True): bm.faces.new(L[-1])
-    k.pop('alt',0);k.pop('ust',0);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);return koy(_ob(bm,mat,aci=aci,**k),p,rot)
+    k.pop('alt',0);k.pop('ust',0);hlk=np.allclose(pr[0],pr[-1],atol=1e-7)
+    if hlk: bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-6)
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
+    if ak and not hlk:   # açık yüzey: profil yönünün sağı dışarıdır (n=(dz,−dr))
+        tp=0.;q=np.array(pr,float)
+        for f in bm.faces:
+            c=f.calc_center_median();r=math.hypot(c.x,c.y)
+            if len(f.verts)>4 or r<1e-6: continue
+            d=np.hypot(q[:,0]-r,q[:,1]-c.z);
+            z=[v.co.z for v in f.verts];g=min(range(len(q)-1),key=lambda i:abs((q[i,0]+q[i+1,0])/2-r)+abs((q[i,1]+q[i+1,1])/2-c.z));dr,dz=q[g+1]-q[g];tp+=((f.normal.x*c.x+f.normal.y*c.y)/r*dz-f.normal.z*dr)*f.calc_area()/max(1e-9,math.hypot(dr,dz))
+        if tp<0: bmesh.ops.reverse_faces(bm,faces=bm.faces)
+    return koy(_ob(bm,mat,aci=aci,**k),p,rot)
 def cek(pts,kal,mat='',p=(0,0,0),rot=(0,0,0),pah=0,seg=1,delik=(),orta=True,**k):
     """xy çokgenini z yönünde kalınlaştır (delikli)"""
     from mathutils.geometry import tessellate_polygon as tp
@@ -152,8 +164,17 @@ def kop(o,p=(0,0,0),rot=(0,0,0),s=None,ortak=False):
     n=o.copy();n.data=o.data.copy();bpy.context.collection.objects.link(n);return koy(n,p,rot,s)
 def ayna(o,eks='x'):
     s={'x':(-1,1,1),'y':(1,-1,1),'z':(1,1,-1)}[eks];return kop(o,s=s)
+AYIR_ON=True
+def ayir(L,A=.0016):
+    """çakışan yüzeyleri (z-savaşı, kararan pişirme) önlemek için her parçayı mikron farkla şişir"""
+    for i,o in enumerate(_d(L)):
+        n=len(o.data.vertices)
+        if not n: continue
+        c=np.zeros(n*3,np.float32);o.data.vertices.foreach_get('co',c);c=c.reshape(-1,3);lo,hi=c.min(0),c.max(0);m=(lo+hi)/2;s_=hi-lo;b=((i*7)%13+1)*A/13*min(1,max(s_)*2);k=np.where(s_>1e-5,(s_+2*b)/np.maximum(s_,1e-5),1);k=np.where(s_<.004,1,k);o.data.vertices.foreach_set('co',((c-m)*k+m).ravel().astype(np.float32));o.data.update()
 def birles(L,ad=None,grup=None):
-    L=[x for x in _d(L)];sec(L)
+    L=[x for x in _d(L)]
+    if AYIR_ON and 1<len(L)<900 and all(o.data.materials and o.data.materials[0] and o.data.materials[0].name.split('.')[0] in MATS for o in L): ayir(L)
+    sec(L)
     if len(L)>1: bpy.ops.object.join()
     o=bpy.context.view_layer.objects.active
     if ad: o.name=ad;o.data.name=ad

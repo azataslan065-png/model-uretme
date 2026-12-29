@@ -3,7 +3,7 @@ from dort import *
 from arac import _sil,_bom
 yeni()
 N=dict(kalca=(0,.120,.232),bel1=(0,.050,.240),bel2=(0,-.030,.240),gogus=(0,-.100,.232),boyun=(0,-.150,.246),bas=(0,-.190,.278),burun=(0,-.272,.276),cene=(0,-.206,.266),ceneuc=(0,-.262,.255),kulak=(.028,-.200,.316),kulakuc=(.040,-.199,.352),
- k0=(0,.158,.236),k1=(0,.215,.222),k2=(0,.270,.196),k3=(0,.322,.172),k4=(0,.372,.160),k5=(0,.425,.162),kurek=(.024,-.108,.246),omuz=(.036,-.142,.178),dirsek=(.034,-.098,.128),bilek=(.032,-.122,.030),onparmak=(.032,-.152,.010),uyluk=(.030,.120,.210),diz=(.040,.070,.128),topuk=(.036,.156,.074),ayak=(.036,.140,.018),arkaparmak=(.036,.104,.010))
+ goz=(.0205,-.2425,.2935),k0=(0,.158,.236),k1=(0,.215,.222),k2=(0,.270,.196),k3=(0,.322,.172),k4=(0,.372,.160),k5=(0,.425,.162),kurek=(.024,-.108,.246),omuz=(.036,-.142,.178),dirsek=(.034,-.098,.128),bilek=(.032,-.122,.030),onparmak=(.032,-.152,.010),uyluk=(.030,.120,.210),diz=(.040,.070,.128),topuk=(.036,.156,.074),ayak=(.036,.140,.018),arkaparmak=(.036,.104,.010))
 K=Dort(N);I=K.I;n=K.N;Y=Yogur();k=Y.kon;e=Y.eli
 # gövde
 e((0,.100,.198),(.056,.072,.062),'Kalca',.022);e((0,.030,.190),(.056,.085,.062),'Bel1',.03);e((0,-.045,.187),(.055,.085,.064),'Bel2',.03);e((0,-.105,.188),(.051,.066,.068),'Gogus',.03);e((0,-.142,.200),(.042,.040,.054),'Gogus',.024)
@@ -52,12 +52,14 @@ bw=[];rg=np.random.default_rng(3)
 for s in(1,-1):
     for i in range(6): a=(i-2.5)*13+rg.normal(0,3);p=A(s*(.0205+.001*(i%2)),-.2610+.002*(i%3),.2680+.0018*(i%3));d=A(s*math.cos(math.radians(a)),.25+.1*rg.random(),math.sin(math.radians(a))*.8);L=.050+.016*rg.random();bw.append(boru([p,p+d*L*.5-A(0,0,.001),p+d*L+A(0,.006,-.006)],[.00042,.0003,.0001],'biyik',3))
 _bom(lo,'kedi');by=birles(bw,'biyik');gz_=birles(gl,'gozler')
-pisir('sokak_kedisi','kedi',[lo],2048,0,hi=[hi],cage=.006,pay=.003);pisir('sokak_kedisi','ek',[gz_,by],1024,0,pay=.01);_sil(hi)
+pisir('sokak_kedisi','kedi',[lo],2048,0,hi=[hi],cage=.006,pay=.003);M('kapakm','deri',(.20,.155,.105),pur=.7,kir=0,esk=0);kpk=kapaklar(BM,.0121,'kapakm');kpk.name='kapaklar'
+pisir('sokak_kedisi','ek',[gz_,by,kpk],1024,0,pay=.01);_sil(hi)
 KM_=I.ad
 def Wf(o,V):
+    if o.name=='kapaklar': return kapakW(V,np.zeros((len(V),len(KM_))),I)
     if o.name in('gozler','biyik'): W=np.zeros((len(V),len(KM_)));W[:,I.ix['Bas']]=1;return W
     return Y.agirlik(V,KM_,.0062)
-ob=[lo,gz_,by]
+ob=[lo,gz_,by,kpk]
 # ---------------- hareketler
 dk=[(-14,0,0),(-10,0,0),(6,0,0),(14,0,0),(16,0,0)];ks=lambda *a:[(x,0,0) for x in a]
 fz=lambda a,b,c,d:dict(SolArka=a,SolOn=b,SagArka=c,SagOn=d)
@@ -72,15 +74,16 @@ ara=dict(kok=(0,.030,-.075),kalca=(-24,0,0),bel=((4,0,0),(3,0,0)),gogus=(3,0,0),
 kl['sit']=K.anahtar([(0,S0),(.45,ara),(1.05,otr(2,3)),(1.35,otr()),(1.6,otr())],1.6)
 kl['sit_idle']=K.anahtar([(0,otr()),(.8,otr(1,-2)),(1.5,otr(0,2,(0,0),22)),(2.4,otr(0,1,(-8,4),24)),(3.0,otr(0,-1,(0,0),-14)),(3.6,otr(1,0,(6,0),-12)),(4.0,otr())],4.,dongu=True)
 def yat(bs=0,dn=0,sol=0):
-    return dict(kok=(0,.0,-.113+sol),kalca=(-4,0,0),bel=((2,0,0),(2,0,0)),gogus=(2-sol*200,0,0),boyun=(-6,0,dn*.4),bas=(8+bs,0,dn*.6),kuyruk=[(26,0,16),(4,0,28),(0,0,34),(-3,0,34),(-2,0,30)],pati=dict(SolOn=(b('SolOn',-.004,-.066,-.012),0,2),SagOn=(b('SagOn',.004,-.052,-.012),0,2),SolArka=(b('SolArka',.020,-.040,0),0,-66,12),SagArka=(b('SagArka',-.020,-.040,0),0,-66,-12)))
+    return dict(kok=(0,.0,-.119+sol),kalca=(-4,0,0),bel=((2,0,0),(2,0,0)),gogus=(2-sol*200,0,0),boyun=(-6,0,dn*.4),bas=(8+bs,0,dn*.6),kuyruk=[(26,0,16),(4,0,28),(0,0,34),(-3,0,34),(-2,0,30)],pati=dict(SolOn=(b('SolOn',-.004,-.066,-.012),0,-30),SagOn=(b('SagOn',.004,-.052,-.012),0,-30),SolArka=(b('SolArka',.022,-.070,0),0,-66,12),SagArka=(b('SagArka',-.022,-.070,0),0,-66,-12)))
+_yt=yat;_Y0=kuyruk_yere(K,yat());yat=lambda *a:dict(_yt(*a),kuyruk=_Y0['kuyruk'])
 kl['lie_down']=K.anahtar([(0,S0),(.5,dict(kok=(0,.012,-.055),kalca=(-6,0,0),gogus=(6,0,0),boyun=(-6,0,0),bas=(10,0,0),kuyruk=ks(12,0,0,0,0),pati=dict(SolOn=(b('SolOn',0,-.020),0,0),SagOn=(b('SagOn',0,0),0,0),SolArka=(b('SolArka'),0,-18),SagArka=(b('SagArka'),0,-18)))),(1.1,dict(yat(4),kok=(0,.004,-.100))),(1.6,yat(0)),(2.0,yat(0))],2.0)
-kl['lie_idle']=K.anahtar([(0,yat()),(.9,yat(1,0,.0022)),(1.8,yat(0,14)),(2.7,yat(1,16,.0022)),(3.6,yat())],3.6,dongu=True)
+kl['lie_idle']=K.anahtar([(0,yat()),(.9,yat(1,0,.0022)),(1.8,yat(0,14)),(1.88,dict(yat(0,14),goz=1.)),(1.98,yat(0,14)),(2.7,yat(1,16,.0022)),(3.6,yat())],3.6,dongu=True)
 # gerinme: ön aşağı, kalça yukarı
 ger=dict(kok=(0,.050,.012),kalca=(27,0,0),bel=((8,0,0),(-6,0,0)),gogus=(-16,0,0),boyun=(-22,0,0),bas=(-2,0,0),kuyruk=ks(-46,-22,-8,8,18),kulak=(-10,0),pati=dict(SolOn=(b('SolOn',.004,-.092,-.010),0,0),SagOn=(b('SagOn',-.004,-.080,-.010),0,0),SolArka=(b('SolArka',0,.008),0,10),SagArka=(b('SagArka',0,.008),0,10)))
-ger2=dict(ger,kok=(0,.058,.010),cene=22,bas=(-14,0,0))
+ger2=dict(ger,goz=1.,kok=(0,.058,.010),cene=22,bas=(-14,0,0))
 arg=dict(kok=(0,-.036,.010),kalca=(-8,0,0),bel=((-8,0,0),(-4,0,0)),gogus=(2,0,0),boyun=(-14,0,0),bas=(6,0,0),kuyruk=ks(4,-6,-4,0,0),pati=dict(SolOn=(b('SolOn',0,-.01),0,0),SagOn=(b('SagOn',0,-.01),0,0),SolArka=(b('SolArka',0,.062,.010),26,34),SagArka=(b('SagArka'),0,8)))
 kl['stretch']=K.anahtar([(0,S0),(.7,ger),(1.3,ger2),(1.7,ger),(2.4,arg),(2.8,arg),(3.4,S0)],3.4)
-kl['idle']=K.anahtar([(0,S0),(1.0,dict(kok=(.004,0,-.002),kalca=(0,0,1),boyun=(0,0,8),bas=(0,0,14),kuyruk=[(6,0,5),(-4,0,8),(-6,0,10),(-4,0,10),(-2,0,8)],kulak=(4,0))),(2.0,dict(kok=(0,0,-.003),bas=(4,0,2),kuyruk=ks(8,-4,-6,-6,-4))),(3.0,dict(kok=(-.004,0,-.002),boyun=(0,0,-8),bas=(0,0,-12),kuyruk=[(6,0,-5),(-4,0,-8),(-6,0,-10),(-4,0,-10),(-2,0,-8)])),(4.0,S0)],4.,dongu=True)
+kl['idle']=K.anahtar([(0,S0),(1.0,dict(kok=(.004,0,-.002),kalca=(0,0,1),boyun=(0,0,8),bas=(0,0,14),kuyruk=[(6,0,5),(-4,0,8),(-6,0,10),(-4,0,10),(-2,0,8)],kulak=(4,0))),(1.8,dict(kok=(0,0,-.003),bas=(4,0,3),kuyruk=ks(8,-4,-6,-6,-4))),(1.88,dict(kok=(0,0,-.003),bas=(4,0,2),goz=1.,kuyruk=ks(8,-4,-6,-6,-4))),(1.98,dict(kok=(0,0,-.003),bas=(4,0,2),kuyruk=ks(8,-4,-6,-6,-4))),(3.0,dict(kok=(-.004,0,-.002),boyun=(0,0,-8),bas=(0,0,-12),kuyruk=[(6,0,-5),(-4,0,-8),(-6,0,-10),(-4,0,-10),(-2,0,-8)])),(4.0,S0)],4.,dongu=True)
 Vl=yuzeyden_v(lo);Wl=Wf(lo,Vl);Wl/=Wl.sum(1,keepdims=True);kl=otur_zemine(I,Vl,Wl,kl)
 yaz('/root/fab/cikti/yalikent/sokak_kedisi.glb',ob,I,Wf,kl);print('sokak_kedisi:',sum(ucgen([o]) for o in ob),'üçgen / 10000')
 if len(sys.argv)<2 or 1: kareler('kedi',ob,I,Wf,kl,'/root/fab/tmp/h_kedi.jpg',((70,10),),6,300)

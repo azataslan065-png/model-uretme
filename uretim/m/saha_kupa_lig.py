@@ -26,4 +26,4 @@ for s in(1,):
 I.append(torna([(.0290,z+.0925),(.0365,z+.0965),(.0385,z+.101),(.0365,z+.1055),(.0290,z+.1095)],'altin',30,alt=False,ust=False));I.append(torna([(.0745,z-.001),(.0785,z+.0015),(.0785,z+.0055),(.0735,z+.0085)],'altin',34,alt=False,ust=False))
 # boş plaka: kaideye saran kavisli levha
 a=np.linspace(-.42,.42,9);I.append(yuzey([[(.1035*math.sin(t),-.1035*math.cos(t),zq) for zq in(.049,.076)] for t in a],'plaka',.0025,aci=50))
-g=birles([x for x in I if x],'kupa');pisir('saha_kupa_lig','kupa',[g],2048,.0012);bitir('saha_kupa_lig','saha',6000,gor=((20,6),(75,20)),yakin=[((15,10),(0,0,.17),.11)])
+g=birles([x for x in I if x],'kupa');pisir('saha_kupa_lig','kupa',[g],2048,.0012,cift=True);bitir('saha_kupa_lig','saha',6000,gor=((20,6),(75,20)),yakin=[((15,10),(0,0,.17),.11)])

@@ -35,8 +35,10 @@ o=dict(GO,npri=10,nsec=12,nter=5,nc=22,nkuy=10,uca=60,lp0=.088,lp1=.120,gp=.0150
 def klip(K):
     p=K.p;ay={t:(tuple(p('ayakb')*A(m*.95,1,1)),0) for t,m in(('Sol',1),('Sag',-1))};du=dict(katla=(1,1),ayak=ay,govde=(-10,0,0),boyun=(2,0,0),bas=(8,0,0),kuyruk=4,yelpaze=10);S,C=math.sin,math.cos;P2=2*PI;kl={}
     kl['walk']=K.yuru(.56,.070,.018,dict(du,ayak=None),.030,2.4,.0022)
+    def gz_(e): D,H=K.poz(**e);P=konum(K.I,D[None],H[None])[0];i=K.I.ix['Bas'];return (P[i]+D[i]@(p('gaga')-K.I.J[i]))[2]
+    en=min(((abs(gz_(dict(du,kok=(0,.004,-.012),govde=(-10+g,0,0),boyun=(2+b_,0,0),bas=(14,0,0)))-.002),g,b_) for g in range(38,58,3) for b_ in range(55,120,4)));print('gaga',en);GG,BB=en[1],en[2]
     def gaga(u):   # eğil–vur–kalk ×2
-        v=(u*2)%1;d=yum(.05,.30,v)-yum(.50,.80,v);h=.5*(yum(.30,.35,v)-yum(.36,.41,v)+yum(.42,.46,v)-yum(.47,.52,v));return dict(du,kok=(0,.004*d,-.010*d),govde=(-10+38*d+3*h,0,0),boyun=(2+58*d+7*h,0,0),bas=(8+6*d+4*h,0,10*(1-d)*S(P2*u)),cene=9*h,kuyruk=4-10*d)
+        v=(u*2)%1;d=yum(.05,.30,v)-yum(.50,.80,v);h=.5*(yum(.30,.35,v)-yum(.36,.41,v)+yum(.42,.46,v)-yum(.47,.52,v));return dict(du,kok=(0,.004*d,-.012*d),govde=(-10+GG*d-1.5*h,0,0),boyun=(2+BB*d-4*h,0,0),bas=(8+6*d+4*h,0,10*(1-d)*S(P2*u)),cene=9*h,kuyruk=4-10*d)
     kl['peck']=K.klip(gaga,2.)
     uc=dict(topla=1,govde=(0,0,0),boyun=(40,0,0),bas=(-34,0,0))
     def cirp(w,g=1.,b=0): return dict(kaldir=(10+46*g*C(w),-2+18*g*C(w-1.),-4+22*g*C(w-1.5)),burk=(8*g*S(w),-6*g*S(w-.4),-14*g*S(w-.8)),uzat=20*g*max(0,-S(w))**1.3,sup=8*g*S(w+.5))

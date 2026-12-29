@@ -1,5 +1,20 @@
 # Dört ayaklı: iskelet ölçülerinden hareket üretici
 from hayvan import *
+KAPAK=122.
+def kapaklar(BM,R,mat):
+    """göz kapakları: açık duruşta yukarı dönük kap"""
+    L=[]
+    for sg in(1,-1):
+        o=torna([(R*math.sin(a),-R*math.cos(a)) for a in np.linspace(.001,math.radians(74),6)],mat,14,alt=False,ust=False,aci=80);koy(o,(0,0,0),(-90+0,0,0));c=yuzeyden_v(o);c=c*(1 if c[:,1].mean()<0 else -1);o.data.vertices.foreach_set('co',(c@Ro.from_euler('x',-KAPAK,degrees=True).as_matrix().T+BM*A(sg,1,1)).astype(np.float32).ravel());o.data.update();L.append(o)
+    return birles(L,'kapaklar')
+def kapakW(V,W,I): W[V[:,0]>0,I.ix['SolKapak']]=1;W[V[:,0]<=0,I.ix['SagKapak']]=1;return W
+def kuyruk_yere(K,d,r=.028,adim=1.):
+    """kuyruk kökünü, hiçbir eklem yere girmeyecek en alçak açıya getir"""
+    best=None
+    for a in np.arange(-60,110,adim):
+        q=[list(x) for x in d['kuyruk']];q[0][0]=a;e=dict(d,kuyruk=[tuple(x) for x in q]);D,H=K.poz(**e);P=konum(K.I,D[None],H[None])[0];i=K.I.ix['Kuyruk5'];u=P[i]+D[i]@(K.I.U[i]-K.I.J[i]);z=min(min(P[K.I.ix[f'Kuyruk{k}']][2] for k in(2,3,4,5)),u[2])
+        if abs(z-r)<(best[0] if best else 9): best=(abs(z-r),e)
+    return best[1]
 class Dort:
     """N: nokta sözlüğü (Sol taraf +x). kemikler ve hareketler ortak"""
     def __init__(s,N):
@@ -7,11 +22,13 @@ class Dort:
         for i in range(5): K.append((f'Kuyruk{i+1}','Kalca' if i==0 else f'Kuyruk{i}',n[f'k{i}'],n[f'k{i+1}']))
         for t,m in(('Sol',A(1,1,1)),('Sag',A(-1,1,1))):
             K+=[(f'{t}Kulak','Bas',n['kulak']*m,n['kulakuc']*m),(f'{t}Kurek','Gogus',n['kurek']*m,n['omuz']*m),(f'{t}Pazu',f'{t}Kurek',n['omuz']*m,n['dirsek']*m),(f'{t}Onkol',f'{t}Pazu',n['dirsek']*m,n['bilek']*m),(f'{t}OnPati',f'{t}Onkol',n['bilek']*m,n['onparmak']*m),(f'{t}Uyluk','Kalca',n['uyluk']*m,n['diz']*m),(f'{t}Baldir',f'{t}Uyluk',n['diz']*m,n['topuk']*m),(f'{t}Tarak',f'{t}Baldir',n['topuk']*m,n['ayak']*m),(f'{t}ArkaPati',f'{t}Tarak',n['ayak']*m,n['arkaparmak']*m)]
+        if 'goz' in n: K+=[('SolKapak','Bas',n['goz'],n['goz']+A(0,-.01,0)),('SagKapak','Bas',n['goz']*A(-1,1,1),n['goz']*A(-1,1,1)+A(0,-.01,0))]
         s.I=Iskelet(K);s.boy=n['kurek'][2]
-    def poz(s,kok=(0,0,0),kalca=(0,0,0),bel=((0,0,0),(0,0,0)),gogus=(0,0,0),boyun=(0,0,0),bas=(0,0,0),cene=0,kuyruk=None,kulak=(0,0),pati={},goz=None):
+    def poz(s,kok=(0,0,0),kalca=(0,0,0),bel=((0,0,0),(0,0,0)),gogus=(0,0,0),boyun=(0,0,0),bas=(0,0,0),cene=0,kuyruk=None,kulak=(0,0),pati={},goz=0.):
         """açılar derece (x: öne eğ +, y: yatır, z: dön); pati: {'SolOn':(konum, taban eğimi, bilek açı)...} dünya konumu"""
         I=s.I;n=s.N;D=np.tile(np.eye(3),(len(I.ad),1,1));R=lambda e:Ro.from_euler('xyz',e,degrees=True).as_matrix();ix=I.ix
         H=n['kalca']+A(*kok);D[ix['Kalca']]=R(kalca);D[ix['Bel1']]=D[ix['Kalca']]@R(bel[0]);D[ix['Bel2']]=D[ix['Bel1']]@R(bel[1]);D[ix['Gogus']]=D[ix['Bel2']]@R(gogus);D[ix['Boyun']]=D[ix['Gogus']]@R(boyun);D[ix['Bas']]=D[ix['Boyun']]@R(bas);D[ix['Cene']]=D[ix['Bas']]@R((cene,0,0))
+        if 'SolKapak' in ix: D[ix['SolKapak']]=D[ix['SagKapak']]=D[ix['Bas']]@R((KAPAK*goz,0,0))
         q=D[ix['Kalca']]
         for i in range(5): q=q@R(kuyruk[i] if kuyruk is not None else (0,0,0));D[ix[f'Kuyruk{i+1}']]=q
         for t,sg in(('Sol',1),('Sag',-1)): D[ix[t+'Kulak']]=D[ix['Bas']]@R((kulak[0],sg*kulak[1],0))
@@ -24,9 +41,9 @@ class Dort:
                 if u=='On':   # hd: bilek değil pati ucu tabanı → bilek konumu
                     top=ix[t+'Kurek'];# kürek kemiği hedefe doğru hafif döner
                     P0=P[ix[t+'Kurek']];ra=v('kurek','omuz',m);om=P0+D[ix['Gogus']]@ra;rel=np.array([hd[0]-n['bilek'][0]*m[0],hd[1]-(P0[1]),0]);ks=np.clip(-(hd-om)[1]*g[4] if len(g)>4 else -((hd-om)@A(0,1,0))*(26/s.boy),-26,26);D[ix[t+'Kurek']]=R((-ks,0,0))@D[ix['Gogus']];om=P0+D[ix[t+'Kurek']]@ra
-                    Dp=Z@R((egim,0,0));D[ix[t+'OnPati']]=Dp;hed=hd;ust,alt=v('omuz','dirsek',m),v('dirsek','bilek',m);k=A(0,1,0);kok_=om;b0,b1,b2=ix[t+'Pazu'],ix[t+'Onkol'],None
+                    Dp=Z@R((egim,0,0));D[ix[t+'OnPati']]=Dp;hed=hd;ust,alt=v('omuz','dirsek',m),v('dirsek','bilek',m);k=A(0,1,.55 if om[2]<.42*n['omuz'][2] else 0);kok_=om;b0,b1,b2=ix[t+'Pazu'],ix[t+'Onkol'],None
                 else:
-                    Dt=Z@R((egim,0,0));D[ix[t+'Tarak']]=Dt;D[ix[t+'ArkaPati']]=Z@R((taban,0,0));hed=hd-Dt@v('topuk','ayak',m);ust,alt=v('uyluk','diz',m),v('diz','topuk',m);k=A(0,-1,0);kok_=H+D[ix['Kalca']]@(n['uyluk']*m-n['kalca']);b0,b1=ix[t+'Uyluk'],ix[t+'Baldir']
+                    Dt=Z@R((egim,0,0));D[ix[t+'Tarak']]=Dt;D[ix[t+'ArkaPati']]=Z@R((taban,0,0));hed=hd-Dt@v('topuk','ayak',m);ust,alt=v('uyluk','diz',m),v('diz','topuk',m);k=A(0,-1,0)+A(m[0]*.5,0,2.6)*(g[5] if len(g)>5 else 0.);kok_=H+D[ix['Kalca']]@(n['uyluk']*m-n['kalca']);b0,b1=ix[t+'Uyluk'],ix[t+'Baldir']
                 L1,L2=np.linalg.norm(ust),np.linalg.norm(alt);d=hed-kok_;l=np.linalg.norm(d);l=np.clip(l,abs(L1-L2)*1.02,(L1+L2)*.9995);d=d/np.linalg.norm(d);kk=Z@k if u=='Arka' or 1 else k;kk=D[ix['Gogus' if u=='On' else 'Kalca']]@kk*.6+kk*.4;kk=kk-d*(kk@d);kk/=np.linalg.norm(kk);c=(L1*L1+l*l-L2*L2)/(2*L1*l);a1=math.acos(np.clip(c,-1,1));dz=kok_+(d*math.cos(a1)+kk*math.sin(a1))*L1;uc=kok_+d*l
                 def don(rv,hv,yan0=A(1,0,0)):   # rest vektörü + yan ekseni hedefe oturt
                     def F(x,y): x=x/np.linalg.norm(x);z=np.cross(y,x);z/=np.linalg.norm(z);return np.stack([np.cross(x,z),x,z],1)
@@ -56,17 +73,17 @@ class Dort:
     def anahtar(s,K,T,fps=30,dongu=False):
         """K: [(t, poz sözlüğü)] — parametre uzayında yumuşak ara değer"""
         def duz(d):
-            o=[];o+=list(d.get('kok',(0,0,0)));o+=list(d.get('kalca',(0,0,0)));b=d.get('bel',((0,0,0),(0,0,0)));o+=list(b[0])+list(b[1]);o+=list(d.get('gogus',(0,0,0)))+list(d.get('boyun',(0,0,0)))+list(d.get('bas',(0,0,0)))+[d.get('cene',0)];ku=d.get('kuyruk') or [(0,0,0)]*5;o+=[x for k in ku for x in k];o+=list(d.get('kulak',(0,0)))
+            o=[];o+=list(d.get('kok',(0,0,0)));o+=list(d.get('kalca',(0,0,0)));b=d.get('bel',((0,0,0),(0,0,0)));o+=list(b[0])+list(b[1]);o+=list(d.get('gogus',(0,0,0)))+list(d.get('boyun',(0,0,0)))+list(d.get('bas',(0,0,0)))+[d.get('cene',0)];ku=d.get('kuyruk') or [(0,0,0)]*5;o+=[x for k in ku for x in k];o+=list(d.get('kulak',(0,0)))+[d.get('goz',0.)]
             for p in('SolOn','SagOn','SolArka','SagArka'):
-                sg=1 if p[:3]=='Sol' else -1;g=d.get('pati',{}).get(p) or (s.N['bilek' if p.endswith('On') else 'ayak']*A(sg,1,1),0,0);o+=list(g[0])+[g[1],g[2],g[3] if len(g)>3 else 0]
+                sg=1 if p[:3]=='Sol' else -1;g=d.get('pati',{}).get(p) or (s.N['bilek' if p.endswith('On') else 'ayak']*A(sg,1,1),0,0);o+=list(g[0])+[g[1],g[2],g[3] if len(g)>3 else 0,g[5] if len(g)>5 else 0]
             return np.array(o,float)
         t=[k[0] for k in K];V=np.stack([duz(k[1]) for k in K]);F=int(round(T*fps));x=np.arange(F+1)/fps;Y=Pc(t,V)(np.clip(x,t[0],t[-1]));O=[]
         for y in Y:
             i=0
             def al_(n):
                 nonlocal i;r=tuple(y[i:i+n]);i+=n;return r
-            d=dict(kok=al_(3),kalca=al_(3),bel=(al_(3),al_(3)),gogus=al_(3),boyun=al_(3),bas=al_(3),cene=al_(1)[0],kuyruk=[al_(3) for _ in range(5)],kulak=al_(2));p={}
-            for a in('SolOn','SagOn','SolArka','SagArka'): g=al_(6);p[a]=(g[:3],g[3],g[4],g[5])
+            d=dict(kok=al_(3),kalca=al_(3),bel=(al_(3),al_(3)),gogus=al_(3),boyun=al_(3),bas=al_(3),cene=al_(1)[0],kuyruk=[al_(3) for _ in range(5)],kulak=al_(2),goz=al_(1)[0]);p={}
+            for a in('SolOn','SagOn','SolArka','SagArka'): g=al_(7);p[a]=(g[:3],g[3],g[4],g[5],26/s.boy,g[6]) if a.endswith('Arka') else (g[:3],g[3],g[4],g[5])
             d['pati']=p;O.append(s.poz(**d))
         D=np.stack([o[0] for o in O]);H=np.stack([o[1] for o in O])
         if dongu: D[-1]=D[0];H[-1]=H[0]

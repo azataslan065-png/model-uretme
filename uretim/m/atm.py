@@ -6,7 +6,7 @@ M('govde','boya',(.10,.13,.17),pur=.35,kir=.25);M('acik','boya',(.62,.64,.66),pu
 def ek(P,N,q): 
     x,z=P[:,0],P[:,2];g=yum(.98,1.25,z);q['c']=kar(np.array([.01,.05,.12])[None],np.array([.03,.22,.34])[None],g)
     for i,zz in enumerate((1.20,1.145,1.09)): 
-        for s in(-1,1): b=(np.abs(z-zz)<.018)*(np.abs(x-s*.085)<.055);q['c']=np.where(b[:,None],np.array([.55,.62,.66]),q['c'])
+        for s in(-1,1): b=(np.abs(z-zz)<.018)*(np.abs(x+.06-s*.085)<.055);q['c']=np.where(b[:,None],np.array([.55,.62,.66]),q['c'])
     return q
 M('ekran_','ekran',(.02,.1,.2),pur=.1,fn=ek);M('isikb','isik',(.05,.55,.60),isik=(.03,.55,.62));M('isikg','isik',(.05,.6,.2),isik=(.03,.6,.15));M('tus','metal',(.60,.61,.62),pur=.35)
 T=Tasit('atm',None);D=T.D

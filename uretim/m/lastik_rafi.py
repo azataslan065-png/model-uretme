@@ -21,5 +21,5 @@ for r,z in enumerate(Z):
         if not(r==2 and x>.75) and not(r==1 and -.75<x<-.45): L.append(kop(t,(x,rg.normal(0,.004),z+.012+math.sqrt((R+.021)**2-.20**2)),(rg.random()*360,0,rg.normal(0,1.2))))
         x+=g+.018+abs(rg.normal(0,.006))
 bpy.data.objects.remove(t);D+=L;print('lastik',len(L))
-D.append(kut((2*W+.05,.012,.10),(0,.27,H-.10),'raf',.003))
+D.append(sil(.012,2*W,(0,.24,H-.03),'raf',6,'x'))
 T.bitir(8000,pahr=.003,yakin=[((25,8),(-.5,0,1.1),.8)])

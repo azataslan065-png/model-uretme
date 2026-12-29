@@ -308,7 +308,7 @@ def glb(yol,ad,G,H,Y,dongu,bilgi=None):
         a=np.ascontiguousarray(a);b=a.tobytes();bv.append(dict(buffer=0,byteOffset=len(bin_),byteLength=len(b),**({'target':hedef} if hedef else {})));bin_+=b+b'\0'*(-len(b)%4);d=dict(bufferView=len(bv)-1,componentType=ct,count=len(a),type=tip)
         if mm: d['min']=np.atleast_1d(a.min(0)).tolist();d['max']=np.atleast_1d(a.max(0)).tolist()
         ac.append(d);return len(ac)-1
-    M=manken();W=M['W'];o=np.argsort(-W,1)[:,:4];w=np.take_along_axis(W,o,1);w/=w.sum(1,keepdims=True);V=M['V'];T=M['T'];N=np.zeros_like(V);fn=np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]])
+    M=manken();W=M['W'];o=np.argsort(-W,1)[:,:4];w=np.take_along_axis(W,o,1);w/=w.sum(1,keepdims=True);w=np.where(w<.004,0,w);w/=w.sum(1,keepdims=True);o=np.where(w==0,0,o);V=M['V'];T=M['T'];N=np.zeros_like(V);fn=np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]])
     for k in range(3): np.add.at(N,T[:,k],fn)
     N/=np.linalg.norm(N,axis=1,keepdims=True)+1e-9
     at=dict(POSITION=ekle(V.astype('<f4'),'VEC3',5126,34962,True),NORMAL=ekle(N.astype('<f4'),'VEC3',5126,34962),JOINTS_0=ekle(o.astype('<u1'),'VEC4',5121,34962),WEIGHTS_0=ekle(w.astype('<f4'),'VEC4',5126,34962));ix=ekle(T.astype('<u2').ravel(),'SCALAR',5123,34963)

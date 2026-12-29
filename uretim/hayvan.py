@@ -36,7 +36,7 @@ class Yogur:
             P=np.c_[np.full(len(YZ),x),YZ];d=s(P)
             if puruz is not None: m=np.abs(d)<h*6;d[m]+=puruz(P[m])
             D[i]=d.reshape(n[1],n[2])
-        v,f,_,_=marching_cubes(D,0,spacing=(h,h,h));return v+lo,f[:,::-1]
+        v,f,_,_=marching_cubes(D,0,spacing=(h,h,h));return v+lo,f
     def agirlik(s,P,kemikler,tau):
         W=np.zeros((len(P),len(kemikler)));ix={k:i for i,k in enumerate(kemikler)};B=np.full(W.shape,9.)
         for e in s.L:
@@ -46,7 +46,7 @@ class Yogur:
 def mesh(v,f,ad='a',duz=False):
     me=bpy.data.meshes.new(ad);me.from_pydata(v.tolist(),[],f.tolist());me.update();me.polygons.foreach_set('use_smooth',[not duz]*len(me.polygons));o=bpy.data.objects.new(ad,me);bpy.context.collection.objects.link(o);return o
 def azalt(o,n):
-    k=kop(o);m=k.modifiers.new('d','DECIMATE');m.ratio=min(1,n/max(1,len(o.data.polygons)));m.use_collapse_triangulate=True;m.use_symmetry=False;uygula(k);k.data.polygons.foreach_set('use_smooth',[True]*len(k.data.polygons));return k
+    k=kop(o);m=k.modifiers.new('d','DECIMATE');m.ratio=min(1,n/max(1,len(o.data.polygons)));m.use_collapse_triangulate=True;m.use_symmetry=False;uygula(k);bm=bmesh.new();bm.from_mesh(k.data);bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-6);e=[x for x in bm.edges if len(x.link_faces)==1];r=bmesh.ops.holes_fill(bm,edges=e,sides=0) if e else {'faces':[]};bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>3]);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(k.data);bm.free();print('   kapanan delik kenarı',len(e));k.data.polygons.foreach_set('use_smooth',[True]*len(k.data.polygons));return k
 class Iskelet:
     def __init__(s,K):
         """K: [(ad, üst, baş, uç)]"""
@@ -76,7 +76,7 @@ def yaz(yol,ob,isk,Wf,klip,fps=30,bilgi=None):
     for i in ng:
         x=j['nodes'][i];o=next(o for o in ob if o.name==x['name']);x['skin']=0
         for p in j['meshes'][x['mesh']]['primitives']:
-            a=j['accessors'][p['attributes']['POSITION']];bv=j['bufferViews'][a['bufferView']];s=bv.get('byteOffset',0)+a.get('byteOffset',0);V=np.frombuffer(bytes(bn[s:s+a['count']*12]),'<f4').reshape(-1,3)@C;W=Wf(o,V.astype(float));q=np.argsort(-W,1)[:,:4];w=np.take_along_axis(W,q,1);w/=w.sum(1,keepdims=True)
+            a=j['accessors'][p['attributes']['POSITION']];bv=j['bufferViews'][a['bufferView']];s=bv.get('byteOffset',0)+a.get('byteOffset',0);V=np.frombuffer(bytes(bn[s:s+a['count']*12]),'<f4').reshape(-1,3)@C;W=Wf(o,V.astype(float));q=np.argsort(-W,1)[:,:4];w=np.take_along_axis(W,q,1);w/=w.sum(1,keepdims=True);w=np.where(w<.004,0,w);w/=w.sum(1,keepdims=True);q=np.where(w==0,0,q)
             p['attributes']['JOINTS_0']=ekle(q.astype('<u1'),'VEC4',5121,34962);p['attributes']['WEIGHTS_0']=ekle(w.astype('<f4'),'VEC4',5126,34962)
     ad=os.path.basename(yol)[:-4];j['nodes'].append(dict(name=ad,children=ng+[n0]));j['scenes'][0]['nodes']=[len(j['nodes'])-1];j['animations']=[]
     for a,(D,H) in klip.items():

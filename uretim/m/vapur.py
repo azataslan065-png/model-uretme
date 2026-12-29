@@ -82,7 +82,7 @@ for q in(-1,1):
 D+=[kut((.16,1.5,2.3),(0,22.0,1.25),'sasi',.05),sil(.12,3.0,(0,19.9,.95),'sasi',10,'y')]
 for q in(-1,1): 
     for y in(-19.6,-18.4): D.append(sil(.17,.06,(q*(TK.gen(y,3.0)+.0),y,3.0),'krom',12,'x'))
-    for y in np.arange(-15,17,2.4): D.append(sil(.20,.05,(q*(TK.gen(y,2.65)+.005),y,2.65),'krom',12,'x'));D.append(sil(.15,.056,(q*(TK.gen(y,2.65)+.005),y,2.65),'camk',12,'x'))
+    for y in np.arange(-15,17,2.4): D.append(sil(.17,.05,(q*(TK.gen(y,2.55)+.005),y,2.55),'krom',10,'x'));D.append(sil(.12,.056,(q*(TK.gen(y,2.55)+.005),y,2.55),'camk',10,'x'))
 pr=[sil(.16,.5,(0,0,0),'krom',12,'y')]+[yuzey([[(math.cos(a)*r-math.sin(a)*w*k,.16*k,math.sin(a)*r+math.cos(a)*w*k) for k in(-1,0,1)] for r,w in((.12,.08),(.45,.26),(.75,.28),(.92,.08))],'krom',.03) for a in np.arange(4)/4*2*PI]
 p=ek_pisir(T,'pervane',pr,(0,0,0),512);p.location=(0,21.0,.95)
 hl=D.pop(0);T.g=hl;T.bitir(30000,grup=4,dilim=8,cam=((.12,.16,.17),.45,.05),pahr=.02,yakin=[((50,14),(0,-12,6.0),11.),((90,5),(4,2,6.5),7.),((215,22),(0,13,6.5),11.),((70,3),(3.8,-6,4.3),4.)])

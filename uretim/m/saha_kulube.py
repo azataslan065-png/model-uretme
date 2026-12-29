@@ -51,6 +51,6 @@ for x in(X[0],X[-1]):
     for z in(.4,.75,1.35,1.8): I.append(sil(.012,.010,(x+(.026 if x>0 else -.026),-.93,z),'civata',6,'x'))
 gv=birles(I,'govde')
 pisir('saha_kulube','govde',[gv],2048,.004)
-cam.data.materials.clear();cam.data.materials.append(cammat('cam',(.42,.50,.52),.32,.08))
+cam.data.materials.clear();cam.data.materials.append(cammat('cam',(.16,.21,.22),.20,.05))
 for p in cam.data.polygons:p.material_index=0
 bitir('saha_kulube','saha',8000,yakin=[((25,8),(1.2,.2,.9),.75)])

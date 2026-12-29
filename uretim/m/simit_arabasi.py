@@ -3,8 +3,8 @@ from tekne import *
 yeni();mal()
 def af(P,N,q): 
     x,y,z=P.T;b=(z>.98)*(z<1.02);q['c']=np.where((b)[:,None],np.array([.75,.55,.12]),q['c']);return q
-def sf(P,N,q): g=gur(P,[90,90,90],2,3);k=g>.60;q['c']=np.where(k[:,None],np.array([.78,.60,.34]),q['c']*(.8+.4*gur(P,[14,14,14],3,1))[:,None]);q['h']=q['h']+k*.0012;return q
-M('kirmizi','boya',(.55,.018,.015),pur=.30,kir=.35,esk=.35,fn=af);M('altin','metal',(.80,.58,.22),pur=.25,kir=.3);M('simit','ahsap',(.42,.17,.045),pur=.55);MATS['simit']=dict(MATS['simit'],tur='plastik');MATS['simit']['fn']=sf
+def sf(P,N,q): g=gur(P,[210,210,210],1,3);k=g>.70;q['c']=np.where(k[:,None],np.array([.78,.60,.34]),q['c']*(.8+.4*gur(P,[14,14,14],3,1))[:,None]);q['h']=q['h']+k*.0012;return q
+M('kirmizi','boya',(.55,.018,.015),pur=.30,kir=.35,esk=.35,fn=af);M('altin','metal',(.80,.58,.22),pur=.25,kir=.3);M('simit','ahsap',(.44,.135,.018),pur=.55);MATS['simit']=dict(MATS['simit'],tur='plastik');MATS['simit']['fn']=sf
 M('ahs','ahsap',(.36,.20,.09),pur=.55,kir=.3)
 def tn(P,N,q): q['c']=np.where(((np.floor(P[:,0]/.145+20)%2)==0)[:,None],np.array([.55,.02,.018]),np.array([.78,.76,.70]));return q
 M('tente','kumas',(.6,.05,.05),ip=500,fn=tn);M('kagit','kumas',(.72,.68,.58),ip=300)
@@ -23,7 +23,7 @@ for x in(-.62,.62): D.append(kut((.028,.66,.028),(x,0,z1),'altin',.004));T.CM.ap
 T.CM.append(kut((1.21,.006,.52),(0,-.32,1.325),'cam',0));T.CM.append(kut((1.22,.62,.006),(0,0,1.622),'cam',0))
 for z in(1.06,1.33): D.append(kut((1.20,.58,.014),(0,0,z),'ahs',.003))
 # simitler
-rg=np.random.default_rng(4);st=torna([(.048,0),(.060,.019),(.083,.010),(.070,-.016),(.048,0)],'simit',10,alt=False,ust=False,aci=80)
+rg=np.random.default_rng(4);st=torna([(.050,0),(.060,.0145),(.078,.008),(.069,-.013),(.050,0)],'simit',10,alt=False,ust=False,aci=80)
 for z,n in((1.09,2),(1.36,2)):
     for k in range(n):
         for i in range(6):
@@ -46,4 +46,4 @@ D+=[sil(.016,1.46,(0,.10,.307),'sasi',8,'x')]+[boru([(q*.45,.10,.307),(q*.45,.02
 # itme kolu, kâğıt torbalar, maşa, bozukluk kutusu
 D+=[boru(egri([(q*.50,.36,.96),(q*.50,.52,1.0),(q*.50,.66,1.06)],4),.016,'ahs',8) for q in(-1,1)]+[sil(.018,1.08,(0,.66,1.06),'ahs',10,'x')]
 D.append(kut((1.28,.24,.02),(0,.47,1.02),'ahs',.005));D+=[kut((.16,.10,.05),(-.42,.46,1.055),'kagit',.004),kut((.15,.10,.02),(-.41,.465,1.09),'kagit',.004,rot=(0,0,6)),sil(.05,.10,(.40,.46,1.08),'altin',14)]
-T.bitir(8000,cam=((.6,.68,.68),.16,.03),pahr=.0025,yakin=[((25,10),(0,0,1.3),.75)])
+T.bitir(8000,cam=((.10,.12,.12),.10,.03),pahr=.0025,yakin=[((25,10),(0,0,1.3),.75)])

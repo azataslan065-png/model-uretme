@@ -7,14 +7,14 @@ WL=1.05
 def bf(P,N,q):
     x,y,z=P.T;F=TK.fl(y);d=F[:,4]-z;q['c']=np.where((z<WL)[:,None],np.array([.015,.03,.07]),q['c']);q['c']=np.where(((z>WL+.05)*(z<WL+.11))[:,None],np.array([.015,.03,.07]),q['c']);return q
 def tk(P,N,q): x=P[:,0];c=((x+9)/.07)%1;q['h']=cz(q['h'],(c-.5)*.07,N[:,2]>.6,.003,.002);q['c']=q['c']*(1-.6*np.exp(-((c-.5)/.05)**2)*(N[:,2]>.6))[:,None];return q
-mal((.80,.80,.79),kir=.06,fn=bf);M('beyaz','boya',(.80,.80,.79),pur=.22,kir=.06);M('tik','ahsap',(.40,.25,.14),pur=.6,fn=tk);M('mind','deri',(.72,.69,.63),pur=.55,kir=.05);M('mind2','deri',(.10,.12,.15),pur=.55);M('gri','boya',(.30,.31,.33),pur=.3);M('ahs','ahsap',(.26,.14,.07),pur=.3);M('havlu','kumas',(.05,.20,.32),ip=500)
+mal((.80,.80,.79),kir=.06,fn=bf);M('beyaz','boya',(.77,.77,.76),pur=.22,kir=.06);M('tik','ahsap',(.40,.25,.14),pur=.6,fn=tk);M('mind','deri',(.52,.46,.38),pur=.55,kir=.05);M('mind2','deri',(.10,.12,.15),pur=.55);M('gri','boya',(.30,.31,.33),pur=.3);M('ahs','ahsap',(.26,.14,.07),pur=.3);M('havlu','kumas',(.05,.20,.32),ip=500)
 T=Tasit('yat',None);D=T.D;h=TK.govde('govde_b',.06);zu=lambda y:TK.kup(y)[1]
 # gövde camları (uzun koyu şerit) + lombarlar — gerçek açıklık, saydam cam
 cv=TK.govde('cam',.012)
 for q in(-1,1):
     for p in(yv([(-7.6,2.42),(-6.2,2.90),(-1.6,2.62),(-1.6,2.06),(-5.2,2.08)],[.05,.15,.12,.12,.25]),yv([(-1.1,2.05),(-1.1,2.58),(4.0,2.36),(3.2,2.0)],[.12,.12,.10,.15])): c=yan(p,q*1.2,q*3.6);T.CM.append(al(cv,c));bol(h,c)
 _sil(cv)
-D+=TK.kupeste(-12.58,10.58,'krom',.07,.05,-.01,-.42,46);D+=TK.kupeste(-12.58,7.6,'beyaz',.16,.05,.05,.01,40)
+D+=TK.kupeste(-12.58,10.58,'krom',.07,.05,-.01,-.42,46);D+=TK.kupeste(-12.58,7.6,'tik',.16,.05,.05,.01,40)
 zd=lambda y:np.interp(y,[-12.6,-9,-5,-2,10.6],[3.72,3.42,2.95,2.62,2.45]);D.append(TK.guverte(-12.3,-5.6,lambda y:zd(y),'beyaz',.07,16,.05,6));D.append(TK.guverte(-5.7,10.55,lambda y:zd(y),'tik',.07,18,0,2))
 # ön güverte: teak yol + güneşlenme + ambar + ırgat
 D.append(TK.guverte(-10.9,-9.6,lambda y:zd(y)+.045,'tik',.55,5,.03,2));D.append(kut((2.3,1.9,.16),(0,-8.2,3.47),'mind',.06,seg=3,rot=(4,0,0)));D+=[kut((.03,1.88,.165),(x,-8.2,3.475),'mind2',.01,rot=(4,0,0)) for x in(-.4,.4)];D.append(kut((2.1,.35,.28),(0,-7.2,3.52),'mind',.10,seg=3,rot=(4,0,0)));D.append(kut((.34,.5,.16),(0,-11.2,3.75),'gri',.04));D.append(sil(.10,.18,(0,-11.35,3.86),'krom',12));D.append(boru([(0,-11.5,3.84),(0,-12.4,3.98)],.028,'krom',6))
@@ -58,7 +58,7 @@ for x in(-1.4,0,1.4): D+=[kut((.68,1.3,.12),(x,6.9,5.16),'mind',.05,seg=2),kut((
 D.append(lv(-1.9,4.9,7.18,lambda y:float(np.interp(y,[-1.9,-1.2,0,4.0,4.9],[1.5,1.95,2.15,2.1,1.7])),'beyaz',.11,16));D.append(kut((1.8,2.4,.02),(0,1.2,7.24),'gri',.0))
 for q in(-1,1): D+=[yan(yv([(3.0,5.0),(3.7,7.10),(4.9,7.10),(4.7,6.3),(4.6,5.0)],[0,0,0,.5,0]),q*2.0,q*2.12,'beyaz',pah=.03),boru([(q*1.75,-1.75,5.75),(q*1.80,-1.15,7.10)],.045,'krom',10)]
 D+=[kut((1.5,.45,.10),(0,3.4,7.62),'beyaz',.04),kut((.20,.5,.42),(0,3.4,7.42),'beyaz',.05),sil(.30,.20,(0,3.35,7.76),'beyaz',20,pah=.06,seg=2),kut((1.3,.12,.10),(0,3.0,7.72),'beyaz',.03),kure(.24,(.95,3.9,7.55),'beyaz',16),sil(.16,.26,(.95,3.9,7.36),'beyaz',14),kure(.24,(-.95,3.9,7.55),'beyaz',16),sil(.16,.26,(-.95,3.9,7.36),'beyaz',14),boru([(0,3.7,7.6),(0,3.9,9.0)],.025,'beyaz',7),sil(.05,.12,(0,3.9,9.05),'fark',10)]+[boru([(q*1.9,4.6,7.2),(q*1.95,5.0,9.8)],[.018,.006],'beyaz',5) for q in(-1,1)]
-for q in(-1,1): D.append(kut((.10,.30,.14),(q*2.05,-.2,7.22),'stop' if q>0 else 'far',.02))
+for q in(-1,1): D.append(kut((.10,.30,.14),(q*2.17,-.2,7.13),'stop' if q>0 else 'far',.02))
 # kıç havuzluk: masa, sandalye, kanepe; merdiven; yüzme platformu
 D+=[kut((2.0,1.0,.06),(0,7.5,3.22),'ahs',.02),sil(.07,.72,(0,7.5,2.84),'krom',10),kut((3.0,.7,.42),(0,9.0,2.68),'mind',.08,seg=2),kut((3.0,.2,.42),(0,9.4,2.96),'mind',.06,seg=2)]+[koltuk((x,6.55,2.46),'mind2',g=.48,h=.42,bas=False,yon=180) for x in(-.6,.6)]
 D+=merdiven((-1.95,8.3,2.45),(-1.95,6.0,4.95),.66,9,'tik','krom') if 0 else []

@@ -20,7 +20,7 @@ for r,z in enumerate(Z):
         for i in range(3):
             if x>W-.10: break
             for j in range(1):
-                if rg.random()<.07: continue
+                if rg.random()<.10: continue
                 if r==0: D.append(sise(x,-.15+j*.13,z+.009,m,.31,.048))
                 elif r in(1,2): D.append(sise(x,-.16+j*.11,z+.009,m,.235,.034))
                 else: D.append(kutu_(x,-.16+j*.11,z+.009,m));D.append(kutu_(x,-.16+j*.11,z+.129,m)) if j==0 else 0

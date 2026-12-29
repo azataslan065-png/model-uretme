@@ -1,7 +1,7 @@
 import sys;sys.path[:0]=["/root/fab","/root/fab/m"]
 from tekne import *
 yeni();mal()
-def kf(P,N,q): s=yum(.62,.72,gur(P,[26,26,26],5,9))*yum(.04,.30,q['kn']+.6*yum(.05,.0,z));q['c']=kar(q['c'],np.array([.20,.09,.04]),s*.55);q['r']=np.clip(q['r']+s*.3,0,1);return q
+def kf(P,N,q): z=P[:,2];s=yum(.62,.72,gur(P,[26,26,26],5,9))*yum(.04,.30,q['kn']+.6*yum(.05,.0,z));q['c']=kar(q['c'],np.array([.20,.09,.04]),s*.55);q['r']=np.clip(q['r']+s*.3,0,1);return q
 M('kirm','boya',(.46,.016,.012),pur=.38,kir=.45,esk=.5,fn=kf);M('celik','metal',(.55,.56,.57),pur=.4,kir=.4)
 T=Tasit('benzin_bidonu',None);D=T.D;w,h,d=.172,.42,.082   # 20 L klasik metal bidon
 pr=yv([(-w,0),(-w,h-.035),(-w+.055,h),(w-.0,h),(w,h-.01),(w,0)],[.035,.03,.03,.02,.02,.035],4)

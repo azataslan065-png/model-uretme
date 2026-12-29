@@ -211,8 +211,8 @@ def yuz_atlas(s,sac=None,sacrenk=None,goz='brown',kas='eyebrow001',kir='eyelashe
     def don(a,r):
         l=a[...,:3].astype(np.float32).mean(2)/255;m=a[...,3]>30;l=l/max(1e-3,np.percentile(l[m],70) if m.any() else 1);c=srgb(np.clip(np.array(r)[None,None]*(l[...,None]**1.4),0,1))[...,::-1]*255;a=a.copy();a[...,:3]=np.clip(c,0,255);return a
     if sac:
-        o=s.giy('hair_'+sac,'yuzmat',False);o.name='sac';f=f'hair_{sac}.png' if os.path.exists(T+f'hair_{sac}.png') else f'hair_{sac}.jpg';a=im(f,1024,1024);a=don(a,sacrenk) if sacrenk is not None else a;at[:,:1024]=a;orm[:,:1024,1]=140;yer(o,0,0,1024,1024);L.append(o)
-    o=s.giy(gozp,'yuzmat',False);a=im(f'eyes_{goz}.png',512,512);at[:512,1024:1536]=a;orm[:512,1024:1536,1]=18;yer(o,1024,0,512,512);L.append(o)
+        o=s.giy('hair_'+sac,'yuzmat',False);o.name='sac';f=f'hair_{sac}.png' if os.path.exists(T+f'hair_{sac}.png') else f'hair_{sac}.jpg';a=im(f,1024,1024);a=don(a,sacrenk) if sacrenk is not None else a;at[:,:1024]=a;orm[:,:1024,1]=168;yer(o,0,0,1024,1024);L.append(o)
+    o=s.giy(gozp,'yuzmat',False);a=im(f'eyes_{goz}.png',512,512);e_=a[...,:3].astype(np.float32)/255;e_=e_**.74;g_=e_.mean(2,keepdims=True);e_=g_+(e_-g_)*(.55 if goz in('green','blue') else .85);a[...,:3]=np.uint8(np.clip(e_*255,0,255));at[:512,1024:1536]=a;orm[:512,1024:1536,1]=18;yer(o,1024,0,512,512);L.append(o)
     o=s.giy('eyebrows_'+kas,'yuzmat',False);a=don(im(f'eyebrows_{kas}.png',512,512),kasrenk);a[...,3]=np.clip(a[...,3].astype(float)*kasc,0,255);at[:512,1536:]=a;yer(o,1536,0,512,512);L.append(o)
     o=s.giy('eyelashes_'+kir,'yuzmat',False);a=don(im(f'eyelashes_{kir}.png',512,512),(.012,.01,.01));at[512:,1024:1536]=a;yer(o,1024,512,512,512);L.append(o)
     # saydam yerlerin rengi: kenar akması olmasın
@@ -225,6 +225,11 @@ def tenmat(s,f,renk=None,sakal=None,ek=None,boy=2048,pur=.46,tn=1.):
     """ten dokusu: MakeHuman CC0 fotoğraf dokusu + gözenek normali; sakal/ek boyama UV'den 3B konumla"""
     a=sum(cv2.imread(T+x).astype(np.float32) for x in f.split('+'))/len(f.split('+'));a=cv2.resize(a,(boy,boy),interpolation=3) if a.shape[0]!=boy else a
     if renk is not None: a*=np.array(renk)[::-1]
+    # el/tırnak ucundaki kirli koyuluk ve bacak kızarıklığı
+    gx_,gy_=np.meshgrid(np.arange(boy)/boy,np.arange(boy)/boy);tg=np.median(a[int(.22*boy):int(.40*boy),int(.25*boy):int(.50*boy)].reshape(-1,3),0);im_=np.abs(a-a[2,2]).sum(2)>10
+    for m_,w_ in((((gx_<.64)&(gy_>.50)&(gy_<.872)&~((gx_>.25)&(gx_<.44)&(gy_>.635)&(np.abs(gx_-.355)<(gy_-.60)*.42)),.65)),(((gy_>.80)&(gx_<.78)&~((gx_>.13)&(gy_<.828)&(gx_<.34)))|((gy_>.83)&(gx_<.78)),.50)):
+        k_=(m_&im_).astype(np.float32);b_=cv2.blur(a*k_[...,None],(121,121))/np.maximum(cv2.blur(k_,(121,121)),1e-3)[...,None];ra=np.clip((gy_-.50)/.12,0,1) if w_>.6 else 1.;a=a+((tg-b_)*(w_*k_*ra)[...,None]).astype(np.float32)
+    k_=(gy_>.80)&(gx_<.78)&im_;l_=a.mean(2);b_=cv2.blur(a,(61,61));w_=np.clip((b_.mean(2)*.86-l_)/18,0,1)*k_*.75;a=a*(1-w_[...,None])+b_*w_[...,None]*.93
     if ek or sakal:
         F,FU,UV=mh.govde();V=s.V();P=np.zeros((boy,boy,3),np.float32);k=np.zeros((boy,boy),bool)
         t=np.nonzero(V[F].mean(1)[:,1]>s.E['Neck'][1]-.05)[0] if not ek or ek[1]=='bas' else np.arange(len(F))
@@ -235,18 +240,28 @@ def tenmat(s,f,renk=None,sakal=None,ek=None,boy=2048,pur=.46,tn=1.):
                 A,B,C=u[list(tr)];d=(B[1]-C[1])*(A[0]-C[0])+(C[0]-B[0])*(A[1]-C[1])
                 if abs(d)<1e-9: continue
                 w0=((B[1]-C[1])*(gx+.5-C[0])+(C[0]-B[0])*(gy+.5-C[1]))/d;w1=((C[1]-A[1])*(gx+.5-C[0])+(A[0]-C[0])*(gy+.5-C[1]))/d;w2=1-w0-w1;o=(w0>-.02)&(w1>-.02)&(w2>-.02);yy,xx=gy[o],gx[o];g=(yy>=0)&(yy<boy)&(xx>=0)&(xx<boy);pz=w0[o][:,None]*q[tr[0]]+w1[o][:,None]*q[tr[1]]+w2[o][:,None]*q[tr[2]];P[yy[g],xx[g]]=pz[g];k[yy[g],xx[g]]=1
+        a0=a.copy()
         if sakal: a=sakal(a,P,k)
         if ek: a=ek[0](a,P,k)
-    a=np.clip(a,0,255).astype(np.uint8);g=cv2.cvtColor(a,cv2.COLOR_BGR2GRAY).astype(np.float32);h=g-cv2.GaussianBlur(g,(0,0),5);h=np.clip(h,-14,14)*.9*tn;gx=cv2.Sobel(h,cv2.CV_32F,1,0,scale=.02);gy=cv2.Sobel(h,cv2.CV_32F,0,1,scale=.02);n=np.dstack([np.ones_like(gx),gy,-gx]);n/=np.linalg.norm(n,axis=2,keepdims=True);y=CIK+s.ad+'_ten';cv2.imwrite(y+'.jpg',a,[1,93]);cv2.imwrite(y+'_n.jpg',np.uint8(n*127.5+127.5),[1,92])
+    if not(ek or sakal): a0=a
+    a=np.clip(a,0,255).astype(np.uint8);g=cv2.cvtColor(np.clip(a0,0,255).astype(np.uint8),cv2.COLOR_BGR2GRAY).astype(np.float32);h=g-cv2.GaussianBlur(g,(0,0),5);h=np.clip(h,-14,14)*.9*tn*.42;gx=cv2.Sobel(h,cv2.CV_32F,1,0,scale=.02);gy=cv2.Sobel(h,cv2.CV_32F,0,1,scale=.02);n=np.dstack([np.ones_like(gx),gy,-gx]);n/=np.linalg.norm(n,axis=2,keepdims=True);y=CIK+s.ad+'_ten';cv2.imwrite(y+'.jpg',a,[1,93]);cv2.imwrite(y+'_n.jpg',np.uint8(n*127.5+127.5),[1,92])
     r=np.clip(pur*255+(g-cv2.GaussianBlur(g,(0,0),40))*-.6+0,90,190).astype(np.uint8);o=np.dstack([np.zeros_like(r),r,np.full_like(r,255)]);cv2.imwrite(y+'_o.jpg',o,[1,90]);return sonmat('ten',y+'.jpg',y+'_o.jpg',y+'_n.jpg')
+_AG=[None]
+def agizix():
+    # dudak arası çizginin tepeleri (nötr yüzden bir kez bulunur)
+    if _AG[0] is None:
+        P=mh.sekil('male');h=mh.agirlik()[:13380,mh.SIRA.index('Head')]>.5;G=np.nonzero(h)[0];q=P[G];o=1.80/(P[:13380,1].max()-P[:13380,1].min());b=q[q[:,2].argmax()];F,FU,UV=mh.govde();n=_nor(P[:13380],F[(F.max(1)<13380)]);d=(b[1]-q[:,1])*o;m=(np.abs(q[:,0])*o<.012)&(d>.016)&(d<.045)&((b[2]-q[:,2])*o<.035);g=G[m];t=n[g,1];ust=P[g[t<-.45],1];alt=P[g[t>.45],1];y=(np.median(ust)+np.median(alt))/2 if len(ust) and len(alt) else b[1]-.030/o
+        _AG[0]=g[np.abs(P[g,1]-y)*o<.004]
+        print('ağız çizgisi burundan',round((b[1]-y)*o*100,2),'cm',len(_AG[0]))
+    return _AG[0] if len(_AG[0]) else None
 def sakalci(s,yog=.5,renk=(38,36,36),kir=.4,biyik=1.,uzun=0):
     """3B konuma göre sakal gölgesi/kılları; kir=ak oranı"""
     def f(a,P,k):
         b=s.E['Head'];V=s.V();yz=s.W[:13380,mh.SIRA.index('Head')]>.5;G=V[:13380][yz];zo=G[:,2].max();ys=G[:,1].min();ob=png  # burun ucu
-        bu=G[G[:,2].argmax()];ag_=bu[1]-.030;cen=G[(G[:,2]>zo-.06)][:,1].min();x,y,z=np.abs(P[...,0]),P[...,1],P[...,2]
+        bu=G[G[:,2].argmax()];ag_=(V[agizix()][:,1].mean() if agizix() is not None else bu[1]-.030);cen=G[(G[:,2]>zo-.06)][:,1].min();x,y,z=np.abs(P[...,0]),P[...,1],P[...,2]
         ust=np.interp(x,[0,.02,.03,.045,.060,.075],[ag_-.012,ag_-.012,ag_+.008,ag_+.012,ag_+.030,bu[1]+.03]);m=yum(ust+.010,ust-.006,y)*yum(cen-.008,cen+.016,y)*yum(bu[2]-.150,bu[2]-.115,z)
         by=yum(ag_+.002,ag_+.007,y)*yum(0,-.005,y-(bu[1]-.007-.26*np.maximum(x-.006,0)))*yum(.037,.028,x)*(z>bu[2]-.05)*biyik;du=np.exp(-((y-ag_)/.0085)**4)*yum(.031,.026,x)*(z>bu[2]-.05);m=np.maximum(m,by)*(1-du)*k
-        r=np.random.default_rng(3);n=r.random(a.shape[:2]).astype(np.float32);n=cv2.GaussianBlur(n,(0,0),.62);n=(n-n.min())/(n.max()-n.min());kl=yum(.50,.62,n)*yog+yog*.38;w=np.clip(m*kl,0,.93)[...,None];ak=(r.random(a.shape[:2])<kir)[...,None];ak=cv2.GaussianBlur(ak.astype(np.float32),(0,0),.8)[...,None];c=np.array(renk,np.float32)*(1-ak)+np.array([150,152,156],np.float32)*ak;return a*(1-w)+c*w
+        r=np.random.default_rng(3);n=r.random(a.shape[:2]).astype(np.float32);n=cv2.GaussianBlur(n,(0,0),.62);n=(n-n.min())/(n.max()-n.min());n=cv2.GaussianBlur(r.random(a.shape[:2]).astype(np.float32),(0,0),.8)*.5+n*.5;n=(n-n.mean())/n.std();kl=yog*(.66+.20*np.clip(n,-1.6,1.6));w=np.clip(m*kl,0,.93)[...,None];ak=(r.random(a.shape[:2])<kir)[...,None];ak=cv2.GaussianBlur(ak.astype(np.float32),(0,0),.8)[...,None];c=np.array(renk,np.float32)*(1-ak)+np.array([150,152,156],np.float32)*ak;return a*(1-w)+c*w
     return f
 def krampon(s,o_,n=7):
     pass

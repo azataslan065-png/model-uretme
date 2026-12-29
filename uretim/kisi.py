@@ -2,11 +2,12 @@
 from insan import *
 from ur import _ob,_mat
 BOL=1 if T_ else 2
+from insan import _nor as _nor_
 import ur as _ur
 _ur.AYIR_ON=False
 class Kisi(Insan):
     def __init__(s,ad,uzun,cins='male',**k):
-        yeni();super().__init__(ad,uzun,cins,**k);s.V0=s.V();s.carp=purussuz(s);E=s.E;s.hip=E['Hips'][1];s.diz=E['LeftLeg'][1];s.boyun=E['Neck'];s.omuz=E['LeftArm'];s.bilek=E['LeftFoot'][1];s.gv=agk(s,KOL)[:13380]<.35
+        yeni();from yuzler import YUZ;k['ek']={**k.get('ek',{}),**YUZ.get(ad,{})};super().__init__(ad,uzun,cins,**k);s.V0=s.V();s.carp=purussuz(s);E=s.E;s.hip=E['Hips'][1];s.diz=E['LeftLeg'][1];s.boyun=E['Neck'];s.omuz=E['LeftArm'];s.bilek=E['LeftFoot'][1];s.gv=agk(s,KOL)[:13380]<.35
         s.kw={y:kolt(s,y)[1][:13380]>.35 for y in('Left','Right')};s.kd_={}
         for y in('Left','Right'): a,b,c=E[y+'Arm'],E[y+'ForeArm'],E[y+'Hand'];s.kd_[y]=(a,(b-a)/np.linalg.norm(b-a),np.linalg.norm(b-a),b,(c-b)/np.linalg.norm(c-b),np.linalg.norm(c-b))
         s.kollen=s.kd_['Left'][2]+s.kd_['Left'][5];s.alt_=[];s.ag_={};s.hi=[];s.lo=[];s.sert_=[];s.gizle=np.zeros(13380,bool);s.GA=govdeagac(s)
@@ -22,6 +23,12 @@ class Kisi(Insan):
         for y_,m in(('Left',P[:,0]>0),('Right',P[:,0]<=0)):
             a,d,L,b,e,L2=s.kd_[y_];v=V[m];t1=np.clip((v-a)@d,-.1,L);t2=np.clip((v-b)@e,0,L2+.1);r[m]=np.minimum(np.linalg.norm(v-a-d*t1[:,None],axis=1),np.linalg.norm(v-b-e*t2[:,None],axis=1))
         return t,(t>.03)&(np.abs(P[:,0])>s.omuz[0]*.93)&(r<.125)
+    def kolA(s,P):
+        """kol ekseni çevresinde yay uzunluğu (m): desen kol boyunca düzgün aksın"""
+        V=np.stack([P[:,0],P[:,2],-P[:,1]],1);o=np.zeros(len(P))
+        for y,m in(('Left',P[:,0]>0),('Right',P[:,0]<=0)):
+            a,d,L,b,e,L2=s.kd_[y];v=V[m];f1=np.array([0,0,1.]);f2=np.cross(d,f1);f2/=np.linalg.norm(f2);w=v-a-d*((v-a)@d)[:,None];w2=v-b-e*((v-b)@e)[:,None];k=yum(L-.05,L+.05,(v-a)@d)[:,None];w=w*(1-k)+w2*k;o[m]=np.arctan2(w@f2,w@f1)*.052
+        return o
     def disbukey(s,o,ust_=.17):
         """kalça altında kumaş iki kaba et arasına girmesin: yatay kesiti dışbükeyleştir"""
         from scipy.spatial import ConvexHull
@@ -36,23 +43,46 @@ class Kisi(Insan):
             d=np.array([math.cos(T_[i]),math.sin(T_[i])]);a=hl;b=np.roll(hl,-1,0);e=b-a;den=d[0]*e[:,1]-d[1]*e[:,0];ok=np.abs(den)>1e-9;t=np.where(ok,(a[:,0]*e[:,1]-a[:,1]*e[:,0])/np.where(ok,den,1),-1);u=np.where(ok,(a[:,0]*d[1]-a[:,1]*d[0])/np.where(ok,den,1),-1);g=ok&(t>0)&(u>=-1e-6)&(u<=1+1e-6)
             if g.any(): yeni_[i]=max(R[i],t[g].max())
         w=np.clip((h+ust_-ys)/(ust_*.85),0,1);w=w*w*(3-2*w);r=R*(1-w)+yeni_*w;V[m,0]=np.cos(T_)*r;V[m,2]=cz+np.sin(T_)*r;ks_yaz(o,V)
-    def altsil(s,pay=.03):
-        """üstteki giysinin altında kalan yüzleri at (sızma olmasın, üçgen kazanılsın)"""
-        G=[(o.name,o) for o in s.alt_ if o.name in s.ag_];n=0
+    def gorunmez(s,C,N,ED,ort,pay=.022,yakin=.012,halka=2):
+        """C: noktalar, N: normaller (blender ekseni). ort: üstteki nesneler. Dışarıdan hiç görünmeyen noktalar True"""
+        if not ort: return np.zeros(len(C),bool)
+        from scipy.spatial import cKDTree
+        T=agac(ort);kum=[s.ag_[o.name.rstrip('_') if o.name.rstrip('_') in s.ag_ else o.name] for o in ort if (o.name in s.ag_ or o.name.rstrip('_') in s.ag_ or o.name[:-1] in s.ag_) and (o.name in s.ag_ or o.name[:-1] in s.ag_)] if 0 else []
+        for o in ort:
+            k=o.name if o.name in s.ag_ else (o.name[:-1] if o.name[:-1] in s.ag_ else None)
+            if k: kum.append((agac(o),s.ag_[k]['hep']))
+        i=np.arange(26)+.5;ph=i*2.399963;ct=1-i/26*.90;st=np.sqrt(1-ct*ct);Y_=np.stack([np.cos(ph)*st,np.sin(ph)*st,ct],1);vis=np.zeros(len(C),bool);yak=np.zeros(len(C),bool)
+        D_=[]
+        for t,sn in kum: D_.append(sn.query(C)[0])
+        for j in range(len(C)):
+            c=Vc(C[j])
+            for (t,sn),d in zip(kum,D_):
+                if d[j]<pay: continue
+                h=t.find_nearest(c,.035)
+                if h[0] is not None and (h[3]<yakin or (c-h[0]).dot(h[1])>0) and sn.query(np.array(h[0]))[0]>pay: yak[j]=1;break
+            if yak[j]: continue
+            n=Vc(N[j])
+            if n.length<1e-6: continue
+            q=n.to_track_quat('Z','Y');b=c+n*.0008
+            for y in Y_:
+                if T.ray_cast(b,q@Vc(y),1.2)[0] is None: vis[j]=1;break
+        kal=vis.copy()
+        for _ in range(halka):
+            k2=kal.copy();np.logical_or.at(k2,ED[:,0],kal[ED[:,1]]);np.logical_or.at(k2,ED[:,1],kal[ED[:,0]]);kal=k2
+        return ~kal|yak
+    def altsil(s,pay=.022):
+        """üstteki giysinin altında, dışarıdan hiç görünmeyen yüzleri at"""
+        G=[(o.name,o) for o in s.alt_ if o.name in s.ag_];n=0;lo={o.name:o for o in s.lo}
         for i,(a,_) in enumerate(G):
-            l=next((x for x in s.lo if x.name==a+'_'),None)
-            if l is None: continue
-            bm=bmesh.new();bm.from_mesh(l.data);bm.verts.ensure_lookup_table();kp=np.zeros(len(bm.verts),bool);C=np.array([v.co for v in bm.verts])
-            for b,ob in G[i+1:]:
-                T=agac(ob);sn=s.ag_[b]['hep'];d,_=sn.query(C)
-                for j,v in enumerate(bm.verts):
-                    if d[j]<pay or kp[j]: continue
-                    p,nn,_,ds=T.find_nearest(v.co,.09)
-                    if p is not None and sn.query(np.array(p))[0]>pay:
-                        e=p-v.co
-                        if (e.length<.006 and e.dot(nn)>-.005) or (e.length>1e-6 and e.normalized().dot(nn)>.55): kp[j]=1
-            F_=[f for f in bm.faces if all(kp[v.index] for v in f.verts)];n+=len(F_);bmesh.ops.delete(bm,geom=F_,context='FACES');bm.to_mesh(l.data);bm.free()
-        return n
+            l=lo.get(a+'_')
+            ust=[lo[b+'_'] for b,_ in G[i+1:] if b+'_' in lo]
+            if l is None or not ust: continue
+            me=l.data;C=np.array([v.co for v in me.vertices]);N=np.array([v.normal for v in me.vertices]);ED=np.array([e.vertices[:] for e in me.edges]);g=s.gorunmez(C,N,ED,ust,pay,halka=1)
+            bm=bmesh.new();bm.from_mesh(me);bm.verts.ensure_lookup_table();F_=[f for f in bm.faces if all(g[v.index] for v in f.verts)];n+=len(F_);bmesh.ops.delete(bm,geom=F_,context='FACES');bm.to_mesh(me);bm.free()
+        # ten
+        V=s.V0[:13380];C=bl(V);F=mh.govde()[0];F=F[F.max(1)<13380];N=bl(_nor_(V,F));ED=np.concatenate([F[:,[0,1]],F[:,[1,2]],F[:,[2,3]],F[:,[3,0]]]);ort=[o for o in s.lo if o.name in lo and len(o.data.polygons)>60];g=s.gorunmez(C,N,ED,ort,pay,halka=2)
+        ay_=V[:,1]<s.bilek-.005 if hasattr(s,'ay') else np.zeros(13380,bool);esk=s.gizle.copy();bas_=V[:,1]>s.boyun[1]+.035;s.gizle=(g|esk)&~(bas_&~esk)
+        print(f'  gizlenen: giysi {n} yüz, ten {esk.sum()} -> {s.gizle.sum()} tepe');return n
     def ag(s,ad,yer,P):
         """giysi ağzına uzaklık (yaka/kol/etek)"""
         t=s.ag_[ad][yer];return t.query(P)[0].astype(np.float32) if t is not None else np.full(len(P),9.,np.float32)
@@ -76,7 +106,7 @@ class Kisi(Insan):
         bm.to_mesh(o.data);disa_it(o,[s.carp]+s.alt_[-2:],.006,2);C=np.empty(len(o.data.vertices)*3);o.data.vertices.foreach_get('co',C);C=C.reshape(-1,3)
         for _ in range(3): S=np.zeros_like(C);n_=np.zeros(len(C));np.add.at(S,ed[:,0],C[ed[:,1]]);np.add.at(S,ed[:,1],C[ed[:,0]]);np.add.at(n_,ed[:,0],1);np.add.at(n_,ed[:,1],1);C=np.where(nb[:,None],C,C*.7+S/n_[:,None]*.3)
         o.data.vertices.foreach_set('co',C.ravel());o.data.update();bm.free();bm=bmesh.new();bm.from_mesh(o.data);bv=[v for v in bm.verts if v.is_boundary]
-        B=np.array([v.co for v in bv]);ye=(B[:,2]>s.boyun[1]-.32)&(np.abs(B[:,0])<.15);t_,k_=s.kolT(B);s.ag_[o.name]=dict(hep=cKDTree(B),yaka=cKDTree(B[ye]) if ye.any() else None,kol=cKDTree(B[~ye&(np.abs(B[:,0])>.17)&(B[:,2]>s.hip+.12)|(k_&~ye)]) if (~ye&(np.abs(B[:,0])>.17)&(B[:,2]>s.hip+.12)|(k_&~ye)).any() else None,etek=cKDTree(B[~ye&(B[:,2]<s.hip+.12)&~k_]) if (~ye&(B[:,2]<s.hip+.12)&~k_).any() else None)
+        B=np.array([v.co for v in bv]+[tuple(e.verts[0].co*(1-u)+e.verts[1].co*u) for e in bm.edges if e.is_boundary for u in np.linspace(0,1,2+int(e.calc_length()/.0025))[1:-1]]);ye=(B[:,2]>s.boyun[1]-.32)&(np.abs(B[:,0])<.15);t_,k_=s.kolT(B);s.ag_[o.name]=dict(hep=cKDTree(B),yaka=cKDTree(B[ye]) if ye.any() else None,kol=cKDTree(B[~ye&(np.abs(B[:,0])>.17)&(B[:,2]>s.hip+.12)|(k_&~ye)]) if (~ye&(np.abs(B[:,0])>.17)&(B[:,2]>s.hip+.12)|(k_&~ye)).any() else None,etek=cKDTree(B[~ye&(B[:,2]<s.hip+.12)&~k_]) if (~ye&(B[:,2]<s.hip+.12)&~k_).any() else None)
         bm.to_mesh(o.data);bm.free();l=o.copy();l.data=o.data.copy();bpy.context.collection.objects.link(l);azalt(l,hedef);disa_it(l,[s.carp]+s.alt_[-2:-1],.004,1)
         if ic: kenar(l,kal,ic)
         l.name=o.name+'_';s.alt_.append(o);s.hi.append(o);s.lo.append(l);return l
@@ -107,7 +137,11 @@ class Kisi(Insan):
     def corap(s,mat,ust_=None,hedef=900): 
         u=s.diz-.05 if ust_ is None else ust_;return s.siki('corap',mat,lambda V:np.where(s.gv,np.minimum(u-V[:,1],V[:,1]-(s.bilek-.012)),-9.),.006,hedef)
     def ayakkabi(s,tur,mat,hedef=2000,alt='shoes04'):
-        o=ayak(s,alt,mat,hedef);v=ks(o);s.TB=v[:,1].min();s.lo.append(o);s.hi.append(o);s.gizle|=s.V0[:13380,1]<s.bilek-.005;s.ay=o;L=v[v[:,0]>0];s.ayy=(-L[:,2]).min(),(-L[:,2]).max();s.fx=(s.E['LeftFoot'][0]+s.E['LeftToeBase'][0])/2+.006
+        o=ayak(s,alt,mat,hedef);v=ks(o);s.TB=v[:,1].min()
+        for sg in(1,-1):   # taban, saya izinden en çok 3-4 mm taşsın
+            m=v[:,0]*sg>0;u=m&(v[:,1]>s.TB+.026)&(v[:,1]<s.TB+.075);t=m&(v[:,1]<=s.TB+.026);y0,y1=v[u,2].min(),v[u,2].max();yv=v[t,2];k=.0035;v[t,2]=np.where(yv>y1+k,y1+k+(yv-y1-k)*.15,np.where(yv<y0-k,y0-k+(yv-y0+k)*.15,yv))
+        ks_yaz(o,v)
+        s.lo.append(o);s.hi.append(o);s.gizle|=s.V0[:13380,1]<s.bilek-.005;s.ay=o;L=v[v[:,0]>0];s.ayy=(-L[:,2]).min(),(-L[:,2]).max();s.fx=(s.E['LeftFoot'][0]+s.E['LeftToeBase'][0])/2+.006
         s.cx=lambda y:float(np.median(L[(np.abs(-L[:,2]-y)<.02)&(L[:,1]<s.TB+.02)][:,0]));c_=o.copy();c_.data=o.data.copy();bpy.context.collection.objects.link(c_);c_.hide_render=True;s.alt_.append(c_);return o
     def disler(s,mat):
         for sx in(-1,1):
@@ -150,20 +184,35 @@ class Kisi(Insan):
         o=kabuk(s,ad,mat,f,lambda V:.016+katman+0*V[:,0],14);etek(o,None,boy,12,.03,(0,0),lambda p:p[1]<hip+.03,yatay=True);v=ks(o);t=np.maximum(yum(tp-.03,tp-.005,v[:,1])*yum(gogus-.03,gogus-.01,np.abs(v[:,0])),yum(.035,.012,np.abs(v[:,1]-hip-.075))*yum(en-.02,en+.005,np.abs(v[:,0])))
         benzet(o,[s.carp]+s.alt_,tut=t,kare=kare,bol=BOL,sert=14,bukul=.08);return s._son(o,hedef,.003,.010)
     def kemer(s,mat,toka,z=.055,gen=.034,obj=None,pay=.004,tokaboy=(.046,.008,.038)):
-        T=agac(obj or s.hi);c=(0,-s.E['Hips'][2],s.hip+z);P,N=halka(T,c,(0,0,1),pay,28,ic=False,R=.5);k=boru(P,1,mat,profil=[(-gen/2,-.001),(gen/2,-.001),(gen/2,.0035),(-gen/2,.0035)],yukari=N,kapali=True,aci=50);s.par(k,'Hips');i=np.argmin(P[:,1]);b=birles([kut(tokaboy,(0,P[i,1]-.004,c[2]),toka,.002),kut((tokaboy[0]*.62,.003,tokaboy[2]*.55),(0,P[i,1]-.0085,c[2]),mat,0)]);s.par(b,'Hips');s.kemP=(P,N);return k
+        _o=list(obj or s.hi);T=agac(_o+[l for h_,l in zip(s.hi,s.lo) if h_ in _o]);c=(0,-s.E['Hips'][2],s.hip+z);P,N=halka(T,c,(0,0,1),pay,28,ic=False,R=.5);R_=[np.linalg.norm((halka(T,(0,c[1],c[2]+dz),(0,0,1),pay,28,ic=False,R=.5)[0]-c)[:,:2],axis=1) for dz in(-gen*.45,0,gen*.45)];R_=np.max(R_,0);R_=np.maximum(R_,(np.roll(R_,1)+np.roll(R_,-1))/2);P=np.array([[c[0]+n_[0]*r_,c[1]+n_[1]*r_,c[2]] for n_,r_ in zip(N,R_)]);k=boru(P,1,mat,profil=[(-gen/2,-.001),(gen/2,-.001),(gen/2,.0035),(-gen/2,.0035)],yukari=N,kapali=True,aci=50);s.par(k,'Hips');i=np.argmin(P[:,1]);b=birles([kut(tokaboy,(0,P[i,1]-.004,c[2]),toka,.002),kut((tokaboy[0]*.62,.003,tokaboy[2]*.55),(0,P[i,1]-.0085,c[2]),mat,0)]);s.par(b,'Hips');s.kemP=(P,N);return k
+    def disari(s,P,pay=.004,T=None):
+        """kayış noktalarını yüzeyin dışına al"""
+        T=T or s.GA;o=[]
+        for p in P:
+            h=T.find_nearest(Vc(p));d=(Vc(p)-h[0]).dot(h[1]);o.append(np.array(p) if d>pay else np.array(h[0]+h[1]*pay))
+        return np.array(o)
     def saat(s,mk='lastik',mm='metal',mc='cam_s'):
         el=s.E['LeftHand'];on_=s.E['LeftForeArm'];d=(el-on_)/np.linalg.norm(el-on_);c=bl(el-d*.030);dd=bl(d);P,N=halka(s.GA,c,dd,.001,16,yuk=(.6,0,.8));s.par(serit(P,N,.020,.003,mk),'LeftForeArm')
         sa=birles([sil(.0205,.009,(0,0,.0045),mm,16,pah=.0015),sil(.0175,.002,(0,0,.0095),mc,14),sil(.003,.005,(.0225,0,.0045),mm,6,'x')]);sa.data.transform(Mt(np.c_[np.r_[np.stack([np.cross(dd,N[0]),dd,N[0]],1),[[0,0,0]]],[*(P[0]+N[0]*.002),1]]));s.par(sa,'LeftForeArm')
+    def kopuk(s,L):
+        """gözden uzağa düşmüş kaş/kirpik parçalarını at"""
+        g=s.goz()
+        for o in L:
+            if o.name.startswith('sac'): continue
+            bm=bmesh.new();bm.from_mesh(o.data);v=[x for x in bm.verts if (Vc((abs(x.co.x),x.co.y,x.co.z))-Vc((g[0],g[1],g[2]))).length>.075]
+            if v: print('  kopuk parça atıldı',o.name,len(v));bmesh.ops.delete(bm,geom=v,context='VERTS');bm.to_mesh(o.data)
+            bm.free()
     def bas(s):
         """kafa ölçüleri: merkez, genişlik, derinlik, tepe, kaş yüksekliği (blender)"""
         V=s.V0;h=s.W[:13380,mh.SIRA.index('Head')]>.8;G=bl(V[:13380][h]);tp=G[:,2].max();ky=s.goz()[2]+.030;q=G[(np.abs(G[:,2]-ky-.02)<.012)&(np.abs(G[:,0])<.11)];return dict(tp=tp,kas=ky,cy=(q[:,1].min()+q[:,1].max())/2,ry=(q[:,1].max()-q[:,1].min())/2,rx=np.abs(q[:,0]).max())
     def goz(s):
         if not hasattr(s,'_gz'): m,A,V=mh.giydir(s.P0,'eyes_low-poly');V=s.m(s.poz(V,np.eye(len(mh.SIRA))[np.full(len(V),mh.SIRA.index('Head'))]));b=bl(V);s._gz=np.array([np.abs(b[:,0]).mean(),b[:,1].min(),b[:,2].mean()])
         return s._gz
-    def bitir_kisi(s,ten,sinir,klasor='saha',tenhedef=9000,cage=.012,sac=None,sacrenk=(.045,.034,.026),kas='eyebrow010',kasrenk=(.03,.022,.016),goz='brown',sakal=None,ek=None,atlas=2048,ekyakin=(),gor=((25,4),(205,6)),tenrenk=None,yuzyakin=True,kasc=1.,kirp='eyelashes01',tn=1.,koru=.75,sachedef=2600,ayri=(),pur=.46):
+    def bitir_kisi(s,ten,sinir,klasor='saha',tenhedef=9000,cage=.012,sac=None,sacrenk=(.045,.034,.026),kas='eyebrow010',kasrenk=(.03,.022,.016),goz='brown',sakal=None,ek=None,atlas=2048,ekyakin=(),gor=((25,4),(205,6)),tenrenk=None,yuzyakin=True,kasc=1.,kirp='eyelashes01',tn=1.,koru=.75,sachedef=2600,ayri=(),pur=.52):
+        if s.cins=='male' and kas=='eyebrow010': kas={'saha_hakem':'eyebrow012','saha_yardimci':'eyebrow008','saha_direktor':'eyebrow009','saha_kameraman':'eyebrow012','saha_guvenlik':'eyebrow003','saha_fotografci':'eyebrow004','saha_toplayici':'eyebrow001','polis_erkek':'eyebrow008','saglikci':'eyebrow004','itfaiyeci':'eyebrow012','yasli_adam':'eyebrow009','is_adami':'eyebrow008','isci':'eyebrow012','esnaf':'eyebrow009','turist':'eyebrow001','kurye':'eyebrow004','plaj_erkek':'eyebrow008'}.get(s.ad,'eyebrow010')
         s.altsil();s.sil[:13380]|=s.gizle;ay=[o for o in s.lo if o.name.split('.')[0] in ayri];pis=[o for o in s.lo if o not in ay]
         pisir(s.ad,'kiyafet',pis,atlas,0,hi=s.hi,cage=cage,cift=True)
-        YZ=yuz_atlas(s,sac,sacrenk,kasrenk=kasrenk,kas=kas,goz=goz,kasc=kasc,kir=kirp);[azalt(o,sachedef) for o in YZ if o.name.startswith('sac')];te=s.ten();azalt(te,tenhedef,koru=np.where(ks(te)[:,1]>s.boyun[1]+.04,koru,0));te.data.materials[0]=tenmat(s,ten,tenrenk,sakal,ek,pur=pur,tn=tn)
+        YZ=yuz_atlas(s,sac,sacrenk,kasrenk=kasrenk,kas=kas,goz=goz,kasc=kasc,kir=kirp);[azalt(o,sachedef) for o in YZ if o.name.startswith('sac')];s.kopuk(YZ);te=s.ten();azalt(te,tenhedef,koru=np.where(ks(te)[:,1]>s.boyun[1]+.04,koru,0));te.data.materials[0]=tenmat(s,ten,tenrenk,sakal,ek,pur=pur,tn=tn)
         gy=birles(pis,'kiyafet');yz=birles(YZ,'sac_goz');s.parca=[te,yz,gy]+ay
         for o in s.alt_+[s.carp]:
             try: bpy.data.objects.remove(o)

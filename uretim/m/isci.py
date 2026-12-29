@@ -2,7 +2,7 @@ import sys;sys.path[:0]=['/root/fab','/root/fab/m']
 from ortak_y import *
 s=Kisi('isci',1.78,'male',yas=44,kas=.66,kilo=.60,boy=.5,ek={'head/head-square':.4,'nose/nose-flaring-incr':.3});temel(s)
 def gb(P,N,q):
-    u,v=duz2(P,N);t,k=s.kolT(P);uu=np.where(k,t,P[:,2]);vv=np.where(k,np.arctan2(P[:,1],P[:,2]-1.3)*.05,P[:,0]);a=yum(.012,.010,np.abs((uu%.060)-.030));b=yum(.012,.010,np.abs((vv%.060)-.030));c=q['c'];c=kar(c,np.array([.030,.034,.050]),a*.6);c=kar(c,np.array([.030,.034,.050]),b*.6);e=yum(.0014,.0010,np.abs((uu%.060)-.003))+yum(.0014,.0010,np.abs((vv%.060)-.003));q['c']=kar(c,np.array([.45,.42,.36]),np.clip(e,0,1)*.6);q['h']=cizgi(q['h'],s.ag('gomlek','kol',P)-.045);return q
+    u,v=duz2(P,N);t,k=s.kolT(P);uu=np.where(k,t,P[:,2]);vv=np.where(k,s.kolA(P),P[:,0]);a=yum(.012,.010,np.abs((uu%.060)-.030));b=yum(.012,.010,np.abs((vv%.060)-.030));c=q['c'];c=kar(c,np.array([.030,.034,.050]),a*.6);c=kar(c,np.array([.030,.034,.050]),b*.6);e=yum(.0014,.0010,np.abs((uu%.060)-.003))+yum(.0014,.0010,np.abs((vv%.060)-.003));q['c']=kar(c,np.array([.45,.42,.36]),np.clip(e,0,1)*.6);q['h']=cizgi(q['h'],s.ag('gomlek','kol',P)-.045);return q
 def yb(P,N,q):
     x,z=P[:,0],P[:,2];on=N[:,1]<-.15;q=fermuar(q,x,on,z,.007,(.02,.02,.02))
     for z0 in(E2+.115,E2+.215): q['c']=kar(q['c'],onalti('d6dd1c'),yum(.0385,.0375,np.abs(z-z0)));q=reflektor(q,yum(.0235,.0225,np.abs(z-z0)));q['h']=cizgi(cizgi(q['h'],z-z0-.039),z-z0+.039)

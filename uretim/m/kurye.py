@@ -8,7 +8,8 @@ def ub(P,N,q):
     return q
 def pb(P,N,q): q=pantolon_boya(s,False,.5)(P,N,q);z=P[:,2];d=np.maximum(np.abs(np.abs(P[:,0])-s.fx)-.062,np.abs(z-s.diz-.01)-.10);w=N[:,1]<-.1;q['h']=q['h']+w*yum(.001,-.001,d)*.0022+w*(d<0)*np.sin(z*2*PI/.022)*.0006;return q
 M('montm','kumas',(.016,.017,.019),ip=900,kivrim=.007,fn=ub,kir=.08,pur=.55);M('ykm','kumas',(.018,.019,.021),ip=900,pur=.6);M('pantm','kumas',(.022,.024,.030),ip=1100,kivrim=.007,fn=pb,kir=.15);M('kaskm','boya',(.030,.031,.034),pur=.18,esk=.15,kir=.1,altrenk=(.1,.1,.1));M('kasks','boya',onalti('d8501a'),pur=.2,esk=.2,kir=.1,altrenk=(.1,.05,.03));M('vizor','ekran',(.012,.014,.018),pur=.04);M('ic','kumas',(.03,.03,.032),ip=900)
-bot(s,renk=(.02,.02,.021),hedef=1600);s.alt('pant','pantm',paca=s.bilek+.004,bol=(.012,.026),us=.55,hedef=2300,kare=34);u=s.ust('mont','montm',kol=s.kollen-.006,yaka=.014,etek_=.040,hedef=3900,bol=(.022,.020),katman=.004,bukul=.2);ETK=u['etek'];s.yakacik(u,'ykm',dik=.034,kat=0)
+bot(s,renk=(.02,.02,.021),hedef=1600);s.alt('pant','pantm',paca=s.bilek+.004,bol=(.012,.026),us=.55,hedef=2300,kare=34);u=s.ust('mont','montm',kol=s.kollen-.006,yaka=.014,etek_=.040,hedef=3900,bol=(.022,.020),katman=.004,bukul=.2);ETK=u['etek'];s.yakacik(u,'ykm',dik=.052,kat=0)
+M('eldm','deri',(.018,.018,.019),pur=.6,kir=.1);s.siki('eldiven','eldm',lambda V:np.max([np.where(s.kw[y],s.kt(V,y)-(s.kollen-.045),-9.) for y in('Left','Right')],0),.0022,1500,1)
 # tam yüz kask
 b=s.bas();g=s.goz();c=np.array([0,b['cy']+.002,g[2]+.008]);R=np.array([b['rx']+.040,b['ry']+.036,b['tp']-c[2]+.034]);n=30;EL=np.array([-1.02,-.86,-.66,-.44,-.22,0,.22,.44,.66,.88,1.1,1.32,1.57])
 def yz(a,e,k=1.): 

@@ -21,7 +21,7 @@ def kask_sert(s,mat,mb='siyahp',kenar_=.018,siper=.05,yuk=.0):
     P=[(0,c[1]-ry*math.cos(t)*1.0*(1 if 1 else 0),c[2]+.016+(H-.010)*math.sin(t)) for t in np.linspace(.35,PI-.35,13)];L.append(boru(P,1,mat,profil=[(-.013,-.004),(-.009,.006),(.009,.006),(.013,-.004)],yukari=np.array([[0,p[1]-c[1],p[2]-c[2]] for p in P])))
     for sx in(-1,1): L.append(boru([(sx*.030*1,c[1]-ry*math.cos(t)*.97,c[2]+.016+(H-.016)*math.sin(t)*.965) for t in np.linspace(.5,PI-.5,9)],1,mat,profil=[(-.006,-.004),(-.004,.004),(.004,.004),(.006,-.004)],yukari=np.array([[sx*.02,-math.cos(t),math.sin(t)] for t in np.linspace(.5,PI-.5,9)])))
     k2=bl(kulak(s,1))
-    for sx in(-1,1): L.append(boru([(sx*(rx-.006),c[1]-.01,c[2]+.01),(sx*(b['rx']+.004),k2[1]-.022,k2[2]-.02),(sx*.045,s.goz()[1]+.035,s.goz()[2]-.108),(0,s.goz()[1]+.030,s.goz()[2]-.122)],1,mb,profil=[(-.007,-.001),(.007,-.001),(.007,.001),(-.007,.001)],yukari=(0,-1,0)))
+    for sx in(-1,1): L.append(boru(s.disari(egri([(sx*(rx-.006),c[1]-.01,c[2]+.01),(sx*(b['rx']+.004),k2[1]-.022,k2[2]-.02),(sx*.045,s.goz()[1]+.035,s.goz()[2]-.108),(0,s.goz()[1]+.030,s.goz()[2]-.122)],3)),1,mb,profil=[(-.007,-.001),(.007,-.001),(.007,.001),(-.007,.001)],yukari=(0,-1,0)))
     return s.par(birles(L),'Head')
 def apolet(s,mat,ma='metal',T=None):
     T=T or agac(s.hi)
@@ -33,7 +33,7 @@ def rozet(s,x,z,mat='altin',T=None):
 def bot(s,mat='bot',hedef=1500,renk=(.02,.017,.015),boyun_=0,alt='shoes04',tb=(.02,.02,.02)):
     M(mat,'deri',renk,pur=.5,fn=s.ayk_boya('bag',g=renk,tb=tb,bagr=(.05,.04,.03),tabh=.022),kir=.3);o=s.ayakkabi('bot',mat,hedef,alt=alt)
     if boyun_:
-        f=lambda V:np.where(s.gv,np.minimum(s.bilek+boyun_-V[:,1],V[:,1]-(s.bilek-.03)),-9.);s.siki('konc',mat,f,.014,700,4)
+        f=lambda V:np.where(s.gv,np.minimum(s.bilek+boyun_-V[:,1],V[:,1]-(s.bilek-.03)),-9.);s.siki('konc',mat,f,.012,500,6)
     return o
 def pantolon_boya(s,kargo=True,dz=1.):
     def pb(P,N,q):

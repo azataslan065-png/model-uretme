@@ -8,4 +8,4 @@ s.alt('sort','sortm',paca=s.diz+.055,bel=.085,bol=(.007,.038),us=.8,hedef=3200)
 T=agac(s.hi);p=indir(T,(0,-.6,s.hip+.060),(0,1,0),.003)
 s.par(birles([boru(egri([p,p+[sx*.022,-.006,.010],p+[sx*.036,-.004,-.004],p+[sx*.014,-.004,-.006],p],4),.0024,'ip',5) for sx in(-1,1)]+[boru(egri([p,indir(T,(sx*.012,-.6,s.hip+.02),(0,1,0),.004),indir(T,(sx*.020,-.6,s.hip-.02),(0,1,0),.004)],3),.0024,'ip',5) for sx in(-1,1)]),'Hips')
 def ek(a,P,k): return a
-s.bitir_kisi('skin_young_caucasian_male2.jpg+skin_young_caucasian_male.jpg',20000,'yalikent',sac='culturalibre_hair_02',sacrenk=(.060,.034,.018),sachedef=2200,sakal=sakalci(s,.20,(62,54,58),0),tn=.38,tenhedef=12600,koru=.4,tenrenk=(.88,.82,.78),gor=((25,4),(205,6)),pur=.42,ekyakin=[((25,6),(0,0,1.15),.42),((35,12),(0,-.03,.10),.22)])
+s.bitir_kisi('skin_young_caucasian_male2.jpg+skin_young_caucasian_male.jpg',20000,'yalikent',sac='culturalibre_hair_02',sacrenk=(.060,.034,.018),sachedef=2200,sakal=sakalci(s,.20,(62,54,58),0),tn=.38,tenhedef=12200,koru=.4,tenrenk=(.88,.82,.78),gor=((25,4),(205,6)),pur=.42,ekyakin=[((25,6),(0,0,1.15),.42),((35,12),(0,-.03,.10),.22)])

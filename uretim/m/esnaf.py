@@ -2,7 +2,7 @@ import sys;sys.path[:0]=['/root/fab','/root/fab/m']
 from ortak_y import *
 s=Kisi('esnaf',1.74,'male',yas=50,kas=.46,kilo=.74,boy=.5,ek={'head/head-round':.4,'nose/nose-scale-horiz-incr':.0});temel(s)
 def gb(P,N,q):
-    t,k=s.kolT(P);v=np.where(k,np.arctan2(P[:,1],P[:,2]-1.3)*.09,P[:,0]);q['c']=kar(q['c'],np.array([.09,.17,.36]),yum(.0026,.0018,np.abs((v%.014)-.007))*.8);q['h']=cizgi(q['h'],s.ag('gomlek','kol',P)-.028);return dug_sira(q,P[:,0],P[:,2],np.arange(s.hip+.05,s.boyun[1]-.02,.08),N[:,1]<-.1,(.7,.7,.7),.005)
+    t,k=s.kolT(P);v=np.where(k,s.kolA(P),P[:,0]);q['c']=kar(q['c'],np.array([.09,.17,.36]),yum(.0026,.0018,np.abs((v%.014)-.007))*.8);q['h']=cizgi(q['h'],s.ag('gomlek','kol',P)-.028);return dug_sira(q,P[:,0],P[:,2],np.arange(s.hip+.05,s.boyun[1]-.02,.08),N[:,1]<-.1,(.7,.7,.7),.005)
 def nb_(P,N,q):
     x,z=P[:,0],P[:,2];a=s.ag_['onluk']['hep'].query(P)[0];q['h']=cizgi(q['h'],a-.011);d=kutucuk(x,z-s.hip+.095,.105,.075);on=N[:,1]<-.1;q['h']=q['h']+on*yum(.001,-.001,d)*.002-on*np.exp(-((d+.005)/.0011)**2)*.001;q['h']=cizgi(q['h'],x,m=on*(d<0));return q
 Y_=onalti('1f6a3a');M('gomlekm','kumas',(.66,.67,.67),ip=1700,kivrim=.005,fn=gb,kir=.05);M('ykm','kumas',(.62,.65,.70),ip=1700,kir=.05);M('onlukm','kumas',Y_,ip=1100,kivrim=.006,fn=nb_,kir=.2);M('bagm','kumas',Y_*.9,ip=1500,kir=.1);M('pantm','kumas',(.075,.066,.052),ip=1200,kivrim=.007,fn=pantolon_boya(s,False,1.3),kir=.12)

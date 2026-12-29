@@ -2,9 +2,9 @@
 from hayvan import *
 def tuy_ag(kok,yon,ust,uz,gen,egim=.0,n=5,uc=.55,asim=.35,kal=.0,mat='tuy'):
     """tek tüy: kök noktası, yön, yüzey normali; ince, uca doğru yuvarlanan yaprak"""
-    yon=yon/np.linalg.norm(yon);yan=np.cross(ust,yon);yan/=np.linalg.norm(yan);V=[];t=np.linspace(0,1,n+1)
+    yon=yon/np.linalg.norm(yon);yan=np.cross(ust,yon);yan/=np.linalg.norm(yan);V=[];t=np.linspace(0,1,n+1)**.8
     for a in t:
-        w=gen*(.42+.58*min(1,a*2.6))*(1-max(0,(a-uc)/(1-uc))**2.4);w=max(w,gen*.05);c=kok+yon*uz*a+ust*(egim*uz*(a*(1-a))*4*.25-egim*uz*a*a*.25)
+        w=gen*(.42+.58*min(1,a*2.6))*math.sqrt(max(0,1-max(0,(a-uc)/(1-uc))**2.2*.93));c=kok+yon*uz*a+ust*(egim*uz*(a*(1-a))*4*.25-egim*uz*a*a*.25)
         V+=[c-yan*w*asim*2*.5,c+ust*gen*.055,c+yan*w*(1-asim)*2*.5]
     F=[]
     for i in range(n):
@@ -30,20 +30,20 @@ class Kus:
             M=A(m,1,1);D,B,E,O=p('dirsek'),p('bilek'),p('el'),p('omuz')
             N=o['npri']
             for i in range(N):   # el telekleri: içten dışa
-                u=i/(N-1);k=B+(E-B)*(.04+.96*u);a=math.radians(8+ (o['uca']-8)*u**1.15);y=A(math.sin(a),math.cos(a),-.02);uz=o['lp0']+(o['lp1']-o['lp0'])*u**.9;uz*=1-.10*max(0,(u-.86)/.14);b=f'{t}El_{min(5,int(u*4.999)+1)}';V,F=tuy_ag(k+up*(.0016*i*o['ol']),y,up,uz,o['gp']*(1-.25*u),-.10,6,.55 if u<.5 else .45,.30);L.append((V*M,F,b,'pri',u,m))
+                u=i/(N-1);k=B+(E-B)*(.04+.96*u);a=math.radians(8+ (o['uca']-8)*u**1.15);y=A(math.sin(a),math.cos(a),-.02);uz=o['lp0']+(o['lp1']-o['lp0'])*u**.9;uz*=1-.10*max(0,(u-.86)/.14);b=f'{t}El_{min(5,int(u*4.999)+1)}';V,F=tuy_ag(k+up*(.0016*i*o['ol']),y,up,uz,o['gp']*(1-.25*u),-.10,6,.80 if u<.5 else .70,.30);L.append((V*M,F,b,'pri',u,m))
             N=o['nsec']
             for i in range(N):
                 u=i/(N-1);k=D+(B-D)*(.03+.94*u);a=math.radians(-10+18*u);y=A(math.sin(a),math.cos(a),-.03);V,F=tuy_ag(k-up*(.0014*(N-i)*o['ol']),y,up,o['ls0']+(o['ls1']-o['ls0'])*u,o['gs'],-.16,4,.72,.36);L.append((V*M,F,f'{t}On_{min(4,int(u*3.999)+1)}','sec',u,m))
             for i in range(o['nter']):
                 u=i/(o['nter']-1);k=O+(D-O)*(.25+.72*u);a=math.radians(-16+8*u);y=A(math.sin(a),math.cos(a),-.02);V,F=tuy_ag(k-up*(.0014*(o['nsec']+o['nter']-i)*o['ol']),y,up,o['lt'],o['gs']*1.12,-.16,4,.72,.4);L.append((V*M,F,t+'Ust','ter',u,m))
             # örtüler: iki sıra üstte, bir sıra altta
-            for r,(uz,g,dz,al,n) in enumerate(((o['c1'],o['gs']*1.05,.010,0,o['nc']),(o['c1']*.62,o['gs']*.95,.016,0,o['nc']-2),(o['c1']*.95,o['gs']*1.2,-.008,1,o['nc']-3))):
+            for r,(uz,g,dz,al,n) in enumerate(((o['c1'],o['gs']*1.05,.0050,0,o['nc']),(o['c1']*.62,o['gs']*.95,.0085,0,o['nc']-2),(o['c1']*.95,o['gs']*1.2,-.0055,1,o['nc']-3))):
                 for i in range(n):
                     u=i/(n-1);Lk=np.linalg.norm(D-O),np.linalg.norm(B-D),np.linalg.norm(E-B);d=u*sum(Lk)*.985+.0
                     if d<Lk[0]: k=O+(D-O)*d/Lk[0];b=t+'Ust' if d>Lk[0]*.35 else t+'Kol';a=-14
                     elif d<Lk[0]+Lk[1]: q=(d-Lk[0])/Lk[1];k=D+(B-D)*q;b=f'{t}On_{min(4,int(q*3.999)+1)}';a=-10+18*q
                     else: q=(d-Lk[0]-Lk[1])/Lk[2];k=B+(E-B)*q;b=f'{t}El_{min(5,int(q*4.999)+1)}';a=8+(o['uca']-14)*q
-                    a=math.radians(a);y=A(math.sin(a),math.cos(a),-.10 if not al else .06);V,F=tuy_ag(k+up*dz*o['ol2']+up*.0009*i*(1 if not al else -1)*o['ol'],y,up if not al else -up,uz*(1-.25*u),g*(1-.2*u),-.10,3,.62,.5);L.append((V*M,F,b,'ort' if not al else 'alt',u,m))
+                    a=math.radians(a);y=A(math.sin(a),math.cos(a),-.10 if not al else .06);V,F=tuy_ag(k+up*dz*o['ol2']+up*.0009*i*(1 if not al else -1)*o['ol'],y,up if not al else -up,uz*(1-.25*u),g*(1-.2*u),-.10,4,.70,.5);L.append((V*M,F,b,'ort' if not al else 'alt',u,m))
         N=o['nkuy'];k0=p('kuyruk')
         for i in range(N):
             u=i/(N-1)*2-1;a=math.radians(o['kuya']*u);y=A(math.sin(a),math.cos(a),-.10);k=k0+A(u*o['kuyg'],0,-.0014*abs(u)*N*.5*o['ol']);V,F=tuy_ag(k,y,up,o['lk']*(1-.06*abs(u)),o['gk'],-.06,4,.80,.5);L.append((V,F,'Kuyruk' if abs(u)<.34 else ('KuyrukSol' if u>0 else 'KuyrukSag'),'kuy',u,1))

@@ -272,9 +272,9 @@ def yaz(s,sinir,klasor,gor=((25,4),(205,6)),guc=1.,yuzyakin=True,ekyakin=()):
     for o in ob+[arm]:o.select_set(True)
     bpy.ops.export_scene.gltf(filepath=y,export_format='GLB',use_selection=True,export_apply=False,export_yup=True,export_animations=False,export_image_format='AUTO',export_skins=True,export_cameras=False,export_lights=False,export_def_bones=False)
     print(f'{s.ad}: {n} üçgen / {sinir} {"TAMAM" if n<=sinir else "AŞTI"} | boy {b[2]-a[2]:.3f} | {os.path.getsize(y)/1e6:.1f} MB | '+', '.join(f'{o.name} {ucgen([o])}' for o in ob))
-    dunya(guc);studyo();D=[];gb=560 if T_ else 800;hd=s.E['Head'];os.makedirs(OUT+'onizleme',exist_ok=True)
+    dunya(guc);studyo();D=[];gb=560 if T_ or os.environ.get("HIZ") else 800;hd=s.E['Head'];os.makedirs(OUT+'onizleme',exist_ok=True)
     G=[(g,(0,0,b[2]/2),b[2]*.56) for g in gor]+([((22,2),(0,-.03,hd[1]+.055),.17)] if yuzyakin else [])+list(ekyakin)
-    for i,(g,h,r) in enumerate(G): kamera(g,20,ob,hedef=h,boy=r);f=f'{OUT}onizleme/{s.ad}_{i}.jpg';ciz(f,gb,gb,14 if T_ else 32);D.append(cv2.imread(f))
+    for i,(g,h,r) in enumerate(G): kamera(g,20,ob,hedef=h,boy=r);f=f'{OUT}onizleme/{s.ad}_{i}.jpg';ciz(f,gb,gb,14 if T_ or os.environ.get("HIZ") else 32);D.append(cv2.imread(f))
     cv2.imwrite(f'{OUT}onizleme/{s.ad}.jpg',np.hstack(D),[1,90]);return n
 agk=_ag;komsu=_komsu
 def ayak(s,paket,mat,hedef=None,cor=None):

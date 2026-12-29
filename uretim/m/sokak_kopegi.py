@@ -11,8 +11,8 @@ for i in range(1,5): k(n[f'k{i}'],n[f'k{i+1}'],[.026,.029,.030,.026][i-1],[.029,
 # baş
 e((0,-.405,.712),(.073,.080,.062),'Bas',.03);e((0,-.450,.690),(.056,.060,.050),'Bas',.03);k(A(0,-.470,.682),A(0,-.568,.672),.041,.0275,'Bas',.022);e((.017,-.545,.660),(.017,.034,.018),'Bas',.012,ayna=True);e((.046,-.425,.680),(.026,.040,.032),'Bas',.025,ayna=True)
 e((0,-.590,.684),(.0165,.0125,.0125),'Bas',.004);e((.0095,-.6015,.681),(.0042,.006,.0036),'Bas',.0015,ayna=True,op='-')
-Y.L.append(('eli',A(0,-.535,.6465),A(.060,.090,.0032),None,None,'Bas',.002,'-',None))
-k(A(0,-.440,.652),A(0,-.556,.6345),.027,.0165,'Cene',.004)
+Y.L.append(('eli',A(0,-.550,.6465),A(.060,.072,.0032),None,None,'Bas',.002,'-',None))
+k(A(0,-.440,.652),A(0,-.556,.6345),.027,.0165,'Cene',.008)
 BM=A(.0345,-.4760,.7175);e(BM+A(-.001,.003,0),(.0170,.0150,.0160),'Bas',.010,ayna=True);e(BM+A(.0030,-.0135,-.0005),(.0125,.0130,.0072),'Bas',.0022,rot=(0,-8,24),ayna=True,op='-')
 # sarkık kulak
 k(A(.052,-.402,.750),A(.082,-.412,.742),.024,.022,'SolKulak',.014,True,bas=None);e((.090,-.424,.712),(.0105,.031,.043),'SolKulak',.014,rot=(8,-12,-14),ayna=True)
@@ -30,7 +30,7 @@ def kopek(P,N,q):
     ma=yum(-.485,-.535,y+(l-.5)*.05)*(z>.60);bs=(y<-.36)&(z>.60);c=kar(c,np.array([.035,.026,.022]),ma*.92);kl=bs*yum(.066,.078,ax)*(z<.77);c=kar(c,np.array([.09,.055,.035]),kl*.8)
     c*=(.60+.80*tel)[:,None];q['h']=(tel-.5)*.0026*np.where(ma>.5,.35,1);q['r']=.80+(tel-.5)*.2
     sg=np.sign(x);ge=np.sqrt((ax-BM[0])**2+(y-BM[1])**2*.6+((z-BM[2])*1.2)**2);lk=yum(.0195,.0145,ge)*(y<-.465);c=kar(c,np.array([.018,.013,.010]),lk);bu=(y<-.5785)*(z>.669)*(ax<.0175);c=np.where(bu[:,None],np.array([.014,.012,.012])*(1+.5*gur(P,(600,600,600),2,2))[:,None],c);q['r']=np.where(bu,.32,q['r']);q['h']=np.where(bu,gur(P,(700,700,700),2,2)*.0006,q['h'])
-    ic=(np.abs(z-.6465+.0)<.0042)*(y<-.475)*(np.abs(N[:,2])>.55);c=np.where(ic[:,None],np.array([.07,.022,.022]),c);tr=(y<-.316)*(y>-.36)*(z<.022)*1.+(y<.249)*(y>.2)*(z<.021);c=np.where((tr>0)[:,None],np.array([.045,.038,.034]),c);q['c']=c;return q
+    ic=(np.abs(z-.6465+.0)<.0042)*(y<-.482)*(np.abs(N[:,2])>.55);c=np.where(ic[:,None],np.array([.07,.022,.022]),c);tr=(y<-.316)*(y>-.36)*(z<.022)*1.+(y<.249)*(y>.2)*(z<.021);c=np.where((tr>0)[:,None],np.array([.045,.038,.034]),c);q['c']=c;return q
 M('kopek','deri',(.4,.25,.12),pur=.8,kir=.25,esk=0,fn=kopek)
 def gz(P,N,q):
     sg=np.sign(P[:,0]);d=P-BM*np.stack([sg,sg*0+1,sg*0+1],1);yn=A(.26,-1,.03);yn/=np.linalg.norm(yn);d/=np.linalg.norm(d,axis=1,keepdims=True);n_=np.stack([yn[0]*sg,yn[1]+0*sg,yn[2]+0*sg],1);r=np.arccos(np.clip((d*n_).sum(1),-1,1));ir=kar(np.array([.20,.085,.018]),np.array([.10,.040,.010]),yum(.35,.72,r))*(.7+.6*gur(P,(1500,1500,1500),2,3))[:,None];c=np.where((r<.74)[:,None],ir,np.array([.30,.24,.21]));c=np.where((r<.34)[:,None],np.array([.004,.004,.004]),c);q['c']=c;q['r']=.04+0*r;return q
@@ -56,8 +56,8 @@ kl['sit']=K.anahtar([(0,S0),(.5,ara),(1.1,otr(2,3)),(1.4,otr()),(1.7,otr())],1.7
 kl['sit_idle']=K.anahtar([(0,otr(cn=9,kv=-9)),(.25,otr(.6,0,2,13,9,.002)),(.5,otr(0,0,4,9,-9)),(.75,otr(.6,0,8,13,9,.002)),(1.,otr(0,0,10,9,-9)),(1.25,otr(.6,0,10,13,9,.002)),(1.5,otr(0,0,8,9,-9)),(1.75,otr(.6,0,2,13,9,.002)),(2.,otr(cn=9,kv=-9))],2.,dongu=True)
 hv=lambda dz=0,ne=0,cn=0,ku=0,dy=0:dict(kok=(0,dy,dz),kalca=(-2+ne*.12,0,0),boyun=(-10+ne,0,0),bas=(4-ne*.6,0,0),cene=cn,kuyruk=[(52,0,ku),(20,0,ku),(14,0,ku),(10,0,0),(6,0,0)],kulak=(-8,0),pati={a:(b(a),0,0) for a in('SolOn','SagOn','SolArka','SagArka')})
 kl['bark']=K.anahtar([(0,hv()),(.12,hv(-.010,5,2,0,.008)),(.20,hv(.004,-9,27,3,-.012)),(.32,hv(-.002,-3,6,0,-.002)),(.42,hv(-.010,4,2,-3,.008)),(.50,hv(.004,-10,29,-3,-.012)),(.64,hv(-.002,-3,6,0)),(.85,hv(0,-1,2)),(1.2,hv())],1.2,dongu=True)
-def yat(bs=0,dn=0,dz=0,ne=0,cn=0): return dict(kok=(0,.0,-.330+dz),kalca=(-3,0,0),bel=((2,0,0),(2,0,0)),gogus=(1,0,0),boyun=(-4+ne,0,dn*.4),bas=(8+bs,0,dn*.6),cene=cn,kuyruk=[(8,0,10),(18,0,14),(18,0,18),(12,0,16),(6,0,12)],pati=dict(SolOn=(b('SolOn',-.004,-.150,-.036),0,4),SagOn=(b('SagOn',.004,-.125,-.036),0,4),SolArka=(b('SolArka',.050,-.090),0,-66,14),SagArka=(b('SagArka',-.050,-.090),0,-66,-14)))
-uy=lambda dz=0,k_=0:dict(yat(0,0,dz),boyun=(46+k_,0,6),bas=(-34-k_,4,8),kulak=(4,0),kok=(0,.0,-.332+dz))
+def yat(bs=0,dn=0,dz=0,ne=0,cn=0): return dict(kok=(0,.0,-.287+dz),kalca=(-3,0,0),bel=((2,0,0),(2,0,0)),gogus=(1,0,0),boyun=(-4+ne,0,dn*.4),bas=(8+bs,0,dn*.6),cene=cn,kuyruk=[(8,0,10),(18,0,14),(18,0,18),(12,0,16),(6,0,12)],pati=dict(SolOn=(b('SolOn',-.004,-.150,-.036),0,4),SagOn=(b('SagOn',.004,-.125,-.036),0,4),SolArka=(b('SolArka',.050,-.090),0,-66,14),SagArka=(b('SagArka',-.050,-.090),0,-66,-14)))
+uy=lambda dz=0,k_=0:dict(yat(0,0,dz),boyun=(46+k_,0,6),bas=(-34-k_,4,8),kulak=(4,0),kok=(0,.0,-.289+dz))
 kl['lie_down']=K.anahtar([(0,S0),(.55,dict(kok=(0,.03,-.13),kalca=(-6,0,0),gogus=(6,0,0),boyun=(-4,0,0),bas=(10,0,0),kuyruk=ks(4,4,4,4,4),pati=dict(SolOn=(b('SolOn',0,-.05),0,0),SagOn=(b('SagOn'),0,0),SolArka=(b('SolArka'),0,-18),SagArka=(b('SagArka'),0,-18)))),(1.2,yat(4)),(1.7,yat()),(2.,yat())],2.)
 kl['sleep']=K.anahtar([(0,uy()),(1.5,uy(.0075,-1.5)),(1.8,uy(.0075,-1.5)),(3.6,uy())],3.6,dongu=True)
 kl['idle']=K.anahtar([(0,S0),(1.,dict(kok=(.006,0,-.003),boyun=(0,0,8),bas=(0,0,12),cene=6,kuyruk=[(-4,0,10),(0,0,12),(4,0,12),(6,0,6),(6,0,0)])),(2.,dict(kok=(0,0,-.004),bas=(3,0,0),cene=8,kuyruk=ks(-7,0,4,6,6))),(3.,dict(kok=(-.006,0,-.003),boyun=(0,0,-8),bas=(0,0,-12),cene=6,kuyruk=[(-4,0,-10),(0,0,-12),(4,0,-12),(6,0,-6),(6,0,0)])),(4.,S0)],4.,dongu=True)

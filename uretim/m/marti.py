@@ -40,7 +40,7 @@ def ek():
     a=birles(g,'gozler');b=birles(p,'perde');return [a,b]
 def pw(V,W,I): W[V[:,0]>0,I.ix['SolAyak']]=1;W[V[:,0]<=0,I.ix['SagAyak']]=1;return W
 o=dict(GO,npri=10,nsec=15,nter=5,nc=24,nkuy=10,uca=66,lp0=.150,lp1=.235,gp=.0215,ls0=.125,ls1=.135,gs=.0300,lt=.125,c1=.095,ol=1.,ol2=1.,kuya=16,kuyg=.016,lk=.125,gk=.0230,renk=renk,kutu=((-.47,-.245,-.004),(.47,.235,.415)),ptf=(150,45,110),ptu=.0045,bz=.12,gy=-.168,mat='kusg',ek=ek,ekkemik=dict(gozler='Bas',perde=pw),tau=.0055,topla=(22,62,66),topukk=.004,boyunL=.12,
- kapali=dict(roll=50,one=4,Kol=(0,0,72),Onkol=(0,0,-146),El=(0,0,156),elf=(-74,-62,-49,-36,-24),onf=(68,69,70,71),ony=0,ust=-70))
+ kapali=dict(roll=66,one=-7,Kol=(0,0,72),Onkol=(0,0,-146),El=(0,0,156),elf=(-74,-62,-49,-36,-24),onf=(68,69,70,71),ony=0,ust=-70))
 def klip(K):
     p=K.p;ay=lambda dz=0:{t:(tuple(p('ayakb')*A(m*.9,1,1)),0) for t,m in(('Sol',1),('Sag',-1))};ka=(1,1);du=dict(katla=ka,ayak=ay(),govde=(-6,0,0),boyun=(-4,0,0),bas=(8,0,0),kuyruk=2,yelpaze=9)
     S=math.sin;C=math.cos;PI2=2*PI;kl={}

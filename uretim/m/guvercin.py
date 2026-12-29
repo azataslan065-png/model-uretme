@@ -22,8 +22,8 @@ def govde(Y,o):
     for x,y in((-.016,-.026),(.0,-.034),(.016,-.027),(.002,.018)): k(P('ayakb')+A(0,-.001,-.002),P('ayakb')+A(x,y,-.0072),.0034,.0020,'SolAyak',.0015,True)
 def cizim(P,N,q):
     x,y,z=P.T;ax=np.abs(x);g=gur(P,(420,95,320),3,4);c=np.ones((len(x),1))*GR*(.86+.26*g)[:,None];bs=yum(.150,.185,z+.25*(y+.05));c=kar(c,KG*(.8+.4*g)[:,None],bs*.95)
-    by=yum(.148,.160,z)*yum(.202,.190,z)*(y<-.02);ir=.5+.5*np.sin(z*260+x*60+g*3);c=kar(c,kar(np.array([.045,.20,.11]),np.array([.24,.06,.20]),ir)*(.6+.8*g)[:,None],by*.85);q['r']=np.where(by>.4,.38,.78);kr=yum(.045,.075,y)*yum(.128,.140,z)*(ax<.03);c=kar(c,BE*.85,kr*.8)
-    ga=(y<-.1055)&(z>.2);c=np.where(ga[:,None],np.array([.035,.032,.035]),c);ce=ga&(z>.2160);c=np.where(ce[:,None],np.array([.62,.60,.57]),c);q['r']=np.where(ga,.42,q['r'])
+    by=yum(.148,.160,z)*yum(.202,.190,z)*(y<-.02)*yum(.046,.036,ax);ir=yum(.35,.65,.5+(.176-z)*22+(gur(P,(60,60,40),3,9)-.5)*1.6);c=kar(c,kar(np.array([.045,.20,.11]),np.array([.165,.070,.145]),ir)*(.6+.8*g)[:,None],by*.85);q['r']=np.where(by>.4,.38,.78);kr=yum(.045,.075,y)*yum(.128,.140,z)*(ax<.03);c=kar(c,BE*.85,kr*.8)
+    ga=(y<-.1055)&(z>.2);c=np.where(ga[:,None],np.array([.035,.032,.035]),c);ce=ga&(z>.2168)&(ax<.0062)&(y>-.1150);c=np.where(ce[:,None],np.array([.62,.60,.57]),c);q['r']=np.where(ga,.42,q['r'])
     ge=np.sqrt((ax-.0158)**2+(y+.0942)**2+(z-.2215)**2);c=kar(c,np.array([.36,.34,.36]),yum(.0060,.0050,ge)*(z>.21));b=z<.052;c=np.where(b[:,None],np.array([.48,.095,.075])*(.7+.6*gur(P,(500,500,800),3,2))[:,None],c);q['r']=np.where(b,.6,q['r']);q['h']=(g-.5)*.0009*(~b)*(~ga)-np.abs(np.sin(z*1500))*b*.0002;q['c']=c;return q
 M('kusg','deri',(.3,.3,.35),pur=.75,kir=.05,esk=0,fn=cizim)
 def gzf(P,N,q):
@@ -31,7 +31,7 @@ def gzf(P,N,q):
 M('goz','ekran',(.8,.3,.05),pur=.05,fn=gzf)
 def ek(): return [birles([kure(.0042,(s*.0133,-.0940,.2215),'goz',12) for s in(1,-1)],'gozler')]
 o=dict(GO,npri=10,nsec=12,nter=5,nc=22,nkuy=10,uca=60,lp0=.088,lp1=.120,gp=.0150,ls0=.082,ls1=.084,gs=.0195,lt=.080,c1=.062,ol=.55,ol2=.60,kuya=15,kuyg=.013,lk=.112,gk=.0165,renk=renk,kutu=((-.245,-.135,-.003),(.245,.135,.246)),ptf=(260,75,190),ptu=.0026,bz=.050,gy=-.103,mat='kusg',ek=ek,ekkemik=dict(gozler='Bas'),tau=.0035,topla=(22,60,70),topukk=.002,boyunL=.07,sap=(.10,.10,.11),
- kapali=dict(roll=52,one=2,Kol=(0,0,72),Onkol=(0,0,-146),El=(0,0,156),elf=(-74,-62,-49,-36,-24),onf=(68,69,70,71),ony=0,ust=-70))
+ kapali=dict(roll=66,one=-7,Kol=(0,0,72),Onkol=(0,0,-146),El=(0,0,156),elf=(-74,-62,-49,-36,-24),onf=(68,69,70,71),ony=0,ust=-70))
 def klip(K):
     p=K.p;ay={t:(tuple(p('ayakb')*A(m*.95,1,1)),0) for t,m in(('Sol',1),('Sag',-1))};du=dict(katla=(1,1),ayak=ay,govde=(-10,0,0),boyun=(2,0,0),bas=(8,0,0),kuyruk=4,yelpaze=10);S,C=math.sin,math.cos;P2=2*PI;kl={}
     kl['walk']=K.yuru(.56,.070,.018,dict(du,ayak=None),.030,2.4,.0022)

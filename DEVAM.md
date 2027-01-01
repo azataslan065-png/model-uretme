@@ -1,3 +1,17 @@
+SIRA: Toprak (Claude) 01.01.2027 18:20
+
+# Görev: Çağ Paketi 1, Geç Triyas (dal: wip/gec-triyas, yalnız TEST)
+İstek: AZAT, 01.01.2027 17:17. Model Üretme içinde oynanabilir çağ çevresi: 3 bölüm, 7 bölge, canlılar kendi yerinde ve zamanında, AAA görüntü hattı, fosil kanıtı ile yorum ayrı.
+## Adımlar
+- [x] 1. Kaynak inceleme, tasarım (bölüm = gerçek fosil birimi: Santa Maria/Ischigualasto, Chinle, Trossingen, Newark-Hartford yarığı)
+- [x] 2. CC0 malzemeler (kaynak/tools/varlik/triyas.py, dal veri-varlik), arazi (tools/cag/dunya.py), yaprak atlası (yaprak.py)
+- [x] 3. Görüntü hattı (src/cag/hatt.js), arazi, su, hava, bitki
+- [ ] 4. Canlı modelleri (tools/cag/cans.py, cand.py, candi.py; HIZLI=1 önizleme) ve hareket (src/cag/canli.js)
+- [ ] 5. Oyun, yapay zekâ, ses, arayüz (src/cag/oyun.js, ses.js, ana.js)
+- [ ] 6. İnceleme turları, eleştirmen alt ajan, ikinci tur
+- [ ] 7. Uygulamaya bağlama, test/ klasörüne yükleme (kök için onay şart)
+Çalışma klasörü sunucuda /root/tri (yayin/ = yerel sayfa). Başka makinede: araçları tools/cag'den kopyala, varlıkları veri-varlik dalından al.
+
 # DEVİR NOTU 2 (26.12.2026): Duet'in açık bıraktığı üç sorun
 - Tanıma: arka planlı özgün fotoğraf da hesaba katılır, çizim/gravür kalıpları ve 'futbolcu', 'arazi aracı' etiketleri (`tools/tani/yerel_guncelle.py` tani.json'u torch olmadan üretir).
 - Kırpma: kopuk parçalar atılır, nesneye yakınlaşıp ağ ikinci kez çalışır. Bitişik ikinci araç (Land Rover yanı) hâlâ ayrılamıyor.

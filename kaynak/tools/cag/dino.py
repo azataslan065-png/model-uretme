@@ -201,5 +201,5 @@ def yap2(ad,g,ucg=11000,doku=2048):
     json.dump(dict(H=H,goz=list(d['goz'][0]),boy=float(v[:,1].max()-v2[:,1].min()),yuk=float(max(v[:,2].max(),v2[:,2].max())),gen=float(v[:,0].max()-v[:,0].min())),open(f'/root/tri/can/{ad}.json','w'))
     dunya(1.);ur.studyo();L=[]
     for g_,hd,r in [((78,5),None,None),((28,16),None,None),((62,6),tuple(d['yakin'][0]),d['yakin'][1])]:
-        kamera(g_,30,ob) if hd is None else kamera(g_,30,ob,hedef=hd,boy=r);y=f'/root/fab/tmp/_c{ad}.jpg';ciz(y,760,430,12 if HZ else 32);L.append(cv2.imread(y))
+        kamera(g_,30,ob) if hd is None else kamera(g_,30,ob,hedef=hd,boy=r);y=f'/root/fab/tmp/_c{ad}.jpg';ciz(y,760,430,10);L.append(cv2.imread(y))
     cv2.imwrite(f'/root/tri/w/can_{ad}.jpg',np.vstack(L),[1,88]);print(ad,'bitti',flush=True)

@@ -6,7 +6,7 @@ export const HAVA={
  sisli:{g:'kloofendal_28d_misty_puresky',gun:[1.5,1.32,1.08],gk:1.5,gok:.95,sis:.0075,ykS:26,uz:26,islak:.55,yag:0,ruz:.5,doy:1.02,puy:[0,0,0]},
  yagmur:{g:'overcast_soil_puresky',gun:[.5,.52,.55],gk:1,gok:.92,sis:.0065,ykS:60,uz:60,islak:1,yag:1,ruz:1.5,doy:.98,puy:[0,0,0]},
  cisenti:{g:'kloofendal_overcast_puresky',gun:[1.0,.96,.9],gk:1,gok:1,sis:.0050,ykS:40,uz:36,islak:.9,yag:.3,ruz:.9,doy:1.03,puy:[0,0,0]},
- acik:{g:'kloofendal_48d_partly_cloudy_puresky',gk:1,gok:1,sis:.0016,ykS:45,uz:7,islak:.1,yag:0,ruz:.8,doy:1.06,puy:[0,0,0]},
+ acik:{g:'kloofendal_48d_partly_cloudy_puresky',gk:1,gok:1,sis:.0010,ykS:45,uz:5,islak:.1,yag:0,ruz:.8,doy:1.06,puy:[0,0,0]},
  ikindi:{g:'qwantani_late_afternoon_puresky',gk:.40,gok:.95,sis:.0022,ykS:32,uz:12,islak:.05,yag:0,ruz:.7,doy:1.06,puy:[0,0,0]},
  aksam:{g:'evening_road_01_puresky',gun:[3.1,2.05,1.1],gk:1,gok:.9,sis:.0045,ykS:24,uz:15,islak:.15,yag:0,ruz:.5,doy:1.06,puy:[0,0,0]},
  puslu:{g:'kloofendal_28d_misty_puresky',gun:[2.2,1.35,.72],gk:1,gok:.62,sis:.0065,ykS:60,uz:60,islak:.1,yag:0,ruz:1.1,doy:.95,puy:[.55,.25,1],kul:.25,ton:[1.0,.80,.62]},

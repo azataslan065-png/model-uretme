@@ -11,8 +11,8 @@ C=dict(
  yesil=((.060,.074,.044),(.135,.140,.080),(.40,.38,.26),(.026,.034,.022),(.34,.30,.12)))
 r_=lambda a,d,kb=1.:(*C[a],d,kb)
 HER=dict(kf='her',boy=.36,ba=(25,58,52,22),bk=1.12,el='her',kk=1.02,kr=1.05,kuy=.95,egk=8,penc=1.15)
-ERK=dict(kf='erk',boy=.44,bk=.92,kk=.86,kr=.86,bac=.88,by=.90,uy=.615,to=.285,tb=.90,gk=.90,kuy=1.06,kuyk=.90,pul=.013,egk=10)
-COE=dict(kf='coe',boy=.62,ba=(24,62,64,34),bk=.86,bku=.95,kk=.84,kr=.84,bac=.86,by=.88,uy=.61,to=.295,tb=.86,gk=.86,kuy=1.06,kuyk=.88,pul=.010,egk=12)
+ERK=dict(kf='erk',boy=.44,bk=.90,kk=.86,kr=.84,bac=.83,by=.89,uy=.615,to=.285,tb=.82,gk=.82,kuy=1.06,kuyk=.90,pul=.013,egk=10)
+COE=dict(kf='coe',boy=.62,ba=(24,62,64,34),bk=.80,bku=.95,kk=.84,kr=.80,bac=.78,by=.86,uy=.61,to=.295,tb=.74,gk=.73,kuy=1.08,kuyk=.82,pul=.010,egk=12)
 SAU=dict(kf='sau',boy=.50,ba=(24,58,60,34),bk=.90,el='sau',ay='sau',kk=.88,kr=.98,bac=.96,by=1.02,to=.235,tb=1.0,gk=.95,kuy=1.02,par=.19,pul=.014,egk=14,dik=0)
 PLA=dict(kf='pla',boy=.84,ba=(22,46,50,26),bk=1.12,bkb=1.18,bku=.76,el='sau',ay='sau',kk=.96,kr=1.55,bac=1.30,by=1.50,uy=.585,to=.190,tb=1.22,gk=1.34,gv=1.12,kuy=1.00,kuyk=1.15,par=.185,penc=1.05,pul=.0068,eg=.05,egk=9,dik=0,kabur=.45)
 DRT=dict(kf='pla',boy=.92,ba=(18,38,42,22),bk=1.22,bkb=1.30,bku=.78,el='sau',ay='dort',dort=1,kk=1,kr=2.05,bac=1.50,by=2.05,uy=.555,to=.150,tb=1.30,gk=1.58,gv=1.22,kuy=1.0,kuyk=1.35,par=.150,penc=.95,pul=.0058,eg=-.03,egk=9,dik=0,kabur=.3,omz=1.15)
@@ -30,15 +30,15 @@ s('tawa',ERK,2.4,.235,r_('kizil','ag'),kfo=dict(hO=.33,hS=.20,kan=.9,gr=.066),bo
 # --- theropodlar
 s('coelophysis',COE,3.0,.27,r_('kahve','halka'),iris=(.62,.42,.06))
 s('camposaurus',COE,2.7,.245,r_('gri','benek'),kfo=dict(hO=.30),boy=.58,iris=(.58,.30,.05))
-s('procompsognathus',COE,1.1,.078,r_('kum','serit'),kfo=dict(hO=.33,hS=.19,gr=.085,dis=.040),boy=.52,bac=.78,by=.80,uy=.63,to=.315,pul=.018,iris=(.50,.30,.06))
+s('procompsognathus',COE,1.1,.078,r_('kum','serit'),kfo=dict(hO=.33,hS=.19,gr=.085,dis=.040),boy=.52,bac=.72,by=.78,uy=.63,to=.315,tb=.68,gk=.66,pul=.018,iris=(.50,.30,.06))
 def lil(Y,H,q,LH,k): [Y.kon(q(a,.035,float(k['top'](a))*.97),q(b,.030,float(k['top'](b))*.97+.0),.018*LH,.016*LH,'Bas',.02*LH,True) for a,b in((.46,.62),(.62,.84))]
-s('liliensternus',COE,5.2,.42,r_('kahve','dal',1.1),kfo=dict(hO=.30,hS=.19,gr=.046,kas=.9,dis=.062,nd=20),boy=.60,bac=.94,by=.95,tb=.94,gk=.92,kr=.92,pul=.0085,ek=lil,iris=(.60,.22,.03))
-s('lophostropheus',COE,4.2,.34,r_('zeytin','yanserit'),kfo=dict(hO=.30,gr=.050,dis=.058),boy=.60,bk=.98,bkb=1.10,bac=.92,by=.92,pul=.009,iris=(.52,.36,.06))
+s('liliensternus',COE,5.2,.42,r_('kahve','dal',1.1),kfo=dict(hO=.30,hS=.19,gr=.046,kas=.9,dis=.062,nd=20),boy=.60,bac=.84,by=.90,tb=.80,gk=.78,kr=.86,pul=.0085,ek=lil,iris=(.60,.22,.03))
+s('lophostropheus',COE,4.2,.34,r_('zeytin','yanserit'),kfo=dict(hO=.30,gr=.050,dis=.058),boy=.60,bk=.90,bkb=1.08,bac=.84,by=.88,tb=.80,gk=.78,pul=.009,iris=(.52,.36,.06))
 def zup(Y,H,q,LH,k): [Y.kon(q(a,x0,float(k['top'](a))*.95),q(b,x1,float(k['top'](b))*.96),.017*LH,.015*LH,'Bas',.018*LH,True) for a,b,x0,x1 in((.40,.55,.060,.050),(.55,.72,.050,.042),(.72,.88,.042,.034))];Y.eli(q(.43,.085,k['hO']*.90),A(.022,.045,.030)*LH,'Bas',.02*LH,ayna=True)
-s('zupaysaurus',COE,4.2,.45,r_('kizil','serit',1.1),kfo=dict(hO=.33,hS=.235,wO=.135,gr=.044,kas=1.,dis=.066,nd=17),boy=.52,bk=.98,bac=.96,by=.96,tb=.94,gk=.93,kr=.94,pul=.0085,ek=zup,iris=(.64,.34,.04))
+s('zupaysaurus',COE,4.2,.45,r_('kizil','serit',1.1),kfo=dict(hO=.33,hS=.235,wO=.135,gr=.044,kas=1.,dis=.066,nd=17),boy=.52,bk=.94,bac=.87,by=.92,tb=.84,gk=.82,kr=.90,pul=.0085,ek=zup,iris=(.64,.34,.04))
 s('lepidus',COE,2.1,.19,r_('pas','ag'),boy=.58,pul=.012,iris=(.56,.36,.05))
 s('powellvenator',COE,1.8,.165,r_('yesil','benek'),kfo=dict(gr=.064),boy=.56,bac=.82,by=.84,pul=.013,iris=(.60,.46,.08))
-s('gojirasaurus',COE,5.6,.47,r_('koyu','bulut',1.15),kfo=dict(hO=.32,hS=.21,gr=.042,kas=1.,dis=.070,nd=18),boy=.54,bk=1.02,bac=1.0,by=1.0,tb=1.0,gk=.98,kr=.98,pul=.008,iris=(.58,.18,.03))
+s('gojirasaurus',COE,5.6,.47,r_('koyu','bulut',1.15),kfo=dict(hO=.32,hS=.21,gr=.042,kas=1.,dis=.070,nd=18),boy=.54,bk=.96,bac=.88,by=.92,tb=.84,gk=.82,kr=.90,pul=.008,iris=(.58,.18,.03))
 # --- küçük sauropodomorflar
 s('eoraptor',SAU,1.3,.123,r_('kahve','serit'),el='ter',kfo=dict(hO=.35,gr=.084),boy=.42,bac=.88,by=.90,to=.265,kk=.86,kr=.86,gk=.90,tb=.92,pul=.017,iris=(.50,.26,.04),dik=1)
 s('buriolestes',SAU,1.5,.125,r_('kizil','yanserit'),el='ter',kfo=dict(hO=.33,hS=.20,dis=.048,gr=.078),boy=.42,bac=.88,by=.90,to=.265,kk=.84,kr=.84,gk=.88,tb=.90,pul=.016,iris=(.58,.38,.05),dik=1)
@@ -67,13 +67,13 @@ s('riojasaurus',DRT,7.0,.28,r_('kahve','dal'),kfo=dict(hO=.38,hS=.26),boy=.98,ba
 s('mussaurus',PLA,6.5,.34,r_('koyu','benek'),kfo=dict(hO=.39,hS=.29),boy=.80,bac=1.34,by=1.60,to=.180,tb=1.24,kr=1.60,pul=.0064,iris=(.34,.20,.05))
 s('eucnemesaurus',PLA,6.0,.30,r_('zeytin','halka'),boy=.82,bac=1.42,by=1.68,tb=1.24,kr=1.62,pul=.0066,iris=(.32,.19,.05))
 s('melanorosaurus',DRT,8.0,.30,r_('koyu','bulut'),boy=.94,gk=1.56,iris=(.28,.16,.05))
-s('lessemsaurus',DRT,10.0,.46,r_('pas','bulut'),kf='les',boy=.78,ba=(20,40,38,18),bk=1.42,bkb=1.36,bac=1.60,by=2.25,kr=2.30,tb=1.36,gk=1.68,sirtk=.10,ust=.06,pul=.0050,iris=(.28,.16,.05))
-s('ingentia',DRT,9.0,.43,r_('gri','bulut'),kf='les',boy=.74,ba=(20,42,38,16),bk=1.46,bkb=1.36,bac=1.58,by=2.25,kr=2.30,tb=1.36,gk=1.66,sirtk=.05,pul=.0052,iris=(.30,.18,.05))
+s('lessemsaurus',DRT,10.0,.46,r_('pas','bulut'),kf='les',boy=.78,ba=(20,40,38,18),bk=1.42,bkb=1.36,bac=1.60,by=2.25,kr=2.30,tb=1.52,gk=1.84,sirtk=.10,ust=.06,pul=.0050,iris=(.28,.16,.05))
+s('ingentia',DRT,9.0,.43,r_('gri','bulut'),kf='les',boy=.74,ba=(20,42,38,16),bk=1.46,bkb=1.36,bac=1.58,by=2.25,kr=2.30,tb=1.50,gk=1.80,sirtk=.05,pul=.0052,iris=(.30,.18,.05))
 s('blikanasaurus',DRT,4.5,.24,r_('kum','bulut'),boy=.78,bac=1.56,by=2.30,to=.135,kr=2.10,gk=1.55,tb=1.30,pul=.0085,iris=(.34,.20,.05))
 s('camelotia',DRT,9.5,.38,r_('yesil','bulut'),boy=.96,bac=1.48,by=2.0,pul=.0052,iris=(.30,.18,.05))
 # --- tartışmalı
 def pis_g(Y,H,q,LH,k): Y.eli(q(.965,0,.045),A(.042,.060,.050)*LH,'Bas',.02*LH);Y.eli(q(.950,0,-.036),A(.034,.050,.026)*LH,'Cene',.012*LH)
-s('pisanosaurus',ERK,1.2,.105,r_('zeytin','yanserit'),kf='pis',boy=.38,el='sau',ay='sau',to=.275,bac=.86,by=.86,tb=1.02,gk=.96,kk=.78,kuy=1.10,ek=pis_g,pul=.017,iris=(.42,.28,.08),dik=0)
+s('pisanosaurus',ERK,1.2,.105,r_('zeytin','yanserit'),kf='pis',boy=.38,el='sau',ay='sau',to=.275,bac=.86,by=.86,tb=.90,gk=.84,kk=.78,kuy=1.10,ek=pis_g,pul=.017,iris=(.42,.28,.08),dik=0)
 UC=lambda a:12000 if D[a][0] else 11000
 if __name__=='__main__':
     for a in sys.argv[1:]: yap2(a,D[a][0],11000,2048)

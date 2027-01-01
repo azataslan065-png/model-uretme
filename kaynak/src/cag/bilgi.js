@@ -1,3 +1,4 @@
+import{DINO}from'./dinolar.js';
 // Kanıt defteri: her kayıtta fosil kanıtı ile tasarım yorumu ayrı
 export const KAYNAK=[
  ['Martínez ve ark. 2012, Journal of Vertebrate Paleontology','Ischigualasto omurgalı ardışıklığı; 848 örnek, 26 tür','https://doi.org/10.1080/02724634.2013.818546'],
@@ -49,3 +50,5 @@ export const YER={
  g2:C('Batı Pangea','~220 milyon yıl','Chinle birimi, Arizona','Ekvatora yakın, mevsimlik yağışlı nehir ovası; alacalı çamurtaşları ve taşlaşmış ağaçlar.','Kırgıbayırlar bugünkü aşınmadan esinlendi, o zaman daha alçak olabilirdi.'),
  g3:C('Orta Pangea','~210 milyon yıl','Trossingen ve Löwenstein birimleri, Almanya','Kırmızı çamur ovası, kireç yumruları, kuruyup çatlayan toprak.','Gölün yeri ve büyüklüğü.'),
  g4:C('Yarılan kıta','~201,5 milyon yıl','Newark ve Hartford havzaları, ABD','Üst üste bazalt akıntıları, göl tortulları, kömürleşmiş odun, eğrelti sporu artışı.','Lavın göle bu kadar yakın görünmesi ve külün yoğunluğu.')};
+
+for(const[k,d]of Object.entries(DINO))CANLI[k]=C(d.ad,`${d.L.toString().replace('.',',')} metre · ${d.bes==='et'?'etçil':d.bes==='ot'?'otçul':'karışık beslenir'}`,`${d.yer} · ${d.zaman.replace('myö','milyon yıl önce')}`,d.kanit,d.yorum);

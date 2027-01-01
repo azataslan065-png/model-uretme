@@ -129,7 +129,7 @@ def dino(p_):
         def alt_(V): return yum(yA,yA-.10*LH,V[:,1])*(V[:,2]<zm(V[:,1]))*(np.abs(V[:,0])<wO*1.35*LH)
         def kapa(V): u_=alt_(V);return don_(V,-TH*u_)
         if p['sirtk']:   # yüksek sırt dikenleri (Lessemsaurus)
-            for t in np.linspace(-.92*gv,1.15,110): zz=np.interp(t,[yb,-.36*gv,-.06,.2,.52,.95,1.3],[zb+.11,1.13,1.14,1.115,1.035,.985,.95]);yk_=p['sirtk']*math.sin(math.pi*np.clip((t+.92*gv)/(1.15+.92*gv),0,1))**1.3;k(A(0,t,zz-.05)*H,A(0,t+.02,zz-.02+yk_)*H,.034*H,.026*H,'Gogus' if t<-.6*gv else 'Bel' if t<-.1 else 'Kalca' if t<.25 else 'K1' if t<.52 else 'K2' if t<.95 else 'K3',.05*H)
+            for t in np.linspace(-.92*gv,1.15,110): zz=np.interp(t,[yb,-.36*gv,-.06,.2,.52,.95,1.3],[zb+.11,1.13,1.14,1.115,1.035,.985,.95]);yk_=p['sirtk']*math.sin(math.pi*np.clip((t+.92*gv)/(1.15+.92*gv),0,1))**1.3;sa_=math.sin(math.pi*np.clip((t+.92*gv)/(1.15+.92*gv),0,1))**1.3;k(A(0,t,zz-.045-.10*sa_)*H,A(0,t+.01,zz-.040+yk_)*H,(.012+.10*sa_)*H,(.012+.026*sa_)*H,'Gogus' if t<-.6*gv else 'Bel' if t<-.1 else 'Kalca' if t<.25 else 'K1' if t<.52 else 'K2' if t<.95 else 'K3',(.03+.07*sa_)*H)
         n=len(S)-1;o_=lambda i:orta(S,i);N=dict(hip=hip*H,diz=diz*H,top=tp*H,tar=tar*H,om=om*H,di=di*H,bi=bi*H)
         K=[('Kalca',None,o_(6),o_(7)),('Bel','Kalca',o_(6.7),o_(8)),('Gogus','Bel',o_(8.1),o_(9.2)),('Boyun1','Gogus',o_(9.2),o_(10.8)),('Boyun2','Boyun1',o_(10.8),o_(12.3)),('Boyun3','Boyun2',o_(12.3),o_(n)),('Bas','Boyun3',o_(n),A(0,Bs[-1][0],Bs[-1][1])),('Cene','Bas',q(.06,0,-.01),A(0,Cs[-1][0],Cs[-1][1]))];u_='Kalca'
         for n_,i,j in(('K1',5.5,4.5),('K2',4.5,3.5),('K3',3.5,2.5),('K4',2.5,1.5),('K5',1.5,.8),('K6',.8,0)): K.append((n_,u_,o_(i),o_(j)));u_=n_

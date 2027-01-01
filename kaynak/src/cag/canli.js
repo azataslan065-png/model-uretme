@@ -12,7 +12,7 @@ const donus=(u0,k0,u1,k1,o)=>{cer(u0,k0,ma);cer(u1,k1,mb);return o.setFromRotati
 export{EYLEM}from'./eylem.js';
 // Yürüyüşü türün kendi iskeletinden çıkarır. koşucu: (baldır+tarak)/uyluk; hız: Froude sayısı × bacak boyu (Alexander 1976)
 export function uydur(t,kl){if(!t.dino||t.uydu===kl)return t;t.uydu=kl;const p=n=>kl.kem[kl.ix[n]].p,S=t.olcek||1,H=p('SolUyluk').y*S,uy=p('SolUyluk').distanceTo(p('SolBaldir')),ba=p('SolBaldir').distanceTo(p('SolTarak')),ta=p('SolTarak').distanceTo(p('SolAyak')),kr=(ba+ta)/uy,m=Math.log10(Math.max(.5,t.kg)),g=9.81,hafif=kis((3.1-m)/2.6),k=kis((kr-1.25)/.65);
- t.kosucu=kr;let Fy,Fk;if(t.iki){Fy=mix(.13,.20,hafif);Fk=t.kg>350?mix(.9,1.5,k)*mix(.85,1.1,hafif):mix(2.4,6.2,k)*mix(.75,1.1,hafif)}else{Fy=mix(.07,.12,hafif);Fk=mix(.28,.55,hafif)}
+ t.kosucu=kr;let Fy,Fk;if(t.iki){Fy=mix(.13,.20,hafif);Fk=t.kg>350?mix(.9,1.5,k)*mix(.85,1.1,hafif):mix(2.4,6.2,k)*mix(.75,1.1,hafif)}else{Fy=mix(.07,.12,hafif);Fk=mix(.19,.36,hafif)}
  t.yur=+Math.sqrt(Fy*g*H).toFixed(2);t.kos=+Math.sqrt(Fk*g*H).toFixed(2);
  // adım boyu, yere basma payı, ayak kaldırma, kalça salınımı, iz genişliği, kuyruk dalgası
  if(t.iki){const iri=t.kg>350;t.adim=mix(.90,1.06,k)*(iri?.95:1);t.dutyK=iri?.50:.32;t.kaldir=iri?.085:mix(.10,.14,k);t.sal=iri?1.25:mix(1.05,.80,k);t.dar=iri?.18:mix(.26,.42,k);t.kuyD=iri?.8:1.15;t.ziplama=iri?.35:mix(.7,1,k);t.ivme=mix(1.4,4.2,hafif);t.donus=mix(.8,2.4,hafif)}

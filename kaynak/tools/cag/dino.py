@@ -129,7 +129,7 @@ def dino(p_):
         def alt_(V): return yum(yA,yA-.10*LH,V[:,1])*(V[:,2]<zm(V[:,1]))*(np.abs(V[:,0])<wO*1.35*LH)
         def kapa(V): u_=alt_(V);return don_(V,-TH*u_)
         if p['sirtk']:   # yüksek sırt dikenleri (Lessemsaurus)
-            for t in np.linspace(-.80*gv,.55,64): zz=np.interp(t,[yb,-.36*gv,.2,.55],[zb+.12,1.15,1.12,1.05]);k(A(0,t,zz-.02)*H,A(0,t+.02,zz+p['sirtk']*math.sin(math.pi*np.clip((t+.84*gv)/(.60+.84*gv),0,1))**.6)*H,.034*H,.024*H,'Gogus' if t<-.6*gv else 'Bel' if t<-.1 else 'Kalca' if t<.25 else 'K1',.045*H)
+            for t in np.linspace(-.92*gv,1.15,110): zz=np.interp(t,[yb,-.36*gv,-.06,.2,.52,.95,1.3],[zb+.11,1.13,1.14,1.115,1.035,.985,.95]);yk_=p['sirtk']*math.sin(math.pi*np.clip((t+.92*gv)/(1.15+.92*gv),0,1))**1.3;k(A(0,t,zz-.05)*H,A(0,t+.02,zz-.02+yk_)*H,.034*H,.026*H,'Gogus' if t<-.6*gv else 'Bel' if t<-.1 else 'Kalca' if t<.25 else 'K1' if t<.52 else 'K2' if t<.95 else 'K3',.05*H)
         n=len(S)-1;o_=lambda i:orta(S,i);N=dict(hip=hip*H,diz=diz*H,top=tp*H,tar=tar*H,om=om*H,di=di*H,bi=bi*H)
         K=[('Kalca',None,o_(6),o_(7)),('Bel','Kalca',o_(6.7),o_(8)),('Gogus','Bel',o_(8.1),o_(9.2)),('Boyun1','Gogus',o_(9.2),o_(10.8)),('Boyun2','Boyun1',o_(10.8),o_(12.3)),('Boyun3','Boyun2',o_(12.3),o_(n)),('Bas','Boyun3',o_(n),A(0,Bs[-1][0],Bs[-1][1])),('Cene','Bas',q(.06,0,-.01),A(0,Cs[-1][0],Cs[-1][1]))];u_='Kalca'
         for n_,i,j in(('K1',5.5,4.5),('K2',4.5,3.5),('K3',3.5,2.5),('K4',2.5,1.5),('K5',1.5,.8),('K6',.8,0)): K.append((n_,u_,o_(i),o_(j)));u_=n_
@@ -146,7 +146,7 @@ def dino(p_):
         def puruz(P):
             x,yv,z=P.T;a=yum(-.80*gv*H,-.66*gv*H,yv)*yum(-.02*H,-.16*gv*H,yv)*yum(.045*H,.095*gk*H,np.abs(x))*yum(.74*H,.84*H,z)*yum(1.10*H,1.03*H,z);return -a*np.clip(np.sin((yv+.35*(z-H))/H*62/gv),-.2,1)*.0034*H*kb+(gur(P,7/H,3,5)-.5)*.0042*H
         ds=Kf['dis']*LH;dl=[];nd=Kf['nd'];di_=lambda t,x,dz:tuple(q(t,float(gen(t))*x,float(ag(t))+dz));ust=Kf.get('bes',0)
-        dl=[(di_(.36,.70,0),di_(.94,.52,0),nd,ds,'Bas',-1),(di_(.38,.60,0),di_(.955,.44,0),nd,ds*.78,'Cene',1)]
+        io=.84 if ds<.045*LH else 1.;dl=[(di_(.36,.70*io,0),di_(.94,.52*io,0),nd,ds,'Bas',-1),(di_(.38,.60*io,0),di_(.955,.44*io,0),nd,ds*.78,'Cene',1)]
         mx=max(gk,1)*.19+(.04 if dk else .0);zt=max(S[-1][1]+S[-1][3],(q(te,0,hO)[2]),1.18*H+p['sirtk']*H)+.05*H;yk=q(.45,0,hO*.35);bitis=q(1.03,0,0)[1]
         o=dict(K=K,Y=Y,lo=(-(mx+.05)*H,bitis-.03*H,-.012*H),hi=((mx+.05)*H,2.33*kt*H,zt+p.get('ust',0)*H),h=p.get('h',.0062)*H,hb=LH/95,yb=S[12][0],renk=(lambda bf:lambda P,N1,qq:bf(kapa(P),N1,qq))(boya(r)),kapa=kapa,alt=alt_,goz=(tuple(ge),r_,tuple(yn),p.get('iris',(.45,.22,.04)))+((1,) if p.get('dik',1) else ()),dis=dl,agiz=(y0b,cz,wO*.98*LH),yakin=((.02*H,yk[1],yk[2]),.95*LH),tau=.020*H,puruz=puruz,H=H,Ls=LH)
         if p.get('dis0'): o['dis']=[]

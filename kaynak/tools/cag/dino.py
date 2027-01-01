@@ -43,7 +43,7 @@ KAFA=dict(
  pla=dict(hO=.37,hS=.285,wO=.160,wS=.100,cd=.115,ut=.84,te=.33,gr=.056,kas=.5,kan=0,dis=.032,nd=26),
  les=dict(hO=.43,hS=.35,wO=.195,wS=.135,cd=.130,ut=.92,te=.32,gr=.050,kas=.4,kan=0,dis=.036,nd=22),
  pis=dict(hO=.40,hS=.24,wO=.180,wS=.075,cd=.110,ut=.45,te=.40,gr=.088,kas=.3,kan=0,dis=.030,nd=14))
-VAR=dict(tb=1,gk=1,gv=1,kuy=1,kuyk=1,boy=.45,ba=(28,60,58,30),bk=1,bkb=1,bku=1,bac=1,by=1,uy=.60,to=.265,kk=1,kr=1,el='ter',ay='ter',par=.21,egk=12,eg=0.,pul=.010,dort=0,kirik=1.,penc=1.,sb=0.,omz=1.,sirtk=0.)
+VAR=dict(tb=1,gk=1,gv=1,kuy=1,kuyk=1,boy=.45,ba=(28,60,58,30),bk=1,bkb=1,bku=1,bac=1,by=1,uy=.60,to=.265,kk=1,kr=1,el='ter',ay='ter',par=.21,egk=12,eg=0.,pul=.010,dort=0,kirik=1.,penc=1.,sb=0.,omz=1.,sirtk=0.,gog=1.,kar=1.,kav=0.,kkas=1.,bkas=1.)
 def dino(p_):
     def g():
         p={**VAR,**p_};Kf={**KAFA[p['kf']],**p.get('kfo',{})};gv,gk,tb,kt=p['gv'],p['gk'],p['tb'],p['kuy'];eg=p['eg']
@@ -53,6 +53,9 @@ def dino(p_):
         th=math.radians(p['egk']);uz=2.30*kt-y;H=(p['L']-p['kafa']*math.cos(th))/uz;Ls=p['kafa']/H
         kk_=p['kuyk'];yy=lambda v:v*gv if v<0 else v
         S=[(2.30*kt,.945,.006,.007,.007),(1.90*kt,.925,.017*kk_,.019*kk_,.019*kk_),(1.40*kt,.915,.036*kk_,.042*kk_,.044*kk_),(.95*kt,.925,.058*kk_,.070*kk_,.082*kk_),(.52*kt,.950,.086*gk,.105,.150*tb),(.20,.985,.116*gk,.150,.195*tb),(yy(-.06),1.0,.130*gk,.162,.205*tb),(yy(-.36),.995+eg*.3,.150*gk,.160*tb**.5,.245*tb),(yy(-.66),.985+eg*.68,.142*gk,.155*tb**.5,.262*tb),(yb,zb,.100*gk,.128*p['bkb'],.190*tb)]
+        # aile profili: göğüs derinliği (gog), karın (kar), sırt kavisi (kav), kuyruk kökü kası (kkas)
+        g_,kr_,kv_,km_=p['gog'],p['kar'],p['kav'],p['kkas'];F=[(1,1,0),(1,1,0),(1,1,0),((1+km_)/2,(1+km_)/2,-kv_*.1),(km_,km_,kv_*.15),((1+km_)/2,km_,kv_*.55),(1,.5+.5*kr_,kv_*.9),(kr_**.7,kr_,kv_),(g_**.5,g_,kv_*.55),(1,(1+g_)/2,0)]
+        S=[(y_,z_+c,wx*a,ru,rd*b+c*.8) for (y_,z_,wx,ru,rd),(a,b,c) in zip(S,F)]
         w0,w1=.072*p['bk']*p['bkb'],.050*p['bk']*p['bku'];wk=min(w1,Ls*Kf['wO']*.80) if Ls<.5 else w1
         for i,(a,b) in enumerate(N_): t=(i+1)/4;w=w0*(1-t)**1.0+wk*t;S.append((a,b,w,w*1.10*(1+.25*(1-t)),w*(1.15+.35*(1-t))))
         O=A(0,N_[-1][0],N_[-1][1]);f=A(0,-math.cos(th),-math.sin(th));u=A(0,-math.sin(th),math.cos(th));hO,hS,wO,wS,cd,ut,te=[Kf[k] for k in('hO','hS','wO','wS','cd','ut','te')]
@@ -67,6 +70,10 @@ def dino(p_):
         Y.spi(S,[(0,'K6'),(1,'K5'),(2,'K4'),(3,'K3'),(4,'K2'),(4.9,'K1'),(5.6,'Kalca'),(6.7,'Bel'),(8.1,'Gogus'),(9.2,'Boyun1'),(10.8,'Boyun2'),(12.3,'Boyun3')],.02*H);Y.spi(Bs,[(0,'Bas')],.05*Ls*H);Y.spi(Cs,[(0,'Cene')],.010*Ls*H)
         tg=np.linspace(-.05,1.02,60);GY=np.array([lp(t,0,float(ag(t))) for t in tg])*H;cz=lambda yv:np.interp(-np.asarray(yv),-GY[:,1],GY[:,2])
         q=lambda t,x,z:lp(t,x,z)*H;LH=Ls*H;td=math.degrees(th)
+        # boyun kökü: ense ve göğüs önü kası gövdeye eğimle karışır (sırtta kırık açı kalmaz)
+        bs_=p['bkas'];n1,n2=S[10],S[11];yb_,zb_=yb*H,zb*H
+        k(A(0,yb_/H+.34,zb+.052*tb)*H,np.array([0,n1[0],n1[1]+n1[3]*.22]),.050*tb*H,n1[2]*.90*bs_,'Gogus',.15*H);k(np.array([0,n1[0],n1[1]+n1[3]*.22]),np.array([0,n2[0],n2[1]+n2[3]*.08]),n1[2]*.90*bs_,n2[2]*.92,'Boyun1',.10*H)
+        k(A(0,yb_/H+.10,zb-.085*tb)*H,np.array([0,n2[0],n2[1]-n2[4]*.14]),.085*tb*bs_*H,n2[2]*.88,'Gogus',.13*H)
         # boğaz, çene açısı, çiğneme kası
         k(q(.20,0,-cd*.45),np.array([0,S[12][0],S[12][1]-S[12][4]*.35]),.070*LH*(wO/.15),S[12][2]*.72,'Boyun3',.06*LH);k(q(.02,wO*.62,.02),q(.16,wO*.74,-cd*.35),.050*LH,.045*LH,'Cene',.03*LH,True);e(q(.10,wO*.66,hO*.52),A(wO*.42,.10,hO*.34)*LH,'Bas',.05*LH,ayna=True);e(q(.22,wO*.80,.055),A(wO*.28,.11,.050)*LH,'Bas',.04*LH,ayna=True)
         # burun kemeri, gözyaşı çıkıntısı, göz önü çukuru, burun altı çentiği
@@ -134,8 +141,10 @@ def dino(p_):
         K=[('Kalca',None,o_(6),o_(7)),('Bel','Kalca',o_(6.7),o_(8)),('Gogus','Bel',o_(8.1),o_(9.2)),('Boyun1','Gogus',o_(9.2),o_(10.8)),('Boyun2','Boyun1',o_(10.8),o_(12.3)),('Boyun3','Boyun2',o_(12.3),o_(n)),('Bas','Boyun3',o_(n),A(0,Bs[-1][0],Bs[-1][1])),('Cene','Bas',q(.06,0,-.01),A(0,Cs[-1][0],Cs[-1][1]))];u_='Kalca'
         for n_,i,j in(('K1',5.5,4.5),('K2',4.5,3.5),('K3',3.5,2.5),('K4',2.5,1.5),('K5',1.5,.8),('K6',.8,0)): K.append((n_,u_,o_(i),o_(j)));u_=n_
         for t,mm in(('Sol',A(1,1,1)),('Sag',A(-1,1,1))): K+=[(t+'Uyluk','Kalca',N['hip']*mm,N['diz']*mm),(t+'Baldir',t+'Uyluk',N['diz']*mm,N['top']*mm),(t+'Tarak',t+'Baldir',N['top']*mm,N['tar']*mm),(t+'Ayak',t+'Tarak',N['tar']*mm,(N['tar']+A(0,-.2*H,0))*mm),(t+'Pazu','Gogus',N['om']*mm,N['di']*mm),(t+'Onkol',t+'Pazu',N['di']*mm,N['bi']*mm),(t+'El',t+'Onkol',N['bi']*mm,(N['bi']+A(0,-.05*H,-.05*H))*mm)]
-        Sa=np.array(sorted([(s[0],s[1]-s[4],s[1]+s[3]) for s in S]+[(Bs[3][0],Cs[2][1]-Cs[2][4],Bs[3][1]+Bs[3][3]),(Bs[-1][0],Cs[-2][1]-Cs[-2][4],Bs[-2][1]+Bs[-2][3])]));zu=lambda v:(np.interp(v,Sa[:,0],Sa[:,1]),np.interp(v,Sa[:,0],Sa[:,2])+.001)
-        r=boyama(p['renk'],H);r.update(S=H,zo=zu,tir=tr,pul=p['pul']*H,pk=.26,pc=.12);ek0=r.get('ek');y0b=q(.17,0,0)[1]
+        # boyun altı kası da gövde rengi bölgesine girer (yoksa bacak sanılıp koyulaşır)
+        ga_,gb_=(yb_+.10*H,(zb-.085*tb*(1+bs_))*H),(n2[0],n2[1]-n2[4]*.14-n2[2]*.88);alt_z=lambda s:min(s[1]-s[4],(np.interp(-s[0],[-ga_[0],-gb_[0]],[ga_[1],gb_[1]])-.045*H) if gb_[0]-.02*H<=s[0]<=ga_[0]+.06*H else 9)
+        Sa=np.array(sorted([(s[0],alt_z(s),s[1]+s[3]) for s in S]+[(Bs[3][0],Cs[2][1]-Cs[2][4],Bs[3][1]+Bs[3][3]),(Bs[-1][0],Cs[-2][1]-Cs[-2][4],Bs[-2][1]+Bs[-2][3])]));zu=lambda v:(np.interp(v,Sa[:,0],Sa[:,1]),np.interp(v,Sa[:,0],Sa[:,2])+.001)
+        r=boyama(p['renk'],H);bw_=n1[2]*max(bs_,1)*.95;r.update(boyun=lambda y,z,ax:yum(yb_+.07*H,yb_+.01*H,y)*yum(.60*H,.68*H,z)*yum(bw_+.030*H,bw_+.010*H,ax),S=H,zo=zu,tir=tr,pul=p['pul']*H,pk=.26,pc=.12);ek0=r.get('ek');y0b=q(.17,0,0)[1]
         def ek(P,N1,c,qq,l,l2):
             x,yv,z=P.T;ax=np.abs(x);a=(np.abs(z-cz(yv))<.0085*LH)&(yv<y0b)&(ax<wO*1.05*LH)&(np.abs(N1[:,2])>.45);qq['c']=np.where(a[:,None],A(.085,.026,.024),qq['c']);tt=-((P-O*H)@f)*-1/LH;ici=(np.abs(z-cz(yv))<.040*LH)&(ax<np.interp(tt,tg,[float(gen(v)) for v in tg])*.66*LH)&(tt>.20)&(tt<.935);etc=kar(A(.30,.095,.080)*np.ones((len(x),1)),A(.13,.035,.032),yum(.55,.22,tt))*(.75+.5*gur(P,40/LH,3,9))[:,None];qq['c']=np.where(ici[:,None],etc,qq['c']);qq['r']=np.where(ici,.32,qq['r']);qq['h']=np.where(ici,(np.sin(tt*260)*.5)*.0025*LH,qq['h']);d=np.linalg.norm(np.c_[ax,yv,z]-ge,axis=1)/r_;m_=yum(1.50,1.12,d);qq['c']=kar(qq['c'],A(.020,.016,.013),m_*.85)
             ba_=yum(q(.12,0,0)[1]+.02*H,q(.30,0,0)[1],yv);qq['h']=qq['h']*(1-.45*ba_)   # başta pullar küçülür

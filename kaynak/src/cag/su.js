@@ -10,7 +10,7 @@ export function suKur(A,hatt,hv,o={}){const P=[],I=[],M=new Map(),a=2,S=A.su,H=A
 ${GLN}${GOKGL}
 vec3 dal(vec2 p,vec2 f,float s){float T=zaman*.22,a=fract(T),b=fract(T+.5),k=abs(a*2.-1.);vec2 q=f*4.6;vec2 x=texture2D(dT,(p-q*a)*s).xy*2.-1.,y=texture2D(dT,(p-q*b)*s+.37).xy*2.-1.;return vec3(mix(x,y,k),0.);}
 void main(){vec2 uv=(w.xz+512.)/1024.;vec4 A=texture2D(a0,uv);vec2 f=A.rg*2.-1.;if(length(f)<.05)f=vec2(0.);float ak=length(f),uz=length(w-kam);vec3 V=(w-kam)/uz;vec2 S=gl_FragCoord.xy*boz;float zb=texture2D(zT,S).r;if(zb<dr-.02)discard;
- float rz=clamp(ruz.z,.2,2.);vec2 n=dal(w.xz,f,.145).xy*(.20+ak*.75)+dal(w.xz*1.7+3.,f*1.2,.42).xy*(.12+ak*.55);vec2 rd=ruz.xy*zaman;n+=(texture2D(dT,w.xz*.061-rd*.021).xy*2.-1.)*.38*rz+(texture2D(dT,w.zx*.31+rd.yx*.05).xy*2.-1.)*.22*rz;n*=mix(1.,.35,smoothstep(20.,240.,uz));
+ float rz=clamp(ruz.z,.2,2.);vec2 n=dal(w.xz,f,.145).xy*(.10+ak*.42)+dal(w.xz*1.7+3.,f*1.2,.42).xy*(.06+ak*.30);vec2 rd=ruz.xy*zaman;n+=(texture2D(dT,w.xz*.061-rd*.021).xy*2.-1.)*.20*rz+(texture2D(dT,w.zx*.31+rd.yx*.05).xy*2.-1.)*.11*rz;n*=mix(1.,.35,smoothstep(20.,240.,uz));
  if(yagmur>0.&&uz<34.){vec2 g=vec2(0.);for(int i=0;i<3;i++){vec2 p=w.xz*(2.2+float(i)*1.3),id=floor(p),q=fract(p)-.5;vec2 h=h2(id+float(i)*19.);float t=fract(zaman*(.9+h.x*.6)+h.y),r=length(q-(h-.5)*.4),x=sin((r-t*.55)*40.)*smoothstep(.09,0.,abs(r-t*.55))*(1.-t);g+=normalize(q-(h-.5)*.4+1e-4)*x;}n+=g*1.5*yagmur*(1.-smoothstep(18.,34.,uz));}
  vec3 N=normalize(vec3(-n.x*.34,1.,-n.y*.34));
  /*kırılma*/float d0=(zb-dr)*uz/dr;vec2 o=N.xz*.055*clamp(d0,0.,1.2)/(1.+dr*.06);vec2 Q=S+o;float z2=texture2D(zT,Q).r;if(z2<dr){Q=S;z2=zb;}float d=(z2-dr)*uz/dr;vec3 alt=texture2D(cT,Q).rgb;float dy=d*max(-V.y,.05);

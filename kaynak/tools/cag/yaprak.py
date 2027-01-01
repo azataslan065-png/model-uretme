@@ -84,10 +84,10 @@ def g():
 def g():
     y=Y();C=[.065,.115,.030];P=egri((0,0,0),0,.90,24,.08,-.04);y.boru(P,np.linspace(.009,.003,24),[.14,.10,.06])
     for i in range(13):
-        t=.06+.88*i/12;sg=1 if i%2 else -1;b=P[int(t*23)];L=.26*(1-t)**.5+.06;Q=egri(b,sg*(.9-.3*t),L,12,-sg*.3,-.1);y.boru(Q,np.linspace(.005,.002,12),[.13,.11,.05]);m=int(L/.0125);cc=ton(C,.10)
+        t=.06+.88*i/12;sg=1 if i%2 else -1;b=P[int(t*23)];L=.26*(1-t)**.5+.06;Q=egri(b,sg*(.9-.3*t),L,12,-sg*.3,-.1);y.boru(Q,np.linspace(.005,.002,12),[.13,.11,.05]);m=int(L/.0140);cc=ton(C,.10)
         for j in range(m):
             u=(j+.5)/m;k=u*11;q0=Q[int(k)];dr=Q[min(11,int(k)+1)]-Q[max(0,int(k)-1)];an=math.atan2(dr[0],dr[1])
-            for s2 in(-1,1): l=.085*(.55+.45*math.sin(PI*(u*.8+.1)))*R.uniform(.8,1.1);q=np.linspace(0,1,7);y.serit(egri(q0,an+s2*(.72-.3*u+R.normal(0,.1)),l,7,-s2*.15,-.2+R.normal(0,.12)),.0100*np.sqrt(np.clip(np.minimum(1,q*3.5+.3)*(1-q**2.6),0,1)),ton(cc,.13),.001+.006*R.random(),.15)
+            for s2 in(-1,1): l=.085*(.55+.45*math.sin(PI*(u*.8+.1)))*R.uniform(.8,1.1);q=np.linspace(0,1,7);y.serit(egri(q0,an+s2*(.72-.3*u+R.normal(0,.1)),l,7,-s2*.15,-.2+R.normal(0,.12)),.0068*np.sqrt(np.clip(np.minimum(1,q*3.5+.3)*(1-q**2.6),0,1)),ton(cc,.15),.001+.006*R.random(),.15)
     return y,(.5,1.)
 @hucre('baiera')    # Baiera / Sphenobaiera: derin yarıklı ginkgo yaprakları
 def g():
@@ -116,8 +116,8 @@ def g():
     y=Y();C=[.080,.135,.030]
     for i in range(26):
         a=2*PI*i/26;q=np.linspace(0,1,10);y.serit(egri((math.sin(a)*.02,.25+math.cos(a)*.02,0),a+R.normal(0,.04),.215*R.uniform(.88,1.04),10,R.normal(0,.12),.05),.0098*np.sqrt(np.clip(np.minimum(1,q*4+.5)*(1-q**2),0,1)),ton(C,.12),.002*R.random(),.15)
-    for i in range(22):
-        x=-.225+.45*i/21;q=np.linspace(0,1,10);y.serit(egri((x*.55,.53,0),x*1.3,.43*R.uniform(.82,1.02),10,x*.9+R.normal(0,.10),0),.0125*np.sqrt(np.clip(np.minimum(1,q*5+.5)*(1-q**2),0,1)),ton(C,.12),.003*R.random(),.15)
+    for i in range(19):
+        a=-1.42+2.84*i/18+R.normal(0,.05);q=np.linspace(0,1,12);y.serit(egri((a*.012,.53,.004*(i%3)),a,.30*R.uniform(.80,1.04)*(1-.10*abs(a)),12,np.sign(a)*R.uniform(.35,.95),0),.0092*np.sqrt(np.clip(np.minimum(1,q*5+.5)*(1-q**2),0,1)),ton(C,.14),.003*R.random(),.15)
     return y,(.5,1.)
 def ciz(ad,f,W=512,HH=1024,ss_=2):
     y,(gx,gy)=f();bpy.ops.wm.read_factory_settings(use_empty=True);V=np.vstack(y.V)*dict(clath=.72,sikas=.91,pul=.89,baiera=.90,halka=.98).get(ad,.96);me=bpy.data.meshes.new('a');me.from_pydata(V.tolist(),[],y.F);at=me.color_attributes.new('c','FLOAT_COLOR','POINT');c=np.ones((len(V),4),np.float32);c[:,:3]=np.vstack(y.C).clip(.003,1);at.data.foreach_set('color',c.ravel());me.polygons.foreach_set('use_smooth',[True]*len(me.polygons));o=bpy.data.objects.new('a',me);sc=bpy.context.scene;sc.collection.objects.link(o)

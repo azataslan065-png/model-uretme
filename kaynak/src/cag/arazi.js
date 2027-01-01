@@ -1,9 +1,9 @@
 // Arazi: 1 m yükseklik haritası (B-spline), kameraya bağlı iç içe ızgara, ağırlıklı PBR zemin, ıslaklık, tabakalı yamaç
-import * as THREE from 'three';import{yama,OU}from'./hatt.js';import{al,ac,json,piksel,mix,kis,ss}from'./yukle.js';
+import * as THREE from 'three';import{yama,OU}from'./hatt.js';import{LAVGL,LAVR,lavKur}from'./lav.js';import{al,ac,json,piksel,mix,kis,ss}from'./yukle.js';
 const H2F=THREE.DataUtils.toHalfFloat;
 function coz16(u8,n){const z=new Int16Array(u8.buffer,u8.byteOffset,n*n),o=new Float32Array(n*n);const s=new Int32Array(n);for(let j=0;j<n;j++){let a=0;for(let i=0;i<n;i++){a=(a+z[j*n+i])<<16>>16;s[i]=(s[i]+a)<<16>>16;o[j*n+i]=s[i]/100}}return o}
-export async function araziYukle(ad,katman,boy=1024){const[h,d,s,b]=await Promise.all([al(ad+'/h.gz').then(ac),al(ad+'/dis.gz').then(ac),al(ad+'/su.gz').then(ac),json(ad+'/bilgi.json')]);const A=new Arazi();A.h=coz16(h,1024);A.dis=coz16(d,512);A.su=coz16(s,1024);A.bilgi=b;
- A.p=await Promise.all(['w0','w1','w2','a0','b0','b1'].map(k=>piksel(ad+'/'+k+'.webp')));await A.kur(katman,boy);return A}
+export async function araziYukle(ad,katman,boy=1024,lav){const[h,d,s,b]=await Promise.all([al(ad+'/h.gz').then(ac),al(ad+'/dis.gz').then(ac),al(ad+'/su.gz').then(ac),json(ad+'/bilgi.json')]);const A=new Arazi();A.h=coz16(h,1024);A.dis=coz16(d,512);A.su=coz16(s,1024);A.bilgi=b;
+ A.p=await Promise.all(['w0','w1','w2','a0','b0','b1'].map(k=>piksel(ad+'/'+k+'.webp')));if(lav)lavKur(A,lav);await A.kur(katman,boy);A.U.lav.value=lav?1:0;return A}
 const spl=t=>{const a=1-t,t2=t*t,t3=t2*t;return[a*a*a/6,(3*t3-6*t2+4)/6,(-3*t3+3*t2+3*t+1)/6,t3/6]},spd=t=>[-.5*(1-t)*(1-t),1.5*t*t-2*t,-1.5*t*t+t+.5,.5*t*t];
 export class Arazi{
  // B-spline yükseklik; gölgelendiriciyle aynı hesap
@@ -25,7 +25,7 @@ export class Arazi{
   const a0=this.p[3];for(let i=0;i<1048576;i++)a0.d[i*4+3]=this.su[i]<-40?0:kis((this.su[i]-this.h[i]+1)/3)*255;
   const mk=f16(d=>{for(let i=0;i<65536;i++)d[i]=H2F(M[i])},256,1,1);
   // zemin dokuları: iki dizi (renk+yükseklik, normal+pürüz+örtme)
-  const L=K.length,A=new Uint8Array(boy*boy*4*L),B=new Uint8Array(boy*boy*4*L);for(let k=0;k<L;k++){const[a,n,h]=await Promise.all(['_a','_n','_h'].map(e=>piksel('z/'+K[k].d+e+'.webp',boy))),o=k*boy*boy*4;for(let i=0;i<boy*boy*4;i+=4){A[o+i]=a.d[i];A[o+i+1]=a.d[i+1];A[o+i+2]=a.d[i+2];A[o+i+3]=h.d[i];B[o+i]=n.d[i];B[o+i+1]=n.d[i+1];B[o+i+2]=n.d[i+2];B[o+i+3]=h.d[i+1]}}
+  const L=K.length,A=new Uint8Array(boy*boy*4*L),B=new Uint8Array(boy*boy*4*L);for(let k=0;k<L;k++){const[a,n,h]=await Promise.all([K[k].a||'_a','_n','_h'].map(e=>piksel('z/'+K[k].d+e+'.webp',boy))),o=k*boy*boy*4;for(let i=0;i<boy*boy*4;i+=4){A[o+i]=a.d[i];A[o+i+1]=a.d[i+1];A[o+i+2]=a.d[i+2];A[o+i+3]=h.d[i];B[o+i]=n.d[i];B[o+i+1]=n.d[i+1];B[o+i+2]=n.d[i+2];B[o+i+3]=h.d[i+1]}}
   const dz=(d,sr)=>{const t=new THREE.DataArrayTexture(d,boy,boy,L);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=6;if(sr)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t};
   // ortalama renk: uzaktaki zemin ve bitki dibi
   this.ort=K.map((_,k)=>{let r=0,g=0,b=0;const o=k*boy*boy*4;for(let i=0;i<4096;i++){const q=o+(i*((boy*boy/4096)|0))*4;r+=A[q];g+=A[q+1];b+=A[q+2]}return new THREE.Color().setRGB(r/4096/255,g/4096/255,b/4096/255,THREE.SRGBColorSpace)});
@@ -37,9 +37,9 @@ vec4 cB(float t){float a=1.-t,t2=t*t,t3=t2*t;return vec4(a*a*a,3.*t3-6.*t2+4.,-3
 float bs(highp sampler2D T,vec2 p){float n=float(textureSize(T,0).x);p=clamp(p,1.,n-3.);ivec2 i=ivec2(p);vec2 f=p-vec2(i);vec4 a=cB(f.x),b=cB(f.y);float s=0.;for(int q=0;q<4;q++){s+=b[q]*dot(a,vec4(texelFetch(T,i+ivec2(-1,q-1),0).r,texelFetch(T,i+ivec2(0,q-1),0).r,texelFetch(T,i+ivec2(1,q-1),0).r,texelFetch(T,i+ivec2(2,q-1),0).r));}return s;}
 float yuk(vec2 p){float k=max(abs(p.x),abs(p.y)),h=0.;if(k<511.)h=bs(hT,p+511.5);if(k>462.){float o=bs(dT,p/16.+255.5);h=mix(h,o,smoothstep(462.,506.,k));}float s=texture2D(a0,(p+512.)/1024.).a;return h+texture2D(mT,p/32.+.5/256.).r*.16*(s>.34&&k<511.?.4:1.);}`;
   this.GL=GL;
-  const m=new THREE.MeshStandardMaterial({roughness:1,metalness:0});yama(m,{ad:'arazi',u:U,bas:`attribute float sev;uniform vec2 merk;varying vec2 vP;${GL}`,
+  const m=new THREE.MeshStandardMaterial({roughness:1,metalness:0});yama(m,{ad:'arazi'+K.length,u:U,bas:`attribute float sev;uniform vec2 merk;varying vec2 vP;${GL}`,
    kose:'',dunya:'',
-   pbas:`precision highp sampler2DArray;uniform highp sampler2D hT;uniform sampler2D nT,ndT,w0,w1,w2,a0,b0,b1,mT;uniform sampler2DArray tA,tN;uniform float olc[${L}],hk[${L}],tabS;uniform vec3 ton[${L}],tab[6],tacR,tacB;varying vec2 vP;vec3 zN;float zR,zO,zIs;vec3 gEm;
+   pbas:`precision highp sampler2DArray;uniform highp sampler2D hT;uniform sampler2D nT,ndT,w0,w1,w2,a0,b0,b1,mT;uniform sampler2DArray tA,tN;uniform float olc[${L}],hk[${L}],tabS;uniform vec3 ton[${L}],tab[6],tacR,tacB;varying vec2 vP;vec3 zN;float zR,zO,zIs;vec3 gEm,lvE;uniform float lav;${K.length>9?LAVGL:''}
 vec3 tb(float q){float i=floor(q),f=fract(q);int a=int(mod(i*3.+floor(i*.37)*2.,6.)),b=int(mod((i+1.)*3.+floor((i+1.)*.37)*2.,6.));return mix(tab[a],tab[b],smoothstep(.55,1.,f));}
 vec3 tabaka(float y){float q=y/tabS;vec3 a=tb(q),b=tb(q*3.7+1.3),d=tb(q*9.1+4.);float s=h1(vec2(floor(q*9.1),3.));vec3 c=a*.5+b*.33+d*.17;c=mix(c,vec3(dot(c,vec3(.33))),.22);return c*(.84+.30*s);}`,
    mapsiz:1,nmsiz:1,rmsiz:1,
@@ -62,10 +62,11 @@ vec3 tabaka(float y){float q=y/tabS;vec3 a=tb(q),b=tb(q*3.7+1.3),d=tb(q*9.1+4.);
  /*ıslaklık: kıyı, nem, yağmur, su birikintisi*/float su=A0.a*3.-1.;float ky=su>-.99?smoothstep(-.34,-.02,su+(yk-.5)*.16):0.;ky*=ic;float is=clamp(max(ky,islak*(.55+.45*A0.b)*(1.-dik*.8)+A0.b*A0.b*.5*ic),0.,1.);float bi=islak*smoothstep(.55,.72,A0.b*.55+.45*(B1.b*.5+.25)+(fb(P*.55)-.5)*.9-dik*5.)*ic;bi*=smoothstep(.62,.30,yk);bi=max(bi,ky*.0);
  is=max(is,bi);float gz=1.-.55*ru;c*=mix(1.,.52,is*.9);ru=mix(ru,max(.18,ru*.42),is);ru=mix(ru,.06,bi);nn.xy*=1.-.92*bi;c=mix(c,c*vec3(.55,.55,.5)+vec3(.004,.005,.003),bi);
  if(kul>0.){float k=kul*smoothstep(.15,.75,N.y*.6+fb(P*.5)*.5+(yk-.5)*.5)*(1.-ky);c=mix(c,vec3(.19,.18,.175)*(.8+.4*fb(P*7.)),k*.92);ru=mix(ru,.95,k);nn.xy*=1.-.5*k;}
- /*uzak örtü: seyrelen bitkinin yerine toplu renk*/float or=ic*(B0.r*.9+B0.g*.75*(1.-W[6]))+(1.-ic)*smoothstep(.34,.20,dik)*.95;float ut=smoothstep(60.,210.,uz)*or*(1.-step(.33,A0.a)*ic);vec3 tc=mix(tacB,tacR,ic*B0.r+(1.-ic)*smoothstep(.35,.6,fb(P*.0045)))*(.55+.9*fb(P*.09)*fb(P*.31)*2.);c=mix(c,tc,ut*.88);ru=mix(ru,1.,ut);nn.xy*=1.-ut;
+ /*uzak örtü: seyrelen bitkinin yerine toplu renk*/float or=ic*(B0.r*.9+B0.g*.75*(1.-W[6]))+(1.-ic)*smoothstep(.34,.20,dik)*.95;float yam=smoothstep(.38,.62,fb(P*.16)*.6+fb(P*.031+3.)*.5);float ut=mix(smoothstep(26.,80.,uz)*yam*.9,1.,smoothstep(120.,300.,uz)*.8)*or*(1.-step(.33,A0.a)*ic);vec3 tc=mix(tacB,tacR,ic*B0.r+(1.-ic)*smoothstep(.35,.6,fb(P*.0045)))*(.55+.9*fb(P*.09)*fb(P*.31)*2.);c=mix(c,tc,ut*.88);ru=mix(ru,1.,ut);nn.xy*=1.-ut;
+ lvE=vec3(0.);${K.length>9?LAVR.replace('LAVK',K.length):''}
  float nk=1.-smoothstep(90.,300.,uz)*.6;vec3 TN;if(ek==1)TN=normalize(N+vec3(nn.x,0.,-nn.y)*1.15*nk);else if(ek==0)TN=normalize(N+vec3(0.,nn.y,nn.x)*1.1*nk);else TN=normalize(N+vec3(nn.x,nn.y,0.)*1.1*nk);
  if(yagmur>0.&&bi>.1&&uz<22.){vec2 g=vec2(0.);for(int i=0;i<2;i++){vec2 p=P*(3.+float(i)*1.7),id=floor(p),f=fract(p)-.5;vec2 h=h2(id+float(i)*17.);float t=fract(zaman*(1.1+h.x*.5)+h.y),r=length(f-(h-.5)*.5),w=sin((r-t*.5)*46.)*smoothstep(.07,0.,abs(r-t*.5))*(1.-t);g+=normalize(f-(h-.5)*.5+1e-4)*w;}TN=normalize(TN+vec3(g.x,0.,g.y)*.35*yagmur*bi);}
- zN=normalize((viewMatrix*vec4(TN,0.)).xyz);zR=clamp(ru,.05,1.);zO=mix(1.,ao,.85)*mix(1.,.55+.45*yk,.5);zO*=mix(1.,.62,B0.r*ic);zIs=max(is*.35*(1.-ru),bi);diffuseColor.rgb=c*mix(1.,zO,.35);gEm=vec3(0.);}`,
+ zN=normalize((viewMatrix*vec4(TN,0.)).xyz);zR=clamp(ru,.05,1.);zO=mix(1.,ao,.85)*mix(1.,.55+.45*yk,.5);zO*=mix(1.,.62,B0.r*ic);zIs=max(is*.35*(1.-ru),bi);diffuseColor.rgb=c*mix(1.,zO,.35);gEm=lvE;}`,
    puruz:'roughnessFactor=zR;',normal:'normal=zN;',isik:'totalEmissiveRadiance+=gEm;',son:'reflectedLight.indirectDiffuse*=zO;reflectedLight.indirectSpecular*=zO*mix(.5,1.,zIs);parlak=zIs;'});
   // köşe: dünya konumu ızgaradan
   const on=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{on(s,r);s.fragmentShader=s.fragmentShader.replace('uniform float zaman,islak','uniform float zaman,islak').replace('precision highp sampler2DArray;',`precision highp sampler2DArray;\n#ifndef USE_SHADOWMAP\nuniform float kare;\n#endif\n`);s.vertexShader=s.vertexShader.replace('#include <begin_vertex>',ARK).replace('#include <beginnormal_vertex>','vec3 objectNormal=vec3(0.,1.,0.);')};

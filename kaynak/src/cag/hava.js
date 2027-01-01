@@ -7,7 +7,7 @@ export const HAVA={
  yagmur:{g:'overcast_soil_puresky',gun:[.5,.52,.55],gk:1,gok:.92,sis:.0065,ykS:60,uz:60,islak:1,yag:1,ruz:1.5,doy:.98,puy:[0,0,0]},
  cisenti:{g:'kloofendal_overcast_puresky',gun:[1.0,.96,.9],gk:1,gok:1,sis:.0050,ykS:40,uz:36,islak:.9,yag:.3,ruz:.9,doy:1.03,puy:[0,0,0]},
  acik:{g:'kloofendal_48d_partly_cloudy_puresky',gk:1,gok:1,sis:.0016,ykS:45,uz:7,islak:.1,yag:0,ruz:.8,doy:1.06,puy:[0,0,0]},
- ikindi:{g:'qwantani_late_afternoon_puresky',gk:.40,gok:.95,sis:.0032,ykS:32,uz:12,islak:.05,yag:0,ruz:.7,doy:1.06,puy:[0,0,0]},
+ ikindi:{g:'qwantani_late_afternoon_puresky',gk:.40,gok:.95,sis:.0022,ykS:32,uz:12,islak:.05,yag:0,ruz:.7,doy:1.06,puy:[0,0,0]},
  aksam:{g:'evening_road_01_puresky',gun:[3.1,2.05,1.1],gk:1,gok:.9,sis:.0045,ykS:24,uz:15,islak:.15,yag:0,ruz:.5,doy:1.06,puy:[0,0,0]},
  puslu:{g:'kloofendal_28d_misty_puresky',gun:[2.2,1.35,.72],gk:1,gok:.62,sis:.0065,ykS:60,uz:60,islak:.1,yag:0,ruz:1.1,doy:.95,puy:[.55,.25,1],kul:.25,ton:[1.0,.80,.62]},
  kul:{g:'overcast_soil_puresky',gun:[1.15,.62,.34],gk:1,gok:.42,sis:.0105,ykS:80,uz:120,islak:.05,yag:0,ruz:1.6,doy:.92,puy:[.95,.7,1],kul:1,kulYag:1,ton:[.98,.78,.64]}
@@ -32,7 +32,7 @@ export class Hava{
  isik(k){const{a,b}=this,F=this.eq.image.data,S=this.sT.image.data,H=THREE.DataUtils.toHalfFloat,G=new Float32Array(32*16*3),n=this.hatt.ayar.tonG,y=this.yer,A=a.g.f,B=b.g.f;const E=[0,1,2].map(i=>mix(a.g.G[i],b.g.G[i],k)*(i?i>1?n.z:n.y:n.x)),gs=Math.max(.12,this.gor.y),yr=[0,1,2].map(i=>(E[i]*.85+this.gR[i]*gs)*[y.r,y.g,y.b][i]/Math.PI);
   // dokunun satırları aşağıdan yukarı; HDRI'nin alt yarısı yerden yansıyan ışıkla değişir
   for(let j=0;j<128;j++){const sj=127-j,el=(j+.5)/128-.5,w=ss(-.03,.015,el);for(let i=0;i<256;i++){const q=(sj*256+((i+Math.round(b.don*256)+2560)%256))*3,o=(j*256+i)*4;for(let c=0;c<3;c++){const v=mix(A[q+c],B[q+c],k)*(c?c>1?n.z:n.y:n.x),d=mix(yr[c],v,w);F[o+c]=H(Math.min(d,500));G[((j>>3)*32+(i>>3))*3+c]+=Math.min(w>.5?v:v,6)/64}F[o+3]=15360}}
-  for(let i=0;i<512;i++){for(let c=0;c<3;c++)S[i*4+c]=H(G[i*3+c]/((n.x+n.y+n.z)/3||1)*1);S[i*4+3]=15360}
+  for(let i=0;i<512;i++){for(let c=0;c<3;c++)S[i*4+c]=H(mix(G[i*3+c],[.085,.062,.052][c]*this.hatt.ayar.puy.z,kis(this.hatt.ayar.puy.x*.75)));S[i*4+3]=15360}
   this.eq.needsUpdate=this.sT.needsUpdate=true;const e=this.pm.fromEquirectangular(this.eq,this.en||null);this.en=e;this.S.environment=e.texture}
  guncel(dt,T){if(this.t<1){this.t=Math.min(1,this.t+dt/this.sure);this.uygula()}const r=this.ruz*(1+.35*Math.sin(T*.23)+.25*Math.sin(T*.61+1.7)),w=OU.ruz.value;w.set(Math.cos(.7+Math.sin(T*.05)*.3),Math.sin(.7+Math.sin(T*.05)*.3),r,0);
   // şimşek: kısa, iki vuruşlu

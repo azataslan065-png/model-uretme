@@ -124,6 +124,11 @@ public class Ana extends Activity {
     }
 
     private class Ekran {
+        /** landscape / portrait: ekranı çevirir; boş: serbest bırakır. Telefonun otomatik döndürmesi kapalıyken de çalışır. */
+        @android.webkit.JavascriptInterface public void yon(final String y) {
+            runOnUiThread(() -> setRequestedOrientation("landscape".equals(y) ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                : "portrait".equals(y) ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED));
+        }
         @android.webkit.JavascriptInterface public void tam(final boolean ac) {
             runOnUiThread(() -> {
                 View d = getWindow().getDecorView();

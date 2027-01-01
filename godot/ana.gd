@@ -46,6 +46,8 @@ func _ready() -> void:
 	_dunya()
 	_model()
 	_arayuz()
+	_yerles()
+	get_window().size_changed.connect(_yerles)
 	print("OYNA hazir tur=", tur, " klip=", ap.get_animation_list() if ap else [], " boy=", boy)
 
 func _mat(r: Color, p := 0.9) -> StandardMaterial3D:
@@ -531,7 +533,28 @@ func _ek(id: String, tip: String, ad: String, cap: Vector2, yer: Vector2, boyut:
 	return k
 
 func _kr(k: Dictionary) -> Rect2:
-	return Rect2(ui.size * (k.cap as Vector2) + (k.yer as Vector2), k.boyut)
+	return Rect2(ui.size * (k.cap as Vector2) + (k.get("yt", k.yer) if yatay else k.yer as Vector2), k.boyut)
+
+# Yatay ekran: düğmeler okunur boyda kalsın diye tuval 1600x900 olur; sağ üstteki iki düğme yan yana durur,
+# sağda üst üste dizilen ve tepeye sığmayan düğmeler bir sütun sola geçer. Dikeyde eski düzen aynen kalır.
+var yatay := false
+func _yerles() -> void:
+	var w := get_window()
+	yatay = w.size.x > w.size.y
+	var b := Vector2i(1600, 900) if yatay else Vector2i(720, 1280)
+	if w.content_scale_size != b:
+		w.content_scale_size = b
+	var n := 0
+	for k in K:
+		k.erase("yt")
+		if not yatay:
+			continue
+		if k.id == "kamera":
+			k.yt = Vector2(-360, 84)
+		elif k.cap == Vector2(1, 1) and k.yer.y < -724.0:
+			k.yt = Vector2(-580, -724 + n * 96)
+			n += 1
+	ui.queue_redraw()
 
 func _d(id: String) -> float:
 	for k in K:

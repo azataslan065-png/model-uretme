@@ -27,7 +27,7 @@ export function turler(d){const g1=d==='g1',g2=d==='g2',g3=d==='g3',g4=d==='g4',
  if(olu)ek({ad:'kuru',uret:Y.kuru,n:3,d:[24,80],uzak:1,uzakD:520,kabuk:'japanese_cedar_bark',hucre:13,sik:3,olcek:[.7,1.3],carp:.4,yanik:.8,tonK:'#b0a8a0',yogun:agac(.42,.15,.05,4)});
  else ek({ad:'baiera',uret:Y.ginkgo,n:2,d:[22,70],uzak:1,uzakD:460,kabuk:'knotted_pine_bark',yosun:yos*.5,hucre:14,sik:2,olcek:[.7,1.15],carp:.3,kur,yogun:agac(.08,.07,.34,3.3),ton:[1.05,1,.8]});
  if(g1||g3)ek({ad:'agacegr',uret:Y.agacegr,n:3,d:[16,60],uzak:1,uzakD:300,kabuk:'palm_bark',hucre:8,sik:3,carp:.22,kur:kur*.6,yogun:(A,x,z)=>dis(x,z)||!kuruY(A,x,z,.3)||egim(A,x,z)>.6?0:ss(.42,.8,A.w(11,x,z))*(.25+A.w(12,x,z)*.5)*(kume(x,z,.05,5)>.42?1:.12)*nemli});
- ek({ad:'sikas',uret:Y.sikas,n:3,d:[13,58],kabuk:'palm_bark',hucre:8,sik:3,carp:.2,olcek:[.7,1.35],kur,yogun:ot(q=>(q.E*.22+q.O*.10+q.K*.07+q.T*.10)*(kume(q.x,q.z,.06,1)>.5?1:.25)*(g4?.5:1)),ton:[.9,.97,.95]});
+ ek({ad:'sikas',tonK:'#7d6650',uret:Y.sikas,n:3,d:[13,58],kabuk:'palm_bark',hucre:8,sik:3,carp:.2,olcek:[.7,1.35],kur,yogun:ot(q=>(q.E*.22+q.O*.10+q.K*.07+q.T*.10)*(kume(q.x,q.z,.06,1)>.5?1:.25)*(g4?.5:1)),ton:[.9,.97,.95]});
  if(g1)ek({ad:'dicroid',uret:Y.dicroid,n:3,d:[16,60],uzak:1,uzakD:260,kabuk:'knotted_pine_bark',hucre:9,sik:3,carp:.1,yogun:(A,x,z)=>dis(x,z)||!kuruY(A,x,z,.3)||egim(A,x,z)>.6?0:(A.w(13,x,z)*.30+A.w(12,x,z)*.14)*kume(x,z,.045,2)*(1-A.w(14,x,z))});
  ek({ad:'fide',uret:Y.fide,n:2,d:[13,52],kabuk:'japanese_cedar_bark',hucre:9,sik:3,olcek:[.5,1.2],kur:kur*1.2,yogun:ot(q=>(q.O*.30+q.E*.10)*(olu?.35:1))});
  ek({ad:'egrelti',uret:Y.egrelti,n:4,d:[9,g4?40:56],hucre:5,sik:g1?34:g3?26:22,olcek:[.45,1.15],egik:.7,golge:1,kur:kur*.9,cok0:420,cok1:2600,yogun:ot(q=>kis((q.E*1.0+q.O*.62+q.T*.35*q.N)*ss(.10,.55,q.N*.7+kume(q.x,q.z,.085,1)*.5)*(kume(q.x,q.z,.31,4)*.7+.45)*(1-q.cat)*(1-q.kum)*(g4?.55:1)-.06))});
@@ -40,6 +40,6 @@ export function turler(d){const g1=d==='g1',g2=d==='g2',g3=d==='g3',g4=d==='g4',
  ek({ad:'dal',model:DAL,d:[8,40],hucre:6,sik:5,olcek:[.6,1.6],egik:1,gom:.02,yogun:ot(q=>q.O*.45+q.T*.12+q.kum*.10)});
  ek({ad:'kutuk',uret:Y.kutuk,n:3,d:[22,90],kabuk:g1?'bark_brown_02':'pine_bark',yosun:yos*1.2,yanik:olu*.7,hucre:22,sik:2,egik:1,gom:.06,carp:.5,olcek:[.6,1.25],yogun:ot(q=>q.O*.30+q.T*.22+q.kum*.5)});
  ek({ad:'devrik',model:[['dead_tree_trunk_02']],d:[18,80],hucre:26,sik:2,egik:1,gom:.05,carp:.6,yosun:yos*.6,yogun:ot(q=>q.O*.3+q.T*.2+q.kum*.5)});
- ek({ad:'kaya',model:g1?YOSK:KAYA,d:[24,130],hucre:17,sik:3,egik:.5,gom:.22,carp:.9,olcek:[.35,1.25],yosun:g1?.7:0,tonK:g1?'#a8a294':g4?'#8c8580':g2?'#d8b8a2':'#c69c8c',yogun:ot(q=>q.K*.30+q.V*.75+q.tas*.5+q.O*.06+q.cak*.3+q.e*.10)});
+ ek({ad:'kaya',model:g1?YOSK:KAYA,d:[24,130],hucre:17,sik:3,egik:.5,gom:.22,carp:.9,olcek:[.35,1.25],yosun:g1?.34:0,tonK:g1?'#a8a294':g4?'#8c8580':g2?'#d8b8a2':'#c69c8c',yogun:ot(q=>q.K*.30+q.V*.75+q.tas*.5+q.O*.06+q.cak*.3+q.e*.10)});
  ek({ad:'ufak',model:UFAK,d:[9,46],hucre:5,sik:12,egik:.8,gom:.035,olcek:[.35,1.5],golge:1,tonK:g1?'#b0a898':g4?'#827c78':g2?'#dcbba6':'#bf9484',yogun:ot(q=>q.K*.45+q.cak*.9+q.V*.5+q.T*.05+q.tas*.5)});
  return T}

@@ -14,7 +14,12 @@ C.lights_fragment_begin=C.lights_fragment_begin.replace(/\t?#if \( NUM_DIR_LIGHT
 #endif`);
 C.shadowmap_pars_fragment+=`
 #if defined(USE_SHADOWMAP)&&NUM_DIR_LIGHT_SHADOWS>2
-uniform float kare;uniform vec4 golN;
+
+#ifndef KARE_VAR
+#define KARE_VAR
+uniform float kare;
+#endif
+uniform vec4 golN;
 float ign(vec2 p){return fract(52.9829189*fract(dot(p+5.588238*mod(kare,64.),vec2(.06711056,.00583715))));}
 float gl1(sampler2DShadow t,vec3 c,float r,float fi,int n){float s=0.;for(int i=0;i<n;i++){float q=sqrt((float(i)+.5)/float(n)),a=float(i)*2.39996+fi;s+=texture(t,vec3(c.xy+vec2(cos(a),sin(a))*q*r,c.z));}return s/float(n);}
 float basamak(){float z=-(-vViewPosition.z);z=abs(vViewPosition.z);float g=ign(gl_FragCoord.xy),fi=g*6.28318;float d=ign(gl_FragCoord.yx+37.);
@@ -62,7 +67,7 @@ export const GLN=`
 float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 vec2 h2(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
 float gn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
-float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*gn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.1;a*=.5;}return s;}
+float fb(vec2 p){float s=0.,a=.5;p=mat2(.819,.574,-.574,.819)*p;p+=.42*sin(p.yx*1.31+vec2(.7,2.1))+.21*sin(p.yx*2.9+vec2(4.,1.3));for(int i=0;i<4;i++){s+=a*gn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.1;a*=.5;}return s;}
 `;
 // gökyüzü ve sis: birleştirme ve su ortak kullanır
 export const GOKGL=`vec3 coz(vec3 c){c=pow(c,vec3(2.2));return c/max(1.-c,vec3(.012));}
@@ -143,7 +148,7 @@ void main(){float E=texture2D(eT,vec2(.5)).r;vec3 c=cev(al(U)*E),n=cev(al(U+vec2
 const halton=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
 export class Hatt{
  constructor(R,S,cam,gunes){Object.assign(this,{R,S,cam,gunes,kare:0,ilk:1,olcek:1,once:[],sonra:[]});this.ikinci=new THREE.Scene();
-  this.ayar={ao:.95,ssr:1,mb:.9,taa:1,hac:1,net:0,odak:6,acik:.9,bloom:.05,poz:1,hed:.25,hiz:.05,altP:.2,ustP:6,sis:.004,ykS:38,taban:0,sisM:1,uzS:12,doy:1.1,kon:1.38,kes:.16,yr:.9,sol:0,vin:.42,teh:new THREE.Vector4(),den:new V3(1,1,1),gol_:new V3(0,.002,.006),isk:new V3(.006,.002,-.006),tonG:new V3(1,1,1),sisR:new V3(1,1,1),puy:new V3(),gd:1,k0:null,k1:null,o0:1,o1:1,kar:0,don:0,gT:null};
+  this.ayar={ao:.95,ssr:1,mb:.9,taa:1,hac:1,net:0,odak:6,acik:.9,bloom:.05,poz:1,hed:.25,hiz:.05,altP:.2,ustP:6,sis:.004,ykS:38,taban:0,sisM:1,uzS:12,doy:1.1,kon:1.38,kes:.16,yr:.9,sol:0,vin:.26,teh:new THREE.Vector4(),den:new V3(1,1,1),gol_:new V3(0,.002,.006),isk:new V3(.006,.002,-.006),tonG:new V3(1,1,1),sisR:new V3(1,1,1),puy:new V3(),gd:1,k0:null,k1:null,o0:1,o1:1,kar:0,don:0,gT:null};
   this.q=new THREE.Mesh(new THREE.PlaneGeometry(2,2));this.q.frustumCulled=false;this.sc=new THREE.Scene();this.sc.add(this.q);this.sc.matrixAutoUpdate=false;this.oc=new THREE.Camera();
   this.U={Pi:{value:new M4()},P:{value:new M4()},yk:{value:.1},uz:{value:1000},Vi:{value:new M4()},vpO:{value:new M4()},tit:{value:new V2()}};this.M={};
   for(const k in F){const u={px:{value:new V2()}};for(const e of(ORT+F[k]).matchAll(/uniform (?:highp )?(\w+) ([^;]+);/g))for(const n0 of e[2].split(',')){const n=n0.trim();if(this.U[n])u[n]=this.U[n];else u[n]??={value:e[1]==='float'?0:null}}this.M[k]=new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:ORT+F[k],uniforms:u,depthTest:false,depthWrite:false,blending:THREE.NoBlending,toneMapped:false})}}

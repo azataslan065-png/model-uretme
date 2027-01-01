@@ -10,14 +10,18 @@ C=dict(
  pas=((.125,.070,.046),(.205,.135,.090),(.40,.33,.24),(.055,.034,.026),(.30,.17,.09)),
  yesil=((.060,.074,.044),(.135,.140,.080),(.40,.38,.26),(.026,.034,.022),(.34,.30,.12)))
 r_=lambda a,d,kb=1.:(*C[a],d,kb)
-HER=dict(kf='her',boy=.36,ba=(25,58,52,22),bk=1.12,el='her',kk=1.02,kr=1.05,kuy=.95,egk=8,penc=1.15)
-ERK=dict(kf='erk',boy=.44,bk=.90,kk=.86,kr=.84,bac=.83,by=.89,uy=.615,to=.285,tb=.82,gk=.82,kuy=1.06,kuyk=.90,pul=.013,egk=10)
-COE=dict(kf='coe',boy=.62,ba=(24,62,64,34),bk=.80,bku=.95,kk=.84,kr=.80,bac=.78,by=.86,uy=.61,to=.295,tb=.74,gk=.73,kuy=1.08,kuyk=.82,pul=.010,egk=12)
-SAU=dict(kf='sau',boy=.50,ba=(24,58,60,34),bk=.90,el='sau',ay='sau',kk=.88,kr=.98,bac=.96,by=1.02,to=.235,tb=1.0,gk=.95,kuy=1.02,par=.19,pul=.014,egk=14,dik=0)
-PLA=dict(kf='pla',boy=.84,ba=(22,46,50,26),bk=1.12,bkb=1.18,bku=.76,el='sau',ay='sau',kk=.96,kr=1.55,bac=1.30,by=1.50,uy=.585,to=.190,tb=1.22,gk=1.34,gv=1.12,kuy=1.00,kuyk=1.15,par=.185,penc=1.05,pul=.0068,eg=.05,egk=9,dik=0,kabur=.45)
-DRT=dict(kf='pla',boy=.92,ba=(18,38,42,22),bk=1.22,bkb=1.30,bku=.78,el='sau',ay='dort',dort=1,kk=1,kr=2.05,bac=1.50,by=2.05,uy=.555,to=.150,tb=1.30,gk=1.58,gv=1.22,kuy=1.0,kuyk=1.35,par=.150,penc=.95,pul=.0058,eg=-.03,egk=9,dik=0,kabur=.3,omz=1.15)
+HER=dict(kf='her',boy=.36,ba=(25,58,52,22),bk=1.12,el='her',kk=1.02,kr=1.05,kuy=.95,egk=8,penc=1.15,gog=1.24,kar=.82,kav=0.,kkas=1.08,bkas=1.15)
+ERK=dict(kf='erk',boy=.44,bk=.90,kk=.86,kr=.84,bac=.83,by=.89,uy=.615,to=.285,tb=.82,gk=.82,kuy=1.06,kuyk=.90,pul=.013,egk=10,gog=1.0,kar=.88,kav=.018,kkas=1.,bkas=.95)
+COE=dict(kf='coe',boy=.62,ba=(24,62,64,34),bk=.80,bku=.95,kk=.84,kr=.80,bac=.78,by=.86,uy=.61,to=.295,tb=.74,gk=.73,kuy=1.08,kuyk=.82,pul=.010,egk=12,gog=.92,kar=.78,kav=.030,kkas=.92,bkas=.85)
+SAU=dict(kf='sau',boy=.50,ba=(24,58,60,34),bk=.90,el='sau',ay='sau',kk=.88,kr=.98,bac=.96,by=1.02,to=.235,tb=1.0,gk=.95,kuy=1.02,par=.19,pul=.014,egk=14,dik=0,gog=.94,kar=1.12,kav=.020,kkas=1.02,bkas=.95)
+PLA=dict(kf='pla',boy=.84,ba=(22,46,50,26),bk=1.12,bkb=1.18,bku=.76,el='sau',ay='sau',kk=.96,kr=1.55,bac=1.30,by=1.50,uy=.585,to=.190,tb=1.22,gk=1.34,gv=1.12,kuy=1.00,kuyk=1.15,par=.185,penc=1.05,pul=.0068,eg=.05,egk=9,dik=0,kabur=.45,gog=.95,kar=1.26,kav=.062,kkas=1.26,bkas=1.15)
+DRT=dict(kf='pla',boy=.92,ba=(18,38,42,22),bk=1.22,bkb=1.30,bku=.78,el='sau',ay='dort',dort=1,kk=1,kr=2.05,bac=1.50,by=2.05,uy=.555,to=.150,tb=1.30,gk=1.58,gv=1.22,kuy=1.0,kuyk=1.35,par=.150,penc=.95,pul=.0058,eg=-.03,egk=9,dik=0,kabur=.3,omz=1.15,gog=1.06,kar=1.30,kav=.078,kkas=1.36,bkas=1.35)
 D={}
-def s(ad,B,L,kafa,renk,**o): D[ad]=(dino({**B,'L':L,'kafa':kafa,'renk':renk,**o}),)
+def s(ad,B,L,kafa,renk,**o):
+    # türler arası küçük yapı farkı (tasarım yorumu): boy ve kütle listedeki değere ayrıca ölçeklenir
+    import zlib;h=zlib.crc32(ad.encode());u=lambda i:((h>>(i*6))&63)/31.5-1;v={**B,**o}
+    f=dict(gog=v.get('gog',1)*(1+.07*u(0)),kar=v.get('kar',1)*(1+.08*u(1)),kav=max(0,v.get('kav',0)+.014*u(2)),bkas=v.get('bkas',1)*(1+.12*u(3)),ba=tuple(a*(1+.10*u(4)*(1 if i<2 else -1)) for i,a in enumerate(v.get('ba',(28,60,58,30)))))
+    D[ad]=(dino({**v,**f,'L':L,'kafa':kafa,'renk':renk}),)
 # --- erken etçiller
 s('herrerasaurus',HER,4.5,.50,r_('kahve','serit',1.1),iris=(.55,.20,.02))
 s('staurikosaurus',HER,2.25,.225,r_('pas','benek'),kfo=dict(hO=.34,hS=.24,gr=.056),boy=.42,bac=.90,by=.90,bk=1.0,kk=.90,kr=.90,uy=.615,to=.285,pul=.012,iris=(.50,.34,.05))

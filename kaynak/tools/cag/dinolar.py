@@ -67,8 +67,8 @@ s('riojasaurus',DRT,7.0,.28,r_('kahve','dal'),kfo=dict(hO=.38,hS=.26),boy=.98,ba
 s('mussaurus',PLA,6.5,.34,r_('koyu','benek'),kfo=dict(hO=.39,hS=.29),boy=.80,bac=1.34,by=1.60,to=.180,tb=1.24,kr=1.60,pul=.0064,iris=(.34,.20,.05))
 s('eucnemesaurus',PLA,6.0,.30,r_('zeytin','halka'),boy=.82,bac=1.42,by=1.68,tb=1.24,kr=1.62,pul=.0066,iris=(.32,.19,.05))
 s('melanorosaurus',DRT,8.0,.30,r_('koyu','bulut'),boy=.94,gk=1.56,iris=(.28,.16,.05))
-s('lessemsaurus',DRT,10.0,.46,r_('pas','bulut'),kf='les',boy=.78,ba=(20,40,38,18),bk=1.42,bkb=1.36,bac=1.60,by=2.25,kr=2.30,tb=1.52,gk=1.84,sirtk=.10,ust=.06,pul=.0050,iris=(.28,.16,.05))
-s('ingentia',DRT,9.0,.43,r_('gri','bulut'),kf='les',boy=.74,ba=(20,42,38,16),bk=1.46,bkb=1.36,bac=1.58,by=2.25,kr=2.30,tb=1.50,gk=1.80,sirtk=.05,pul=.0052,iris=(.30,.18,.05))
+s('lessemsaurus',DRT,10.0,.46,r_('pas','bulut'),kf='les',boy=.78,ba=(20,40,38,18),bk=1.42,bkb=1.36,bac=1.60,by=2.25,kr=2.30,tb=1.52,gk=1.84,sirtk=.075,ust=.06,pul=.0050,iris=(.28,.16,.05))
+s('ingentia',DRT,9.0,.43,r_('gri','bulut'),kf='les',boy=.74,ba=(20,42,38,16),bk=1.46,bkb=1.36,bac=1.58,by=2.25,kr=2.30,tb=1.50,gk=1.80,sirtk=.04,pul=.0052,iris=(.30,.18,.05))
 s('blikanasaurus',DRT,4.5,.24,r_('kum','bulut'),boy=.78,bac=1.56,by=2.30,to=.135,kr=2.10,gk=1.55,tb=1.30,pul=.0085,iris=(.34,.20,.05))
 s('camelotia',DRT,9.5,.38,r_('yesil','bulut'),boy=.96,bac=1.48,by=2.0,pul=.0052,iris=(.30,.18,.05))
 # --- tartışmalı

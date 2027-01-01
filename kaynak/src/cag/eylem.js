@@ -11,17 +11,17 @@ export const EYLEM={
  // su içme: burnu suya, sonra başını kaldırıp suyu boğazına akıtır
  ic:{dongu:5.6,f(t){const p=t%5.6/5.6,ic=T(.16,.20,.44,.48,p),yu=T(.54,.66,.90,1,p);return{yere:1-S(.48,.62,p)*(1-S(.93,1,p)),yereB:.62,ic:1,cene:ic*(.10+.09*sin(t*12))+yu*.10*max(0,sin(t*11)),bp:-yu*.62,boyn:-yu*.30}}},
  // atılıp ısırma: boynu S çeker, öne atılır, çeneyi kapatır, sarsar
- saldir:{sur:1.55,f(t,o){const k=T(.0,.24,.28,.36,t),a=T(.27,.38,.62,1.1,t),s=T(.44,.50,.90,1.1,t);return{cok:k*.10+a*.03,ilr:-k*.07+a*.34,pit:-k*.10+a*.24,boyg:-k*.55+a*.75,boyn:a*.06,bp:k*.22-a*.10,cene:(.25*k+1.05*T(.20,.33,.40,.455,t)),by:s*.46*sin((t-.45)*23),br:s*.30*sin((t-.45)*23+.8),kol:-a*(o.her?1.15:.75)+k*.25,kolF:-a*.35,ky:s*.22*sin((t-.45)*23+2.5),kp:a*.10}}},
+ saldir:{sur:1.55,f(t,o){const k=T(.0,.24,.28,.36,t),a=T(.27,.38,.62,1.1,t),s=T(.44,.50,.90,1.1,t);return{cok:k*.10+a*.03,ilr:-k*.07+a*.34,pit:-k*.10+a*.24,boyg:-k*.55+a*.75,boyn:a*.06,bp:k*.22-a*.10,cene:(.25*k+1.05*T(.20,.33,.40,.455,t)),by:s*.46*sin((t-.45)*23),br:s*.30*sin((t-.45)*23+.8),kol:-a*(o.her?1.15:.75)+k*.25,kolF:-a*.35,ky:s*.11*sin((t-.45)*23+2.5),kp:-a*.02}}},
  // gözdağı: başını alçaltıp ağzını açar, kuyruğunu savurur
  tehdit:{sur:2.8,f(t){const a=T(0,.35,2.2,2.8,t),b=T(.35,.6,1.9,2.3,t);return{pit:-a*.06,cok:a*.06,boyg:a*.15,boyn:a*.12,bp:-a*.14+b*.02*sin(t*40),cene:b*(.95+.05*sin(t*43)),by:b*.10*sin(t*5),kol:-a*.35,kolF:-a*.2,ky:a*.42*sin(t*4.6),kp:-a*.06}}},
  // kuyruk savurma: gövde döner, kuyruk gecikmeyle çarpar
- kuyruk:{sur:1.5,f(t){const k=T(0,.38,.42,.55,t),v=T(.42,.62,.80,1.45,t);return{don:-k*.30+v*.34,ky:k*.42-v*.62,kp:.04*v,cok:.05*(k+v),by:k*.5-v*.1,pit:.04*v,yat:k*.05-v*.07}}},
+ kuyruk:{sur:1.5,f(t){const k=T(0,.38,.42,.55,t),v=T(.42,.62,.80,1.45,t);return{don:-k*.30+v*.34,ky:k*.34-v*.52,kp:.04*v,cok:.05*(k+v),by:k*.5-v*.1,pit:.04*v,yat:k*.05-v*.07}}},
  // başparmak tırnağı: doğrulup kolunu indirir
  pence:{sur:1.3,f(t,o){const k=T(0,.30,.36,.46,t),v=T(.36,.48,.62,1.2,t);return{pit:o.iki?-.36*T(0,.3,.7,1.25,t):-.06*k,boyn:-.15*T(0,.3,.7,1.25,t),boyg:-.3*k,cene:.5*T(.1,.3,.7,1.,t),kol:-k*1.5-v*.55,kolF:-k*.5+v*.35,ilr:v*.10,by:.15*v}}},
  yara:{sur:.8,f(t){const a=exp(-t*5)*S(0,.05,t);return{pit:a*.14,yat:a*.16,by:a*.6*cos(t*14),bp:-a*.35,cene:a*.9,cok:a*.12,ky:-a*.5*cos(t*12)}}},
  ol:{kal:1,sur:2.4,f(t){const a=S(.0,.9,t),d=S(.55,1.45,t),y=S(1.35,2.2,t),z=max(0,t-1.45);return{ol:d,cok:a*.28,yat:d*1.50+.05*exp(-z*6)*sin(z*18)*(z>0),pit:a*.10*(1-d),boyn:a*.20-y*.10,bp:a*.25-y*.15,by:y*.18,cene:.45*T(0,.3,1.,1.8,t)+y*.16,ky:y*.16,kp:-a*.05}}},
  // çömelip dinlenme
- din:{dongu:6,f(t,o){const n=sin(t*1.05);return{cok:(o.iki?.60:.50),boyn:.02+n*.01,boyg:-.35,bp:.05,ky:.10,pit:n*.006}}}
+ din:{dongu:6,f(t,o){const n=sin(t*1.05);return{cok:(o.iki?.60:.50),boyn:.02+n*.01,boyg:-.35,bp:.05,ky:.07,pit:n*.006,kol:-.55,kolF:-.75}}}
 };
 // türün beslenmesine göre hareket adları
 export const ayarla=(o)=>o.bes==='et'?{ye:'ye',vur:'saldir',sav:'tehdit'}:{ye:'otla',vur:o.iki?'pence':'kuyruk',sav:'kuyruk'};

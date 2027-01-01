@@ -62,7 +62,7 @@ export const GLN=`
 float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 vec2 h2(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
 float gn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
-float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*gn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.1;a*=.5;}return s;}
+float fb(vec2 p){float s=0.,a=.5;p=mat2(.819,.574,-.574,.819)*p;p+=.42*sin(p.yx*1.31+vec2(.7,2.1))+.21*sin(p.yx*2.9+vec2(4.,1.3));for(int i=0;i<4;i++){s+=a*gn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.1;a*=.5;}return s;}
 `;
 // gökyüzü ve sis: birleştirme ve su ortak kullanır
 export const GOKGL=`vec3 coz(vec3 c){c=pow(c,vec3(2.2));return c/max(1.-c,vec3(.012));}

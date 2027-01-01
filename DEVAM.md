@@ -2,6 +2,13 @@ SIRA: Toprak (Claude) 01.01.2027 18:20
 
 # Görev: Çağ Paketi 1, Geç Triyas (dal: wip/gec-triyas, yalnız TEST)
 İstek: AZAT, 01.01.2027 17:17. Model Üretme içinde oynanabilir çağ çevresi: 3 bölüm, 7 bölge, canlılar kendi yerinde ve zamanında, AAA görüntü hattı, fosil kanıtı ile yorum ayrı.
+## Geç Triyas çağ paketi (Toprak, 2 Ocak 2027 01:10)
+- Dal: `wip/gec-triyas` · Test: `test/cag/` (main) · Hareketli GLB: `dinozor-modelleri` dalı, `dinozor/<ad>.glb`
+- Biten: 48 dinozor (doku, el, kuyruk ağı onarıldı), salon, dört bölüm, uygulama içi GLB indirme, teste iki yükleme. Kök dokunulmadı.
+- Araçlar: `kaynak/tools/cag/` · `topla.sh` paketle · `toplu.mjs` her tür × her hareket denetimi · `su.mjs` su içme · `gait.mjs` ayak kayması · `cekim.sh`, `gen.sh` bölüm çekimleri · `yukle_test.sh "mesaj"` teste yükle (kök değişirse durur). Çalışma alanı /root/tri idi (kalıcı değil).
+- Süren: eleştirmen bulguları, ikinci tam tur, son sürümü teste yükleme.
+- Bilinen: ölürken bacak hızlı savruluyor; gerçek telefonda hız ölçülmedi; 142 model (SAHA ve Yalıkent) Hazır listesinde yok; bu oturumda GitHub release açılamıyor.
+
 ## Adımlar
 - [x] 1. Kaynak inceleme, tasarım (bölüm = gerçek fosil birimi: Santa Maria/Ischigualasto, Chinle, Trossingen, Newark-Hartford yarığı)
 - [x] 2. CC0 malzemeler (kaynak/tools/varlik/triyas.py, dal veri-varlik), arazi (tools/cag/dunya.py), yaprak atlası (yaprak.py)

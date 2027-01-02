@@ -102,7 +102,7 @@ def boya(d):
     """d: sirt, yan, karin, desen(P)->(maske,renk), pul boyu, z alt/üst, tırnak listesi, ek(P,N,c,q)"""
     def f(P,N,q):
         x,y,z=P.T;ax=np.abs(x);l=gur(P,d.get('lf',5.)/d['S'],4,5);l2=gur(P,d.get('lf',5.)*4/d['S'],4,6);zo=d['zo'](y) if callable(d.get('zo')) else d['zo'];u0=np.clip((z-zo[0])/(zo[1]-zo[0]),0,1);u=(d['ufn'](P,u0) if d.get('ufn') else u0)+(l-.5)*.35+N[:,2]*.12;c=kar(A(*d['karin'])*np.ones((len(x),1)),A(*d['yan']),yum(.12,.42,u));c=kar(c,A(*d['sirt']),yum(.50,.88,u))
-        bu=yum(-.02,-.22,(z-zo[0])/(zo[1]-zo[0]))*yum(.035*d['S'],.065*d['S'],ax)*(1-d['boyun'](y,z,ax) if 'boyun' in d else 1);ic=np.clip(-N[:,0]*np.sign(x)*.6+.25+(l-.5)*.5,0,1);bc=kar(A(*d['yan'])*.86*np.ones((len(x),1)),A(*d['karin'])*.80,ic*.75);bc=kar(bc,A(*d['sirt']),yum(.22,.03,z/d['S'])*.55+yum(.45,.7,l)*.35);c=kar(c,bc,bu)
+        bu=yum(-.02,-.22,(z-zo[0])/(zo[1]-zo[0]))*yum(.035*d['S'],.065*d['S'],ax)*(1-d['boyun'](y,z,ax) if 'boyun' in d else 1);ic=np.clip(-N[:,0]*np.sign(x)*.6+.25+(l-.5)*.5,0,1);bc=kar(A(*d['yan'])*.86*np.ones((len(x),1)),A(*d['karin'])*.80,ic*.75*d.get('bck',1.));bc=kar(bc,A(*d['sirt']),yum(.22,.03,z/d['S'])*.55+yum(.45,.7,l)*.35);c=kar(c,bc,bu)
         for g in d.get('desen',[]): m,cc=g(P,N,l,l2,u);c=kar(c,A(*cc),np.clip(m,0,1))
         s=d['pul'];w=worley(P,np.array([s,s*1.15,s]),7);sc=np.clip((w[:,1]-w[:,0])*2.4,0,1);w2=worley(P,np.array([s*.42]*3),9);s2=np.clip((w2[:,1]-w2[:,0])*2.2,0,1);kb=d.get('kb',1.);ince=np.clip(d.get('ince',lambda P:0*x)(P),0,1);hh=(sc*.75*(1-ince)+s2*.35)*s*d.get('pk',.16)*kb
         kiv=gur(P,(9/d['S'],30/d['S'],30/d['S']),3,8);hh+=(kiv-.5)*d['S']*.006*d.get('kiv',1.)

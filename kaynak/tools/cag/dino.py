@@ -50,22 +50,22 @@ def el_par(Y,tr,p0,d,L,r,pn,ic,k):
 KAFA=dict(
  her=dict(hO=.37,hS=.27,wO=.155,wS=.085,cd=.125,ut=.62,te=.33,gr=.046,kas=1.,kan=0,dis=.085,nd=15),
  erk=dict(hO=.34,hS=.21,wO=.150,wS=.070,cd=.095,ut=.52,te=.36,gr=.070,kas=.6,kan=.4,dis=.055,nd=18),
- coe=dict(hO=.29,hS=.175,wO=.125,wS=.055,cd=.085,ut=.50,te=.33,gr=.058,kas=.7,kan=1.,dis=.050,nd=24),
+ coe=dict(mb=.30,hO=.29,hS=.175,wO=.125,wS=.055,cd=.085,ut=.50,te=.33,gr=.058,kas=.7,kan=1.,dis=.050,nd=24),
  dae=dict(hO=.50,hS=.37,wO=.200,wS=.110,cd=.130,ut=.70,te=.40,gr=.095,kas=.8,kan=.7,dis=.110,nd=10),
  sau=dict(hO=.36,hS=.22,wO=.165,wS=.080,cd=.100,ut=.58,te=.36,gr=.078,kas=.4,kan=.3,dis=.034,nd=22),
  pla=dict(hO=.37,hS=.285,wO=.160,wS=.100,cd=.115,ut=.84,te=.33,gr=.056,kas=.5,kan=0,dis=.032,nd=26),
  les=dict(hO=.43,hS=.35,wO=.195,wS=.135,cd=.130,ut=.92,te=.32,gr=.050,kas=.4,kan=0,dis=.036,nd=22),
- dip=dict(hO=.31,hS=.165,wO=.150,wS=.112,cd=.090,ut=.96,te=.30,gr=.044,kas=.3,kan=0,dis=.050,nd=9,dt=.74),
- kam=dict(hO=.53,hS=.43,wO=.225,wS=.170,cd=.165,ut=1.0,te=.33,gr=.058,kas=.5,kan=0,dis=.080,nd=10,dt=.46),
- bra=dict(hO=.46,hS=.27,wO=.200,wS=.155,cd=.140,ut=.96,te=.31,gr=.050,kas=.4,kan=0,dis=.062,nd=11,dt=.50),
- mam=dict(hO=.43,hS=.31,wO=.185,wS=.125,cd=.130,ut=.92,te=.32,gr=.054,kas=.4,kan=0,dis=.052,nd=14,dt=.46),
- all=dict(hO=.400,hS=.295,wO=.150,wS=.088,cd=.135,ut=.72,te=.33,gr=.040,kas=1.3,kan=0,dis=.078,nd=16),
- orn=dict(gaga=1,du=.80,hO=.43,hS=.23,wO=.185,wS=.075,cd=.110,ut=.50,te=.40,gr=.092,kas=.4,kan=0,dis=.028,nd=15),
- kmp=dict(gaga=1,du=.80,hO=.37,hS=.235,wO=.150,wS=.085,cd=.120,ut=.60,te=.34,gr=.052,kas=.3,kan=0,dis=.024,nd=18),
- ste=dict(gaga=1,du=.80,hO=.33,hS=.20,wO=.155,wS=.078,cd=.110,ut=.62,te=.38,gr=.048,kas=.4,kan=0,dis=.020,nd=18),
- zir=dict(gaga=1,du=.80,hO=.43,hS=.30,wO=.245,wS=.145,cd=.130,ut=.74,te=.38,gr=.054,kas=.9,kan=0,dis=.022,nd=16),
- kus=dict(hO=.42,hS=.175,wO=.170,wS=.055,cd=.080,ut=.42,te=.37,gr=.105,kas=.2,kan=0,dis=.026,nd=10),
- yi=dict(hO=.66,hS=.43,wO=.290,wS=.150,cd=.140,ut=.66,te=.42,gr=.150,kas=.2,kan=0,dis=.050,nd=5),
+ dip=dict(mb=.42,kare=.9,agk=.006,io=.95,hO=.31,hS=.165,wO=.150,wS=.112,cd=.090,ut=.96,te=.30,gr=.044,kas=.3,kan=0,dis=.050,nd=9,dt=.74),
+ kam=dict(mb=.42,kare=.55,agk=.008,io=.92,hO=.53,hS=.43,wO=.225,wS=.170,cd=.165,ut=1.0,te=.33,gr=.058,kas=.5,kan=0,dis=.080,nd=10,dt=.46),
+ bra=dict(mb=.40,kare=.45,agk=.008,io=.92,hO=.46,hS=.27,wO=.200,wS=.155,cd=.140,ut=.96,te=.31,gr=.050,kas=.4,kan=0,dis=.062,nd=11,dt=.50),
+ mam=dict(mb=.40,kare=.35,agk=.008,io=.90,hO=.43,hS=.31,wO=.185,wS=.125,cd=.130,ut=.92,te=.32,gr=.054,kas=.4,kan=0,dis=.052,nd=14,dt=.46),
+ all=dict(mb=.31,hO=.400,hS=.295,wO=.150,wS=.088,cd=.135,ut=.72,te=.33,gr=.040,kas=1.3,kan=0,dis=.054,nd=18),
+ orn=dict(mb=.50,agk=.004,io=.62,gaga=1,du=.80,hO=.43,hS=.23,wO=.185,wS=.075,cd=.110,ut=.50,te=.40,gr=.092,kas=.4,kan=0,dis=.028,nd=15),
+ kmp=dict(mb=.46,agk=.004,io=.60,gaga=1,du=.80,hO=.37,hS=.235,wO=.150,wS=.085,cd=.120,ut=.60,te=.34,gr=.052,kas=.3,kan=0,dis=.024,nd=18),
+ ste=dict(mb=.50,agk=.003,io=.58,gaga=1,du=.80,hO=.33,hS=.20,wO=.155,wS=.078,cd=.110,ut=.62,te=.38,gr=.048,kas=.4,kan=0,dis=.020,nd=18),
+ zir=dict(mb=.50,agk=.004,io=.60,gaga=1,du=.80,hO=.43,hS=.30,wO=.245,wS=.145,cd=.130,ut=.74,te=.38,gr=.054,kas=.9,kan=0,dis=.022,nd=16),
+ kus=dict(mb=.34,agk=.008,hO=.42,hS=.175,wO=.170,wS=.055,cd=.080,ut=.42,te=.37,gr=.105,kas=.2,kan=0,dis=.026,nd=10),
+ yi=dict(mb=.40,hO=.66,hS=.43,wO=.290,wS=.150,cd=.140,ut=.66,te=.42,gr=.150,kas=.2,kan=0,dis=.050,nd=5),
  pis=dict(hO=.40,hS=.24,wO=.180,wS=.075,cd=.110,ut=.45,te=.40,gr=.088,kas=.3,kan=0,dis=.030,nd=14))
 VAR=dict(tb=1,gk=1,gv=1,kuy=1,kuyk=1,boy=.45,ba=(28,60,58,30),bk=1,bkb=1,bku=1,bac=1,by=1,uy=.60,to=.265,kk=1,kr=1,el='ter',ay='ter',par=.21,egk=12,eg=0.,pul=.010,dort=0,kirik=1.,penc=1.,sb=0.,omz=1.,sirtk=0.,duz=0.,sut=0,yol=0,tuy=0,gog=1.,kar=1.,kav=0.,kkas=1.,bkas=1.)
 def dino(p_):
@@ -86,7 +86,8 @@ def dino(p_):
         O=A(0,N_[-1][0],N_[-1][1]);f=A(0,-math.cos(th),-math.sin(th));u=A(0,-math.sin(th),math.cos(th));hO,hS,wO,wS,cd,ut,te=[Kf[k] for k in('hO','hS','wO','wS','cd','ut','te')]
         O=O-u*hO*.45*Ls-f*.05*Ls
         lp=lambda t,x,z:O+f*t*Ls+u*z*Ls+A(x*Ls,0,0)
-        top=R3((-.05,hO*.74),(.08,hO*.90),(te-.08,hO*1.0),(te+.06,hO*.985),(.56,hO*.42+hS*.58),(.74,hS*.92),(.88,hS*(.52+.34*ut)),(.965,hS*ut*.66),(1.0,hS*ut*.34));gen=R3((-.05,wO*.70),(.08,wO*.93),(te-.05,wO),(te+.10,wO*.80),(.60,wO*.35+wS*.65),(.78,wS*.93),(.92,wS*.78),(.98,wS*.52),(1.0,wS*.26))
+        kare=Kf.get('kare',0.);mb=Kf.get('mb',.20)
+        top=R3((-.05,hO*.74),(.08,hO*.90),(te-.08,hO*1.0),(te+.06,hO*.985),(.56,hO*.42+hS*.58),(.74,hS*.92),(.88,hS*(.52+.34*ut)),(.965,hS*ut*.66),(1.0,hS*ut*.34));gen=R3((-.05,wO*.70),(.08,wO*.93),(te-.05,wO),(te+.10,wO*.80),(.60,wO*.35+wS*.65),(.78,wS*.93),(.92,wS*(.78+.20*kare)),(.98,wS*(.52+.36*kare)),(1.0,wS*(.26+.40*kare)))
         kv=Kf.get('agk',.018);ag=lambda t:kv*np.sin(np.clip((np.asarray(t,float)-.15)/.85,0,1)*6.28)-.012*np.clip((.3-np.asarray(t,float))/.2,0,1);k=.45
         def ist(t,a,b,w,kes=.42): c=b+(a-b)*kes;q=lp(t,0,c);return (q[1],q[2],w*Ls,(a-c)*Ls,(c-b)*Ls)
         Tb=[-.05,.08,te-.06,te+.08,.60,.76,.90,.97,1.0];Bs=[ist(t,float(top(t)),float(ag(t))+.001-(.045 if t<.2 else 0),float(gen(t))) for t in Tb]
@@ -115,10 +116,13 @@ def dino(p_):
             for i in range(5): k(P_[i],P_[i+1],rk*r_,rk*r_,'Bas',.10*r_,True)
         ks=Kf['kas'];k(q(te+.13,gx+gr*.22,gz+gr*.90),q(te-.02,gx+gr*.38,gz+gr*1.26),.024*LH*(.6+ks*.6),.030*LH*(.6+ks*.6),'Bas',.024*LH,True);k(q(te-.02,gx+gr*.38,gz+gr*1.26),q(te-.17,gx+gr*.1,gz+gr*.95),.030*LH*(.6+ks*.6),.018*LH,'Bas',.03*LH,True)
         e(q(.055,float(gen(.055))*.99,hO*.38),A(.022,.021,.030)*LH,'Bas',.016*LH,ayna=True,op='-')
-        # ağız yarığı
-        pass
+        # yanak: ağız köşesinin arkası çeneyle birlikte hareket eden etle kapalıdır (ağız göze dek yırtık durmasın)
+        if mb>.21:
+            za_=lambda t:float(ag(t))
+            k(q(.15,float(gen(.15))*.74,za_(.15)-.030),q(mb-.015,float(gen(mb))*.80,za_(mb)-.016),.058*LH*(hO/.38)**.5,.046*LH*(hO/.38)**.5,'Cene',.018*LH,True)
+            k(q(mb-.015,float(gen(mb))*.80,za_(mb)-.016),q(mb+.05,float(gen(mb+.05))*.80,za_(mb+.05)-.030),.046*LH*(hO/.38)**.5,.022*LH,'Cene',.014*LH,True)
         # ağız içi: damak kubbesi ve çene oluğu (ağız açılınca görünür)
-        for t in np.linspace(.27,.90,12): e(q(t,0,float(ag(t))+.004),A(float(gen(t))*.56,.050,.021*(1 if t<.8 else .7))*LH,'Bas',.006*LH,op='-',rot=(td,0,0));e(q(t,0,float(ag(t))-.012),A(float(gen(t))*.54,.050,.019*(1 if t<.8 else .6))*LH,'Cene',.006*LH,op='-',rot=(td,0,0))
+        for t in np.linspace(mb+.07,.90,12): e(q(t,0,float(ag(t))+.004),A(float(gen(t))*.56,.050,.021*(1 if t<.8 else .7))*LH,'Bas',.006*LH,op='-',rot=(td,0,0));e(q(t,0,float(ag(t))-.012),A(float(gen(t))*.54,.050,.019*(1 if t<.8 else .6))*LH,'Cene',.006*LH,op='-',rot=(td,0,0))
         # kuşak, göğüs, kuyruk kası
         omy=-.83*gv;gz_=eg*.8;e(A(.096*gk*p['omz'],omy+.05,.95+gz_)*H,A(.046,.125,.125)*H*p['omz'],'Gogus',.05*H,ayna=True);k(A(.050*gk,.10,.90)*H,A(.030*gk,.70*kt,.895)*H,.092*gk*H,.040*gk*H,'K1',.05*H,True);e(A(0,yb-.02,.90+eg*.9)*H,A(.070*gk,.08,.10*tb)*H,'Gogus',.05*H);e(A(.072*gk,-.02*gv,1.055)*H,A(.040*gk,.20,.085)*H,'Kalca',.05*H,ayna=True)
         # arka bacak
@@ -140,6 +144,7 @@ def dino(p_):
             bh=bi*H
             if p['sut']: e(bh*A(1,1,0)+A(0,-.004,.056)*H,A(.050,.056,.064)*min(kr,2.3)/2*H*p['sut'],'SolEl',.03*H,ayna=True)
             for a,t,r in(((70,.62,.026),) if p['sut'] else ((6,1.,.026),(30,.95,.029),(-16,.88,.025),(-38,.66,.022),(56,.85,.032))): a=math.radians(a);parmak(Y,tr,bh*A(1,1,0)+A(math.sin(a)*-.010,-.012,.058)*H,A(-math.sin(a),-math.cos(a),0),.125*t*H,r*min(kr,1.5)*.72*H,(.055 if abs(a)>.9 else .030)*H,'SolEl',.012*H)
+            if p['sut']>=1: k(bh*A(1,1,0)+A(-.030,-.026,.060)*H*min(kr,2.3)/2,bh*A(1,1,0)+A(-.058,-.086,.026)*H*min(kr,2.3)/2,.0165*kr*H*.7,.0030*H,'SolEl',.008*H,True);tr.append((bh*A(1,1,0)+A(-.050,-.066,.036)*H*min(kr,2.3)/2,.030*H))
             k(bh,bh*A(1,1,0)+A(0,-.008,.055)*H,.024*kr*H,.030*kr*H,'SolEl',.015*H,True)
         else:
             dd=A(-.04,.22,-.95) if p.get('katla') else A(-.10,-.80,-.60);dd/=np.linalg.norm(dd);sp=A(.05,.97,.22) if p.get('katla') else A(.05,.60,-.80);ic=A(-.25,.90,-.20) if p.get('katla') else A(-.25,.50,-.85);ic/=np.linalg.norm(ic);ep=.075*kk*p.get('els',1.);av=bi+dd*ep*.95;k(bi*H,av*H,.0175*kr*H,.0200*kr*H,'SolEl',.010*H,True);e((bi*.45+av*.55)*H,A(.014,.030,.030)*kr*H,'SolEl',.012*H,ayna=True)
@@ -178,9 +183,9 @@ def dino(p_):
             for a_,b_ in zip(D_[:-1],D_[1:]):
                 a2,b2=A(a_[0],a_[1]),A(b_[0],b_[1]);t_=b2-a2;L_=np.linalg.norm(t_)+1e-9;t_=t_/L_;n_=A(t_[1],-t_[0]);n_=n_*(1 if n_[1]>0 else -1);w_=P[:,1:3]-a2;v_=np.clip(w_@t_/L_,0,1);d_=w_-np.outer(v_*L_,t_);s_=d_@n_;r1=a_[3]+(b_[3]-a_[3])*v_;r2=a_[4]+(b_[4]-a_[4])*v_;dd_=np.linalg.norm(d_,axis=1);j=dd_<bu;bu=np.where(j,dd_,bu);uu=np.where(j,np.where(s_>0,.5+.5*s_/r1,.5+.5*s_/r2),uu)
             m=yum(yb_-.04*H,yb_-.22*H,P[:,1])*yum(S[13][0]-.10*LH,S[13][0]+.10*LH,P[:,1]);return u*(1-m)+np.clip(uu,0,1)*m
-        r=boyama(p['renk'],H);bw_=n1[2]*max(bs_,1)*.95;r.update(boyun=lambda y,z,ax:np.maximum(yum(yb_+.07*H,yb_+.01*H,y)*yum(.60*H,.68*H,z)*yum(bw_+.030*H,bw_+.010*H,ax),yum(yb_-.06*H,yb_-.16*H,y)*yum(.66*H,.74*H,z)),S=H,zo=zu,ufn=ufn if p['boy']>1.0 else None,tir=tr,pul=p['pul']*H,pk=.26,pc=.12);ek0=r.get('ek');y0b=q(.17,0,0)[1]
+        r=boyama(p['renk'],H);r['bck']=p.get('bck',1.);bw_=n1[2]*max(bs_,1)*.95;r.update(boyun=lambda y,z,ax:np.maximum(yum(yb_+.07*H,yb_+.01*H,y)*yum(.60*H,.68*H,z)*yum(bw_+.030*H,bw_+.010*H,ax),yum(yb_-.06*H,yb_-.16*H,y)*yum(.66*H,.74*H,z)),S=H,zo=zu,ufn=ufn if p['boy']>1.0 else None,tir=tr,pul=p['pul']*H,pk=.26,pc=.12);ek0=r.get('ek');y0b=q(.17,0,0)[1]
         def ek(P,N1,c,qq,l,l2):
-            x,yv,z=P.T;ax=np.abs(x);a=(np.abs(z-cz(yv))<.0085*LH)&(yv<y0b)&(ax<wO*1.05*LH)&(np.abs(N1[:,2])>.45);qq['c']=np.where(a[:,None],A(.085,.026,.024),qq['c']);tt=-((P-O*H)@f)*-1/LH;ici=(np.abs(z-cz(yv))<.040*LH)&(ax<np.interp(tt,tg,[float(gen(v)) for v in tg])*.66*LH)&(tt>.20)&(tt<.935);etc=kar(A(.30,.095,.080)*np.ones((len(x),1)),A(.13,.035,.032),yum(.55,.22,tt))*(.75+.5*gur(P,40/LH,3,9))[:,None];qq['c']=np.where(ici[:,None],etc,qq['c']);qq['r']=np.where(ici,.32,qq['r']);qq['h']=np.where(ici,(np.sin(tt*260)*.5)*.0025*LH,qq['h']);d=np.linalg.norm(np.c_[ax,yv,z]-ge,axis=1)/r_;m_=yum(1.50,1.12,d);qq['c']=kar(qq['c'],A(.020,.016,.013),m_*.85)
+            x,yv,z=P.T;ax=np.abs(x);a=(np.abs(z-cz(yv))<.0085*LH)&(yv<y0b)&(-((P-O*H)@f)*-1/LH>mb+.005)&(ax<wO*1.05*LH)&(np.abs(N1[:,2])>.45);qq['c']=np.where(a[:,None],A(.085,.026,.024),qq['c']);tt=-((P-O*H)@f)*-1/LH;ici=(np.abs(z-cz(yv))<.040*LH)&(ax<np.interp(tt,tg,[float(gen(v)) for v in tg])*.66*LH)&(tt>mb)&(tt<.935);etc=kar(A(.30,.095,.080)*np.ones((len(x),1)),A(.13,.035,.032),yum(.55,.22,tt))*(.75+.5*gur(P,40/LH,3,9))[:,None];qq['c']=np.where(ici[:,None],etc,qq['c']);qq['r']=np.where(ici,.32,qq['r']);qq['h']=np.where(ici,(np.sin(tt*260)*.5)*.0025*LH,qq['h']);d=np.linalg.norm(np.c_[ax,yv,z]-ge,axis=1)/r_;m_=yum(1.50,1.12,d);qq['c']=kar(qq['c'],A(.020,.016,.013),m_*.85)
             ba_=yum(q(.12,0,0)[1]+.02*H,q(.30,0,0)[1],yv);qq['h']=qq['h']*(1-.45*ba_)   # başta pullar küçülür
             t_=np.clip((z-.02*H)/(.24*H),0,1);on=np.clip(-N1[:,1]*1.3+.2,0,1)*yum(.055*H,.075*H,ax)*yum(.30*H,.24*H,z)*(yv>-.45*H*gv);bnt=np.abs(np.sin(z/H*190+ax/H*25));qq['h']+=on*(np.clip(bnt*2.2,0,1)-.5)*.0042*H*(1-m_);qq['c']=qq['c']*(1-.16*on*(bnt<.35))[:,None]
             kv_=np.sin(yv/H*95+np.sin(z/H*22)*1.6+gur(P,6/H,2,4)*5)*yum(yb*H+.06*H,yb*H-.05*H,yv)*(1-ba_)*yum(.0,.12*H,np.abs(yv-yb*H));qq['h']+=kv_*.0022*H
@@ -193,7 +198,7 @@ def dino(p_):
         def puruz(P):
             x,yv,z=P.T;a=yum(-.80*gv*H,-.66*gv*H,yv)*yum(-.02*H,-.16*gv*H,yv)*yum(.045*H,.095*gk*H,np.abs(x))*yum(.74*H,.84*H,z)*yum(1.10*H,1.03*H,z);return -a*np.clip(np.sin((yv+.35*(z-H))/H*62/gv),-.2,1)*.0034*H*kb+(gur(P,7/H,3,5)-.5)*.0042*H+(p['puruz_ek'](P,H) if p.get('puruz_ek') else 0)
         ds=Kf['dis']*LH;dl=[];nd=Kf['nd'];di_=lambda t,x,dz:tuple(q(t,float(gen(t))*x,float(ag(t))+dz));ust=Kf.get('bes',0)
-        io=.84 if ds<.045*LH else 1.;dt_=Kf.get('dt',.36);dl=[(di_(dt_,.70*io,0),di_(Kf.get('du',.94),.52*io,0),nd,ds,'Bas',-1),(di_(dt_+.02,.60*io,0),di_(Kf.get('du',.94)+.015,.44*io,0),nd,ds*.78,'Cene',1)]
+        io=Kf.get('io',.84 if ds<.045*LH else 1.);dt_=max(Kf.get('dt',.36),mb+.07);dl=[(di_(dt_,.70*io,0),di_(Kf.get('du',.94),.52*io,0),nd,ds,'Bas',-1),(di_(dt_+.02,.60*io,0),di_(Kf.get('du',.94)+.015,.44*io,0),nd,ds*.78,'Cene',1)]
         mx=max(gk,1)*.19+(.04 if dk else .0);zt=max(S[-1][1]+S[-1][3],(q(te,0,hO)[2]),1.18*H+p['sirtk']*H)+.05*H;yk=q(.45,0,hO*.35);bitis=q(1.03,0,0)[1]
         o=dict(K=K,Y=Y,lo=(-(mx+.05)*H,bitis-.03*H,-.012*H),hi=((mx+.05)*H,2.33*kt*H,zt+p.get('ust',0)*H),h=p.get('h',.0062)*H,hb=LH/95,yb=S[12][0],renk=(lambda bf:lambda P,N1,qq:bf(kapa(P),N1,qq))(boya(r)),kapa=kapa,alt=alt_,goz=(tuple(ge),r_,tuple(yn),p.get('iris',(.45,.22,.04)))+((1,) if p.get('dik',1) else ()),dis=dl,agiz=(y0b,cz,wO*.98*LH),yakin=((.02*H,yk[1],yk[2]),.95*LH),tau=.020*H,puruz=puruz,H=H,Ls=LH)
         if p.get('dis0'): o['dis']=[]

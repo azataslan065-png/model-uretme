@@ -1,3 +1,7 @@
-"Şablon gri mahalle, iki şehrin çevresi aynı" maddeni haklı bulup düzelttim: kadrajın dışı artık fotoğraftaki şehrin kendi binaları, yolları ve renkleriyle, kenardan katlanarak sürüyor. Cephe karıncalanması ve ufuktaki bina tekrarı da giderildi.
-y3_kasaba1 ve y3_kasaba3: SOL ÜST özgün fotoğraf; diğerleri aynı dünyanın 20° sağ, 42° sağ, 30° sol yakın, 12° çok yakın, 75° sağ bakışı.
-GEÇTİ/KALDI yaz: 1) iki dünya ayrı yer mi, 2) çevre fotoğrafın şehrine uyuyor mu, 3) yan bakışta yer tanınıyor mu, 4) ufuk. Önceki turla karşılaştır: ne düzeldi, ne kötüleşti? Kalan en önemli 3 kusur ve tek düzeltme. Kısa tut.
+Dinozor serisinin ilk denetimi. Görüntüler uygulamanın kendi çizimleri; levha 01 ve 02 sade denetim ekranı, 03 tür levhası, 04-09 oyunun içi.
+
+1. Her görüntüye gerçekçilik için 10 üzerinden puan ver, en kötü görünen yeri tek cümleyle yaz.
+2. Levha 01'deki 6 türde (Herrerasaurus, Coelophysis, Liliensternus, Plateosaurus, Lessemsaurus, Pisanosaurus) duruş, oran ya da hareket olarak bilinen fosil bilgisine aykırı ne var? Emin olmadığını ayrıca belirt.
+3. 07'de ardışık kareler (saniyede 2): devrilme inandırıcı mı, hangi kare garip?
+4. Çevrede döneme uymayan ya da sahte duran ne var?
+5. Önce düzeltilecek en önemli 5 kusuru önem sırasıyla yaz; her biri için hangi görüntüde nerede göründüğünü söyle.

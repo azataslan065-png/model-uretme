@@ -19,7 +19,7 @@ export const EYLEM={
  // başparmak tırnağı: doğrulup kolunu indirir
  pence:{sur:1.3,f(t,o){const k=T(0,.30,.36,.46,t),v=T(.36,.48,.62,1.2,t);return{pit:o.iki?-.36*T(0,.3,.7,1.25,t):-.06*k,boyn:-.15*T(0,.3,.7,1.25,t),boyg:-.3*k,cene:.5*T(.1,.3,.7,1.,t),kol:-k*1.5-v*.55,kolF:-k*.5+v*.35,ilr:v*.10,by:.15*v}}},
  yara:{sur:.8,f(t){const a=exp(-t*5)*S(0,.05,t);return{pit:a*.14,yat:a*.16,by:a*.6*cos(t*14),bp:-a*.35,cene:a*.9,cok:a*.12,ky:-a*.5*cos(t*12)}}},
- ol:{kal:1,sur:2.4,f(t){const a=S(.0,.9,t),d=S(.55,1.45,t),y=S(1.35,2.2,t),z=max(0,t-1.45);return{ol:d,cok:a*.28,yat:d*1.50+.05*exp(-z*6)*sin(z*18)*(z>0),pit:a*.10*(1-d),boyn:a*.20-y*.10,bp:a*.25-y*.15,by:y*.18,cene:.45*T(0,.3,1.,1.8,t)+y*.16,ky:y*.16,kp:-a*.05}}},
+ ol:{kal:1,sur:3.2,f(t){const a=S(.0,1.0,t),d=S(.55,2.05,t),y=S(1.8,2.9,t),z=max(0,t-2.05);return{ol:d,cok:a*.28,yat:d*1.50+.05*exp(-z*6)*sin(z*18)*(z>0),pit:a*.10*(1-d),boyn:a*.20-y*.10,bp:a*.25-y*.15,by:y*.18,cene:.45*T(0,.3,1.,1.8,t)+y*.16,ky:y*.16,kp:-a*.05}}},
  // çömelip dinlenme
  din:{dongu:6,f(t,o){const n=sin(t*1.05);return{cok:(o.iki?.60:.50),boyn:.02+n*.01,boyg:-.35,bp:.05,ky:.07,pit:n*.006,kol:-.55,kolF:-.75}}}
 };

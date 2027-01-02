@@ -2,12 +2,12 @@ SIRA: Toprak (Claude) 01.01.2027 18:20
 
 # Görev: Çağ Paketi 1, Geç Triyas (dal: wip/gec-triyas, yalnız TEST)
 İstek: AZAT, 01.01.2027 17:17. Model Üretme içinde oynanabilir çağ çevresi: 3 bölüm, 7 bölge, canlılar kendi yerinde ve zamanında, AAA görüntü hattı, fosil kanıtı ile yorum ayrı.
-## Geç Triyas çağ paketi (Toprak, 2 Ocak 2027 01:10)
-- Dal: `wip/gec-triyas` · Test: `test/cag/` (main) · Hareketli GLB: `dinozor-modelleri` dalı, `dinozor/<ad>.glb`
-- Biten: 48 dinozor (doku, el, kuyruk ağı onarıldı), salon, dört bölüm, uygulama içi GLB indirme, teste iki yükleme. Kök dokunulmadı.
-- Araçlar: `kaynak/tools/cag/` · `topla.sh` paketle · `toplu.mjs` her tür × her hareket denetimi · `su.mjs` su içme · `gait.mjs` ayak kayması · `cekim.sh`, `gen.sh` bölüm çekimleri · `yukle_test.sh "mesaj"` teste yükle (kök değişirse durur). Çalışma alanı /root/tri idi (kalıcı değil).
-- Süren: eleştirmen bulguları, ikinci tam tur, son sürümü teste yükleme.
-- Bilinen: ölürken bacak hızlı savruluyor; gerçek telefonda hız ölçülmedi; 142 model (SAHA ve Yalıkent) Hazır listesinde yok; bu oturumda GitHub release açılamıyor.
+## Geç Triyas çağ paketi (Toprak, 2 Ocak 2027 03:45)
+- SIRA: AZAT'ın denemesi. Dal: `wip/gec-triyas` · Test: `test/cag/` (main) · Hareketli GLB: `dinozor-modelleri` dalı. Kök dokunulmadı, kök için AZAT onayı gerekir.
+- Biten: 48 dinozor (aileye göre vücut, yeniden kurulan eller, zemin kuralı, su içme), salon (sesli), dört bölüm, eleştirmen turu, sesli film (`sesli.mjs`).
+- Kurallar: videolar sahnenin kendi sesiyle gönderilir (AZAT, 2 Ocak). `yukle_test.sh` main başka biri tarafından değiştirildiyse durur.
+- Araçlar `kaynak/tools/cag/`: `pis4.sh` pişir · `topla.sh` paketle · `toplu.mjs` her tür × her hareket · `su.mjs` su içme · `gait.mjs` ayak · `sesli.mjs` sesli film.
+- Açık: gerçek telefonda hız ölçülmedi; ölürken bacak hızlı savruluyor; iri türlerin karın altı hafif tırtıklı; geniş açıda uzak zeminde köşeli lekeler; bazı türlerin kütlesi listedekinin 1,5 katı; 142 model (SAHA, Yalıkent) Hazır listesinde yok; Gemini denetimi yarıda kesildi.
 
 ## Adımlar
 - [x] 1. Kaynak inceleme, tasarım (bölüm = gerçek fosil birimi: Santa Maria/Ischigualasto, Chinle, Trossingen, Newark-Hartford yarığı)

@@ -11,11 +11,12 @@ const cer=(u,k,o)=>{const x=va.copy(u).normalize(),z=vb.copy(k).addScaledVector(
 const donus=(u0,k0,u1,k1,o)=>{cer(u0,k0,ma);cer(u1,k1,mb);return o.setFromRotationMatrix(mb.multiply(ma.transpose()))};
 export{EYLEM}from'./eylem.js';
 // Yürüyüşü türün kendi iskeletinden çıkarır. koşucu: (baldır+tarak)/uyluk; hız: Froude sayısı × bacak boyu (Alexander 1976)
+const ir_=m=>ss(2.4,3.4,m);
 export function uydur(t,kl){if(!t.dino||t.uydu===kl)return t;t.uydu=kl;const p=n=>kl.kem[kl.ix[n]].p,S=t.olcek||1,H=p('SolUyluk').y*S,uy=p('SolUyluk').distanceTo(p('SolBaldir')),ba=p('SolBaldir').distanceTo(p('SolTarak')),ta=p('SolTarak').distanceTo(p('SolAyak')),kr=(ba+ta)/uy,m=Math.log10(Math.max(.5,t.kg)),g=9.81,hafif=kis((3.1-m)/2.6),k=kis((kr-1.25)/.65);
- t.kosucu=kr;let Fy,Fk;if(t.iki){Fy=mix(.13,.20,hafif);Fk=t.kg>350?mix(.9,1.5,k)*mix(.85,1.1,hafif):mix(2.4,6.2,k)*mix(.75,1.1,hafif)}else{Fy=mix(.07,.12,hafif);Fk=mix(.19,.36,hafif)}
+ t.kosucu=kr;let Fy,Fk;if(t.iki){Fy=mix(.13,.20,hafif);/*kütle arttıkça koşu sayısı basamaksız düşer; iri etçil ~7-8 m/sn (Sellers ve Manning 2007 üst sınırının altında)*/const ir=ss(Math.log10(150),Math.log10(3000),m),kq=mix(2.4,6.2,k)*mix(.75,1.1,hafif);Fk=t.bes==='et'?mix(kq,mix(1.5,2.4,k),ir):t.kg>350?mix(.9,1.5,k)*mix(.85,1.1,hafif):kq}else{Fy=mix(.07,.12,hafif);Fk=mix(.19,.36,hafif)}
  t.yur=+Math.sqrt(Fy*g*H).toFixed(2);t.kos=+Math.sqrt(Fk*g*H).toFixed(2);
  // adım boyu, yere basma payı, ayak kaldırma, kalça salınımı, iz genişliği, kuyruk dalgası
- if(t.iki){const iri=t.kg>350;t.adim=mix(.90,1.06,k)*(iri?.95:1);t.dutyK=iri?.50:.32;t.kaldir=iri?.085:mix(.10,.14,k);t.sal=iri?1.25:mix(1.05,.80,k);t.dar=iri?.18:mix(.26,.42,k);t.kuyD=iri?.8:1.15;t.ziplama=iri?.35:mix(.7,1,k);t.ivme=mix(1.4,4.2,hafif);t.donus=mix(.8,2.4,hafif)}
+ if(t.iki){const iri=t.kg>350;t.adim=mix(.90,1.06,k)*(iri?.95:1);t.dutyK=iri?(t.bes==="et"?mix(.38,.47,ir_(m)):.50):.32;t.kaldir=iri?.085:mix(.10,.14,k);t.sal=iri?1.25:mix(1.05,.80,k);t.dar=iri?.18:mix(.26,.42,k);t.kuyD=iri?.8:1.15;t.ziplama=iri?.35:mix(.7,1,k);t.ivme=mix(1.4,4.2,hafif);t.donus=mix(.8,2.4,hafif)}
  else{t.adim=mix(.80,.90,hafif);t.dutyK=.56;t.kaldir=.075;t.sal=.85;t.dar=.10;t.kuyD=.75;t.ziplama=.1;t.onF=.22;t.dort=0;t.ivme=mix(.6,1.3,hafif);t.donus=mix(.35,.7,hafif)}return t}
 export class Canli{
  constructor(kl,A,o={}){kl.yanG??=yanGen(kl);Object.assign(this,{kl,A,o,x:0,z:0,y:0,yon:0,v:0,hv:0,hyon:0,don:0,faz:Math.random(),T:Math.random()*50,olc:o.olcek||1,egim:0,yat:0,bas:{y:0,p:0},basH:{y:0,p:0},cene:0,ceneH:0,boy:0,boyH:0,cok:0,cokH:0,yuz:0,kuy:[...Array(6)].map(()=>({y:0,p:0})),ses:0,E:{},egl:0,ey:null});this.r=sayac((Math.random()*1e9)|0);

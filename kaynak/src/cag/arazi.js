@@ -30,7 +30,7 @@ export class Arazi{
   // ortalama renk: uzaktaki zemin ve bitki dibi
   this.ort=K.map((_,k)=>{let r=0,g=0,b=0;const o=k*boy*boy*4;for(let i=0;i<4096;i++){const q=o+(i*((boy*boy/4096)|0))*4;r+=A[q];g+=A[q+1];b+=A[q+2]}return new THREE.Color().setRGB(r/4096/255,g/4096/255,b/4096/255,THREE.SRGBColorSpace)});
   const c3=f=>({value:K.map(f)});
-  const U=this.U={hT:{value:f32(this.h,1024)},dT:{value:f32(this.dis,512)},nT:{value:nor(this.h,1024,1)},ndT:{value:nor(this.dis,512,16)},mT:{value:mk},w0:{value:r8(this.p[0])},w1:{value:r8(this.p[1])},w2:{value:r8(this.p[2])},a0:{value:r8(a0)},b0:{value:r8(this.p[4])},b1:{value:r8(this.p[5])},tA:{value:dz(A,1)},tN:{value:dz(B)},olc:c3(k=>k.s),ton:c3(k=>new THREE.Color(k.ton||'#fff').multiplyScalar(k.p||1)),hk:c3(k=>k.h??1),tab:{value:[0,1,2,3,4,5].map(i=>new THREE.Color('#888'))},tabS:{value:3.2},tacR:{value:new THREE.Color('#1d2a14')},tacB:{value:new THREE.Color('#2a3320')},lav:{value:0},merk:{value:new THREE.Vector2()}};this.U.akT=U.a0;
+  const U=this.U={hT:{value:f32(this.h,1024)},dT:{value:f32(this.dis,512)},nT:{value:nor(this.h,1024,1)},ndT:{value:nor(this.dis,512,16)},mT:{value:mk},w0:{value:r8(this.p[0])},w1:{value:r8(this.p[1])},w2:{value:r8(this.p[2])},a0:{value:r8(a0)},b0:{value:r8(this.p[4])},b1:{value:r8(this.p[5])},tA:{value:dz(A,1)},tN:{value:dz(B)},olc:c3(k=>k.s),ton:c3(k=>new THREE.Color(k.ton||'#fff').multiplyScalar(k.p||1)),hk:c3(k=>k.h??1),tab:{value:[0,1,2,3,4,5].map(i=>new THREE.Color('#888'))},tabS:{value:3.2},islK:{value:.52},tacR:{value:new THREE.Color('#1d2a14')},tacB:{value:new THREE.Color('#2a3320')},lav:{value:0},merk:{value:new THREE.Vector2()}};this.U.akT=U.a0;
   const GL=`
 uniform highp sampler2D hT,dT;uniform sampler2D mT,a0;
 vec4 cB(float t){float a=1.-t,t2=t*t,t3=t2*t;return vec4(a*a*a,3.*t3-6.*t2+4.,-3.*t3+3.*t2+3.*t+1.,t3)/6.;}
@@ -39,7 +39,7 @@ float yuk(vec2 p){float k=max(abs(p.x),abs(p.y)),h=0.;if(k<511.)h=bs(hT,p+511.5)
   this.GL=GL;
   const m=new THREE.MeshStandardMaterial({roughness:1,metalness:0});yama(m,{ad:'arazi'+K.length,u:U,bas:`attribute float sev;uniform vec2 merk;varying vec2 vP;${GL}`,
    kose:'',dunya:'',
-   pbas:`precision highp sampler2DArray;uniform highp sampler2D hT;uniform sampler2D nT,ndT,w0,w1,w2,a0,b0,b1,mT;uniform sampler2DArray tA,tN;uniform float olc[${L}],hk[${L}],tabS;uniform vec3 ton[${L}],tab[6],tacR,tacB;varying vec2 vP;vec3 zN;float zR,zO,zIs;vec3 gEm,lvE;uniform float lav;${K.length>9?LAVGL:''}
+   pbas:`precision highp sampler2DArray;uniform highp sampler2D hT;uniform sampler2D nT,ndT,w0,w1,w2,a0,b0,b1,mT;uniform sampler2DArray tA,tN;uniform float olc[${L}],hk[${L}],tabS,islK;uniform vec3 ton[${L}],tab[6],tacR,tacB;varying vec2 vP;vec3 zN;float zR,zO,zIs;vec3 gEm,lvE;uniform float lav;${K.length>9?LAVGL:''}
 vec3 tb(float q){float i=floor(q),f=fract(q);int a=int(mod(i*3.+floor(i*.37)*2.,6.)),b=int(mod((i+1.)*3.+floor((i+1.)*.37)*2.,6.));return mix(tab[a],tab[b],smoothstep(.55,1.,f));}
 vec3 tabaka(float y){float q=y/tabS;vec3 a=tb(q),b=tb(q*3.7+1.3),d=tb(q*9.1+4.);float s=h1(vec2(floor(q*9.1),3.));vec3 c=a*.5+b*.33+d*.17;c=mix(c,vec3(dot(c,vec3(.33))),.22);return c*(.84+.30*s);}`,
    mapsiz:1,nmsiz:1,rmsiz:1,
@@ -61,7 +61,7 @@ vec3 tabaka(float y){float q=y/tabS;vec3 a=tb(q),b=tb(q*3.7+1.3),d=tb(q*9.1+4.);
   c+=r*e;nn+=vec3(y.xy*2.-1.,0.)*e;ru+=y.b*e;ao+=y.a*e;yk+=x.a*e;T+=e;}
  c/=T;nn/=T;ru/=T;ao/=T;yk/=T;{float uf=smoothstep(28.,130.,uz);ru=mix(ru,.86,uf*.8);yk=mix(yk,.5,uf*.9);ao=mix(ao,.9,uf*.8);c=mix(c,vec3(dot(c,vec3(.3,.5,.2)))*vec3(1.04,1.,.93),.16+.22*uf);}float mak=fb(P*.021+9.);c*=.78+.44*mak;c*=mix(vec3(1.),vec3(1.06,1.,.92),fb(P*.07));
  /*ıslaklık: kıyı, nem, yağmur, su birikintisi*/float su=A0.a*3.-1.;float ky=su>-.99?smoothstep(-.62,-.03,su+(yk-.5)*.22):0.;ky*=ic;float is=clamp(max(ky,islak*(.55+.45*A0.b)*(1.-dik*.8)+A0.b*A0.b*.5*ic),0.,1.);float bi=islak*smoothstep(.55,.72,A0.b*.55+.45*(B1.b*.5+.25)+(fb(P*.55)-.5)*.9-dik*5.)*ic;bi*=smoothstep(.62,.30,yk);bi=max(bi,ky*.0);
- is=max(is,bi);float gz=1.-.55*ru;c*=mix(1.,.52,is*.9);/*ıslak çamur: uzaklaştıkça ve ışık yandan gelince pul pul parlamasın*/ru=mix(ru,max(mix(.50,.62,smoothstep(3.,30.,uz)),ru*.72),is);nn.xy*=1.-.62*is;ru=mix(ru,.06,bi);nn.xy*=1.-.92*bi;c=mix(c,c*vec3(.55,.55,.5)+vec3(.004,.005,.003),bi);
+ is=max(is,bi);float gz=1.-.55*ru;c*=mix(1.,islK,is*.9);/*ıslak çamur: uzaklaştıkça ve ışık yandan gelince pul pul parlamasın*/ru=mix(ru,max(mix(.50,.62,smoothstep(3.,30.,uz)),ru*.72),is);nn.xy*=1.-.62*is;ru=mix(ru,.06,bi);nn.xy*=1.-.92*bi;c=mix(c,c*vec3(.55,.55,.5)+vec3(.004,.005,.003),bi);
  if(kul>0.){float k=kul*smoothstep(.15,.75,N.y*.6+fb(P*.5)*.5+(yk-.5)*.5)*(1.-ky);c=mix(c,vec3(.19,.18,.175)*(.8+.4*fb(P*7.)),k*.92);ru=mix(ru,.95,k);nn.xy*=1.-.5*k;}
  /*uzak örtü: seyrelen bitkinin yerine toplu renk*/float or=ic*(B0.r*.9+B0.g*.75*(1.-clamp(w6,0.,1.)))+(1.-ic)*smoothstep(.34,.20,dik)*.95;float yam=smoothstep(.38,.62,fb(P*.16)*.6+fb(P*.031+3.)*.5);float ut=mix(smoothstep(26.,80.,uz)*yam*.9,1.,smoothstep(120.,300.,uz)*.8)*or*(1.-smoothstep(.20,.34,A0.a)*ic);vec3 tc=mix(tacB,tacR,ic*B0.r+(1.-ic)*smoothstep(.35,.6,fb(P*.0045)))*(.55+.9*fb(P*.09)*fb(P*.31)*2.);c=mix(c,tc,ut*.88);ru=mix(ru,1.,ut);nn.xy*=1.-ut;
  lvE=vec3(0.);${K.length>9?LAVR.replace('LAVK',K.length):''}

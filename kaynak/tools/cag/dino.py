@@ -5,6 +5,19 @@ from hayvan import yuzeyden_v
 from scipy.spatial.transform import Rotation as Rot_
 class Can2(Can):
     """seyrek ızgara: kaba taramada yüzeye yakın bloklar ince hesaplanır"""
+    def lev(s,b,yat,kay,w,h,t,km,k=.01):
+        """keskin kenarlı yaprak levha: b kök, yat yana (derece), kay geriye (derece); w×h, t yarı kalınlık"""
+        s.L.append(('lev',np.array(b,float),(w,h,t),Rot_.from_euler('yx',[yat,-kay],degrees=True).as_matrix(),None,km,k,'+',None))
+    def ibik(s,O,f,u,T,alt,ust_,x0,th,km='Bas',k=.006,ayna=True):
+        """ince, düzgün kenarlı ibik: T boyunca alt ve üst sınır, x0 yana uzaklık; f ileri, u yukarı yön (metre)"""
+        for sg in((1,-1) if ayna else (1,)): s.L.append(('ibk',np.array(O,float),np.stack([A(sg,0,0),f,u],1),(np.array(T,float),np.array(alt,float),np.array(ust_,float),np.array(x0,float)),th,km,k,'+',None))
+    def bir(s,P,e):
+        if e[0]=='ibk':
+            T,al,us,x0=e[3];q=(P-e[1])@e[2];t=q[:,1];a_=np.interp(t,T,al);b_=np.interp(t,T,us);eg=np.gradient(us,T);c_=1/np.sqrt(1+np.interp(t,T,eg)**2);h_=np.maximum(b_-a_,1e-5);th=e[4]*(1.5-1.05*np.clip((q[:,2]-a_)/h_,0,1))
+            d2=np.maximum((q[:,2]-b_)*c_,a_-q[:,2]);d2=np.maximum(d2,np.maximum(T[0]-t,t-T[-1]));return np.maximum(np.abs(q[:,0]-np.interp(t,T,x0))-th,d2)
+        if e[0]!='lev': return super().bir(P,e)
+        w,h,t=e[2];q=(P-e[1])@e[3];u=q[:,2]/h;v=np.clip(u,0,1);g=np.where(v<.40,.60+.40*np.sin(v/.40*1.5708),np.clip(1-((v-.40)/.60)**1.55,0,1))*w*.5;th=t*(1.15-.80*v)*np.clip(1.15-(np.abs(q[:,1])/(g+1e-4))**2*.55,.35,1.2)
+        d2=(np.abs(q[:,1])-g)*.80;return np.maximum(np.maximum(np.abs(q[:,0])-th,d2),np.maximum((u-1)*h*.6,(-.10-u)*h))
     def ag(s,lo,hi,h,puruz=None):
         lo=np.array(lo,float);n=(np.ceil((np.array(hi)-lo)/h/4).astype(int))*4+1;B=4;nc=(n-1)//B+1;ax=[lo[i]+np.arange(nc[i])*h*B for i in range(3)];C=np.empty(nc,np.float32);YZ=np.stack(np.meshgrid(ax[1],ax[2],indexing='ij'),-1).reshape(-1,2)
         for i,x in enumerate(ax[0]): C[i]=s(np.c_[np.full(len(YZ),x),YZ]).reshape(nc[1],nc[2])
@@ -42,20 +55,32 @@ KAFA=dict(
  sau=dict(hO=.36,hS=.22,wO=.165,wS=.080,cd=.100,ut=.58,te=.36,gr=.078,kas=.4,kan=.3,dis=.034,nd=22),
  pla=dict(hO=.37,hS=.285,wO=.160,wS=.100,cd=.115,ut=.84,te=.33,gr=.056,kas=.5,kan=0,dis=.032,nd=26),
  les=dict(hO=.43,hS=.35,wO=.195,wS=.135,cd=.130,ut=.92,te=.32,gr=.050,kas=.4,kan=0,dis=.036,nd=22),
+ dip=dict(hO=.31,hS=.165,wO=.150,wS=.112,cd=.090,ut=.96,te=.30,gr=.044,kas=.3,kan=0,dis=.050,nd=9,dt=.74),
+ kam=dict(hO=.53,hS=.43,wO=.225,wS=.170,cd=.165,ut=1.0,te=.33,gr=.058,kas=.5,kan=0,dis=.080,nd=10,dt=.46),
+ bra=dict(hO=.46,hS=.27,wO=.200,wS=.155,cd=.140,ut=.96,te=.31,gr=.050,kas=.4,kan=0,dis=.062,nd=11,dt=.50),
+ mam=dict(hO=.43,hS=.31,wO=.185,wS=.125,cd=.130,ut=.92,te=.32,gr=.054,kas=.4,kan=0,dis=.052,nd=14,dt=.46),
+ all=dict(hO=.400,hS=.295,wO=.150,wS=.088,cd=.135,ut=.72,te=.33,gr=.040,kas=1.3,kan=0,dis=.078,nd=16),
+ orn=dict(gaga=1,du=.80,hO=.43,hS=.23,wO=.185,wS=.075,cd=.110,ut=.50,te=.40,gr=.092,kas=.4,kan=0,dis=.028,nd=15),
+ kmp=dict(gaga=1,du=.80,hO=.37,hS=.235,wO=.150,wS=.085,cd=.120,ut=.60,te=.34,gr=.052,kas=.3,kan=0,dis=.024,nd=18),
+ ste=dict(gaga=1,du=.80,hO=.33,hS=.20,wO=.155,wS=.078,cd=.110,ut=.62,te=.38,gr=.048,kas=.4,kan=0,dis=.020,nd=18),
+ zir=dict(gaga=1,du=.80,hO=.43,hS=.30,wO=.245,wS=.145,cd=.130,ut=.74,te=.38,gr=.054,kas=.9,kan=0,dis=.022,nd=16),
+ kus=dict(hO=.42,hS=.175,wO=.170,wS=.055,cd=.080,ut=.42,te=.37,gr=.105,kas=.2,kan=0,dis=.026,nd=10),
+ yi=dict(hO=.66,hS=.43,wO=.290,wS=.150,cd=.140,ut=.66,te=.42,gr=.150,kas=.2,kan=0,dis=.050,nd=5),
  pis=dict(hO=.40,hS=.24,wO=.180,wS=.075,cd=.110,ut=.45,te=.40,gr=.088,kas=.3,kan=0,dis=.030,nd=14))
-VAR=dict(tb=1,gk=1,gv=1,kuy=1,kuyk=1,boy=.45,ba=(28,60,58,30),bk=1,bkb=1,bku=1,bac=1,by=1,uy=.60,to=.265,kk=1,kr=1,el='ter',ay='ter',par=.21,egk=12,eg=0.,pul=.010,dort=0,kirik=1.,penc=1.,sb=0.,omz=1.,sirtk=0.,gog=1.,kar=1.,kav=0.,kkas=1.,bkas=1.)
+VAR=dict(tb=1,gk=1,gv=1,kuy=1,kuyk=1,boy=.45,ba=(28,60,58,30),bk=1,bkb=1,bku=1,bac=1,by=1,uy=.60,to=.265,kk=1,kr=1,el='ter',ay='ter',par=.21,egk=12,eg=0.,pul=.010,dort=0,kirik=1.,penc=1.,sb=0.,omz=1.,sirtk=0.,duz=0.,sut=0,yol=0,tuy=0,gog=1.,kar=1.,kav=0.,kkas=1.,bkas=1.)
 def dino(p_):
     def g():
         p={**VAR,**p_};Kf={**KAFA[p['kf']],**p.get('kfo',{})};gv,gk,tb,kt=p['gv'],p['gk'],p['tb'],p['kuy'];eg=p['eg']
         # boyun yolu
         yb,zb=-.90*gv,1.005+eg*.95;ba=[math.radians(a) for a in p['ba']];Lb=p['boy'];N_=[];y,z=yb,zb
         for a in ba: y-=math.cos(a)*Lb/4;z+=math.sin(a)*Lb/4;N_.append((y,z))
-        th=math.radians(p['egk']);uz=2.30*kt-y;H=(p['L']-p['kafa']*math.cos(th))/uz;Ls=p['kafa']/H
+        th=math.radians(p['egk']);uz=2.30*kt-y;H=((p['L']-p['kafa'])/(2.30*kt+.90*gv+Lb) if p['yol'] else (p['L']-p['kafa']*math.cos(th))/uz);Ls=p['kafa']/H
         kk_=p['kuyk'];yy=lambda v:v*gv if v<0 else v
         S=[(2.30*kt,.945,.006,.007,.007),(1.90*kt,.925,.017*kk_,.019*kk_,.019*kk_),(1.40*kt,.915,.036*kk_,.042*kk_,.044*kk_),(.95*kt,.925,.058*kk_,.070*kk_,.082*kk_),(.52*kt,.950,.086*gk,.105,.150*tb),(.20,.985,.116*gk,.150,.195*tb),(yy(-.06),1.0,.130*gk,.162,.205*tb),(yy(-.36),.995+eg*.3,.150*gk,.160*tb**.5,.245*tb),(yy(-.66),.985+eg*.68,.142*gk,.155*tb**.5,.262*tb),(yb,zb,.100*gk,.128*p['bkb'],.190*tb)]
         # aile profili: göğüs derinliği (gog), karın (kar), sırt kavisi (kav), kuyruk kökü kası (kkas)
         g_,kr_,kv_,km_=p['gog'],p['kar'],p['kav'],p['kkas'];F=[(1,1,0),(1,1,0),(1,1,0),((1+km_)/2,(1+km_)/2,-kv_*.1),(km_,km_,kv_*.15),((1+km_)/2,km_,kv_*.55),(1,.5+.5*kr_,kv_*.9),(kr_**.7,kr_,kv_),(g_**.5,g_,kv_*.55),(1,(1+g_)/2,0)]
         S=[(y_,z_+c,wx*a,ru,rd*b+c*.8) for (y_,z_,wx,ru,rd),(a,b,c) in zip(S,F)]
+        if p.get('Sfn'): S=p['Sfn'](S)
         w0,w1=.072*p['bk']*p['bkb'],.050*p['bk']*p['bku'];wk=min(w1,Ls*Kf['wO']*.80) if Ls<.5 else w1
         for i,(a,b) in enumerate(N_): t=(i+1)/4;w=w0*(1-t)**1.0+wk*t;S.append((a,b,w,w*1.10*(1+.25*(1-t)),w*(1.15+.35*(1-t))))
         O=A(0,N_[-1][0],N_[-1][1]);f=A(0,-math.cos(th),-math.sin(th));u=A(0,-math.sin(th),math.cos(th));hO,hS,wO,wS,cd,ut,te=[Kf[k] for k in('hO','hS','wO','wS','cd','ut','te')]
@@ -96,13 +121,14 @@ def dino(p_):
         # kuşak, göğüs, kuyruk kası
         omy=-.83*gv;gz_=eg*.8;e(A(.096*gk*p['omz'],omy+.05,.95+gz_)*H,A(.046,.125,.125)*H*p['omz'],'Gogus',.05*H,ayna=True);k(A(.050*gk,.10,.90)*H,A(.030*gk,.70*kt,.895)*H,.092*gk*H,.040*gk*H,'K1',.05*H,True);e(A(0,yb-.02,.90+eg*.9)*H,A(.070*gk,.08,.10*tb)*H,'Gogus',.05*H);e(A(.072*gk,-.02*gv,1.055)*H,A(.040*gk,.20,.085)*H,'Kalca',.05*H,ayna=True)
         # arka bacak
-        bk,by,uy,to=p['bac'],p['by'],p['uy'],p['to'];dk=p['dort'];hip=A(.100*gk,.0,.92);diz=A(.140*gk,-.245+.10*dk,uy);tp=A(.122*gk,.125-.05*dk,to);tar=A(.116*gk,(-.005 if not dk else .005),.055+.012*dk)
+        bk,by,uy,to=p['bac'],p['by'],p['uy'],p['to'];dk=p['dort'];hip=A(.100*gk,.0,.92);diz=A(.140*gk,-.245+.10*dk,uy);tp=A(.122*gk,.125-.05*dk,to);tar=A(.116*gk,(-.005 if not dk else .005),.055+.012*dk);du_=p['duz'];diz=diz*A(1-.10*du_,1-.62*du_,1);tp=tp*A(1-.06*du_,1-.66*du_,1);tar=tar*A(1-.06*du_,1,1)
         k((hip+A(-.02,.03,-.03))*H,(hip*.35+diz*.65+A(0,.02,0))*H,.132*bk*H,.088*bk*H,'SolUyluk',.05*H,True);k((hip*.35+diz*.65)*H,diz*H,.088*bk*H,.055*bk*H,'SolUyluk',.03*H,True);e((hip*.62+diz*.38+A(.012,.085,-.015))*H,A(.060*bk,.085*bk,.15)*H,'SolUyluk',.05*H,ayna=True,rot=(-22,0,0));e((diz+A(.004,-.022,.012))*H,A(.040,.040,.046)*bk*H,'SolBaldir',.02*H,ayna=True)
         m=diz*.72+tp*.28+A(0,.034,0);k((diz+A(0,.008,-.01))*H,m*H,.058*bk*H,.065*bk*H,'SolBaldir',.025*H,True);k(m*H,tp*H,.060*bk*H,.0265*by*H,'SolBaldir',.03*H,True);k((tp+A(0,.012,.004))*H,tar*H,.0285*by*H,.0270*by*H,'SolTarak',.016*H,True);k((m+A(0,.03,-.02))*H,(tp+A(0,.022,.01))*H,.028*bk*H,.012*by*H,'SolBaldir',.02*H,True)
         pr=p['par'];tz=tar*H
         AY=dict(ter=[(2,1.,.022,0),(25,.80,.021,.006),(-22,.82,.0195,-.006)],sau=[(3,1.,.0225,.000),(24,.88,.0225,.012),(-19,.83,.0205,-.012),(46,.62,.0215,.024)],dort=[(4,1.,.034,.0),(24,.95,.036,.016),(-16,.88,.032,-.016),(44,.80,.036,.030),(-36,.62,.026,-.030)])[p['ay']]
         for a,t,r,dx in AY: a=math.radians(a);parmak(Y,tr,tz+A(dx,0,-.008)*H,A(-math.sin(a)*1,-math.cos(a),0),pr*t*H,r*min(by,1.45)*H,.050*H*p['penc']*(1.15 if p['ay']!='ter' else 1)*(1.1 if r>.022 else 1),'SolAyak',.010*H)
         if p['ay']=='ter': b=tar+A(-.020,.022,.040);c=b+A(-.018,-.050,-.030);k(b*H,c*H,.0115*by*H,.009*by*H,'SolTarak',.006*H,True);k(c*H,(c+A(-.002,-.022,-.016))*H,.007*by*H,.001*H,'SolTarak',.002*H,True);tr.append(((c+A(-.001,-.012,-.008))*H,.013*H))
+        if p['sut']: e(tz*A(1,1,0)+A(0,-.012,.052)*H,A(.066,.086,.062)*min(by,2.2)/1.9*H*p['sut'],'SolAyak',.03*H,ayna=True)
         # ön bacak
         kk,kr=p['kk'],p['kr']
         if dk: om=A(.112*gk,omy-.01,.80+gz_);di=A(.158*gk,omy+.10,.47+gz_*.4);bi=A(.148*gk,omy-.015,.105)
@@ -110,7 +136,8 @@ def dino(p_):
         k((om+A(-.02,.03,.03))*H,(om*.5+di*.5)*H,.052*kr*H,.042*kr*H,'SolPazu',.03*H,True);k((om*.5+di*.5)*H,di*H,.042*kr*H,.030*kr*H,'SolPazu',.02*H,True);k(di*H,(di*.65+bi*.35)*H,.031*kr*H,.032*kr*H,'SolOnkol',.016*H,True);k((di*.65+bi*.35)*H,bi*H,.032*kr*H,.0185*kr*H*(1.35 if dk else 1),'SolOnkol',.02*H,True)
         if dk:
             bh=bi*H
-            for a,t,r in((6,1.,.026),(30,.95,.029),(-16,.88,.025),(-38,.66,.022),(56,.85,.032)): a=math.radians(a);parmak(Y,tr,bh*A(1,1,0)+A(math.sin(a)*-.010,-.012,.058)*H,A(-math.sin(a),-math.cos(a),0),.125*t*H,r*min(kr,1.5)*.72*H,(.055 if abs(a)>.9 else .030)*H,'SolEl',.012*H)
+            if p['sut']: e(bh*A(1,1,0)+A(0,-.004,.056)*H,A(.050,.056,.064)*min(kr,2.3)/2*H*p['sut'],'SolEl',.03*H,ayna=True)
+            for a,t,r in(((70,.62,.026),) if p['sut'] else ((6,1.,.026),(30,.95,.029),(-16,.88,.025),(-38,.66,.022),(56,.85,.032))): a=math.radians(a);parmak(Y,tr,bh*A(1,1,0)+A(math.sin(a)*-.010,-.012,.058)*H,A(-math.sin(a),-math.cos(a),0),.125*t*H,r*min(kr,1.5)*.72*H,(.055 if abs(a)>.9 else .030)*H,'SolEl',.012*H)
             k(bh,bh*A(1,1,0)+A(0,-.008,.055)*H,.024*kr*H,.030*kr*H,'SolEl',.015*H,True)
         else:
             dd=A(-.10,-.80,-.60);dd/=np.linalg.norm(dd);sp=A(.05,.60,-.80);ic=A(-.25,.50,-.85);ic/=np.linalg.norm(ic);ep=.075*kk*p.get('els',1.);av=bi+dd*ep*.95;k(bi*H,av*H,.0175*kr*H,.0200*kr*H,'SolEl',.010*H,True);e((bi*.45+av*.55)*H,A(.014,.030,.030)*kr*H,'SolEl',.012*H,ayna=True)
@@ -150,12 +177,16 @@ def dino(p_):
             ba_=yum(q(.12,0,0)[1]+.02*H,q(.30,0,0)[1],yv);qq['h']=qq['h']*(1-.45*ba_)   # başta pullar küçülür
             t_=np.clip((z-.02*H)/(.24*H),0,1);on=np.clip(-N1[:,1]*1.3+.2,0,1)*yum(.055*H,.075*H,ax)*yum(.30*H,.24*H,z)*(yv>-.45*H*gv);bnt=np.abs(np.sin(z/H*190+ax/H*25));qq['h']+=on*(np.clip(bnt*2.2,0,1)-.5)*.0042*H*(1-m_);qq['c']=qq['c']*(1-.16*on*(bnt<.35))[:,None]
             kv_=np.sin(yv/H*95+np.sin(z/H*22)*1.6+gur(P,6/H,2,4)*5)*yum(yb*H+.06*H,yb*H-.05*H,yv)*(1-ba_)*yum(.0,.12*H,np.abs(yv-yb*H));qq['h']+=kv_*.0022*H
+            if Kf.get('gaga'): gb_=yum(.845,.885,tt+(gur(P,22/LH,3,13)-.5)*.05)*(yv<y0b)*(1-ici);qq['c']=kar(qq['c'],A(.085,.066,.046)*(.7+.6*gur(P,(14/LH,60/LH,60/LH),3,14))[:,None],gb_);qq['h']=qq['h']*(1-gb_);qq['r']=qq['r']*(1-gb_)+.36*gb_
+            if p['tuy']:   # tüy: gövde boyunca uzanan ince teller (pul yerine)
+                ty=p['tuy']*(1-.75*yum(te+.05,te+.35,tt)*(yv<y0b))*yum(.10*H,.26*H,z);t1=gur(P,(95/H,15/H,70/H),3,21);t2=gur(P,(230/H,34/H,170/H),2,22);qq['h']=qq['h']*(1-ty)+ty*((t1-.5)*.016+(t2-.5)*.008)*H;qq['c']=qq['c']*(1+ty*((t1-.5)*.85+(t2-.5)*.55))[:,None];qq['r']=qq['r']*(1-ty)+.86*ty
+            if p.get('boya_ek'): qq=p['boya_ek'](P,N1,qq,H,dict(ax=ax,l=l,l2=l2,S=Sa,q=q,LH=LH,tt=tt))
             return ek0(P,N1,qq['c'],qq,l,l2) if ek0 else qq
         r['ek']=ek;kb=p.get('kabur',1.)
         def puruz(P):
-            x,yv,z=P.T;a=yum(-.80*gv*H,-.66*gv*H,yv)*yum(-.02*H,-.16*gv*H,yv)*yum(.045*H,.095*gk*H,np.abs(x))*yum(.74*H,.84*H,z)*yum(1.10*H,1.03*H,z);return -a*np.clip(np.sin((yv+.35*(z-H))/H*62/gv),-.2,1)*.0034*H*kb+(gur(P,7/H,3,5)-.5)*.0042*H
+            x,yv,z=P.T;a=yum(-.80*gv*H,-.66*gv*H,yv)*yum(-.02*H,-.16*gv*H,yv)*yum(.045*H,.095*gk*H,np.abs(x))*yum(.74*H,.84*H,z)*yum(1.10*H,1.03*H,z);return -a*np.clip(np.sin((yv+.35*(z-H))/H*62/gv),-.2,1)*.0034*H*kb+(gur(P,7/H,3,5)-.5)*.0042*H+(p['puruz_ek'](P,H) if p.get('puruz_ek') else 0)
         ds=Kf['dis']*LH;dl=[];nd=Kf['nd'];di_=lambda t,x,dz:tuple(q(t,float(gen(t))*x,float(ag(t))+dz));ust=Kf.get('bes',0)
-        io=.84 if ds<.045*LH else 1.;dl=[(di_(.36,.70*io,0),di_(.94,.52*io,0),nd,ds,'Bas',-1),(di_(.38,.60*io,0),di_(.955,.44*io,0),nd,ds*.78,'Cene',1)]
+        io=.84 if ds<.045*LH else 1.;dt_=Kf.get('dt',.36);dl=[(di_(dt_,.70*io,0),di_(Kf.get('du',.94),.52*io,0),nd,ds,'Bas',-1),(di_(dt_+.02,.60*io,0),di_(Kf.get('du',.94)+.015,.44*io,0),nd,ds*.78,'Cene',1)]
         mx=max(gk,1)*.19+(.04 if dk else .0);zt=max(S[-1][1]+S[-1][3],(q(te,0,hO)[2]),1.18*H+p['sirtk']*H)+.05*H;yk=q(.45,0,hO*.35);bitis=q(1.03,0,0)[1]
         o=dict(K=K,Y=Y,lo=(-(mx+.05)*H,bitis-.03*H,-.012*H),hi=((mx+.05)*H,2.33*kt*H,zt+p.get('ust',0)*H),h=p.get('h',.0062)*H,hb=LH/95,yb=S[12][0],renk=(lambda bf:lambda P,N1,qq:bf(kapa(P),N1,qq))(boya(r)),kapa=kapa,alt=alt_,goz=(tuple(ge),r_,tuple(yn),p.get('iris',(.45,.22,.04)))+((1,) if p.get('dik',1) else ()),dis=dl,agiz=(y0b,cz,wO*.98*LH),yakin=((.02*H,yk[1],yk[2]),.95*LH),tau=.020*H,puruz=puruz,H=H,Ls=LH)
         if p.get('dis0'): o['dis']=[]
@@ -164,7 +195,8 @@ def dino(p_):
             for i in range(len(T)-1):
                 for j in range(4): a=i*5+j;F+=[(a,a+1,a+6,a+5),(n+a,n+a+5,n+a+6,n+a+1)]
             m=mesh(v,np.array(F),'dil');_bom(m,'dil');return [(m,'Cene')]
-        o['dil']=dil
+        o['dil']=(lambda:dil()+p['ekler'](dict(H=H,N=N,S=S,q=q,LH=LH,gk=gk))) if p.get('ekler') else dil
+        o['ucg']=p.get('ucg')
         return o
     return g
 def egri_ag(Y,lo,hi,h,d,sm):
@@ -184,7 +216,7 @@ def boyama(R,H):
     return dict(sirt=s,yan=y,karin=k,desen=[((lambda f,c:lambda P,N,l,l2,u:(f(P,N,l,l2,u),c))(f,c)) for f,c in D],kb=R[6] if len(R)>6 else 1.)
 def yap2(ad,g,ucg=11000,doku=2048):
     """can.yap ile aynı akış; baş ayrı ve ince pişer, başta ve ayakta üçgen sık"""
-    yeni();d=g();Y=d['Y'];I=Iskelet(d['K']);HZ=os.environ.get('HIZLI');lo_,hi_=A(*d['lo']),A(*d['hi']);h=d['h']*(1.5 if HZ else 1);hb=d['hb']*(1.5 if HZ else 1);H=d['H']
+    yeni();d=g();ucg=d.get('ucg') or ucg;Y=d['Y'];I=Iskelet(d['K']);HZ=os.environ.get('HIZLI');lo_,hi_=A(*d['lo']),A(*d['hi']);h=d['h']*(1.5 if HZ else 1);hb=d['hb']*(1.5 if HZ else 1);H=d['H']
     lb=lo_.copy();lb[1]=d['yb']-.02*H;v,f=Y.ag(lb,hi_,h,d['puruz']);g1=mesh(v,f,'hi');hb_=hi_.copy();hb_[1]=d['yb']+.02*H;zb=d['K'][5][2][2];bl=lo_.copy();bl[2]=max(0,min(zb,d['yakin'][0][2])-d['Ls']*.9-.15*H);bx=max(d['Ls']*.30,.12*H);bl[0]=-bx;hb_[0]=bx;v2,f2=Y.ag(bl,hb_,hb,lambda P:(gur(P,26/d['Ls'],3,5)-.5)*.006*d['Ls']);g2=mesh(v2,f2,'hi2')
     hl=h*1.25;v0,f0=egri_ag(Y,lo_,hi_,hl,d,min(1,hb*1.45/hl));v0[:,2]=np.maximum(v0[:,2],0.);dn=mesh(v0,f0,'on');ax=np.abs(v0[:,0]);w=np.ones(len(v0));w=np.where(v0[:,1]<d['yb'],.30,w);w=np.where((v0[:,2]<.12*H),.55,w);lo=azalt2(dn,ucg,w);_sil(dn);lo.name=ad;nb=sum(1 for p in lo.data.vertices if p.co.y<d['yb']);print(ad,'H %.2f'%H,'yüksek',len(f)+len(f2),'düşük',len(lo.data.polygons),'baş köşe',nb,flush=True)
     M('deri','deri',(.3,.25,.2),pur=.7,kir=.15,esk=0,fn=lambda P,N,q:d['renk'](P,N,q));_bom(lo,'deri')
@@ -199,7 +231,7 @@ def yap2(ad,g,ucg=11000,doku=2048):
             for i in range(n):
                 t=(i+.5)/n;p=(A(*a)*(1-t)+A(*b)*t)*A(s,1,1);z=cz_=d['agiz'][1](p[1]);l=boy*(.62+.45*R.random())*(1-.35*abs(t-.6));p[2]=z-yn*l*.42;L.append(sil(l*.17,l,tuple(p+A(0,0,yn*l*.5)),'dis',5,r2=l*.02,rot=(180 if yn<0 else 0,0,0)))
         o=birles(L,f'dis{w_}');kem[o.name]=km;E.append(o)
-    E+=[x for x,_ in d['dil']()] if 'dil' in d else [];kem['dil']='Cene'
+    for x,k_ in (d['dil']() if 'dil' in d else []): E.append(x);kem[x.name]=k_
     pisir(ad,ad,[lo],doku if not HZ else 1024,0,hi=[g1,g2],cage=h*2.0,pay=.003);pisir(ad,'ek',E,512,0,pay=.01);_sil(g1);_sil(g2);KM_=I.ad
     def Wf(o,V):
         m=kem.get(o.name)

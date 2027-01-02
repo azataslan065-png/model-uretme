@@ -10,7 +10,10 @@ export const HAVA={
  ikindi:{g:'qwantani_late_afternoon_puresky',gk:.40,gok:.95,sis:.0022,ykS:32,uz:12,islak:.05,yag:0,ruz:.7,doy:1.06,puy:[0,0,0]},
  aksam:{g:'evening_road_01_puresky',gun:[3.1,2.05,1.1],gk:1,gok:.9,sis:.0045,ykS:24,uz:15,islak:.15,yag:0,ruz:.5,doy:1.06,puy:[0,0,0]},
  puslu:{g:'kloofendal_28d_misty_puresky',gun:[2.2,1.35,.72],gk:1,gok:.62,sis:.0065,ykS:60,uz:60,islak:.1,yag:0,ruz:1.1,doy:.95,puy:[.55,.25,1],kul:.25,ton:[1.0,.80,.62]},
- kul:{g:'overcast_soil_puresky',gun:[1.15,.62,.34],gk:1,gok:.42,sis:.0105,ykS:80,uz:120,islak:.05,yag:0,ruz:1.6,doy:.92,puy:[.95,.7,1],kul:1,kulYag:1,ton:[.98,.78,.64]}
+ kul:{g:'overcast_soil_puresky',gun:[1.15,.62,.34],gk:1,gok:.42,sis:.0105,ykS:80,uz:120,islak:.05,yag:0,ruz:1.6,doy:.92,puy:[.95,.7,1],kul:1,kulYag:1,ton:[.98,.78,.64]},
+ toz:{g:'wasteland_clouds_puresky',gun:[2.0,1.42,.86],gk:1,gok:.80,sis:.0052,ykS:46,uz:55,islak:0,yag:0,ruz:1.5,doy:.98,puy:[.35,.20,.8],ton:[1.03,.93,.78]},
+ kavruk:{g:'kloofendal_48d_partly_cloudy_puresky',gun:[1.35,1.2,.98],gk:1.05,gok:.95,sis:.0016,ykS:40,uz:16,islak:0,yag:0,ruz:.9,doy:1.0,puy:[.10,.05,.9],ton:[1.03,.97,.88]},
+ lagun:{g:'kloofendal_48d_partly_cloudy_puresky',gk:1.06,gok:1.04,sis:.00035,ykS:60,uz:3,islak:0,yag:0,ruz:.8,doy:1.10,puy:[0,0,0]}
 };
 const GV=new Map();let GJ=null;
 async function gok(ad){if(GV.has(ad))return GV.get(ad);GJ||=await json('g/gok.json');const[i,b]=await Promise.all([resim('g/'+ad+'.webp'),al('g/'+ad+'.bin')]);const t=new THREE.Texture(i);t.flipY=false;t.wrapS=THREE.RepeatWrapping;t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;t.matrixAutoUpdate=false;

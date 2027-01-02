@@ -1,0 +1,1 @@
+sayfa hatasi satiri yoksa sorun cikmadi

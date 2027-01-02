@@ -498,3 +498,14 @@ EN KOTU 10 MODEL: 1) ucak3 ve yeni_motor_ucak3 (8 yon simsiyah/bos); 2) taze_at 
 EN KOTU 10 MODEL: 1) ucak3 ve yeni_motor_ucak3 (8 yonde tamamen siyah/bos), 2) yeni_motor_otobus4 (yanina zemin parcasi yapismis), 3) fincan (tabaga eriyip duzlesmis), 4) taze_caydanlik (Saat sanilip yassi diske donmus), 5) taze_lamba (ortadan ikiye bolunup kopmus), 6) taze_kedi (yuzu tamamen erimis, kollar yapismis), 7) yeni_motor_fincan (tabak altinda kopuk parcalar), 8) yeni_motor_aslan6 (burnu asiri uzamis, ince govde), 9) yeni_motor_minibus5 (yan kapida siyah yama, onu burusuk), 10) yeni_motor_kopek3 ve kopek3 (on bacak havada / yuz erimis). GENEL DURUM: Arayuz, acilir kapanir menuler, cubuk korumasi, Mixamo/hiz/indirme secenekleri, 20 nesneli oyun denemesi ve Fil/Kaplan/Deve/Zurafa yuruyusleri iyi calisiyor. Ancak 1b_yeni_motor.txt testinin cokmesi, kopek3 kaydet/ac klip kaybi (SORUN 1), ucak/otobus/fincan/taze foto modellerindeki agir bozulmalar, c_dolap1 orta panelinin cekmece sanilmasi, Tavuk yuruyusunun donuk kalmasi ve 5c listesindeki 7 gercek yon/butunluk kusuru (Mermer bust, Konserve ve sut, El feneri, Cay takimi vb.) nedeniyle uygulama su haliyle KALDI.
 
 [Ayrıntılı rapor ve görüntüler](20270102-0750-3f5d5dc)
+
+
+---
+
+## 🔵 Gemini denetledi · 02.01 14:40
+
+**5 geçti, 8 kaldı, 1 bakılamadı**
+
+EN KÖTÜ 10 MODEL: 1) yeni_motor_ucak3 / ucak3 (8 yön simsiyah), 2) taze_ayakkabi (dokulu küp, et=''), 3) aslan6 (kâğıt gibi ince, 135°/180° kafası yok), 4) fincan (erimiş yatık kütle), 5) yeni_motor_otobus4 (altında asfalt levhası, teker=0), 6) yeni_motor_kopek3 / kopek3 (ince gövde, kafa yana çarpık, ikinci dil/silik yüz), 7) yeni_motor_c_firin1 / c_firin1 (kama gibi ezik, altı dalgalı), 8) yeni_motor_aslan6 (ördek gagası burun, kuyruk yok), 9) yeni_motor_fincan (tabak altında yüzen kırıklar), 10) taze_motosiklet (kask mantar gibi erimiş, teker=0). GENEL SONUÇ: Arayüz, çubuk koruması, Mixamo/FBX indirme seçenekleri, kütüphane hareketleri, hazır hayvan yürüyüşü ve 20 nesneli oyun denemesi (Fırlat olmadan) geçmiş durumda. Ancak 1b_yeni_motor testi çöktü, 3_kaydet_ac testinde kopek3 klip kaybetti (SORUN 1), fotoğraftan üretimde (özellikle uçak, taze_ayakkabi, otobüs, köpek, aslan, fincan, fırın, motosiklet) ağır biçim hataları sürüyor, z_godot_oyna_bolumu'nda fotoğraftan köpek hâlâ başı yan dönük yürüyor ve 5_durus_00..09 levhalarında Mermer büst, Fok/Kedi heykeli, Öfkeli boğa, Ofis yazıcısı, Örtülü araba, Konserve ve süt, Süslü hançer ve kını, Çay takımı, Çiçekli taç yön/bütünlük kurallarından kalıyor.
+
+[Ayrıntılı rapor ve görüntüler](20270102-1440-17f04ef)

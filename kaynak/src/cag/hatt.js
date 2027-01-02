@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 const HF=THREE.HalfFloatType,V2=THREE.Vector2,V3=THREE.Vector3,M4=THREE.Matrix4;
 /* ---- ortak uniformlar: bütün malzemeler bunları paylaşır ---- */
-export const OU={zaman:{value:0},zamanO:{value:0},vp:{value:new M4()},vpO:{value:new M4()},kare:{value:0},ruz:{value:new THREE.Vector4(1,.3,.4,0)},islak:{value:0},yagmur:{value:0},kul:{value:0},kam:{value:new V3()},gY:{value:new V3(0,1,0)},gR:{value:new V3()},golN:{value:new THREE.Vector4(18,60,220,0)}};
+export const OU={zaman:{value:0},zamanO:{value:0},vp:{value:new M4()},vpO:{value:new M4()},kare:{value:0},ruz:{value:new THREE.Vector4(1,.3,.4,0)},islak:{value:0},yagmur:{value:0},kul:{value:0},kam:{value:new V3()},gY:{value:new V3(0,1,0)},gR:{value:new V3()},golN:{value:new THREE.Vector4(18,60,220,0)},/*sudaki halkalar: x, z, başlangıç anı, güç*/halkaS:{value:Array.from({length:10},()=>new THREE.Vector4(0,0,-99,0))}};
+let hkN=0;export function suHalka(x,z,g){const k=OU.kam.value;if(Math.hypot(x-k.x,z-k.z)>45)return;OU.halkaS.value[hkN=(hkN+1)%10].set(x,z,OU.zaman.value,g)}
 /* ---- gölge basamakları: tek güneş, üç harita ---- */
 const C=THREE.ShaderChunk;
 C.lights_fragment_begin=C.lights_fragment_begin.replace(/\t?#if \( NUM_DIR_LIGHTS > 0 \) && defined\( RE_Direct \)[\s\S]*?#pragma unroll_loop_end\s*#endif/,`#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )

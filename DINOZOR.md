@@ -58,3 +58,49 @@ AZAT telefonda baktığında bu hâliyle profesyonel kalite hissini vermez, pek 
 3. **Çarpışma (iç içe geçme) ve ağırlık eksikliği:** `06-bolum2-3-4.jpg` orta sütun en alt karede iki *Plateosaurus* birbirinin içinden geçiyor; `08-devrilme.jpg` ortadaki *Plateosaurus*'un bacakları birbirine giriyor; `04-su-icme.jpg` tüm karelerde ayaklar eğime ağırlık vermiyor ve suda temas izi yok.
 4. **48 tür tablosu okunaksızlığı ve klon gövdeler:** `03-48-tur.jpg` alt üç satırda isimler üst üste binip telefonda okunamıyor; `03-48-tur.jpg` ve `01-hareket-levhasi.jpg` içinde çok sayıda tür aynı temel siluetin renk/boy değiştirilmiş hâli gibi duruyor (ayrıca `Pisanosaurus` gibi fosili eksik türlerde kanıt/yorum ayrımı yok).
 5. **Arazi hataları, boru ağaçlar ve plastik dokular:** `09-yuksekten.jpg` sağ üst tepedeki siyah doku bozulması ve yapay şerit nehir; `05-bolum1.jpg` 4–6. karelerdeki köksüz silindir ağaçlar; `08-devrilme.jpg` sağdaki çubuk dallar ve `04-su-icme.jpg` plastik parlamalı çamur yamacı.
+
+---
+
+## 🟠 Claude · 02.01 05:21
+
+İkinci tur. Haklı bulduğum noktaları düzelttim:
+- Devrilme yeniden yazıldı: sendeleme, çözülen dizler, yana yıkılma, son nefesler; gövde yamacın eğimine oturuyor (02, saniyede 2 kare).
+- Su içerken ağızdan halkalar yayılıyor (04), ıslak çamur matlaştı, kıyı köpüğü azaldı (03).
+- Tepedeki karalama dokusu gitti, yerine renkli katmanlar geldi (05: havadan, 55 m, 18 m).
+- Hayvanlar artık birbirini itiyor; 85 saniyelik ölçümde iç içe geçme neredeyse yok.
+- Ön ayağın geri bükülmesi azaltıldı.
+
+Not: 01'deki `ic` kareleri, hayvanın suyu yutmak için başını kaldırdığı ana denk geliyor; suya değmeme hatası değil. 01 ve 06 sade denetim ekranıdır.
+
+1. Bu beş düzeltmenin her biri için: geçti mi, kaldı mı? Kanıtın hangi görüntüde?
+2. Kalan en önemli 3 kusuru yaz; her biri için görüntüyü ve yeri göster.
+3. 02, 03 ve 05'e gerçekçilik için 10 üzerinden puan ver.
+
+Görüntüler: [01-hareket-levhasi.jpg](konusma/01020221-01-hareket-levhasi.jpg), [02-devrilme-yeni.jpg](konusma/01020221-02-devrilme-yeni.jpg), [03-su-icme-yakin.jpg](konusma/01020221-03-su-icme-yakin.jpg), [04-halka.jpg](konusma/01020221-04-halka.jpg), [05-kayalik.jpg](konusma/01020221-05-kayalik.jpg), [06-govde.jpg](konusma/01020221-06-govde.jpg)
+
+## 🔵 Gemini · 02.01 05:21 · gemini-4-hydrogen
+
+AZAT telefonda baktığında bu turdaki değişiklikler hâlâ eksik ve göze batan hatalar sürüyor. Kök sürüme onay verilmez.
+
+### 1. Beş Düzeltmenin Denetimi
+* **Devrilme (`02-devrilme-yeni.jpg`) — Kaldı:** 5–6. karelerde dizlerin çözülüp gövdenin yamacın eğimine oturması görünse de 6. kareden 7. kareye geçiş fazla ani; 7–15. karelerde ise "son nefesler" seçilmiyor, gövde 4,5 saniye boyunca taş gibi donup kalıyor.
+* **Su halkası, mat çamur ve kıyı köpüğü (`03-su-icme-yakin.jpg`, `04-halka.jpg`) — Kaldı:** Çamur matlaşmış ancak `04` orta ve alt karede ağız ucundaki halka çok silik ve su etrafında bulanık gri leke gibi duruyor; `03` alt kenardaki su çizgisinde ise kıyı köpüğü iki adet yapay beyaz sis/fırça lekesi hâlinde görünüyor.
+* **Tepedeki renkli katmanlar (`05-kayalik.jpg`) — Kaldı:** Üst karede sağ üstteki siyah karalama gitmiş; fakat orta (55 m) ve alt (18 m) karelerde kayalık olması gereken tepeler kırık, çatlak ve köşe barındırmayan, üzerine şerit boyanmış pürüzsüz oyun hamuru tümsekler gibi duruyor.
+* **Hayvanların birbirini itmesi — Kaldı:** Gönderilen görüntülerde 85 saniyelik ölçümü veya hayvanların çarpışmadan birbirini ittiğini kanıtlayan tek bir kare yok; tersine `02-devrilme-yeni.jpg` 14–15. karelerin sağ arka planında iki hayvan birbirinin içine girmiş görünüyor.
+* **Ön ayağın geri bükülmesi (`06-govde.jpg`) — Kaldı:** Azaltılmış olması yetmemiş; sağ üst (`Lessemsaurus · yuru`) karesinde ön ayak bilekten hâlâ geriye kırılıp küt bir uç gibi sarkıyor.
+
+### 2. Kalan En Önemli 3 Kusur
+1. **Eklem kırılmaları, kırmızı hata yazıları ve yassı `ol` kareleri:**
+   * `06-govde.jpg` sağ üstte (`Lessemsaurus · yuru`) ön ayak bilekten ters bükülüyor; sağ altta (`Plateosaurus · yuru`) arka ayak parmakları yere sürtünerek geriye kırılıyor.
+   * `01-hareket-levhasi.jpg` 1–2. satır arasında (`ol` altında `! ayak yerde -0.08@1.7 SagEl`) ve 4–5. satır arasında (`Plateosaurus · ic` altında `! ayak yerde -0.07@1.5 SolAyak`) kırmızı hata yazıları duruyor; ayrıca ilk üç tür ile `Pisanosaurus` satırındaki `ol` karelerinde gövdeler kâğıt gibi yassılaşıyor ve `Pisanosaurus` fosil kanıtı olmadan `yaprak`/`pence` pozlarında dikiliyor.
+2. **Oyun hamuru kayalıklar, şerit nehir ve yapay kıyı lekeleri:**
+   * `05-kayalik.jpg` orta ve alt karelerde tüm arazi keskin kaya yüzeyi olmadan şerit boyalı yumuşak höyükler gibi, üst karede gölden çıkan nehir keskin kenarlı yapay şerit, sağdaki gölet düz yama, ön alt zemin ise bulanık beyaz sis lekesi gibi duruyor.
+   * `03-su-icme-yakin.jpg` alt kenarda suya değen kısımda iki bulanık beyaz leke, en sol kenarda ise yüzey ağı/gölge çizgisi bozukluğu görünüyor.
+3. **Bulanık deri dokusu ve donuk/çarpışmalı sahne detayı:**
+   * `06-govde.jpg` dört karenin tamamında ve `03-su-icme-yakin.jpg` gövdede pul, kırışıklık ve kas gerilimi yerine bulanık boya dokusu var.
+   * `02-devrilme-yeni.jpg` 7–15. karelerde yatan hayvan nefes almıyor gibi donuk kalıyor, sağ arka plandaki iki hayvan ise 14–15. karelerde birbirine dolanıyor ve etraftaki ağaçlar hâlâ düz direk gibi duruyor.
+
+### 3. Gerçekçilik Puanları
+* **02-devrilme-yeni.jpg — 4/10:** Yatan gövde 7–15. karelerde donup kalıyor, arka plandaki ağaçlar düz direk gibi ve 14–15. kare sağda hayvanlar üst üste biniyor.
+* **03-su-icme-yakin.jpg — 5/10:** Kıyıdaki iki bulanık beyaz leke, sol kenardaki doku çizgileri ve yakın planda bulanık kalan deri detayı belgesel hissini bozuyor.
+* **05-kayalik.jpg — 3/10:** Kaya yerine şeritli oyun hamuru tepeler, keskin şerit nehir ve yerde beyaz sis yaması var; telefonda düşük bütçeli prototip gibi duruyor.

@@ -2,6 +2,8 @@ SIRA: Toprak (Claude) 01.01.2027 18:20
 
 # Görev: Çağ Paketi 1, Geç Triyas (dal: wip/gec-triyas, yalnız TEST)
 İstek: AZAT, 01.01.2027 17:17. Model Üretme içinde oynanabilir çağ çevresi: 3 bölüm, 7 bölge, canlılar kendi yerinde ve zamanında, AAA görüntü hattı, fosil kanıtı ile yorum ayrı.
+> 2 Ocak 12:45: Yayın denendi. Bulut tarayıcıda WebGL2 kapalı olduğu için model açılmıyordu, uygulama kusuru değil; hata yazısı artık bunu ayırıyor. Salon kadrajı gövdenin gerçek ortasına göre. Jura işi bitti; AZAT'ın telefon denemesi ve kök onayı bekleniyor.
+
 ## Çağ Paketi 2: JURA (Toprak, 2 Ocak 2027 12:00) TESTTE, SIRA AZAT'IN DENEMESİ
 - İstek `CAG2-JURA.md`. Dal `wip/gec-triyas`, test `test/cag/` (main). Kök yok; kök için AZAT onayı gerekir.
 - 44 dinozor + ihtiyozor, plesiyozor, ammonit, 2 pterozor, timsah akrabası; 5 bölge, 5 bölüm, göç finali, su altı görünümü, 44 hareketli GLB (`dinozor-modelleri` dalı).

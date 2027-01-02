@@ -159,3 +159,10 @@ Açık: koluna değen ikinci kişi ve üst üste hayvanlar ayrılmıyor (Gemini 
 - [x] Altı sahne, fotoğraftan sahne, kayıt/açma, gece, dışa aktarma, bellek temizliği
 - [ ] Gemini 5. tur (18:40) test sürümü için RET: şehir cepheleri, şelale hacmi, kasaba sokakları, kurak vadi yamaçları
 - [x] 26.12 22:00 AZAT'ın isteğiyle test sürümüne yüklendi (kendisi bakacak); sahne dosyaları test/sahne'de. Kök'e geçerken kök sahne/ klasörü de gerekir
+
+## Dinozor serisi: kalan kusurlar turu (Toprak, 2 Ocak 2027 05:15)
+- Biten: devrilme yeniden yazıldı (sendeleme, çözülen dizler, son nefes; yamacın eğimine oturur), karın altı yumuşatma, kütle düzeltmesi, renkli katmanlı kayalıklar, sudaki halkalar, mat ıslak çamur, hayvanlar iç içe geçmez, ses tavanı.
+- Ölçüm araçları `kaynak/tools/cag`: `toplu.mjs` (48 tür, 13 hareket), `gait.mjs`, `yamac.mjs`, `carpis.mjs`, `sesli.mjs` (sesli film).
+- Kalan: 12 türde su içerken ya da devrilirken ayak kısa süre birkaç cm zemine girer; bazı türler hâlâ listeden ağır (en çok yaklaşık 1,4 kat); aynı aileden türler birbirine benzer; gerçek telefonda denenmedi.
+- Gemini dinozor denetimi: `soru` dalına görüntü ve SORU.md konur, `soru.yml` çalıştırılır, cevap `denetim` dalında `DINOZOR.md`.
+- Dinozor dışı işler: `YAPILACAKLAR.md`.

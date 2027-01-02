@@ -56,7 +56,7 @@ def orta(S,i): Z=np.asarray(S,float);a=int(min(i,len(Z)-1.001));t=i-a;q=Z[a]*(1-
 SC=lambda P,s,seed=3:(lambda w:np.clip((w[:,1]-w[:,0])*2.2,0,1))(worley(P,np.broadcast_to(np.array(s,float),(3,)).copy(),seed))
 def yap(ad,g,ucg=9000,doku=2048,h=None,on=.0,iki_goz=True):
     """g(): sözlük K iskelet, Y SDF, lo, hi, renk fn, goz [(konum,r)], dis [(a,b,n,boy,kemik,yön)], ek [nesneler+kemik]"""
-    yeni();d=g();Y=d['Y'];I=Iskelet(d['K']);T_=os.environ.get('HIZLI');lo_,hi_=A(*d['lo']),A(*d['hi']);h=h or d['h'];v,f=Y.ag(lo_,hi_,h*(1.7 if T_ else 1),d.get('puruz'));hi=mesh(v,f,'hi');v0,f0=Y.ag(lo_,hi_,h*1.9);v0[:,2]=np.maximum(v0[:,2],0.) if lo_[2]>-.025 else v0[:,2];dn=mesh(v0,f0,'on');lo=azalt(dn,ucg);_sil(dn);lo.name=ad;print(ad,'yüksek',len(f),'düşük',len(lo.data.polygons),flush=True)
+    yeni();d=g();Y=d['Y'];I=Iskelet(d['K']);T_=os.environ.get('HIZLI');lo_,hi_=A(*d['lo']),A(*d['hi']);h=h or d['h'];v,f=Y.ag(lo_,hi_,h*(1.7 if T_ else 1),d.get('puruz'));hi=mesh(v,f,'hi');v0,f0=Y.ag(lo_,hi_,h*d.get('inc',1.9));v0[:,2]=np.maximum(v0[:,2],0.) if lo_[2]>-.025 else v0[:,2];dn=mesh(v0,f0,'on');lo=azalt(dn,ucg);_sil(dn);lo.name=ad;print(ad,'yüksek',len(f),'düşük',len(lo.data.polygons),flush=True)
     M('deri','deri',(.3,.25,.2),pur=.7,kir=.15,esk=0,fn=lambda P,N,q:d['renk'](P,N,q));_bom(lo,'deri')
     def gz(P,N,q):
         k=d['goz'];sg=np.sign(P[:,0]);p0,r0,yn=A(*k[0]),k[1],A(*k[2]);yn=yn/np.linalg.norm(yn);e=P-p0*np.stack([sg,sg*0+1,sg*0+1],1);e/=np.linalg.norm(e,axis=1,keepdims=True)+1e-9;n_=np.stack([yn[0]*sg,yn[1]+0*sg,yn[2]+0*sg],1);r=np.arccos(np.clip((e*n_).sum(1),-1,1));ir=A(*k[3]);c=kar(ir*np.ones((len(r),1)),ir*.35,yum(.35,.85,r))*(.7+.6*gur(P/r0,(18,18,18),2,3))[:,None];c=np.where((r>.86)[:,None],A(.05,.04,.035),c)

@@ -6,7 +6,7 @@ def yuzer(S,kem,fin,K,rn,lo,hi,h,goz,yakin,ekl=None,agiz=None,dis=[],tau=.02,k=.
         Y=Can();Y.spi(S,kem,k)
         for a in fin: Y.eli(A(*a[0]),A(*a[1]),a[2],a[3],rot=a[4],ayna=a[5])
         if ekl: ekl(Y)
-        o=dict(K=K,Y=Y,lo=lo,hi=hi,h=h,renk=rn,goz=goz,yakin=yakin,tau=tau,dis=dis)
+        o=dict(inc=1.0,K=K,Y=Y,lo=lo,hi=hi,h=h,renk=rn,goz=goz,yakin=yakin,tau=tau,dis=dis)
         if agiz: o['agiz']=agiz
         return o
     return g
@@ -15,19 +15,19 @@ IS=[(.62,-.03,.010,.022,.022),(.52,-.012,.022,.034,.034),(.36,0,.050,.066,.066),
 def irn(P,N,q):
     x,y,z=P.T;l=gur(P,5,4,5);l2=gur(P,26,3,6);u=z/.13*.5+.5+(l-.5)*.35;c=kar(A(.50,.50,.46)*np.ones((len(x),1)),A(.085,.105,.120),yum(.40,.62,u));c=kar(c,A(.040,.050,.060),yum(.52,.66,gur(P,9,3,9))*yum(.4,.7,u)*.7);ag=(np.abs(z-np.interp(-y,[.58,.68,.95],[-.022,-.020,-.028]))<.0028)&(y<-.60);c=np.where(ag[:,None],A(.05,.03,.03),c);q['c']=c*(.86+.28*l2)[:,None];q['h']=(l2-.5)*.0010;q['r']=.30+.1*l;return q
 def ifin(Y):
-    for s in(1,-1): Y.eli(A(0,.70,s*.105-.02),A(.0085,.050,.120),'K3',.012,rot=(-s*26,0,0))
-    Y.eli(A(0,-.02,.175),A(.010,.075,.085),'Kalca',.03,rot=(28,0,0));Y.eli(A(.165,-.36,-.095),A(.120,.050,.010),'Gogus',.02,rot=(8,26,22),ayna=True);Y.eli(A(.085,.20,-.095),A(.060,.028,.007),'K1',.015,rot=(8,34,26),ayna=True)
+    for s in(1,-1): Y.eli(A(0,.70,s*.105-.02),A(.0115,.050,.120),'K3',.012,rot=(-s*26,0,0))
+    Y.eli(A(0,-.02,.175),A(.010,.075,.085),'Kalca',.03,rot=(28,0,0));Y.eli(A(.165,-.36,-.095),A(.125,.052,.0135),'Gogus',.02,rot=(8,26,22),ayna=True);Y.eli(A(.085,.20,-.095),A(.064,.032,.0115),'K1',.015,rot=(8,34,26),ayna=True)
 TUR['ihtiyozor']=(yuzer(IS,[(0,'K3'),(1.4,'K2'),(2.6,'K1'),(3.6,'Kalca'),(5.2,'Gogus'),(6.6,'Bas')],[],[('Kalca',None,A(0,-.02,0),A(0,-.25,0)),('Gogus','Kalca',A(0,-.25,0),A(0,-.50,0)),('Bas','Gogus',A(0,-.50,0),A(0,-1.00,-.03)),('K1','Kalca',A(0,.10,0),A(0,.30,0)),('K2','K1',A(0,.30,0),A(0,.50,0)),('K3','K2',A(0,.50,0),A(0,.75,0))],irn,(-.30,-1.03,-.22),(.30,.84,.28),.0075,(tuple(A(.066,-.600,.012)),.026,(.97,-.2,.1),(.30,.24,.10)),((0,-.70,0),.36),ifin),5200,1024)
 # --- pleziyozor (kriptoklidid benzeri), 3 m: uzun boyun, dört kürek
 PZ=[(.95,0,.012,.014,.014),(.72,0,.050,.050,.050),(.45,.005,.13,.11,.12),(.15,.01,.24,.17,.19),(-.20,.01,.27,.18,.20),(-.50,.012,.20,.14,.16),(-.72,.02,.115,.095,.105),(-1.05,.035,.066,.066,.068),(-1.45,.050,.050,.052,.052),(-1.80,.058,.042,.044,.044),(-1.92,.060,.052,.048,.046),(-2.02,.055,.046,.038,.036),(-2.12,.048,.022,.018,.018)]
 def prn(P,N,q):
     x,y,z=P.T;l=gur(P,4,4,5);l2=gur(P,24,3,6);u=z/.18*.5+.5+(l-.5)*.4;c=kar(A(.46,.45,.38)*np.ones((len(x),1)),A(.105,.115,.095),yum(.38,.62,u));c=kar(c,A(.045,.052,.046),yum(.50,.64,gur(P,7,3,9))*yum(.35,.7,u)*.8);ag=(np.abs(z-.046)<.0024)&(y<-1.93);c=np.where(ag[:,None],A(.06,.03,.03),c);q['c']=c*(.84+.32*l2)[:,None];q['h']=(l2-.5)*.0016;q['r']=.34+.1*l;return q
 def pfin(Y):
-    for yy,b in((-.46,1.),(.36,.92)): Y.eli(A(.42*b,yy+.06,-.06),A(.30*b,.085*b,.022),'Gogus' if yy<0 else 'K1',.05,rot=(6,10,-20 if yy<0 else 20),ayna=True);Y.eli(A(.20,yy,-.03),A(.12,.085,.060),'Gogus' if yy<0 else 'K1',.05,ayna=True)
+    for yy,b in((-.46,1.),(.36,.92)): Y.eli(A(.42*b,yy+.06,-.06),A(.30*b,.085*b,.026),'Gogus' if yy<0 else 'K1',.05,rot=(6,10,-20 if yy<0 else 20),ayna=True);Y.eli(A(.20,yy,-.03),A(.12,.085,.060),'Gogus' if yy<0 else 'K1',.05,ayna=True)
 TUR['pleziyozor']=(yuzer(PZ,[(0,'K3'),(.8,'K2'),(1.8,'K1'),(3.0,'Kalca'),(4.4,'Gogus'),(6.4,'Bas')],[],[('Kalca',None,A(0,0,0),A(0,-.35,0)),('Gogus','Kalca',A(0,-.35,0),A(0,-.72,0)),('Bas','Gogus',A(0,-.72,.02),A(0,-2.12,.05)),('K1','Kalca',A(0,.15,0),A(0,.45,0)),('K2','K1',A(0,.45,0),A(0,.72,0)),('K3','K2',A(0,.72,0),A(0,.95,0))],prn,(-.76,-2.16,-.25),(.76,1.0,.24),.0125,(tuple(A(.040,-1.985,.070)),.0115,(.95,-.3,.2),(.35,.28,.10)),((0,-1.95,.05),.45),pfin,tau=.05),6000,1024)
 # --- ammonit (Perisphinctes benzeri), 22 cm kabuk
 def amon():
-    Y=Can();n=230;GR=.112;ga=lambda a:.0165*math.exp(GR*a);tt=np.linspace(0,2*PI*4+.31,n);P=[]
+    Y=Can();Y.eli(A(0,0,0),A(.0075,.013,.013),'Kalca',.003);n=230;GR=.112;ga=lambda a:.0165*math.exp(GR*a);tt=np.linspace(0,2*PI*4+.31,n);P=[]
     for a in tt: r=ga(a)*.26*1.0;P.append((a,r))
     R0=.098/ (math.exp(GR*tt[-1]));
     for i in range(n-1):

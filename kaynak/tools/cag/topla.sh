@@ -10,5 +10,5 @@ P
 done
 node derle.mjs; for k in $Y; do echo $k; done | xargs -r -n 14 timeout 560 node klip.mjs 2>&1 | grep MB | cut -c1-60
 python3 - $T <<'P'
-import sys,json;json.dump(sorted(sys.argv[1:]),open('/root/tri/yayin/veri/c/hazir.json','w'));print(len(sys.argv)-1,'hazır')
+import sys,json;o='/root/tri/yayin/veri/c/hazir.json';json.dump(sorted(set(sys.argv[1:])|set(json.load(open(o)))),open(o,'w'));print(len(sys.argv)-1,'hazır')
 P

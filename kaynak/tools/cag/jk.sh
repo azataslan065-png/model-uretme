@@ -1,0 +1,3 @@
+#!/bin/bash
+# kaba pişirme kuyruğu: jk.sh ad…
+cd /root/tri; for a in "$@"; do HIZLI=1 python3 jura.py $a > w/jk_$a.log 2>&1; done

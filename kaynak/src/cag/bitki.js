@@ -10,7 +10,7 @@ const VAR='attribute vec3 esn;varying float vUz;uniform vec2 ara;varying float v
 const DUN=`vUz=distance(instanceMatrix[3].xyz,kam);{vec3 ii=instanceMatrix[3].xyz;vTo=fract(sin(dot(ii.xz,vec2(12.9898,78.233)))*43758.5453);}`;
 const IGN='\n#ifndef KARE_VAR\n#define KARE_VAR\nuniform float kare;\n#endif\nfloat ign2(vec2 p){return fract(52.9829189*fract(dot(p+5.588238*mod(kare,64.),vec2(.06711056,.00583715))));}';
 // yakın basamak 'ara.y' sınırında, uzak basamak 'ara.x' başında serpilerek girip çıkar
-const SOL=`{float yk=length(vDun-kam);if(yk<.95&&ign2(gl_FragCoord.xy+7.)>smoothstep(.18,.95,yk))discard;float q=ign2(gl_FragCoord.xy);if(q<smoothstep(ara.y*.90,ara.y,vUz)||q>=smoothstep(ara.x*.90,ara.x,vUz)+step(ara.x,.01))discard;}`;
+const SOL=`{float yk=length(vDun-kam);if(yk<.72&&ign2(gl_FragCoord.xy+7.)>smoothstep(.42,.72,yk))discard;float q=ign2(gl_FragCoord.xy);if(q<smoothstep(ara.y*.90,ara.y,vUz)||q>=smoothstep(ara.x*.90,ara.x,vUz)+step(ara.x,.01))discard;}`;
 function derinMal(mal,o){const u={...OU,...o.u,map:{value:o.map||null}};return new THREE.ShaderMaterial({uniforms:u,side:THREE.DoubleSide,vertexShader:`uniform float zaman;uniform vec4 ruz;uniform vec3 kam;attribute vec3 esn;varying vec2 q;void main(){q=uv;vec3 transformed=position;float ZM=zaman;${RUZ} gl_Position=projectionMatrix*viewMatrix*modelMatrix*instanceMatrix*vec4(transformed,1.);}`,fragmentShader:`uniform sampler2D map;varying vec2 q;void main(){${o.map?'if(texture2D(map,q).a<.42)discard;':''}gl_FragColor=vec4(1.);}`})}
 export class Bitki{
  constructor(S,A,R,gunes){Object.assign(this,{S,A,R,gunes,T:[],H:new Map(),son:new V3(1e9,0,0),sonY:new V3(),grup:new THREE.Group()});S.add(this.grup)}

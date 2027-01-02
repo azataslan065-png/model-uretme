@@ -13,7 +13,7 @@ export const EYLEM={
  // atılıp ısırma: boynu S çeker, öne atılır, çeneyi kapatır, sarsar
  saldir:{sur:1.55,f(t,o){const k=T(.0,.24,.28,.36,t),a=T(.27,.38,.62,1.1,t),s=T(.44,.50,.90,1.1,t);return{cok:k*.10+a*.03,ilr:-k*.07+a*.34,pit:-k*.10+a*.24,boyg:-k*.55+a*.75,boyn:a*.06,bp:k*.22-a*.10,cene:(.25*k+1.05*T(.20,.33,.40,.455,t)),by:s*.46*sin((t-.45)*23),br:s*.30*sin((t-.45)*23+.8),kol:-a*(o.her?1.15:.75)+k*.25,kolF:-a*.35,ky:s*.11*sin((t-.45)*23+2.5),kp:-a*.02}}},
  // gözdağı: başını alçaltıp ağzını açar, kuyruğunu savurur
- tehdit:{sur:2.8,f(t){const a=T(0,.35,2.2,2.8,t),b=T(.35,.6,1.9,2.3,t);return{pit:-a*.06,cok:a*.06,boyg:a*.15,boyn:a*.12,bp:-a*.14+b*.02*sin(t*40),cene:b*(.95+.05*sin(t*43)),by:b*.10*sin(t*5),kol:-a*.35,kolF:-a*.2,ky:a*.42*sin(t*4.6),kp:-a*.06}}},
+ tehdit:{sur:2.8,f(t){const a=T(0,.35,2.2,2.8,t),b=T(.35,.6,1.9,2.3,t);return{pit:-a*.06,cok:a*.06,boyg:a*.15,boyn:a*.12,bp:-a*.14+b*.02*sin(t*40),cene:b*(.95+.05*sin(t*43)),by:b*.10*sin(t*5),kol:-a*.35,kolF:-a*.2,ky:a*.20*sin(t*3.4),kp:-a*.06}}},
  // kuyruk savurma: gövde döner, kuyruk gecikmeyle çarpar
  kuyruk:{sur:1.5,f(t){const k=T(0,.38,.42,.55,t),v=T(.42,.62,.80,1.45,t);return{don:-k*.30+v*.34,ky:k*.34-v*.52,kp:.04*v,cok:.05*(k+v),by:k*.5-v*.1,pit:.04*v,yat:k*.05-v*.07}}},
  // başparmak tırnağı: doğrulup kolunu indirir

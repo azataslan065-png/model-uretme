@@ -56,7 +56,7 @@ def orta(S,i): Z=np.asarray(S,float);a=int(min(i,len(Z)-1.001));t=i-a;q=Z[a]*(1-
 SC=lambda P,s,seed=3:(lambda w:np.clip((w[:,1]-w[:,0])*2.2,0,1))(worley(P,np.broadcast_to(np.array(s,float),(3,)).copy(),seed))
 def yap(ad,g,ucg=9000,doku=2048,h=None,on=.0,iki_goz=True):
     """g(): sözlük K iskelet, Y SDF, lo, hi, renk fn, goz [(konum,r)], dis [(a,b,n,boy,kemik,yön)], ek [nesneler+kemik]"""
-    yeni();d=g();Y=d['Y'];I=Iskelet(d['K']);T_=os.environ.get('HIZLI');lo_,hi_=A(*d['lo']),A(*d['hi']);h=h or d['h'];v,f=Y.ag(lo_,hi_,h*(1.7 if T_ else 1),d.get('puruz'));hi=mesh(v,f,'hi');v0,f0=Y.ag(lo_,hi_,h*1.9);v0[:,2]=np.maximum(v0[:,2],0.);dn=mesh(v0,f0,'on');lo=azalt(dn,ucg);_sil(dn);lo.name=ad;print(ad,'yüksek',len(f),'düşük',len(lo.data.polygons),flush=True)
+    yeni();d=g();Y=d['Y'];I=Iskelet(d['K']);T_=os.environ.get('HIZLI');lo_,hi_=A(*d['lo']),A(*d['hi']);h=h or d['h'];v,f=Y.ag(lo_,hi_,h*(1.7 if T_ else 1),d.get('puruz'));hi=mesh(v,f,'hi');v0,f0=Y.ag(lo_,hi_,h*1.9);v0[:,2]=np.maximum(v0[:,2],0.) if lo_[2]>-.025 else v0[:,2];dn=mesh(v0,f0,'on');lo=azalt(dn,ucg);_sil(dn);lo.name=ad;print(ad,'yüksek',len(f),'düşük',len(lo.data.polygons),flush=True)
     M('deri','deri',(.3,.25,.2),pur=.7,kir=.15,esk=0,fn=lambda P,N,q:d['renk'](P,N,q));_bom(lo,'deri')
     def gz(P,N,q):
         k=d['goz'];sg=np.sign(P[:,0]);p0,r0,yn=A(*k[0]),k[1],A(*k[2]);yn=yn/np.linalg.norm(yn);e=P-p0*np.stack([sg,sg*0+1,sg*0+1],1);e/=np.linalg.norm(e,axis=1,keepdims=True)+1e-9;n_=np.stack([yn[0]*sg,yn[1]+0*sg,yn[2]+0*sg],1);r=np.arccos(np.clip((e*n_).sum(1),-1,1));ir=A(*k[3]);c=kar(ir*np.ones((len(r),1)),ir*.35,yum(.35,.85,r))*(.7+.6*gur(P/r0,(18,18,18),2,3))[:,None];c=np.where((r>.86)[:,None],A(.05,.04,.035),c)
@@ -84,6 +84,10 @@ def yap(ad,g,ucg=9000,doku=2048,h=None,on=.0,iki_goz=True):
         W[W.sum(1)<1e-9,0]=1;return W
     ob+=E;n=len(KM_);D=np.tile(np.eye(3),(2,n,1,1));H=np.tile(I.J[0],(2,1));yaz(f'/root/tri/can/{ad}.glb',ob,I,Wf,{'dur':(D,H)})
     json.dump(dict(goz=list(d['goz'][0]) if 'goz' in d else None,boy=float(v[:,1].max()-v[:,1].min()),yuk=float(v[:,2].max()),gen=float(v[:,0].max()-v[:,0].min())),open(f'/root/tri/can/{ad}.json','w'))
+    if lo_[2]<=-.025:   # yüzen ve uçan: önizlemede zemine gömülmesin
+        dz_=-float(v[:,2].min())+.02;d=dict(d)
+        for o in ob: o.location.z+=dz_
+        if 'yakin' in d: y0_=d['yakin'];d['yakin']=((y0_[0][0],y0_[0][1],y0_[0][2]+dz_),y0_[1])
     dunya(1.);ur.studyo();L=[]
     for g_,hd,r in [((70,8),None,None),((25,22),None,None)]+([((60,8),tuple(d['yakin'][0]),d['yakin'][1])] if 'yakin' in d else []):
         kamera(g_,30,ob) if hd is None else kamera(g_,30,ob,hedef=hd,boy=r);y=f'/root/fab/tmp/_c{ad}.jpg';ciz(y,760,480,16 if T_ else 40);L.append(cv2.imread(y))

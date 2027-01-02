@@ -107,6 +107,9 @@ def dunya(ad,c):
         am+=fbm(N,16,4,rng)*.05;kk=ss(-.01,.16,am);dep=-.5-2.3*ss(.0,-.45,am)-3.5*ss(-.5,-1.2,am)+fbm(N,10,4,rng)*.35;yer=.15+ss(.0,.10,am)*1.0+ss(.06,.5,am)*(h-h.min()).clip(0,30)*c.get('adayuk',.55);h=dep*(1-kk)+yer*kk
     # su yüzeyi: nehir + göl + birikinti
     su=np.full((N,N),-50.);r=(ds<gk*1.0+2);su[r]=su0[r];su=np.where(gd<1.3,np.maximum(gl,np.where(r,su0,-50)),su)
+    if ad[0]=='j' and not c.get('ada'):   # ırmak göle basamakla değil eğimle iner
+        from scipy.ndimage import distance_transform_edt as edt
+        sg=(su>-40)&(gd<1.3);du=edt(~sg);yk=su>-40;su[yk]=np.where(sg[yk],gl,np.minimum(su[yk],gl+.035*du[yk]))
     for q in c.get('biri',[]):
         r=np.hypot((X-q[0])/q[2],(Z-q[1])/q[3])+gn*.22;m=r<1.25;su[m]=np.maximum(su[m],np.percentile(h[m],12)+.22)
     if c.get('ada'): su=np.where(h<.6,0.,-50.);d=np.full((N,N),300.);ds=d-W*.5;ic=ic*0;gd=np.full((N,N),3.)
@@ -131,9 +134,10 @@ def dunya(ad,c):
         rr=np.hypot(XX-q[0],ZZ-q[1]);kk=q[3]*np.exp(-rr/q[2])*1.25;kr=q[3]*.93;H=np.maximum(H,np.where(kk>kr,kr-(kk-kr)*.8,kk)*(1+.05*f1)+6)
     asin(H,np.full((M,M),.8),160000,7,2.);H=gf(H,.7)
     ih=cv2.resize(h.astype(np.float32),(64,64),interpolation=cv2.INTER_AREA);ic_=np.zeros((M,M));ic_[224:288,224:288]=ih;kx=np.maximum(np.abs(XX),np.abs(ZZ));kl=h[np.clip((np.clip(ZZ,-511,511)+512).astype(int),0,N-1),np.clip((np.clip(XX,-511,511)+512).astype(int),0,N-1)];kl=gf(kl,2);q=ss(520,1000,kx);H=(np.minimum(gf(H,3.2)-c['deniz'],26) if c.get('deniz') else H);H=kl*(1-q)+H*q;H[224:288,224:288]=ic_[224:288,224:288]
+    if c.get('deniz'): H=np.clip(H,-60,None)
     # kayıt: cm çözünürlük, iki yönlü fark
     def s16(x,y):
-        z=np.round(x*100).astype(np.int32);z=np.diff(z,axis=0,prepend=0);z=np.diff(z,axis=1,prepend=0);open(y,'wb').write(gzip.compress(z.astype('<i2').tobytes(),9))
+        z=np.round(x*100).astype(np.int32);z=np.diff(z,axis=0,prepend=0);z=np.diff(z,axis=1,prepend=0);assert abs(z.ravel()[1:]).max()<32767;open(y,'wb').write(gzip.compress(z.astype('<i2').tobytes(),9))
     o=f'out/{ad}';os.makedirs(o,exist_ok=True);s16(h,o+'/h.gz');s16(H,o+'/dis.gz');s16(np.where(su<-40,-50,su),o+'/su.gz')
     I=lambda L,y,ql=92:cv2.imwrite(y,(np.dstack(L[::-1]).clip(0,1)*255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,ql])
     I([w[0],w[1],w[2]],o+'/w0.webp');I([w[3],w[4],w[5]],o+'/w1.webp');I([w[6],w[7],w[8]],o+'/w2.webp');I([v[...,0]*.5+.5,v[...,1]*.5+.5,nem],o+'/a0.webp');I([B['orman'],B['egrelti'],B['kurak']],o+'/b0.webp');I([B['tasma'],B['volkan'],np.clip(oy*.3+.5,0,1)],o+'/b1.webp')

@@ -1,12 +1,10 @@
-İkinci tur. Haklı bulduğum noktaları düzelttim:
-- Devrilme yeniden yazıldı: sendeleme, çözülen dizler, yana yıkılma, son nefesler; gövde yamacın eğimine oturuyor (02, saniyede 2 kare).
-- Su içerken ağızdan halkalar yayılıyor (04), ıslak çamur matlaştı, kıyı köpüğü azaldı (03).
-- Tepedeki karalama dokusu gitti, yerine renkli katmanlar geldi (05: havadan, 55 m, 18 m).
-- Hayvanlar artık birbirini itiyor; 85 saniyelik ölçümde iç içe geçme neredeyse yok.
-- Ön ayağın geri bükülmesi azaltıldı.
+Çağ Paketi 2: Jura denetimi. 44 dinozor, 5 bölge: Kayenta (184 milyon yıl), Aşağı Shaximiao (165), Solnhofen adaları (150), Morrison (152), Morrison'da kuraklık ve son göç (148).
 
-Not: 01'deki `ic` kareleri, hayvanın suyu yutmak için başını kaldırdığı ana denk geliyor; suya değmeme hatası değil. 01 ve 06 sade denetim ekranıdır.
+Görüntüler: 01 kapak (oyun motorundan), 02 sırasıyla 17 çekim (Dilophosaurus, Sarahsaurus, Scutellosaurus, Çin nehri, Shunosaurus, Huayangosaurus, küçük Yangchuanosaurus, ihtiyozor, ammonit, Archaeopteryx, Rhamphorhynchus, Diplodocus, Allosaurus ile Stegosaurus, Brachiosaurus, kuruyan göl, Camarasaurus göçü, Torvosaurus), 03 bütün kafalar (adlarıyla), 04 su altı ve kıyı, 05 telefonda akış.
+Not: 02'de dört çekimin önünde fidan var, kamera düzeltildi; kusur olarak onu yazma.
 
-1. Bu beş düzeltmenin her biri için: geçti mi, kaldı mı? Kanıtın hangi görüntüde?
-2. Kalan en önemli 3 kusuru yaz; her biri için görüntüyü ve yeri göster.
-3. 02, 03 ve 05'e gerçekçilik için 10 üzerinden puan ver.
+1. 03'te adı ile kafası uyuşmayan ya da anatomisi yanlış tür var mı? En çok 5 tür, her biri için neyin yanlış olduğunu ve kaynağını yaz; emin değilsen söyle.
+2. Herhangi bir hayvan yanlış bölgede ya da zamanda mı?
+3. Kalan en önemli 4 görsel kusur: hangi görüntü, neresi, nasıl düzelir.
+4. 01, 02, 04 için gerçekçiliğe 10 üzerinden puan ver.
+5. Sonuç: teste uygun mu, geçti mi kaldı mı?

@@ -48,7 +48,7 @@ vec3 tabaka(float y){float q=y/tabS;vec3 a=tb(q),b=tb(q*3.7+1.3),d=tb(q*9.1+4.);
  vec3 N=normalize(vec3(-eg.x,1.,-eg.y));float dik=1.-N.y;
  vec4 A0=texture2D(a0,uv),B0=texture2D(b0,uv),B1=texture2D(b1,uv);float W[9];vec3 q0=texture2D(w0,uv).rgb,q1=texture2D(w1,uv).rgb,q2=texture2D(w2,uv).rgb;W[0]=q0.r;W[1]=q0.g;W[2]=q0.b;W[3]=q1.r;W[4]=q1.g;W[5]=q1.b;W[6]=q2.r;W[7]=q2.g;W[8]=q2.b;
  if(ic<1.){float t=fb(P*.0045),y=vDun.y;for(int i=0;i<9;i++)W[i]*=ic;W[5]+=(1.-ic)*.5;W[3]+=(1.-ic)*smoothstep(.3,.6,t);W[8]+=(1.-ic)*3.*smoothstep(.16,.32,dik+t*.1);}
- {float w7=smoothstep(.04,.30,W[7]);W[8]*=1.-.9*w7;W[7]+=w7*1.5*smoothstep(.10,.30,dik);W[8]+=2.*smoothstep(.30,.45,dik)*(1.-w7);}
+ float w7r=smoothstep(.04,.30,W[7])*smoothstep(.13,.36,dik);{float w7=smoothstep(.04,.30,W[7]);W[8]*=1.-.9*w7;W[7]+=w7*1.5*smoothstep(.10,.30,dik);W[8]+=2.*smoothstep(.30,.45,dik)*(1.-w7);}
  /*en ağır dört katman*/int S[4];float w4[4];float w6=W[6];for(int a=0;a<4;a++){int e=0;float b=-1.;for(int i=0;i<9;i++)if(W[i]>b){b=W[i];e=i;}S[a]=e;w4[a]=b;W[e]=-1.;}
  float tk=smoothstep(.42,.58,fb(P*.17));vec3 c=vec3(0.),nn=vec3(0.);float T=0.,ru=0.,ao=0.,yk=0.;
  /*dik yamaçta yandan izdüşüm: eksen seçimi pikselden piksele serpilir, zamansal yumuşatma birleştirir*/
@@ -65,7 +65,11 @@ vec3 tabaka(float y){float q=y/tabS;vec3 a=tb(q),b=tb(q*3.7+1.3),d=tb(q*9.1+4.);
  if(kul>0.){float k=kul*smoothstep(.15,.75,N.y*.6+fb(P*.5)*.5+(yk-.5)*.5)*(1.-ky);c=mix(c,vec3(.19,.18,.175)*(.8+.4*fb(P*7.)),k*.92);ru=mix(ru,.95,k);nn.xy*=1.-.5*k;}
  /*uzak örtü: seyrelen bitkinin yerine toplu renk*/float or=ic*(B0.r*.9+B0.g*.75*(1.-clamp(w6,0.,1.)))+(1.-ic)*smoothstep(.34,.20,dik)*.95;float yam=smoothstep(.38,.62,fb(P*.16)*.6+fb(P*.031+3.)*.5);float ut=mix(smoothstep(26.,80.,uz)*yam*.9,1.,smoothstep(120.,300.,uz)*.8)*or*(1.-smoothstep(.20,.34,A0.a)*ic);vec3 tc=mix(tacB,tacR,ic*B0.r+(1.-ic)*smoothstep(.35,.6,fb(P*.0045)))*(.55+.9*fb(P*.09)*fb(P*.31)*2.);c=mix(c,tc,ut*.88);ru=mix(ru,1.,ut);nn.xy*=1.-ut;
  lvE=vec3(0.);${K.length>9?LAVR.replace('LAVK',K.length):''}
+ /*killi yamaç: yağmurun açtığı dikey oluklar, aralarında patlamış mısır gibi kabarık kuru kil*/vec2 olk=vec2(0.);if(w7r>.02&&uz<320.){float e=.10+uz*.0012;
+  #define OLK(p) (abs(fb((p)*.62)-.5)*2.6+abs(fb((p)*1.55+5.)-.5)*1.1*(1.-smoothstep(60.,160.,uz))+fb((p)*6.5)*.22*(1.-smoothstep(12.,45.,uz)))
+  float o0=OLK(P),ox=OLK(P+vec2(e,0.)),oz=OLK(P+vec2(0.,e));olk=vec2(o0-ox,o0-oz)/e*w7r*mix(.24,.18,smoothstep(60.,180.,uz));olk*=min(1.,.45/max(length(olk),1e-3));float cu=1.-smoothstep(.02,.34,o0);c*=1.-.15*cu*w7r*(1.-.7*smoothstep(50.,140.,uz));c*=mix(1.,.90+.22*smoothstep(.3,.9,o0),w7r);ao*=1.-.26*cu*w7r;}
  float nk=1.-smoothstep(22.,130.,uz)*.95;vec3 TN;if(ek==1)TN=normalize(N+vec3(nn.x,0.,-nn.y)*1.15*nk);else if(ek==0)TN=normalize(N+vec3(0.,nn.y,nn.x)*1.1*nk);else TN=normalize(N+vec3(nn.x,nn.y,0.)*1.1*nk);
+ TN=normalize(TN+vec3(olk.x,0.,olk.y));
  if(yagmur>0.&&bi>.1&&uz<22.){vec2 g=vec2(0.);for(int i=0;i<2;i++){vec2 p=P*(3.+float(i)*1.7),id=floor(p),f=fract(p)-.5;vec2 h=h2(id+float(i)*17.);float t=fract(zaman*(1.1+h.x*.5)+h.y),r=length(f-(h-.5)*.5),w=sin((r-t*.5)*46.)*smoothstep(.07,0.,abs(r-t*.5))*(1.-t);g+=normalize(f-(h-.5)*.5+1e-4)*w;}TN=normalize(TN+vec3(g.x,0.,g.y)*.35*yagmur*bi);}
  zN=normalize((viewMatrix*vec4(TN,0.)).xyz);zR=clamp(ru,.05,1.);zO=mix(1.,ao,.85)*mix(1.,.55+.45*yk,.5);zO*=mix(1.,.62,B0.r*ic);zIs=max(is*.35*(1.-ru),bi);diffuseColor.rgb=c*mix(1.,zO,.35);gEm=lvE;}`,
    puruz:'roughnessFactor=zR;',normal:'normal=zN;',isik:'totalEmissiveRadiance+=gEm;',son:'reflectedLight.indirectDiffuse*=zO;reflectedLight.indirectSpecular*=zO*mix(.5,1.,zIs);parlak=zIs;'});

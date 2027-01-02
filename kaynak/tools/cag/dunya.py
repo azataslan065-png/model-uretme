@@ -101,10 +101,18 @@ def dunya(ad,c):
     for q in c.get('biri',[]):
         r=np.hypot((X-q[0])/q[2],(Z-q[1])/q[3])+gn*.22;m=1-ss(.55,1.2,r);zz=np.median(h[r<1.2]) if (r<1.2).any() else 0;h=h*(1-m)+(zz-.55-.35*(1-ss(0,.7,r)))*m
     h=gf(h,.55)
+    if c.get('ada'):   # takımada: adaların dışı sığ lagün, kenarda derin deniz
+        am=np.full((N,N),-3.)
+        for q in c['ada']: am=np.maximum(am,1-np.hypot((X+n1*.55-q[0])/q[2],(Z+n2*.55-q[1])/q[3]))
+        am+=fbm(N,16,4,rng)*.05;kk=ss(-.01,.16,am);dep=-.5-2.3*ss(.0,-.45,am)-3.5*ss(-.5,-1.2,am)+fbm(N,10,4,rng)*.35;yer=.15+ss(.0,.10,am)*1.0+ss(.06,.5,am)*(h-h.min()).clip(0,30)*c.get('adayuk',.55);h=dep*(1-kk)+yer*kk
     # su yüzeyi: nehir + göl + birikinti
     su=np.full((N,N),-50.);r=(ds<gk*1.0+2);su[r]=su0[r];su=np.where(gd<1.3,np.maximum(gl,np.where(r,su0,-50)),su)
+    if ad[0]=='j' and not c.get('ada'):   # ırmak göle basamakla değil eğimle iner
+        from scipy.ndimage import distance_transform_edt as edt
+        sg=(su>-40)&(gd<1.3);du=edt(~sg);yk=su>-40;su[yk]=np.where(sg[yk],gl,np.minimum(su[yk],gl+.035*du[yk]))
     for q in c.get('biri',[]):
         r=np.hypot((X-q[0])/q[2],(Z-q[1])/q[3])+gn*.22;m=r<1.25;su[m]=np.maximum(su[m],np.percentile(h[m],12)+.22)
+    if c.get('ada'): su=np.where(h<.6,0.,-50.);d=np.full((N,N),300.);ds=d-W*.5;ic=ic*0;gd=np.full((N,N),3.)
     isl=su-h;ak=birik(h+rng.random((N,N))*.01);ak=np.log1p(gf(ak,.8));gy,gx=np.gradient(h);eg=np.hypot(gx,gy);oy=gf(h,5)-h
     sd=dte(isl<.02);nem=np.clip(1-sd/70,0,1)**1.3*.8+.25*ss(4,8,ak)+.2*B['orman']+.1;nem=np.clip(nem*(1-.55*B['kurak'])*c['nem'],0,1)
     # dokular 0 çamur 1 kum 2 çakıl 3 orman döküntüsü 4 yosun 5 silt 6 çatlak 7 kurak 8 kaya
@@ -114,6 +122,7 @@ def dunya(ad,c):
     w[2]=1.5*ss(.1,.55,m[2]+.1)*(ds<2)*(isl<.9)*(isl>-.35)+.9*ss(5.5,7.5,ak)*(d>60)*B['kurak']
     w[3]=1.5*B['orman']*ss(-.5,.3,m[0]+.35);w[4]=c['yosun']*(1.0*ss(.35,.75,nem+m[2]*.3)*(.35+B['orman']+.35*B['egrelti'])*ss(-.25,.35,m[1])*(1-ss(.5,.9,eg)))
     w[5]=1.0*B['egrelti']+.95*B['tasma']*(1-yk)+.25;w[6]=c['catlak']*1.9*B['tasma']*ss(.05,.5,m[1]+.05)*ss(5,26,sd)*(1-ss(.12,.3,eg))+c['catlak']*1.2*B['kurak']*ss(.3,.7,m[0]+.25)*(1-ss(.1,.25,eg))
+    if c.get('ada'): w[1]+=3.*ss(2.6,1.1,h)*ss(-3.,-.2,h+1.5)*(1-ss(.5,.9,eg));w[2]+=1.2*ss(.1,.5,m[2])*ss(1.4,.5,np.abs(h-.3));w[0]*=.25
     w[7]=1.9*B['kurak']*(1-.3*w[6].clip(0,1));w[8]=2.4*ss(.85,1.35,eg)*(.35+B['kurak']*.5+B['volkan'])+2.2*B['volkan']*ss(-.3,.3,m[0]+.1)
     w[:,isl>.25]*=np.array([1,.6,1,.1,.1,.35,0,.2,.6])[:,None];w/=w.sum(0)+1e-6;w=gf(w,(0,.6,.6))
     # akış yönü
@@ -124,14 +133,15 @@ def dunya(ad,c):
     for q in c.get('koni',[]):
         rr=np.hypot(XX-q[0],ZZ-q[1]);kk=q[3]*np.exp(-rr/q[2])*1.25;kr=q[3]*.93;H=np.maximum(H,np.where(kk>kr,kr-(kk-kr)*.8,kk)*(1+.05*f1)+6)
     asin(H,np.full((M,M),.8),160000,7,2.);H=gf(H,.7)
-    ih=cv2.resize(h.astype(np.float32),(64,64),interpolation=cv2.INTER_AREA);ic_=np.zeros((M,M));ic_[224:288,224:288]=ih;kx=np.maximum(np.abs(XX),np.abs(ZZ));kl=h[np.clip((np.clip(ZZ,-511,511)+512).astype(int),0,N-1),np.clip((np.clip(XX,-511,511)+512).astype(int),0,N-1)];kl=gf(kl,2);q=ss(520,1000,kx);H=kl*(1-q)+H*q;H[224:288,224:288]=ic_[224:288,224:288]
+    ih=cv2.resize(h.astype(np.float32),(64,64),interpolation=cv2.INTER_AREA);ic_=np.zeros((M,M));ic_[224:288,224:288]=ih;kx=np.maximum(np.abs(XX),np.abs(ZZ));kl=h[np.clip((np.clip(ZZ,-511,511)+512).astype(int),0,N-1),np.clip((np.clip(XX,-511,511)+512).astype(int),0,N-1)];kl=gf(kl,2);q=ss(520,1000,kx);H=(np.minimum(gf(H,3.2)-c['deniz'],26) if c.get('deniz') else H);H=kl*(1-q)+H*q;H[224:288,224:288]=ic_[224:288,224:288]
+    if c.get('deniz'): H=np.clip(H,-60,None)
     # kayıt: cm çözünürlük, iki yönlü fark
     def s16(x,y):
-        z=np.round(x*100).astype(np.int32);z=np.diff(z,axis=0,prepend=0);z=np.diff(z,axis=1,prepend=0);open(y,'wb').write(gzip.compress(z.astype('<i2').tobytes(),9))
+        z=np.round(x*100).astype(np.int32);z=np.diff(z,axis=0,prepend=0);z=np.diff(z,axis=1,prepend=0);assert abs(z.ravel()[1:]).max()<32767;open(y,'wb').write(gzip.compress(z.astype('<i2').tobytes(),9))
     o=f'out/{ad}';os.makedirs(o,exist_ok=True);s16(h,o+'/h.gz');s16(H,o+'/dis.gz');s16(np.where(su<-40,-50,su),o+'/su.gz')
     I=lambda L,y,ql=92:cv2.imwrite(y,(np.dstack(L[::-1]).clip(0,1)*255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,ql])
     I([w[0],w[1],w[2]],o+'/w0.webp');I([w[3],w[4],w[5]],o+'/w1.webp');I([w[6],w[7],w[8]],o+'/w2.webp');I([v[...,0]*.5+.5,v[...,1]*.5+.5,nem],o+'/a0.webp');I([B['orman'],B['egrelti'],B['kurak']],o+'/b0.webp');I([B['tasma'],B['volkan'],np.clip(oy*.3+.5,0,1)],o+'/b1.webp')
-    json.dump(dict(nehir=np.round(C(np.linspace(0,t[-1],160)),1).tolist(),gol=c['gol'],max=float(h.max()),min=float(h.min())),open(o+'/bilgi.json','w'))
+    json.dump(dict(nehir=np.round(C(np.linspace(0,t[-1],160)),1).tolist(),gol=c.get('golb',c['gol']),max=float(h.max()),min=float(h.min())),open(o+'/bilgi.json','w'))
     # önizleme
     L=np.array([-.5,.7,-.5]);L/=np.linalg.norm(L);nn=np.dstack([-gx,np.ones_like(h),-gy]);nn/=np.linalg.norm(nn,axis=2,keepdims=True);sh=np.clip(nn@L,0,1)
     pal=np.array([[70,55,42],[176,150,112],[120,112,104],[72,48,34],[72,92,40],[128,98,70],[150,124,98],[168,112,84],[96,80,72]])/255.;cc=np.tensordot(w,pal,(0,0))*(sh[...,None]*1.3);cc[isl>0]=cc[isl>0]*.3+np.array([.08,.16,.18]);cv2.imwrite(f'w/{ad}.jpg',(cc.clip(0,1)*255).astype(np.uint8)[...,::-1]);gy2,gx2=np.gradient(H/16);n2_=np.dstack([-gx2,np.ones_like(H),-gy2]);n2_/=np.linalg.norm(n2_,axis=2,keepdims=True);cv2.imwrite(f'w/{ad}_dis.jpg',(np.clip(n2_@L,0,1)*220).astype(np.uint8))
@@ -145,6 +155,17 @@ S={
  'g3':dict(tohum=37,nehir=[(-540,160),(-400,90),(-290,170),(-160,110),(-60,-20),(80,10),(150,130),(260,110),(340,-20)],gol=(390,-170,180,200,0.),egim=4.,gen=15,kurak=[(-300,-340,280,170)],orman=[(120,380,330,150),(-60,-260,150,110)],volkan=[(-470,470,90,90)],bad=15,mesa=5.,nem=.95,yosun=.8,catlak=1.2,biri=[(-120,230,36,20),(40,-110,28,18),(230,-60,24,15)],dag=(40,300,100),asin=.8),
  # yarık havzası: göl, faylı yamaç, lav tarlası
  'g4':dict(tohum=51,nehir=[(-560,-120),(-420,-190),(-290,-120),(-180,-180),(-60,-90),(40,-130),(120,-10),(90,110),(190,190)],gol=(290,300,230,170,0.),egim=8.,gen=14,kurak=[(-330,300,230,190)],orman=[(-250,80,190,140),(330,-60,150,150)],volkan=[(120,-400,420,200)],bad=24,nem=.8,yosun=.5,catlak=.7,biri=[(0,70,26,18)],dag=(120,640,-90),koni=[]),
+ # ---- JURA
+ # Kayenta (Arizona): mevsimlik geniş nehir, kırmızı silt, uzakta kumul kuşağı
+ 'j1':dict(tohum=71,nehir=[(540,330),(390,250),(250,300),(120,210),(150,70),(30,-20),(-100,20),(-190,-90),(-120,-220),(-220,-320),(-340,-360)],gol=(-380,-370,160,140,0.),egim=7.5,gen=19,kurak=[(290,-260,290,230),(-330,300,230,200)],orman=[(-40,330,230,140),(-330,10,130,150)],volkan=[(470,60,90,90)],bad=30,mesa=7.5,nem=.80,yosun=.45,catlak=1.1,biri=[(60,120,30,18),(-60,-110,26,18),(230,90,22,14)],dag=(50,330,20),asin=1.),
+ # Aşağı Shaximiao (Sichuan): göl kıyısı, sık orman, yağışlı
+ 'j2':dict(tohum=83,nehir=[(-60,-620),(-130,-450),(-20,-340),(110,-280),(90,-140),(-50,-90),(-110,30),(10,110),(150,90),(230,190),(210,300)],gol=(250,350,250,170,0.),egim=8.,gen=20,kurak=[(-430,-380,120,110)],orman=[(300,-110,230,260),(-310,120,220,300)],volkan=[(430,-430,120,110)],bad=20,nem=1.3,yosun=1.35,catlak=.2,biri=[(-10,20,34,20),(160,-40,26,16),(-170,-150,30,18),(60,220,24,14)],dag=(160,620,-50)),
+ # Solnhofen (Bavyera): alçak adalar, sığ lagün, kireçtaşı; neredeyse ağaçsız
+ 'j3':dict(tohum=97,nehir=[(285,-105),(284,-10),(237,79),(151,149),(36,192),(-91,201),(-213,175),(-316,119),(-385,38),(-410,-55)],golb=(60,250,150,90,0.),gol=(-900,-900,40,40,0.),egim=1.,gen=6,kurak=[(-60,-60,420,330)],orman=[(-120,-120,90,70),(330,290,80,70)],volkan=[(-520,520,20,20)],bad=16,nem=.45,yosun=.15,catlak=.15,ada=[(-60,-60,330,240),(330,300,170,140),(-360,330,130,110),(420,-330,120,140),(-470,-420,120,100)],adayuk=.42,deniz=46,dag=(10,60,200),asin=.7),
+ # Morrison (Batı ABD): uçsuz taşkın ovası, çok kollu sığ nehir, göletler, nehir boyu orman
+ 'j4':dict(tohum=109,nehir=[(-560,240),(-420,170),(-300,230),(-170,180),(-120,60),(0,0),(120,40),(210,-60),(330,-90),(400,-200),(380,-320)],gol=(330,-370,230,150,0.),egim=6.,gen=24,kurak=[(-330,-330,260,190)],orman=[(-160,330,260,130),(200,160,210,130),(60,-180,140,80)],volkan=[(-480,480,80,80)],bad=20,mesa=5.5,nem=.95,yosun=.65,catlak=.7,biri=[(-60,110,40,24),(90,130,32,20),(-210,40,30,18),(240,40,26,18),(20,-110,30,18)],dag=(40,260,170),asin=.85),
+ # aynı ova, yağmursuz yıllardan sonra: nehir daralmış, göl çekilmiş
+ 'j5':dict(tohum=109,nehir=[(-560,240),(-420,170),(-300,230),(-170,180),(-120,60),(0,0),(120,40),(210,-60),(330,-90),(400,-200),(380,-320)],gol=(330,-370,105,66,-1.5),egim=5.2,gen=8.5,kurak=[(-330,-330,260,190),(-40,-20,190,120)],orman=[(-160,330,240,120),(200,160,190,120),(60,-180,120,70)],volkan=[(-480,480,80,80)],bad=20,mesa=5.5,nem=.42,yosun=.05,catlak=2.3,biri=[(-60,110,15,9)],dag=(40,260,170),asin=.85)
 }
 if __name__=='__main__':
     for k in(sys.argv[1:] or S): dunya(k,S[k])

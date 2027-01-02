@@ -1,7 +1,9 @@
 // veri indirme: depo klasörü, tekrar deneme, önbellek
 import * as THREE from 'three';import{GLTFLoader}from'three/examples/jsm/loaders/GLTFLoader.js';import{MeshoptDecoder}from'three/examples/jsm/libs/meshopt_decoder.module.js';
 export const kok=()=>window.CAG_KOK||'veri/';
-export async function al(y){for(let i=0;;i++)try{const r=await fetch(kok()+y,{cache:i?'reload':'default'});if(!r.ok)throw Error(r.status+' '+y);return await r.arrayBuffer()}catch(e){if(i>=3)throw e;await new Promise(r=>setTimeout(r,700*(i+1)))}}
+// Jura modelleri site dışında, ayrı dalda durur (site boyutu sınırı)
+const RAW2='https://raw.githubusercontent.com/azataslan065-png/model-uretme/cag-jura/';export const adres=y=>y.startsWith('c2/')?(window.CAG2_KOK??(/github\.io$/.test(location.hostname)?RAW2:kok()))+y:kok()+y;
+export async function al(y){for(let i=0;;i++)try{const r=await fetch(adres(y),{cache:i?'reload':'default'});if(!r.ok)throw Error(r.status+' '+y);return await r.arrayBuffer()}catch(e){if(i>=3)throw e;await new Promise(r=>setTimeout(r,700*(i+1)))}}
 export const json=async y=>JSON.parse(new TextDecoder().decode(await al(y)));
 export const ac=async b=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 export const resim=async(y,o={})=>createImageBitmap(new Blob([await al(y)],{type:'image/webp'}),{premultiplyAlpha:'none',colorSpaceConversion:'none',...o});

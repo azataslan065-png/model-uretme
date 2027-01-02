@@ -51,4 +51,51 @@ export const YER={
  g3:C('Orta Pangea','~210 milyon yıl','Trossingen ve Löwenstein birimleri, Almanya','Kırmızı çamur ovası, kireç yumruları, kuruyup çatlayan toprak.','Gölün yeri ve büyüklüğü.'),
  g4:C('Yarılan kıta','~201,5 milyon yıl','Newark ve Hartford havzaları, ABD','Üst üste bazalt akıntıları, göl tortulları, kömürleşmiş odun, eğrelti sporu artışı.','Lavın göle bu kadar yakın görünmesi ve külün yoğunluğu.')};
 
+// ---- ÇAĞ PAKETİ 2: JURA
+const ALM='Solnhofen, Almanya · ~150 milyon yıl',MOR='Morrison, Kuzey Amerika · ~155-148 milyon yıl',KAY='Kayenta, Arizona · ~184 milyon yıl',SHA='Aşağı Shaximiao, Çin · ~168-161 milyon yıl';
+const JEK={
+ sarahsaurus:C('Sarahsaurus','Uzun boyunlu otçul',KAY,'Birkaç kısmi iskelet; güçlü pençeli el.','Beden, yakın akrabası Massospondylus\'tan uyarlandı; renk yorumdur.'),
+ kayentatherium:C('Kayentatherium','Memelilere çok yakın otçul',KAY,'İskeletler ve bir annenin yanında en az 38 yavru. Öğütücü yanak dişleri, kemirici gibi ön dişler.','Beden Exaeretodon modelinden uyarlandı; kıl ve renk yorumdur.'),
+ kayentachelys:C('Kayentachelys','Erken kaplumbağa',KAY,'Bu birimde en bol bulunan omurgalılardan; çok sayıda kabuk ve kafatası.','Beden Proganochelys modelinden uyarlandı, gerçek kabuğu daha düzdür.'),
+ kayentasuchus:C('Kayentasuchus','Karada koşan küçük timsah akrabası',KAY,'Kısmi iskelet; ince uzun bacaklar.','Beden Hesperosuchus modelinden uyarlandı; renk yorumdur.'),
+ rhamphinion:C('Rhamphinion','Erken pterozor',KAY,'Yalnız kafatası parçaları.','Bedenin tamamı yakın akrabalardan uyarlandı.'),
+ dinnetherium:C('Dinnetherium','Fare boyunda ilk memelilerden',KAY,'Çene ve dişler.','Beden yakın akrabası Morganucodon\'dan uyarlandı; gece gezmesi tahmindir.'),
+ yangzig:C('Yangchuanosaurus zigongensis','Dönemin iri avcısı',SHA,'Dört kısmi iskelet. Yukarı katmandaki akrabasından daha küçüktür.','Beden iri akrabasından küçültüldü; renk yorumdur.'),
+ angustina:C('Angustinaripterus','Uzun, yassı burunlu pterozor',SHA,'Kafatası; kanat açıklığı yaklaşık 1,6 metre tahmin edilir.','Gövde ve kanat Rhamphorhynchus\'tan uyarlandı.'),
+ sunosuchus:C('Sunosuchus','Timsah akrabası',SHA,'Kafatası ve iskelet parçaları; yarı suda yaşayan avcı.','Renk, pusu davranışı.'),
+ sinobrachyops:C('Sinobrachyops','Geç kalmış dev amfibi',SHA,'Tek kafatası. Grubunun son üyelerinden.','Beden Metoposaurus modelinden uyarlandı.'),
+ bienotheroides:C('Bienotheroides','Memelilere çok yakın küçük otçul',SHA,'Kafatasları ve kısmi iskelet.','Beden Exaeretodon modelinden küçültüldü; kıl ve renk yorumdur.'),
+ lepidotes:C('Lepidotes','Kalın pullu balık','Jura gölleri ve denizleri','Kalın, parlak pullar ve ezici dişler; 2 metreyi bulan türleri var.','Renk, sürü düzeni.'),
+ rhamphorhynchus:C('Rhamphorhynchus','Uzun kuyruklu pterozor',ALM,'Yüzü aşkın fosil. Öne çıkan iğne dişler, kuyruk ucunda eşkenar dörtgen kanatçık; midesinde balık bulunan örnekler var.','Renk, uçuş sıklığı.'),
+ pterodactylus:C('Pterodactylus','Kısa kuyruklu pterozor',ALM,'Adı konan ilk pterozor. Uzun boyun ve gaga, kısa kuyruk.','Renk ve sürü hâlinde uçması.'),
+ ihtiyozor:C('Aegirosaurus','İhtiyozor; balık biçimli deniz sürüngeni',ALM,'Deri izleriyle birlikte iskelet: hilal kuyruk, yüzgeçler. Boyu 2 metreye yaklaşır.','Lagüne bu kadar yaklaşması; asıl yeri açık denizdi. Renk.'),
+ pleziyozor:C('Pleziyozor','Uzun boyunlu deniz sürüngeni','Avrupa denizleri · Geç Jura','Kriptoklidid iskeletleri İngiltere\'de boldur: dört kürek, uzun boyun.','Bu adaların kıyısında gösterilmesi yorumdur. Renk.'),
+ ammonit:C('Ammonit','Kabuklu, kollu yumuşakça',ALM,'Kabukları ve çene kapakları çok bol.','Yumuşak beden çok az bilinir; kol sayısı ve renk yorumdur.'),
+ timsahj:C('Amphicotylus','Timsah akrabası (goniofolidid)',MOR,'Kafatasları ve iskeletler. Göl ve nehirlerde yaşardı.','Renk, pusu davranışı, kuraklıkta tek göle toplanması.'),
+ harpactognathus:C('Harpactognathus','İri, ibikli pterozor',MOR,'Yalnız burun parçası; kanat açıklığı 2,5 metre tahmin edilir.','Bedenin tamamı akrabalardan uyarlandı, ibik eklenmedi.'),
+ docodon:C('Docodon','Fare boyunda memeli akrabası',MOR,'Çeneler ve dişler; karmaşık öğütücü dişler.','Beden Morganucodon\'dan uyarlandı.')};
+for(const k in JEK){JEK[k].cag=2;CANLI[k]=JEK[k]}
+export const BITKI2=[
+ C('Arokarya ve pul yapraklı kozalaklılar','Ana orman ağaçları','Bütün Jura durakları','Kozalak, sürgün ve taşlaşmış gövdeler; Morrison\'da iri gövdeler bulunur.','Ağaçların genel biçimi ve sıklığı.'),
+ C('Ginkgo ve Baiera','Ginkgolar','Shaximiao, Morrison','Yelpaze ve yarık yapraklar boldur.','Ağacın boyu.'),
+ C('Bennettitler ve sikaslar','Kısa gövdeli, tüysü yapraklı','Bütün Jura durakları','Cycadella gibi kısa fıçı gövdeler ve çok sayıda yaprak.','Yaprakların gövdedeki düzeni.'),
+ C('Coniopteris, Cladophlebis, ağaç eğreltileri','Eğreltiler','Shaximiao, Kayenta, Morrison','Bol yaprak fosili; açık alanların yer örtüsü.','Örtünün sıklığı.'),
+ C('Equisetum','Atkuyrukları','Nehir ve göl kıyıları','Boğumlu gövdeler.','Kümelerin yeri.'),
+ C('Brachyphyllum çalıları','Kısa, kuraklığa dayanıklı kozalaklılar','Solnhofen','Adalardan gelen bitkilerin çoğu alçak, pul yapraklı çalılardır; iri ağaç izi yok denecek kadar az.','Çalıların dağılımı.'),
+ C('Çimen ve çiçek yok','','Bütün Jura durakları','Jura kayalarında çimen yok; çiçekli bitki iddiaları tartışmalıdır.','Zemindeki boşluklar eğrelti, kum ve döküntüyle doldu.')];
+export const YER2={
+ j1:C('Kayenta nehirleri','~184 milyon yıl','Kayenta birimi, Arizona','Kırmızı silt ve kum taşıyan mevsimlik nehirler; yakında dev kumullar. Tortunun yaşı 183,7 ± 2,7 milyon yıl ölçüldü.','Tepelerin biçimi. Yok oluştan sonraki ilk 15 milyon yıl burada gösterilmez.'),
+ j2:C('Shaximiao gölleri','~168-161 milyon yıl','Dashanpu, Zigong, Çin','Göl ve nehir tortulları, taşlaşmış odun; yüzlerce iskeletin sürüklendiği yataklar.','Yatağın yaşı tartışmalı: bazı ölçümler Geç Jura\'nın başını gösterir. Gölün biçimi yorumdur.'),
+ j3:C('Solnhofen adaları','~150 milyon yıl','Bavyera, Almanya','Sığ, tuzlu lagünler ve alçak adalar. Çok ince taneli kireçtaşı tüyleri ve zarları sakladı.','Adanın biçimi. Canlılar fosil yatağında birlikte bulunur, kıyıda bu kadar yakın yaşadıkları kesin değildir.'),
+ j4:C('Morrison ovası','~155-148 milyon yıl','Batı ABD','Uçsuz taşkın ovası, göletler, nehir boyu ağaçlar; yağış mevsimlikti.','Bitki sıklığı: ovanın ne kadar kurak olduğu tartışılır.'),
+ j5:C('Kuruyan ova','Jura\'nın son yılları','Morrison birimi','Ulusal Park Servisi, bu yatakta en az üç ağır kuraklığın ve ardından taşkınların izini bildirir. Camarasaurus dişleri mevsimlik göçü gösterir.','Kuraklığın Jura\'nın sonuna bağlanması ve bütün sürülerin tek göçte toplanması tasarım yorumudur. Jura sonunda Triyas\'taki gibi büyük bir kitlesel yok oluş yoktur.')};
+export const KAYNAK2=[
+ ['Marsh ve Rowe 2020, Journal of Paleontology','Dilophosaurus\'un ayrıntılı incelemesi; Kayenta birimi','https://www.cambridge.org/core/product/39C2921EDC6E951AC9F94A22158CA4E5/core-reader'],
+ ['Li ve ark. 2011, Volumina Jurassica','Shaximiao birimi dinozor toplulukları','https://vjs.pgi.gov.pl/article/download/26567/18275'],
+ ['Kaliforniya Üniversitesi Paleontoloji Müzesi','Solnhofen kireçtaşı: sığ deniz ve adalar','https://ucmp.berkeley.edu/mesozoic/jurassic/solnhofen.html'],
+ ['Turner ve Peterson 2004, Sedimentary Geology','Morrison ekosisteminin yeniden kurulması: kuru iklim, mevsimlik sel','https://pubs.usgs.gov/publication/70027121'],
+ ['ABD Ulusal Park Servisi, Dinosaur National Monument','Morrison: bitkiler, hayvanlar ve en az üç ağır kuraklık','https://www.nps.gov/dino/learn/nature/morrison-formation.htm'],
+ ['Tennant ve ark. 2017, Biological Reviews','Jura-Kretase geçişi: kitlesel yok oluş değil, uzun süren değişim','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6849608/'],
+ ['Tennant ve ark. 2016, Nature Communications','Deniz seviyesi ve Jura-Kretase çeşitliliği','https://www.nature.com/articles/ncomms12737/']];
 for(const[k,d]of Object.entries(DINO))CANLI[k]=C(d.ad,`${d.L.toString().replace('.',',')} metre · ${d.bes==='et'?'etçil':d.bes==='ot'?'otçul':'karışık beslenir'}`,`${d.yer} · ${d.zaman.replace('myö','milyon yıl önce')}`,d.kanit,d.yorum);
+for(const k in DINO)if(DINO[k].cag===2)CANLI[k].cag=2;

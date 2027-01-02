@@ -1,3 +1,4 @@
+import{JURA,GRUP2}from'./dinolar2.js';
 // AZAT'ın Geç Triyas listesi: 48 dinozor. Her kayıtta fosil kanıtı ile tasarım yorumu ayrı
 // bes: et | ot | hep (karışık); iki: iki ayaklı; guven: 3 iyi iskelet, 2 kısmi, 1 birkaç kemik
 const D=(ad,grup,L,kg,bes,iki,guven,yer,zaman,kanit,yorum,o={})=>({ad,grup,L,kg,bes,iki,guven,yer,zaman,kanit,yorum,...o});
@@ -52,8 +53,9 @@ export const DINO={
  blikanasaurus:D('Blikanasaurus','iri',4.5,500,'ot',0,1,'Alt Elliot, Lesotho ve Güney Afrika','~215 myö','Çok kalın bir alt bacak ve ayak.','Bacak dışındaki her yer yorumdur. '+Y_),
  camelotia:D('Camelotia','iri',9.5,2500,'ot',0,1,'Westbury, İngiltere','~205 myö','Omurlar, kalça ve uyluk kemiği.','Kafa, boyun ve ön bacaklar yorumdur. '+Y_),
  pisanosaurus:D('Pisanosaurus','tar',1.2,2,'ot',1,1,'Ischigualasto, '+A,'~229 myö','Çene parçaları, eksik bacak ve omurlar.','2017\'ye kadar en eski kuş kalçalı dinozor sayılıyordu; bazı çalışmalar onu dinozor olmayan silesaurid yapıyor. Uzlaşma yok. Gaga ve duruş yorumdur.')};
+Object.assign(DINO,JURA);Object.assign(GRUP,GRUP2);
 // hız ve ses gövdeden hesaplanır; oyunda kullanılan tür kaydı
 const H_=d=>d.iki?d.L/(d.bes==='ot'&&d.L>2.4?4.2:4.35):d.L/4.35;
 export const dinoTur=(k,o={})=>{const d=DINO[k],H=H_(d),et=d.bes==='et',ge=Math.max(.15,Math.min(2.6,Math.pow(d.kg,.28)*.32)),f=Math.max(38,900/Math.pow(d.kg+1,.36));const ses=d.kg<30?{tur:'cik',f:f*1.5,s:.18+.02*ge,form:2.2,nefes:.25,tekrar:2+(d.L*7|0)%2,egri:[1,1.35,1],g:.35}:{tur:'gur',f:Math.max(40,f),s:.8+ge*.7,egri:et?[.8,1.25,.7]:[1,1.15,.8],g:.8+.1*ge,form:et?undefined:5,...(et?{tit:28,titd:.1}:{})};
- return{kalip:k,dino:1,ceneA:et?.55:.38,koyu:.82,kapa:.045,olcek:1,iki:d.iki,dort:d.iki?0:1,onF:.22,bes:d.bes,her:d.grup==='erken'?1:0,el:1,yur:+Math.sqrt(1.15*H).toFixed(2),kos:+Math.sqrt((et?46:d.iki?(d.L<3?36:13):6.5)*H).toFixed(2),kg:d.kg,tip:et&&d.kg>12?'avci':et?'kucuk':d.kg<25?'kucuk':'otcul',iri:d.kg>500?1:0,yaprak:!et&&d.L>2.4?1:0,gor:et?24+H*9:undefined,guc:et?9:7,boyE:d.iki?(d.L>2.4&&!et?1.15:.95):1.55,ses,...o}};
+ return{kalip:k,dino:1,katla:k==='archaeopteryx'?.22:k==='yi'?.5:1,ceneA:et?.55:.38,koyu:.82,kapa:.045,olcek:1,iki:d.iki,dort:d.iki?0:1,onF:.22,bes:d.bes,her:d.grup==='erken'?1:0,el:1,yur:+Math.sqrt(1.15*H).toFixed(2),kos:+Math.sqrt((et?46:d.iki?(d.L<3?36:13):6.5)*H).toFixed(2),kg:d.kg,tip:et&&d.kg>12?'avci':et?'kucuk':d.kg<25?'kucuk':'otcul',iri:d.kg>500?1:0,yaprak:!et&&d.L>2.4?1:0,gor:et?24+H*9:undefined,guc:et?9:7,boyE:d.iki?(d.L>2.4&&!et?1.15:.95):1.55,ses,...o}};
 export const DURUM=['ischigualasto','santa maria'];

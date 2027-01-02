@@ -6,11 +6,15 @@ export const HAVA={
  sisli:{g:'kloofendal_28d_misty_puresky',gun:[1.5,1.32,1.08],gk:1.5,gok:.95,sis:.0060,ykS:22,uz:20,islak:.55,yag:0,ruz:.5,doy:1.02,puy:[0,0,0]},
  yagmur:{g:'overcast_soil_puresky',gun:[.62,.64,.68],gk:1,gok:.86,sis:.0030,ykS:48,uz:34,islak:1,yag:1,ruz:1.5,doy:1.1,puy:[0,0,0]},
  cisenti:{g:'kloofendal_overcast_puresky',gun:[1.0,.96,.9],gk:1,gok:.97,sis:.0030,ykS:38,uz:26,islak:.9,yag:.3,ruz:.9,doy:1.1,puy:[0,0,0]},
- acik:{g:'kloofendal_48d_partly_cloudy_puresky',gk:1,gok:1,sis:.00050,ykS:45,uz:5,islak:.1,yag:0,ruz:.8,doy:1.06,puy:[0,0,0]},
+ sabah:{g:'kloofendal_28d_misty_puresky',gun:[2.15,1.75,1.24],gk:1.5,gok:1.02,sis:.0019,ykS:20,uz:14,islak:.35,yag:0,ruz:.5,doy:1.10,poz:1.08,puy:[0,0,0],ton:[1.03,1.0,.93]},
+ acik:{g:'kloofendal_48d_partly_cloudy_puresky',gk:1,gok:1.2,sis:.00050,ykS:45,uz:5,islak:.1,yag:0,ruz:.8,doy:1.06,puy:[0,0,0]},
  ikindi:{g:'qwantani_late_afternoon_puresky',gk:.40,gok:.95,sis:.0022,ykS:32,uz:12,islak:.05,yag:0,ruz:.7,doy:1.06,puy:[0,0,0]},
  aksam:{g:'evening_road_01_puresky',gun:[3.1,2.05,1.1],gk:1,gok:.9,sis:.0045,ykS:24,uz:15,islak:.15,yag:0,ruz:.5,doy:1.06,puy:[0,0,0]},
  puslu:{g:'kloofendal_28d_misty_puresky',gun:[2.2,1.35,.72],gk:1,gok:.62,sis:.0065,ykS:60,uz:60,islak:.1,yag:0,ruz:1.1,doy:.95,puy:[.55,.25,1],kul:.25,ton:[1.0,.80,.62]},
- kul:{g:'overcast_soil_puresky',gun:[1.15,.62,.34],gk:1,gok:.42,sis:.0105,ykS:80,uz:120,islak:.05,yag:0,ruz:1.6,doy:.92,puy:[.95,.7,1],kul:1,kulYag:1,ton:[.98,.78,.64]}
+ kul:{g:'overcast_soil_puresky',gun:[1.15,.62,.34],gk:1,gok:.42,sis:.0105,ykS:80,uz:120,islak:.05,yag:0,ruz:1.6,doy:.92,puy:[.95,.7,1],kul:1,kulYag:1,ton:[.98,.78,.64]},
+ toz:{g:'wasteland_clouds_puresky',gun:[2.0,1.42,.86],gk:1,gok:.80,sis:.0052,ykS:46,uz:55,islak:0,yag:0,ruz:1.5,doy:.98,puy:[.35,.20,.8],ton:[1.03,.93,.78]},
+ kavruk:{g:'kloofendal_48d_partly_cloudy_puresky',gun:[1.35,1.2,.98],gk:1.05,gok:.95,sis:.0016,ykS:40,uz:16,islak:0,yag:0,ruz:.9,doy:1.0,puy:[.10,.05,.9],ton:[1.03,.97,.88]},
+ lagun:{g:'kloofendal_48d_partly_cloudy_puresky',gk:1.16,gok:1.16,poz:1.62,sis:.00035,ykS:60,uz:3,islak:0,yag:0,ruz:.8,doy:1.10,puy:[0,0,0]}
 };
 const GV=new Map();let GJ=null;
 async function gok(ad){if(GV.has(ad))return GV.get(ad);GJ||=await json('g/gok.json');const[i,b]=await Promise.all([resim('g/'+ad+'.webp'),al('g/'+ad+'.bin')]);const t=new THREE.Texture(i);t.flipY=false;t.wrapS=THREE.RepeatWrapping;t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;t.matrixAutoUpdate=false;
@@ -26,7 +30,7 @@ export class Hava{
   const gE=i=>m(x=>(x.h.gun?x.h.gun[i]:x.g.E[i]*x.h.gk*.42)),yn=i=>m(x=>{const aa=x.g.yon[0]-x.don*Math.PI*2,e=Math.max(x.g.yon[1],.10);return[Math.cos(e)*Math.cos(aa),Math.sin(e),Math.cos(e)*Math.sin(aa)][i]});
   this.gor.set(yn(0),yn(1),yn(2)).normalize();OU.gY.value.copy(this.gor);const ton=i=>m(x=>x.h.ton?x.h.ton[i]:1),g=[gE(0),gE(1),gE(2)];this.gR=g;
   for(const[i,l]of this.gunes.entries()){l.color.setRGB(g[0],g[1],g[2],THREE.LinearSRGBColorSpace);l.intensity=i?0:1}
-  OU.gR.value.set(g[0]*.32*ton(0),g[1]*.32*ton(1),g[2]*.32*ton(2));const go=h(x=>x.gok);A.tonG.set(go*ton(0),go*ton(1),go*ton(2));A.sis=h(x=>x.sis);A.ykS=h(x=>x.ykS);A.uzS=h(x=>x.uz);A.doy=h(x=>x.doy);A.puy.set(h(x=>x.puy[0]),h(x=>x.puy[1]),h(x=>x.puy[2]));
+  OU.gR.value.set(g[0]*.32*ton(0),g[1]*.32*ton(1),g[2]*.32*ton(2));const go=h(x=>x.gok);A.tonG.set(go*ton(0),go*ton(1),go*ton(2));A.sis=h(x=>x.sis);A.ykS=h(x=>x.ykS);A.uzS=h(x=>x.uz);A.doy=h(x=>x.doy);A.poz=h(x=>x.poz||1);A.puy.set(h(x=>x.puy[0]),h(x=>x.puy[1]),h(x=>x.puy[2]));
   A.k0=a.g.t;A.k1=b.g.t;A.o0=A.o1=1;A.kar=k;A.don=b.don;A.gd=h(x=>x.gun&&x.yag?.0:1)*(1-A.puy.x*.85);OU.islak.value=h(x=>x.islak);OU.yagmur.value=h(x=>x.yag);OU.kul.value=h(x=>x.kul||0);this.kulYag=h(x=>x.kulYag||0);this.ruz=h(x=>x.ruz);
   if(tam||this.t<1&&this.say++%20===0||this.t>=1&&!this.son){this.son=this.t>=1;this.isik(k)}}
  isik(k){const{a,b}=this,F=this.eq.image.data,S=this.sT.image.data,H=THREE.DataUtils.toHalfFloat,G=new Float32Array(32*16*3),n=this.hatt.ayar.tonG,y=this.yer,A=a.g.f,B=b.g.f;const E=[0,1,2].map(i=>mix(a.g.G[i],b.g.G[i],k)*(i?i>1?n.z:n.y:n.x)),gs=Math.max(.12,this.gor.y),yr=[0,1,2].map(i=>(E[i]*.85+this.gR[i]*gs)*[y.r,y.g,y.b][i]/Math.PI);

@@ -20,11 +20,11 @@ def kanatli(ad='eudimorphodon'):
         k(om,di,.0078,.0052,'SolKol',.006,True);k(di,bi,.0052,.0038,'SolOnkol',.004,True);k(bi,p1,.0038,.0028,'SolEl',.003,True);k(p1,p2,.0028,.0021,'SolPar1',.002,True);k(p2,p3,.0021,.0016,'SolPar2',.002,True);k(p3,uc,.0016,.0006,'SolPar2',.002,True)
         for a in(-.35,.05,.45): d=A(math.cos(a)*.3+.2,-1+.2*a,-.35)*.022;k(bi+A(.006,-.002,0),bi+d,.0016,.0011,'SolEl',.001,True);k(bi+d,bi+d+A(.001,-.006,-.006),.0011,.0003,'SolEl',.0005,True)
         # zar: gövde yanından uca ince levha
-        zr=[];n=26
+        zr=[];n=64
         for i in range(n+1):
-            x=.012+.480*i/n;on=np.interp(x,[.012,.019,.075,.145,.245,.345,.430,.495],[-.060,-.062,-.030,-.078,-.070,-.035,.012,.062]);ar=np.interp(x,[.012,.05,.12,.22,.33,.43,.495],[.055,.046,.030,.022,.030,.048,.064]);zr.append((x,on,ar))
+            x=.010+.483*i/n;on=np.interp(x,[.012,.019,.075,.145,.245,.345,.430,.495],[-.060,-.062,-.030,-.078,-.070,-.035,.012,.062]);ar=np.interp(x,[.012,.05,.12,.22,.33,.43,.495],[.055,.046,.030,.022,.030,.048,.064]);zr.append((x,on,ar))
         km=lambda x:'Gogus' if x<.03 else 'SolKol' if x<.080 else 'SolOnkol' if x<.148 else 'SolEl' if x<.25 else 'SolPar1' if x<.35 else 'SolPar2'
-        for x,a,b in zr[:-1]: e((x+.009,(a+b)/2,.0035-.004*x),(.0135,max((b-a)/2,.004),.00115),km(x),.0012,ayna=True)
+        for x,a,b in zr[:-1]: e((x+.004,(a+b)/2,.0035-.004*x+.0025*math.sin(math.pi*min(1,x/.49))),(.020,max((b-a)/2+.0012,.0036),.0021-.0008*x/.49),km(x),.0014,ayna=True)
         e((0,.455,0),(.0135,.030,.0016),'K2',.001)
         hip=A(.012,.020,-.004);dz=A(.030,.060,-.012);tp=A(.034,.118,-.010);k(hip,dz,.0062,.0042,'SolUyluk',.005,True);k(dz,tp,.0040,.0022,'SolBaldir',.003,True)
         for a in(-.3,0,.3): k(tp,tp+A(math.sin(a)*.014,.030,-.004),.0014,.0005,'SolBaldir',.001,True)
@@ -32,7 +32,7 @@ def kanatli(ad='eudimorphodon'):
         for t,m in(('Sol',A(1,1,1)),('Sag',A(-1,1,1))): K+=[(t+'Kol','Gogus',om*m,di*m),(t+'Onkol',t+'Kol',di*m,bi*m),(t+'El',t+'Onkol',bi*m,p1*m),(t+'Par1',t+'El',p1*m,p2*m),(t+'Par2',t+'Par1',p2*m,uc*m),(t+'Uyluk','Kalca',hip*m,dz*m),(t+'Baldir',t+'Uyluk',dz*m,tp*m)]
         def rn(P,N,q):
             x,y,z=P.T;ax=np.abs(x);l=gur(P,40,4,5);l2=gur(P,160,3,6);gv=yum(.034,.022,ax)*(y<.13);zar=1-gv;lif=.5+.5*np.sin((ax*900)+(y*500)+l*6);c=kar(A(.20,.120,.075)*np.ones((len(x),1)),A(.33,.20,.12),l)*(.80+.25*lif)[:,None];dk=yum(.30,.62,gur(P,(28,9,28),3,9));c=kar(c,A(.085,.055,.042),dk*.7);gk=kar(A(.42,.35,.26)*np.ones((len(x),1)),A(.135,.095,.066),yum(-.25,.35,N[:,2]+(l-.5)*.5));tu=gur(P,(520,90,520),3,8);gk*=(.62+.76*tu)[:,None];c=kar(c,gk,gv);bs=y<-.175;c=kar(c,A(.30,.22,.10),yum(-.178,-.190,y)*.7);ag=(np.abs(z-cz(y))<.0009)&(y<-.152)&(ax<.016)&(np.abs(N[:,2])>.4);c=np.where(ag[:,None],A(.10,.03,.03),c);kv=(y>.425)&(ax<.02);c=np.where(kv[:,None],A(.42,.16,.06)*(.7+.5*l2)[:,None],c);q['c']=c;q['h']=gv*(tu-.5)*.0009+zar*(lif-.5)*.00025;q['r']=.62+.2*gv;return q
-        return dict(K=K,Y=Y,lo=(-.51,-.24,-.03),hi=(.51,.50,.055),h=.0016,renk=rn,goz=(tuple(ge+A(-.001,0,0)),.0034,(.94,-.28,.15),(.30,.16,.04)),dis=[((.0062,-.186,.0135),(.0018,-.222,.0118),9,.0032,'Bas',-1)],agiz=(-.152,cz,.016),yakin=((.0,-.17,.02),.14),tau=.004)
+        return dict(K=K,Y=Y,lo=(-.51,-.24,-.03),hi=(.51,.50,.055),h=.0014,renk=rn,goz=(tuple(ge+A(-.001,0,0)),.0034,(.94,-.28,.15),(.30,.16,.04)),dis=[((.0062,-.186,.0135),(.0018,-.222,.0118),9,.0032,'Bas',-1)],agiz=(-.152,cz,.016),yakin=((.0,-.17,.02),.14),tau=.004)
     return g
 TUR['eudimorphodon']=(kanatli(),6400,1024)
 def balik():
@@ -43,7 +43,7 @@ def balik():
     J=[('Kalca',None,A(0,-.01,0),A(0,-.07,0)),('Gogus','Kalca',A(0,-.07,0),A(0,-.11,0)),('Bas','Gogus',A(0,-.105,0),A(0,-.155,0)),('K1','Kalca',A(0,.02,0),A(0,.07,0)),('K2','K1',A(0,.07,0),A(0,.12,0)),('K3','K2',A(0,.12,0),A(0,.2,0))]
     def rn(P,N,q):
         x,y,z=P.T;l=gur(P,60,4,5);yz=(np.abs(x)<.0028)&((np.abs(z)>.020)|(y>.15));u=np.clip(z/.045*.5+.5,0,1);c=kar(A(.46,.42,.30)*np.ones((len(x),1)),A(.075,.085,.060),yum(.45,.85,u+(l-.5)*.3));a=y/.0075+z/.0066*.5;b=z/.0066;fa=a-np.floor(a);fb_=b-np.floor(b);ed=np.minimum(np.minimum(fa,1-fa),np.minimum(fb_,1-fb_));pl=(y>-.095)&~yz;s=yum(0,.14,ed);c=np.where(pl[:,None],c*(.55+.55*s)[:,None],c*(.75+.4*l)[:,None]);c=np.where(yz[:,None],A(.22,.17,.09)*(.7+.5*np.sin(y*1400+np.abs(z)*900)*.5+.2)[:,None],c);q['c']=np.clip(c,.01,.9);q['h']=pl*s*.0005;q['r']=np.where(pl,.24+.2*(1-s),.45);return q
-    return dict(K=J,Y=Y,lo=(-.045,-.165,-.075),hi=(.045,.225,.085),h=.0016,renk=rn,goz=(tuple(ge),.0052,(.97,-.2,.05),(.45,.38,.10)),yakin=((0,-.09,0),.14),tau=.006)
+    return dict(inc=1.0,K=J,Y=Y,lo=(-.045,-.165,-.075),hi=(.045,.225,.085),h=.0016,renk=rn,goz=(tuple(ge),.0052,(.97,-.2,.05),(.45,.38,.10)),yakin=((0,-.09,0),.14),tau=.006)
 TUR['semionotus']=(balik,3000,512)
 # Morganucodon benzeri: fare boyunda ilk memelimsi
 GS=[(3.0,.55,.010,.012,.012),(2.3,.50,.022,.024,.024),(1.6,.55,.035,.038,.038),(1.0,.68,.055,.058,.060),(.55,.82,.12,.10,.12),(.20,.92,.23,.17,.26),(-.20,.96,.26,.20,.30),(-.65,.92,.25,.20,.29),(-1.00,.88,.20,.18,.23),(-1.22,.90,.165,.16,.18),(-1.38,.93,.15,.15,.16)]

@@ -57,8 +57,12 @@ def _ib(Y,q,LH,k,a,b,prof,x0,x1,th,ayna=True,gom=.10):
     """kafatası çizgisine oturan ibik; prof(v) yükseklik (kafa boyuna oran)"""
     O=q(0,0,0);f=q(1,0,0)-O;f/=np.linalg.norm(f);u=q(0,0,1)-O;u/=np.linalg.norm(u);v=np.linspace(0,1,40);t=a+(b-a)*v;top=np.array([float(k['top'](w)) for w in t]);h=np.array([prof(w) for w in v]);Y.ibik(O,f,u,t*LH,(top*.80-gom*.3)*LH,(top*.94+h)*LH,(x0+(x1-x0)*v)*LH,th*LH,ayna=ayna,k=.014*LH)
 def cift_ibik(Y,H,q,LH,k): _ib(Y,q,LH,k,.26,.86,lambda v:.235*math.sin(math.pi*min(1,.06+.92*(1-v)**.85))**.75*(.35+.65*(1-v)**.6)+.004,.062,.036,.0105)   # Dilophosaurus: gözden burna iki ince yay
-def enine_ibik(Y,H,q,LH,k):  # Cryolophosaurus: gözlerin üstünde öne kıvrık enine tepe
-    for x in np.linspace(-1,1,9): h=.150*(1-.45*x*x);Y.eli(q(.37-.03*h/.15,x*.085,float(k['top'](.37))*.93+h*.40),A(.018,.016,h*.62)*LH,'Bas',.008*LH,rot=(-16,-x*13,0))
+def enine_ibik(Y,H,q,LH,k):  # Cryolophosaurus: gözlerin üstünde enine duran, öne kıvrık, oluklu yelpaze tepe
+    z0=float(k['top'](.37))*.90
+    for x in np.linspace(-1,1,11):
+        h=.215*(1-.40*abs(x)**1.8);al=q(.36,x*.060,z0);or_=q(.375,x*.094,z0+h*.55);uc=q(.412,x*.126,z0+h)
+        Y.kon(al,or_,.0185*LH,.0165*LH,'Bas',.016*LH);Y.kon(or_,uc,.0165*LH,.0135*LH,'Bas',.014*LH)
+    Y.eli(q(.37,0,z0+.02),A(.095,.030,.045)*LH,'Bas',.02*LH)
 def orta_ibik(h0=.15,a=.28,b=.90,g=.030):   # Monolophosaurus, Guanlong, Proceratosaurus
     return lambda Y,H,q,LH,k:_ib(Y,q,LH,k,a,b,lambda v:h0*math.sin(math.pi*min(1,.10+v*.86))**.6,0,0,g*.5,False)
 def sino_ibik(Y,H,q,LH,k): _ib(Y,q,LH,k,.30,.84,lambda v:.120*math.sin(math.pi*(.10+.84*(1-v)))**.7,.046,.034,.0115)
@@ -97,7 +101,10 @@ def gargo(Y,H,q,LH,k):       # yanlarda yassı üçgen dikenler, ensede zırh ha
     for i,y in enumerate(sira(S,10.6,1.6,11)):
         zc,w,hu=orta_(S,y);l=(.26 if 1<i<6 else .18);a=A(w*.92,y,zc+hu*.15);b=a+A(.86,.40,.10)*l*H
         for t in(0,.5): Y.kon(a+A(0,t*.05*H,0),b,.036*H*(1-.3*t),.004*H,kemik(S,y),.016*H,True)
-    for sx,z in((.13,k['hO']*.78),(.155,k['hO']*.22)): diken(Y,q(.05,sx,z),q(-.07,sx*1.45,z*1.1),.045*LH,'Bas',.02*LH)
+    for sx,z,l in((.135,k['hO']*.84,1.),(.165,k['hO']*.16,.85)): diken(Y,q(.07,sx,z),q(-.13*l,sx*1.85,z*1.12),.064*LH,'Bas',.02*LH)   # ense ve elmacık boynuzları
+    for no,t in enumerate(np.linspace(.04,.62,6)):   # kafa çatısını örten kaynaşmış levhalar
+        g_=float(k['gen'](t));zt=float(k['top'](t))
+        for xx in((0,.62) if no%2 else (.32,.86)): Y.eli(q(t,g_*xx,zt*(1-.30*xx**2.2)*.985),A(.052*(1-.3*t),.050,.020)*LH,'Bas',.006*LH,ayna=xx>.01)
     for i in(0,1): y=sira(S,11.6,9.6,2)[i];zc,w,hu=orta_(S,y);[Y.eli(A(w*math.sin(a)*1.02,y,zc+hu*math.cos(a)*1.02),A(.046,.040,.046)*H,kemik(S,y),.012*H,ayna=a>.1) for a in(0,.62,1.25)]
 def scutel(Y,H,q,LH,k): pass
 def topuz(Y,H,q,LH,k):       # Shunosaurus: kuyruk ucunda kemik topuz ve iki çift diken
@@ -193,7 +200,7 @@ s('vulcanodon',SPD,8.0,.38,r_('pas','bulut'),boy=1.20,bac=1.55,by=2.1,kr=2.05,ku
 s('barapasaurus',SPD,12.5,.50,r_('zeytin','bulut'),boy=1.50,bac=1.60,by=2.15,uy=.535,to=.145,kr=2.10,iris=(.32,.19,.05))
 s('scutellosaurus',ORN,1.3,.095,r_('kahve','benek'),kfo=dict(hO=.40,hS=.24),ba=(18,38,38,16),boy=.38,kuy=1.34,kk=.92,kr=1.0,tb=1.02,gk=1.06,puruz_ek=zirh(.062,.018,.86),ek=gaga(.040),iris=(.44,.28,.06))
 s('scelidosaurus',DRT,3.9,.21,r_('gri','bulut'),kf='zir',kfo=dict(hO=.40,hS=.24,wO=.20,wS=.095,gr=.060),boy=.52,ba=(6,18,20,4),bk=.92,bac=1.36,by=1.7,kr=1.70,tb=1.38,gk=1.66,eg=-.12,kuy=1.22,duz=.35,sut=.8,puruz_ek=zirh(.100,.030,.74,yb=2.3),ek=topl(gaga(.055),skelido),pul=.0095,iris=(.36,.22,.05))
-s('heterodontosaurus',ORN,1.2,.108,r_('pas','yanserit'),kfo=dict(hO=.45,hS=.27,gr=.100,kas=1.,dis=.040,nd=11,mb=.42,io=.8),el='ter',kk=1.02,kr=.96,tb=.90,gk=.86,tuy=.75,ek=gaga(.040),iris=(.52,.34,.06))
+s('heterodontosaurus',ORN,1.2,.108,r_('pas','yanserit'),kfo=dict(hO=.45,hS=.27,gr=.100,kas=1.,dis=.040,nd=11,mb=.42,io=.8,kopek=1),el='ter',kk=1.02,kr=.96,tb=.90,gk=.86,tuy=.75,ek=gaga(.040),iris=(.52,.34,.06))
 s('lesothosaurus',ORN,1.6,.100,r_('zeytin','serit'),bac=.84,by=.84,kk=.70,kr=.74,tb=.88,gk=.84,ek=gaga(.040),iris=(.46,.30,.06))
 # ================= ORTA JURA
 s('megalosaurus',TER,6.5,.66,r_('zeytin','bulut',1.1),kfo=dict(hO=.37,hS=.27,wO=.150,dis=.060,nd=17),boy=.42,bac=1.18,by=1.20,kr=1.35,kk=.86,tb=1.16,gk=1.16,iris=(.56,.32,.04))
@@ -219,7 +226,7 @@ s('yi',KUC,.36,.044,((.060,.045,.034),(.105,.078,.055),(.24,.19,.14),(.024,.019,
 s('diplodocus',SPD,25.0,.60,r_('kum','dal'),kf='dip',boy=2.05,ba=(20,14,6,-6),kuy=2.05,kuyk=1.05,Sfn=kirbac,bk=.94,bac=1.50,by=2.1,kr=2.0,tb=1.38,gk=1.44,eg=-.05,egk=24,ek=egri_sirt(.034,120),pul=.0036,iris=(.34,.20,.06))
 s('apatosaurus',SPD,22.0,.58,r_('koyu','bulut'),kf='dip',kfo=dict(hO=.34),boy=1.78,ba=(20,18,10,-4),kuy=1.85,kuyk=1.25,Sfn=kirbac,bk=2.30,bkb=1.45,bku=1.45,bac=1.85,by=2.5,kr=2.5,tb=1.58,gk=1.75,eg=-.03,egk=22,pul=.0038,iris=(.32,.18,.05))
 s('brontosaurus',SPD,21.0,.56,r_('zeytin','bulut'),kf='dip',boy=1.80,ba=(26,24,14,-4),kuy=1.85,kuyk=1.15,Sfn=kirbac,bk=1.95,bkb=1.40,bku=1.30,bac=1.70,by=2.35,kr=2.3,tb=1.50,gk=1.62,eg=-.04,egk=22,pul=.0038,iris=(.32,.19,.05))
-s('brachiosaurus',SPD,21.0,.82,r_('yesil','bulut'),kf='bra',boy=2.15,ba=(48,62,60,34),kuy=1.02,kuyk=1.15,bk=1.15,bkb=1.30,eg=.20,bac=1.50,by=2.1,kr=2.1,tb=1.60,gk=1.62,gv=1.22,egk=16,ek=burun_kemeri(.16,.38,.76),pul=.0036,iris=(.32,.20,.06))
+s('brachiosaurus',SPD,21.0,.82,r_('yesil','bulut'),kf='bra',boy=2.15,ba=(48,62,60,34),kuy=1.02,kuyk=1.15,bk=1.15,bkb=1.30,eg=.20,bac=1.50,by=2.1,kr=2.1,tb=1.60,gk=1.62,gv=1.22,egk=16,ek=burun_kemeri(.235,.36,.77),pul=.0036,iris=(.32,.20,.06))
 s('giraffatitan',SPD,22.0,.84,r_('gri','dal'),kf='bra',kfo=dict(hO=.44,hS=.24),boy=2.30,ba=(54,70,66,36),kuy=1.0,kuyk=1.05,bk=1.05,bkb=1.22,eg=.24,bac=1.42,by=2.0,kr=2.0,tb=1.52,gk=1.50,gv=1.16,egk=16,ek=burun_kemeri(.26,.36,.78),pul=.0036,iris=(.32,.20,.06))
 s('camarasaurus',SPD,15.0,.56,r_('pas','dal'),kf='kam',kfo=dict(hO=.56,hS=.48,wS=.19),boy=1.42,ba=(38,52,48,24),kuy=1.12,bk=1.30,bkb=1.28,eg=.06,bac=1.65,by=2.25,kr=2.25,tb=1.58,gk=1.68,egk=12,pul=.0042,iris=(.34,.20,.05))
 s('mamenchisaurus',SPD,22.0,.60,r_('kizil','bulut'),kfo=dict(hO=.42,hS=.30),boy=3.30,ba=(26,24,18,2),kuy=1.34,kuyk=1.0,bk=.92,bkb=1.15,bku=.90,eg=.06,bac=1.55,by=2.1,kr=2.1,egk=14,pul=.0038,iris=(.32,.18,.05))

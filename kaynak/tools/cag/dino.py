@@ -199,6 +199,7 @@ def dino(p_):
             x,yv,z=P.T;a=yum(-.80*gv*H,-.66*gv*H,yv)*yum(-.02*H,-.16*gv*H,yv)*yum(.045*H,.095*gk*H,np.abs(x))*yum(.74*H,.84*H,z)*yum(1.10*H,1.03*H,z);return -a*np.clip(np.sin((yv+.35*(z-H))/H*62/gv),-.2,1)*.0034*H*kb+(gur(P,7/H,3,5)-.5)*.0042*H+(p['puruz_ek'](P,H) if p.get('puruz_ek') else 0)
         ds=Kf['dis']*LH;dl=[];nd=Kf['nd'];di_=lambda t,x,dz:tuple(q(t,float(gen(t))*x,float(ag(t))+dz));ust=Kf.get('bes',0)
         io=Kf.get('io',.84 if ds<.045*LH else 1.);dt_=max(Kf.get('dt',.36),mb+.07);dl=[(di_(dt_,.70*io,0),di_(Kf.get('du',.94),.52*io,0),nd,ds,'Bas',-1),(di_(dt_+.02,.60*io,0),di_(Kf.get('du',.94)+.015,.44*io,0),nd,ds*.78,'Cene',1)]
+        if Kf.get('kopek'): dl+=[(di_(.795,.66,0),di_(.805,.66,0),1,.150*LH,'Cene',1),(di_(.845,.66,0),di_(.855,.66,0),1,.110*LH,'Bas',-1)]   # Heterodontosaurus köpek dişleri
         mx=max(gk,1)*.19+(.04 if dk else .0);zt=max(S[-1][1]+S[-1][3],(q(te,0,hO)[2]),1.18*H+p['sirtk']*H)+.05*H;yk=q(.45,0,hO*.35);bitis=q(1.03,0,0)[1]
         o=dict(K=K,Y=Y,lo=(-(mx+.05)*H,bitis-.03*H,-.012*H),hi=((mx+.05)*H,2.33*kt*H,zt+p.get('ust',0)*H),h=p.get('h',.0062)*H,hb=LH/95,yb=S[12][0],renk=(lambda bf:lambda P,N1,qq:bf(kapa(P),N1,qq))(boya(r)),kapa=kapa,alt=alt_,goz=(tuple(ge),r_,tuple(yn),p.get('iris',(.45,.22,.04)))+((1,) if p.get('dik',1) else ()),dis=dl,agiz=(y0b,cz,wO*.98*LH),yakin=((.02*H,yk[1],yk[2]),.95*LH),tau=.020*H,puruz=puruz,H=H,Ls=LH)
         if p.get('dis0'): o['dis']=[]

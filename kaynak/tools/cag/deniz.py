@@ -27,16 +27,16 @@ def pfin(Y):
 TUR['pleziyozor']=(yuzer(PZ,[(0,'K3'),(.8,'K2'),(1.8,'K1'),(3.0,'Kalca'),(4.4,'Gogus'),(6.4,'Bas')],[],[('Kalca',None,A(0,0,0),A(0,-.35,0)),('Gogus','Kalca',A(0,-.35,0),A(0,-.72,0)),('Bas','Gogus',A(0,-.72,.02),A(0,-2.12,.05)),('K1','Kalca',A(0,.15,0),A(0,.45,0)),('K2','K1',A(0,.45,0),A(0,.72,0)),('K3','K2',A(0,.72,0),A(0,.95,0))],prn,(-.76,-2.16,-.25),(.76,1.0,.24),.0125,(tuple(A(.040,-1.985,.070)),.0115,(.95,-.3,.2),(.35,.28,.10)),((0,-1.95,.05),.45),pfin,tau=.05),6000,1024)
 # --- ammonit (Perisphinctes benzeri), 22 cm kabuk
 def amon():
-    Y=Can();n=150;ga=lambda a:.0165*math.exp(.158*a);tt=np.linspace(0,2*PI*3.05,n);P=[]
+    Y=Can();n=230;GR=.112;ga=lambda a:.0165*math.exp(GR*a);tt=np.linspace(0,2*PI*4+.31,n);P=[]
     for a in tt: r=ga(a)*.26*1.0;P.append((a,r))
-    R0=.098/ (math.exp(.158*tt[-1]));
+    R0=.098/ (math.exp(GR*tt[-1]));
     for i in range(n-1):
-        a,b=tt[i],tt[i+1];ra,rb=R0*math.exp(.158*a),R0*math.exp(.158*b);f=lambda a,r:A(0,r*math.cos(a+.5),r*math.sin(a+.5));Y.kon(f(a,ra),f(b,rb),ra*.40,rb*.40,'Kalca',.0008,bas=.82)
-    a=tt[-1];r=R0*math.exp(.158*a);ag_=A(0,r*math.cos(a+.5),r*math.sin(a+.5));yo=A(0,-math.sin(a+.5),math.cos(a+.5));Y.eli(ag_+yo*.012,A(.024,.030,.030),'Bas',.008)
-    for i in range(8): w=2*PI*i/8+.2;d=yo*1.0+A(math.cos(w)*.42,0,0)+np.cross(A(1,0,0),yo)*math.sin(w)*.42;d/=np.linalg.norm(d);p0=ag_+yo*.026+d*.010;p1=p0+d*.034;p2=p1+d*.026+A(0,0,-.010);Y.kon(p0,p1,.0062,.0044,'Bas',.003);Y.kon(p1,p2,.0044,.0012,'Bas',.002)
+        a,b=tt[i],tt[i+1];ra,rb=R0*math.exp(GR*a),R0*math.exp(GR*b);f=lambda a,r:A(0,r*math.cos(a+.5),r*math.sin(a+.5));dr=lambda i:.40*(1-.20*max(0,(i-(n-14))/14));Y.kon(f(a,ra),f(b,rb),ra*dr(i),rb*dr(i+1),'Kalca',.0008,bas=.82)
+    a=tt[-1];r=R0*math.exp(GR*a);ag_=A(0,r*math.cos(a+.5),r*math.sin(a+.5));yo=A(0,-math.sin(a+.5),math.cos(a+.5));Y.eli(ag_+yo*.012,A(.020,.024,.024),'Bas',.008)
+    for i in range(10): w=2*PI*i/10+.2;d=yo*1.0+A(math.cos(w)*.42,0,0)+np.cross(A(1,0,0),yo)*math.sin(w)*.42;d/=np.linalg.norm(d);p0=ag_+yo*.026+d*.010;p1=p0+d*.036;p2=p1+d*.034+A(0,0,-.012-.006*(i%3));Y.kon(p0,p1,.0048,.0032,'Bas',.003);Y.kon(p1,p2,.0032,.0008,'Bas',.002)
     ge=ag_+A(.021,0,0)+yo*.020
     def rn(P,N,q):
-        x,y,z=P.T;r_=np.hypot(y,z);a=np.arctan2(z,y);kb=np.linalg.norm(P-(ag_+yo*.03),axis=1)>.036;kabuk=kb|((P-ag_)@yo<.004);lr=np.log(np.maximum(r_,1e-4)/R0)/.158;s=.5+.5*np.sin(a*40+lr*.0);l=gur(P,30,4,5);rib=yum(.25,.85,.5+.5*np.sin((a+.5)*46));c=kar(A(.62,.50,.34)*np.ones((len(x),1)),A(.34,.15,.07),yum(.42,.62,gur(P,(60,14,14),3,7))*.85);c=c*(.66+.40*rib)[:,None]*(.85+.3*l)[:,None];et=kar(A(.50,.22,.14)*np.ones((len(x),1)),A(.62,.42,.30),l);c=np.where(kabuk[:,None],c,et);q['c']=c;q['h']=np.where(kabuk,rib*.0016,(gur(P,120,3,8)-.5)*.0006);q['r']=np.where(kabuk,.38,.30);return q
+        x,y,z=P.T;r_=np.hypot(y,z);a=np.arctan2(z,y);kb=np.linalg.norm(P-(ag_+yo*.03),axis=1)>.036;kabuk=kb|((P-ag_)@yo<.004);lr=np.log(np.maximum(r_,1e-4)/R0)/GR;s=.5+.5*np.sin(a*40+lr*.0);l=gur(P,30,4,5);rib=yum(.25,.85,.5+.5*np.sin((a+.5)*46));c=kar(A(.62,.50,.34)*np.ones((len(x),1)),A(.34,.15,.07),yum(.42,.62,gur(P,(60,14,14),3,7))*.85);c=c*(.66+.40*rib)[:,None]*(.85+.3*l)[:,None];et=kar(A(.20,.085,.050)*np.ones((len(x),1)),A(.40,.26,.17),yum(.45,.62,gur(P,(70,70,70),3,12)));c=np.where(kabuk[:,None],c,et);q['c']=c;q['h']=np.where(kabuk,rib*.0016,(gur(P,120,3,8)-.5)*.0006);q['r']=np.where(kabuk,.38,.30);return q
     K=[('Kalca',None,A(0,0,0),A(0,-.05,0)),('Gogus','Kalca',A(0,-.05,0),A(0,-.08,0)),('Bas','Kalca',ag_,ag_+yo*.07),('K1','Kalca',A(0,.02,0),A(0,.05,0)),('K2','K1',A(0,.05,0),A(0,.08,0)),('K3','K2',A(0,.08,0),A(0,.11,0))]
     return dict(K=K,Y=Y,lo=(-.055,-.16,-.16),hi=(.055,.17,.18),h=.0020,renk=rn,goz=(tuple(ge),.0060,(.98,.0,.1),(.55,.45,.15)),yakin=((0,0,0),.22),tau=.004)
 TUR['ammonit']=(amon,5200,1024)

@@ -30,7 +30,11 @@ def kirbac(S):   # diplodokid kuyruğu: uç üçte bir kırbaç gibi incelir
 def zboya(rk,rk2,ofs=.035):
     """gövde sırt çizgisinin üstündeki levha ve dikenlere ayrı renk"""
     def f(P,N,qq,H,o):
-        Sa=o['S'];z0=np.interp(P[:,1],Sa[:,0],Sa[:,2]);u=(P[:,2]-z0)/H;m=yum(ofs,ofs+.05,u)*(P[:,1]>Sa[:,0].min()+.3*H);v=gur(P,(6/H,9/H,26/H),3,31);c=kar(A(*rk)*np.ones((len(u),1)),A(*rk2),yum(.35,.7,v)*.6+yum(.15,.4,u)*.4);qq['c']=kar(qq['c'],c*(.8+.4*v)[:,None],m);qq['h']=qq['h']*(1-.6*m)+m*(gur(P,(20/H,24/H,60/H),2,32)-.5)*.010*H;return qq
+        Sa=o['S'];z0=np.interp(P[:,1],Sa[:,0],Sa[:,2]);u=(P[:,2]-z0)/H;m=yum(ofs,ofs+.05,u)*(P[:,1]>Sa[:,0].min()+.3*H);v=gur(P,(6/H,9/H,26/H),3,31)
+        # damarlı boynuzsu yüzey: dipten uca inen oluk, dallanan ince damar, dipte gövde rengine karışma, lekeli uç
+        ol=1-np.abs(2*gur(P,(5/H,26/H,7/H),3,33)-1);da=yum(.86,.97,1-np.abs(2*gur(P,(9/H,17/H,11/H),4,34)-1));lk=yum(.45,.68,gur(P,(3/H,5/H,5/H),3,35))
+        c=kar(A(*rk)*np.ones((len(u),1)),A(*rk2),yum(.35,.7,v)*.45+yum(.20,.48,u)*.35+lk*.35);c=c*(.70+.45*ol)[:,None];c=kar(c,A(*rk2)*.62,da*.55);mr=m*(.45+.55*yum(ofs+.03,ofs+.20,u))
+        qq['c']=kar(qq['c'],c*(.85+.3*v)[:,None],mr);qq['h']=qq['h']*(1-.6*m)+m*((ol-.5)*.007-da*.004+(gur(P,(20/H,24/H,60/H),2,32)-.5)*.006)*H;return qq
     return f
 def s(ad,B,L,kafa,renk,**o):
     h=zlib.crc32(ad.encode());u=lambda i:((h>>(i*6))&63)/31.5-1;v={**B,**o}
@@ -118,14 +122,20 @@ def tuy_ag(ad,L,mat):
         for s_ in range(4):
             for j in range(2): q=i+s_*3+j;F+=[(q,q+1,q+4,q+3)]
     V=np.array(V);n=len(V);F=F+[tuple(x+n for x in f[::-1]) for f in F];V=np.r_[V,V-A(0,0,.0006)];m=mesh(V,np.array(F),ad);_bom(m,mat);return m
-def kanat(renk,uzun=1.,ayak=0):
+def kanat(renk,uzun=1.,ayak=0):   # dinlenirken gövdeye katlı kanat: birincil, ikincil ve iki sıra örtü tüyü üst üste
     def f(o):
-        H,N=o['H'],o['N'];M('tuy','deri',renk,pur=.85,kir=.1,esk=0);L=[]
+        H,N=o['H'],o['N'];M('tuy','deri',renk,pur=.80,kir=.12,esk=0);M('ortu','deri',tuple(c*1.9+.008 for c in renk),pur=.85,kir=.2,esk=0);L=[]
         for t,sg in(('Sol',1),('Sag',-1)):
-            g=A(sg,1,1);di,bi=N['di']*g,N['bi']*g;nn=A(sg*1.,.05,.25);w=.060*H*uzun
-            dd=A(sg*.06,.86,-.42);I=[(di+(bi-di)*v+A(sg*.012*H,0,0),dd*(.36+.06*v)*H*uzun) for v in np.linspace(0,1,9)];L.append((tuy_ag('tuyk'+t,[(a,a+b,w,nn) for a,b in I],'tuy'),t+'Onkol'))
-            P=[(bi+A(sg*.010*H,-.008*H*i,-.006*H*i),A(sg*.08,.80-.12*i/9,-.55-.35*i/9)*(.44+.10*math.sin(math.pi*i/9))*H*uzun) for i in range(10)];L.append((tuy_ag('tuye'+t,[(a,a+b,w*.9,nn) for a,b in P],'tuy'),t+'El'))
-            if ayak: tp,tar=N['top']*g,N['tar']*g;L.append((tuy_ag('tuya'+t,[(tp+(tar-tp)*v,tp+(tar-tp)*v+A(sg*.08,.20,-.02)*H*ayak,w*.7,nn) for v in np.linspace(0,1,6)],'tuy'),t+'Tarak'))
+            g=A(sg,1,1);di,bi=N['di']*g,N['bi']*g;nn=A(sg*1.,.02,.30);U=H*uzun
+            yon=lambda v:A(sg*(.04+.05*v),.985,-.10-.30*v)   # ikincilden birincile aşağı açılır
+            kat=lambda ad,km,n,a,b,l0,l1,w,dis,mt,v0,v1:L.append((tuy_ag(ad+t,[((q0:=a+(b-a)*v+A(sg*dis*H,0,0)),q0+(d:=yon(v0+(v1-v0)*v))/np.linalg.norm(d)*(l0+(l1-l0)*v)*U,w*H,nn) for v in np.linspace(0,1,n)],mt),t+km))
+            ue=bi+A(-sg*.004,.022,-.095)*H
+            kat('tuyk','Onkol',11,di+A(0,-.01,.035)*H,bi+A(0,0,.005)*H,.42,.52,.050,.014,'tuy',0,.45)
+            kat('tuye','El',11,bi,ue,.66,.50,.040,.008,'tuy',.35,1.)
+            kat('ortk','Onkol',10,di+A(0,-.01,.050)*H,bi+A(0,0,.018)*H,.22,.26,.046,.024,'ortu',0,.40)
+            kat('orte','El',9,bi+A(0,0,.012)*H,ue+A(0,.01,.014)*H,.27,.20,.038,.018,'ortu',.30,.9)
+            kat('ust','Onkol',8,di+A(0,-.015,.060)*H,bi+A(0,0,.028)*H,.11,.12,.040,.030,'tuy',0,.35)
+            if ayak: tp,tar=N['top']*g,N['tar']*g;L.append((tuy_ag('tuya'+t,[(tp+(tar-tp)*v,tp+(tar-tp)*v+A(sg*.08,.20,-.02)*H*ayak,.045*H,nn) for v in np.linspace(0,1,6)],'tuy'),t+'Tarak'))
         return L
     return f
 def kuyruk_yel(renk,boy=.24,a=.25):
@@ -137,18 +147,35 @@ def kuyruk_yel(renk,boy=.24,a=.25):
         y=S[0][0];Q.setdefault('K6',[]).append(((0,y-.02*H,S[0][1]),(0,y+boy*H*1.1,S[0][1]),.06*H,(0,.02,1)))
         return [(tuy_ag('tuyq'+k,v,'tuy'),k) for k,v in Q.items()]
     return f
-def zar(renk):               # Yi: parmaklar, bilek çubuğu ve gövde arasında gergin zar
+def zar(renk):               # Yi: uzun üçüncü parmak, bilekten çıkan çubuk ve böğür arasında gergin, kıvrımlı zar. Dinlenirken geriye katlı
     def f(o):
-        H,N=o['H'],o['N'];M('tuy','deri',renk,pur=.6,kir=.15,esk=0);L=[]
+        H,N=o['H'],o['N'];M('tuy','deri',renk,pur=.55,kir=.25,esk=0);L=[]
         for t,sg in(('Sol',1),('Sag',-1)):
-            g=A(sg,1,1);om,di,bi=N['om']*g,N['di']*g,N['bi']*g;uc=bi+A(sg*.12,.18,-.62)*H;cu=bi+A(sg*.10,.62,-.40)*H;govde_=A(sg*.10,.02,.80)*H;V=[];F=[];kn=[om,di,bi];ke=[govde_,(govde_+cu)/2+A(0,.05,-.10)*H,cu,uc]
-            a=[om,di,bi,uc];b=[govde_,(govde_*.45+cu*.55),cu,(cu+uc)/2+A(0,.02,-.02)*H];n=12;m_=6
+            g=A(sg,1,1);om,di,bi=N['om']*g,N['di']*g,N['bi']*g;ic=lambda a,b,v:a*(1-v)+b*v
+            uc=bi+A(sg*.16,.46,-.34)*H;cu=bi+A(sg*.20,.86,.02)*H;gv=om+A(sg*.05,.74,-.02)*H
+            def arka(v):   # uç → çubuk → böğür; aralarda içe çökük kenar
+                if v<.5: w=v*2;q=ic(uc,cu,w);m=bi
+                else: w=v*2-1;q=ic(cu,gv,w);m=di
+                return q+(m-q)*.20*math.sin(math.pi*w)
+            def on(v): return ic(uc,bi,min(1,v/.30)) if v<.30 else ic(bi,di,(v-.30)/.35) if v<.65 else ic(di,ic(om,gv,.28),(v-.65)/.35)
+            n,m_=44,14;V=[];F=[]
             for i in range(n+1):
-                v=i/n*3;j=min(2,int(v));f_=v-j;p=a[j]*(1-f_)+a[j+1]*f_;q_=b[j]*(1-f_)+b[j+1]*f_
-                for e in range(m_+1): r=e/m_;V.append(p*(1-r)+q_*r+A(sg*.03,0,.02)*H*math.sin(math.pi*r))
+                v=i/n;p,q_=on(v),arka(v)
+                for e in range(m_+1):
+                    r=e/m_;kir=math.sin(v*46+2.2*math.sin(r*3))*.006*math.sin(math.pi*min(1,r*1.15))+math.sin(v*19+1)*.008*r*(1-r)
+                    V.append(ic(p,q_,r)+A(sg*(.045*math.sin(math.pi*r)*math.sin(math.pi*v)+kir),0,0)*H)
             for i in range(n):
                 for e in range(m_): q=i*(m_+1)+e;F.append((q,q+1,q+m_+2,q+m_+1))
-            V=np.array(V);nv=len(V);F+=[tuple(x+nv for x in f_[::-1]) for f_ in F];V=np.r_[V,V+A(sg*.0005,0,0)];m=mesh(V,np.array(F),'tuyz'+t);_bom(m,'tuy');L.append((m,t+'Onkol'))
+            V=np.array(V);nv=len(V);F+=[tuple(x+nv for x in f_[::-1]) for f_ in F];V=[*V,*(V+A(sg*.0006,0,0))]
+            def boru(a,b,r0,r1,eg=0.):   # parmak ve çubuk: hafif eğri, incelen boru
+                i0=len(V);d=b-a;u=np.cross(d,A(1,0,0));u/=np.linalg.norm(u);w=np.cross(d,u);w/=np.linalg.norm(w);K_=8;S_=7
+                for k in range(K_+1):
+                    c=ic(a,b,k/K_)+u*eg*H*math.sin(math.pi*k/K_);rr=(r0+(r1-r0)*k/K_)*(1.25 if k in(3,6) else 1.)*H
+                    for z in range(S_): an=2*math.pi*z/S_;V.append(c+(u*math.cos(an)+w*math.sin(an))*rr)
+                for k in range(K_):
+                    for z in range(S_): q=i0+k*S_+z;q2=i0+k*S_+(z+1)%S_;F.append((q,q2,q2+S_,q+S_))
+            boru(bi,uc,.020,.006,.03);boru(bi,cu,.017,.005,-.02)
+            m=mesh(np.array(V),np.array(F),'tuyz'+t);_bom(m,'tuy');L.append((m,t+'Onkol'))
         return L
     return f
 def iki(*F): return lambda o:sum([f(o) for f in F],[])
@@ -173,7 +200,7 @@ s('proceratosaurus',KUC,3.0,.30,r_('gri','halka'),kf='all',kfo=dict(hO=.39,hS=.2
 s('shunosaurus',SPD,9.5,.46,r_('kahve','dal'),kfo=dict(hO=.42,hS=.33),boy=1.02,ba=(14,22,20,8),bac=1.55,by=2.1,kr=2.05,kuy=1.22,ek=topuz,iris=(.32,.19,.05))
 s('cetiosaurus',SPD,16.0,.60,r_('gri','bulut'),boy=1.42,ba=(18,22,18,8),kuy=1.30,eg=.03,pul=.0042,iris=(.30,.18,.05))
 s('patagosaurus',SPD,16.0,.60,r_('kum','bulut'),boy=1.62,ba=(24,30,24,10),kuy=1.34,eg=.04,pul=.0042,iris=(.32,.18,.05))
-s('huayangosaurus',STG,4.5,.34,r_('zeytin','dal'),kfo=dict(hO=.40,hS=.25,wO=.175),boy=.46,eg=-.13,kav=.07,kuy=1.02,ek=topl(gaga(.045),huay),boya_ek=zboya((.30,.12,.05),(.14,.07,.04)),ust=.30,ucg=14000,iris=(.36,.22,.05))
+s('huayangosaurus',STG,4.5,.34,r_('zeytin','dal'),kfo=dict(hO=.40,hS=.25,wO=.175),boy=.46,eg=-.13,kav=.07,kuy=1.02,ek=topl(gaga(.045),huay),boya_ek=zboya((.25,.11,.05),(.12,.065,.04)),ust=.30,ucg=14000,iris=(.36,.22,.05))
 s('agilisaurus',ORN,1.4,.110,r_('yesil','yanserit'),kfo=dict(hO=.46,gr=.104),bac=.88,by=.88,kk=.72,ek=gaga(.042),iris=(.48,.30,.06))
 # ================= GEÇ JURA
 s('allosaurus',TER,8.5,.85,r_('kahve','serit',1.15),kfo=dict(hO=.385,hS=.290),boy=.48,bac=1.20,by=1.20,kr=1.30,kk=.90,penc=1.35,ek=gozyasi(.075),iris=(.62,.30,.03))
@@ -185,8 +212,8 @@ s('guanlong',KUC,3.0,.30,r_('kizil','halka'),kf='all',kfo=dict(hO=.38,hS=.27,gr=
 s('compsognathus',KUC,1.1,.082,r_('kum','halka'),kf='coe',kfo=dict(hO=.33,hS=.18,gr=.088,dis=.036),boy=.52,bac=.76,by=.78,uy=.625,to=.310,tb=.74,gk=.72,kk=.74,kuy=1.22,tuy=.9,pul=.016,iris=(.54,.34,.05))
 s('ornitholestes',KUC,2.0,.150,r_('koyu','yanserit'),kfo=dict(hO=.40,hS=.26,gr=.084,dis=.056),boy=.52,bac=.84,by=.86,kk=1.06,kr=.92,kuy=1.20,tuy=.95,pul=.013,iris=(.58,.36,.05))
 SIY=(.016,.015,.017)
-s('archaeopteryx',KUC,.48,.046,((.022,.021,.024),(.034,.032,.036),(.10,.095,.09),(.012,.012,.014),(.16,.15,.15),'bulut',.6),kf='kus',boy=.52,ba=(34,62,60,26),bk=1.05,bac=.84,by=.72,uy=.64,to=.330,tb=.84,gk=.84,kk=1.45,kr=.78,kuy=.92,kuyk=.62,tuy=1.,penc=.9,kabur=.0,ekler=iki(kanat(SIY,1.15),kuyruk_yel(SIY,.30,.22)),iris=(.20,.12,.05))
-s('yi',KUC,.36,.044,((.060,.045,.034),(.105,.078,.055),(.24,.19,.14),(.024,.019,.015),(.26,.16,.08),'benek',.6),kf='yi',boy=.48,ba=(34,60,58,26),bk=1.20,bac=.80,by=.72,uy=.64,to=.325,tb=.92,gk=.96,kk=1.40,kr=.74,kuy=.56,kuyk=.8,tuy=1.,kabur=.0,ekler=iki(zar((.075,.045,.030)),kuyruk_yel((.05,.036,.026),.34,.75)),iris=(.44,.26,.05))
+s('archaeopteryx',dict(KUC,katla=1),.48,.046,((.022,.021,.024),(.034,.032,.036),(.10,.095,.09),(.012,.012,.014),(.16,.15,.15),'bulut',.6),kf='kus',boy=.52,ba=(34,62,60,26),bk=1.05,bac=.84,by=.72,uy=.64,to=.330,tb=.84,gk=.84,kk=1.45,kr=.78,kuy=.92,kuyk=.62,tuy=1.,penc=.9,kabur=.0,ekler=iki(kanat(SIY,1.15),kuyruk_yel(SIY,.30,.22)),iris=(.20,.12,.05))
+s('yi',KUC,.36,.044,((.060,.045,.034),(.105,.078,.055),(.24,.19,.14),(.024,.019,.015),(.26,.16,.08),'benek',.6),kf='yi',boy=.48,ba=(34,60,58,26),bk=1.20,bac=.80,by=.72,uy=.64,to=.325,tb=.92,gk=.96,kk=1.40,kr=.74,kuy=.56,kuyk=.8,tuy=1.,kabur=.0,ekler=iki(zar((.150,.078,.046)),kuyruk_yel((.05,.036,.026),.34,.75)),iris=(.44,.26,.05))
 s('diplodocus',SPD,25.0,.60,r_('kum','dal'),kf='dip',boy=2.05,ba=(20,14,6,-6),kuy=2.05,kuyk=1.05,Sfn=kirbac,bk=.94,bac=1.50,by=2.1,kr=2.0,tb=1.38,gk=1.44,eg=-.05,egk=24,ek=egri_sirt(.034,120),pul=.0036,iris=(.34,.20,.06))
 s('apatosaurus',SPD,22.0,.58,r_('koyu','bulut'),kf='dip',kfo=dict(hO=.34),boy=1.78,ba=(20,18,10,-4),kuy=1.85,kuyk=1.25,Sfn=kirbac,bk=1.75,bkb=1.35,bku=1.25,bac=1.85,by=2.5,kr=2.5,tb=1.58,gk=1.75,eg=-.03,egk=22,pul=.0038,iris=(.32,.18,.05))
 s('brontosaurus',SPD,21.0,.56,r_('zeytin','bulut'),kf='dip',boy=1.80,ba=(26,24,14,-4),kuy=1.85,kuyk=1.15,Sfn=kirbac,bk=1.50,bkb=1.30,bku=1.15,bac=1.70,by=2.35,kr=2.3,tb=1.50,gk=1.62,eg=-.04,egk=22,pul=.0038,iris=(.32,.19,.05))
@@ -195,7 +222,7 @@ s('giraffatitan',SPD,22.0,.84,r_('gri','dal'),kf='bra',kfo=dict(hO=.44,hS=.24),b
 s('camarasaurus',SPD,15.0,.62,r_('pas','dal'),kf='kam',boy=1.42,ba=(38,52,48,24),kuy=1.12,bk=1.30,bkb=1.28,eg=.06,bac=1.65,by=2.25,kr=2.25,tb=1.58,gk=1.68,egk=12,pul=.0042,iris=(.34,.20,.05))
 s('mamenchisaurus',SPD,22.0,.60,r_('kizil','bulut'),kfo=dict(hO=.42,hS=.30),boy=3.30,ba=(26,24,18,2),kuy=1.34,kuyk=1.0,bk=.92,bkb=1.15,bku=.90,eg=.06,bac=1.55,by=2.1,kr=2.1,egk=14,pul=.0038,iris=(.32,.18,.05))
 s('europasaurus',SPD,6.2,.42,r_('kum','benek'),kf='bra',kfo=dict(hO=.50,hS=.32,gr=.062),boy=1.45,ba=(42,56,54,28),kuy=1.10,eg=.10,bac=1.42,by=1.9,kr=1.9,tb=1.42,gk=1.46,ek=burun_kemeri(.12,.40,.76),pul=.0062,iris=(.38,.24,.06))
-s('stegosaurus',STG,6.5,.44,r_('kahve','bulut'),ek=topl(gaga(.040),stego),boya_ek=zboya((.36,.13,.04),(.16,.07,.04)),ust=.52,ucg=15000,iris=(.34,.20,.05))
+s('stegosaurus',STG,6.5,.44,r_('kahve','bulut'),ek=topl(gaga(.040),stego),boya_ek=zboya((.27,.115,.050),(.115,.062,.040)),ust=.52,ucg=15000,iris=(.34,.20,.05))
 s('kentrosaurus',STG,4.5,.34,r_('pas','benek'),eg=-.22,bac=1.30,by=1.7,kuy=1.10,ek=topl(gaga(.042),kent),boya_ek=zboya((.30,.24,.15),(.13,.10,.07)),ust=.46,ucg=14000,iris=(.34,.20,.05))
 s('gargoyleosaurus',DRT,3.3,.29,r_('zeytin','bulut'),kf='zir',kfo=dict(wO=.275,wS=.165),boy=.34,ba=(4,14,14,0),bk=1.05,bac=1.45,by=1.9,kr=1.90,tb=1.72,gk=2.35,eg=-.10,kuy=1.12,kuyk=1.35,duz=.35,sut=.85,puruz_ek=zirh(.115,.034,.72,yb=2.2),ek=topl(gaga(.060),gargo),pul=.0110,ucg=13000,iris=(.36,.22,.05))
 s('dryosaurus',ORN,3.2,.20,r_('kum','dal'),kf='kmp',kfo=dict(hO=.42,hS=.25,gr=.078),boy=.52,bac=.96,by=.96,kk=.66,kr=.82,tb=1.0,gk=.94,pul=.0095,ek=gaga(.050),iris=(.44,.28,.06))

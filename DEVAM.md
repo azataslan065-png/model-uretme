@@ -2,13 +2,13 @@ SIRA: Toprak (Claude) 01.01.2027 18:20
 
 # Görev: Çağ Paketi 1, Geç Triyas (dal: wip/gec-triyas, yalnız TEST)
 İstek: AZAT, 01.01.2027 17:17. Model Üretme içinde oynanabilir çağ çevresi: 3 bölüm, 7 bölge, canlılar kendi yerinde ve zamanında, AAA görüntü hattı, fosil kanıtı ile yorum ayrı.
-## Çağ Paketi 2: JURA (Toprak, 2 Ocak 2027 08:00) SÜRÜYOR
-- İstek tam metni `CAG2-JURA.md`. Dal `wip/gec-triyas`. Kök yok, yalnız TEST.
-- Biten: 44 tür kaydı (`src/cag/dinolar2.js`), 5 bölge (`dunya.py` j1-j5, `durak.js`), 5 bölüm ve göç finali (`oyun.js`), kartlar (`bilgi.js`), davranış sınaması (`davran.mjs`), uzak dağ taşması ve suda başlama hatası, kapak kadrajı (`w/kapak2.json`).
-- Süren: pişirme (`pis5.sh`, bitenler `w/v_<ad>.ok`), paketleme `topla2.sh`. Bitmeyen modelin yerinde geçici bağlantı durur; `yukle_test.sh` eksik varsa yüklemez.
-- Jura modelleri siteye değil `cag-jura` dalının `c2/` klasörüne gider (site 1 GB sınırına yakın). Çalışma ağacı `/root/cj`.
-- Sıradaki: kalan modeller → `toplu.mjs` → bölge kareleri → kapak (`veri/kapak-jura.webp`) → yeni eleştirmen + Gemini → ikinci tur → sesli final film → teste yükle → AZAT'a zayıf yanları dürüst yaz.
-- Ağır çekimde pişirmeyi `dur.sh <komut>` bekletir (bellek 8 GB).
+## Çağ Paketi 2: JURA (Toprak, 2 Ocak 2027 12:00) TESTTE, SIRA AZAT'IN DENEMESİ
+- İstek `CAG2-JURA.md`. Dal `wip/gec-triyas`, test `test/cag/` (main). Kök yok; kök için AZAT onayı gerekir.
+- 44 dinozor + ihtiyozor, plesiyozor, ammonit, 2 pterozor, timsah akrabası; 5 bölge, 5 bölüm, göç finali, su altı görünümü, 44 hareketli GLB (`dinozor-modelleri` dalı).
+- Jura modelleri siteye değil `cag-jura` dalının `c2/` klasörüne gider (site 1 GB sınırına yakın). Çalışma ağacı `/root/cj`; `yukle_test.sh` üçünü de yükler, eksik model varsa durur.
+- Denetim: bağımsız eleştirmen 4-5,5; Gemini 6/5/4 ve "kaldı" (`denetim` dalı JURA.md). İki listedeki haklı maddeler düzeltildi, düzeltme sonrası yeniden puan alınmadı.
+- Araçlar: `davran.mjs` davranış, `toplu.mjs` hareket, `nan.mjs`, `ui.mjs` telefon akışı, `film_yaz.py` + `sesli.mjs` sesli film, `dur.sh` pişirmeyi bekletir.
+- Açık: gerçek telefonda hız ve ısınma; seslerin kulakla denetimi; ölürken uyluk 3-5 cm gömülüyor; Gargoyleosaurus dinlenirken karnı zemine yakın; 23 tür yalnız salonda (bölgesi pakette yok).
 
 ## Geç Triyas çağ paketi (Toprak, 2 Ocak 2027 03:45)
 - SIRA: AZAT'ın denemesi. Dal: `wip/gec-triyas` · Test: `test/cag/` (main) · Hareketli GLB: `dinozor-modelleri` dalı. Kök dokunulmadı, kök için AZAT onayı gerekir.

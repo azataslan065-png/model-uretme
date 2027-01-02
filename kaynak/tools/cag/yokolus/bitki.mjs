@@ -1,0 +1,6 @@
+// oyunun bitki üreticisinden ağ verisi: bak/bitki.json
+import{build}from'/root/app/node_modules/esbuild/lib/main.js';import fs from'fs';globalThis.window=globalThis;globalThis.location={hostname:'',search:'',href:'http://x/'};globalThis.document={createElement:()=>({getContext:()=>null})};
+await build({entryPoints:['/home/claude/model-uretme/kaynak/src/cag/bitkiyap.js'],bundle:true,format:'esm',outfile:'/root/tri/yo/bak/by.mjs',nodePaths:['/root/app/node_modules'],logLevel:'error',platform:'node'});const Y=await import('/root/tri/yo/bak/by.mjs');
+const d=g=>g&&{p:[...g.attributes.position.array].map(x=>+x.toFixed(4)),n:[...g.attributes.normal.array].map(x=>+x.toFixed(3)),u:[...g.attributes.uv.array].map(x=>+x.toFixed(4)),c:[...g.attributes.color.array].map(x=>+x.toFixed(3)),i:[...g.index.array]},O={};
+for(const[a,f,t,o]of[['egr1','egrelti',11,{S:1.15}],['egr2','egrelti',27,{S:.9}],['egr3','egrelti',45,{S:1}],['sikas1','sikas',5,{H:.9}],['sikas2','sikas',19,{H:1.15}],['agacegr','agacegr',33,{H:3.4}],['atk1','atkuyrugu',3,{}],['atk2','atkuyrugu',8,{}],['atkb','atkuyrugu',21,{buyuk:1}],['arok','kozalak',22,{H:21,dal:58,olu:.55,sik:2.0,kart:1.5}]]){const g=Y[f](t,o);O[a]={k:d(g.k),y:d(g.y),boy:g.boy};console.log(a,g.k?.index.count/3,g.y?.index.count/3)}
+fs.writeFileSync('/root/tri/yo/bak/bitki.json',JSON.stringify(O));process.exit()

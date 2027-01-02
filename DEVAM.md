@@ -4,6 +4,11 @@ SIRA: Toprak (Claude) 01.01.2027 18:20
 İstek: AZAT, 01.01.2027 17:17. Model Üretme içinde oynanabilir çağ çevresi: 3 bölüm, 7 bölge, canlılar kendi yerinde ve zamanında, AAA görüntü hattı, fosil kanıtı ile yorum ayrı.
 > 2 Ocak 12:45: Yayın denendi. Bulut tarayıcıda WebGL2 kapalı olduğu için model açılmıyordu, uygulama kusuru değil; hata yazısı artık bunu ayırıyor. Salon kadrajı gövdenin gerçek ortasına göre. Jura işi bitti; AZAT'ın telefon denemesi ve kök onayı bekleniyor.
 
+## YOK OLUŞ MODELLERİ VE TANIKLIK HAREKETLERİ (Toprak, 2 Ocak 2027 16:20) SÜRÜYOR
+- İstek: `YOKOLUS.md` (AZAT'ın düzenlediği metin). Katı modeller + 9 dinozor hareketi bizde; ateş, duman, ışık ve sahne akışı Dinozor oyununda (ayrı sohbet, o depoya dokunma).
+- Araçlar `kaynak/tools/cag/yokolus/` (sunucuda /root/tri/yo): `cek.py` çekirdek (SDF, xatlas, pişirme, GLB), `k1` asteroit ve parçalar, `k2` krater, boncuk, kızgın taş, `k3` dalga ve moloz perdesi, `k4` dünya küreleri (PaleoDEM, Scotese ve Wright 2018, CC BY 4.0), `k5` volkan ve bazalt, `k6` orman ve iskelet, `k7` Jura. `kuyruk.sh "k5.py y"` tek tek çalıştırır (8 GB bellek), `goster.sh` önizler. Çıktı `cik/*.glb`.
+- Sırada: k7 (göl, kıyı, kuruyan orman) → 9 hareket (`eylem.js`) bütün türlerde → salonda "Yok oluş" sekmesi → eleştirmen → yalnız teste yükleme.
+
 ## Çağ Paketi 2: JURA (Toprak, 2 Ocak 2027 12:00) TESTTE, SIRA AZAT'IN DENEMESİ
 - İstek `CAG2-JURA.md`. Dal `wip/gec-triyas`, test `test/cag/` (main). Kök yok; kök için AZAT onayı gerekir.
 - 44 dinozor + ihtiyozor, plesiyozor, ammonit, 2 pterozor, timsah akrabası; 5 bölge, 5 bölüm, göç finali, su altı görünümü, 44 hareketli GLB (`dinozor-modelleri` dalı).
